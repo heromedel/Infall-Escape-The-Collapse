@@ -893,3 +893,24 @@ watcher and as an expert, reporting wins, the band reached, Waits for want of Ma
 - **Aim:** every start within about ±10 points of the Outrider's win rate, and no more than about 1.5× its Waits.
 - **Fix in this order:** a start that loses early fights gets a better gun; one that runs short of Mawjig gets a
   cheaper-to-fire weapon or more hull, never more starting Mawjig (GDD 8K, the same for all).
+
+## F34. The alpha set: 25 loadouts, the Senti Index, and the final-fight escorts (2026-12-26, for heromedel's review)
+
+Ship Designs' alpha batch on `Cloud-C-ShipDesign` (`docs/godot-ships/alpha-set-count.md`: 25 hulls, 80 loadouts),
+valued as in F22. Compared with single ships already used in the same bands (bands 1–3 about 305–390, bands 4–6
+about 440–500, bands 6–8 about 545–680; Malphen ships run cheaper throughout). All Ai-Generated-Proposal.
+
+- **Fit their bands (21):** Gnat 276.44 (1), Pup 309.62 (1–2), Mortar Polyp 196.98 (2), Watch 309.33, Biter 319.92
+  (2–3), Cicada 317.11, Husk 384.06 (3), Abscess 316.26 (4–5, Malphen), Sphinx Moth 448.34, Thorn 479.76 (4–6),
+  Locust 443.39, Torch 481.14 (5–6), Senti Index 539.49 (5–8), Lockdown 511.93 (6–7), Ravager 664.33 (6–7),
+  Seedcase 558.83, Bloom 409.00 (6–8, Malphen), Lexicon 657.62, Alpha Den 697.09 (7–8, now the dearest ship short of
+  the finals).
+- **Light for their bands (6):** Firefly 301.59 (3–4), Firestarter 338.71, Ember 350.55, Lance 389.98, Raider 370.04
+  (4–6), Scavenger 360.37 and Brownout 371.97 (4–5); and the Wingman 431.48 in bands 6–8. Each is worth a band 2–3
+  ship (the Wingman a band 4–6 one). As in F23 for the Junker: fine as a second ship, but alone in a tier it pays like
+  an earlier fight. Fire and ion ships hurt more than their value says, so a little light is fair for them.
+- **Changed since F22/F31:** the Scout Frame start is now 472.38 (store 354.29), 52 above the Outrider and the dearest
+  start; the Nodule 376.75 (store 282.56); the Wingman 431.48. The starts now span 349–472.
+- **Final-fight escort pools** (`final-vector-variants.xml`), the average replacement escort by meeting: Standard
+  470, then 280 (one draw in six sends nothing); Short 344, then 191. Each later meeting pays less (a band 8 Standard
+  meeting about 20, then 12, in wreck pay), so meeting the Vector Frame again is never a farm. Good as is.
