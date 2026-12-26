@@ -9,7 +9,7 @@
 		<tier bands="1-2"><ship design="relay-picket.sounding" count="1"/></tier>
 		<tier bands="3"><ship design="relay-picket" count="1"/></tier>
 		<tier bands="4"><ship design="relay-picket" count="1"/><ship design="relay-picket.sounding" count="1"/></tier>
-		<tier bands="5-6"><ship design="relay-picket.archive" count="1"/><ship design="relay-picket.sounding" count="1"/></tier>
+		<tier bands="5-6"><ship design="relay-picket.archive" count="1"/><ship design="relay-picket.sounding" count="0-1"/></tier>
 		<tier bands="7-8"><ship design="relay-picket.curator" count="1"/><ship design="relay-picket" count="1"/></tier>
 		<conduct surrender_chance="45" surrender_hull="0.35" escape_chance="40" escape_hull="0.35" targets="sensors,weapons" hail="senti"/>
 		<description>Senti recording a region: the stars, the wrecks, and you. They ask a great many questions.</description>
@@ -17,7 +17,7 @@
 	<squad id="senti-relay-guard" name="Senti Relay Guard" race="senti" faction="senti" where_races="senti" where_states="Border,At War,Occupied">
 		<tier bands="1-2"><ship design="relay-picket.sounding" count="1"/></tier>
 		<tier bands="3-4"><ship design="relay-picket" count="2"/></tier>
-		<tier bands="5-6"><ship design="relay-picket.archive" count="1"/><ship design="relay-picket" count="1"/></tier>
+		<tier bands="5-6"><ship design="relay-picket.archive" count="1"/><ship design="relay-picket" count="0-1"/></tier>
 		<tier bands="7-8"><ship design="relay-picket.curator" count="1"/><ship design="relay-picket.archive" count="1"/></tier>
 		<conduct surrender_chance="40" surrender_hull="0.3" escape_chance="25" escape_hull="0.2" targets="sensors,shields,weapons" hail="senti"/>
 		<description>Senti guarding the relay stations that carry their people's records. They don't move.</description>

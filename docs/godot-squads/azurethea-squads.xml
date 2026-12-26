@@ -16,7 +16,7 @@
 	<squad id="azurethea-vengeance" name="Azurethea Vengeance" race="azurethea" faction="azurethea" where_races="azurethea" where_states="Doomed,At War,Collapsing">
 		<tier bands="2-3"><ship design="moth-skiff" count="1"/></tier>
 		<tier bands="4"><ship design="moth-skiff.dragonfly" count="1"/><ship design="vein-moth" count="1"/></tier>
-		<tier bands="5-6"><ship design="hawkmoth" count="1"/><ship design="moth-skiff.dragonfly" count="1"/></tier>
+		<tier bands="5-6"><ship design="hawkmoth" count="1"/><ship design="moth-skiff.dragonfly" count="0-1"/></tier>
 		<tier bands="7-8"><ship design="hawkmoth.emperor" count="1"/><ship design="sporecarrier" count="1"/></tier>
 		<conduct surrender_chance="35" surrender_hull="0.3" escape_chance="20" escape_hull="0.2" targets="weapons,piloting" hail="azurethea"/>
 		<description>The gentlest people in the cluster, pushed past their limit. They remember who struck first.</description>
