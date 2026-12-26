@@ -87,3 +87,13 @@ Scout Frame, Survey Picket descriptive); a bomb on the Quiet Ledger (Senti "occa
     Packrunner that stole an EVA Dock instead of a teleporter, five crew so two can cross while three fly it. In two
     Lykario squads at bands 3–4. The Malphen were not given one: their race profile has them board by a launch
     mutation, not a suit.
+15. **Three weak starts revised** (Godot Version's duels and runs: none left the first bands; Eco F41: cheapest starts):
+    - Survey Picket: Engines 2, and the 2L 01 B1 breach laser in place of the beam (weapons 4); reactor 10.
+    - Mayfly: a fifth crew member, Med Bay 2 and Doors 2 against boarders; reactor 10.
+    - Packrunner: a new start loadout, the **Lykario Prowler** (`packrunner.prowler`), so the enemy Packrunner is
+      unchanged: the Pounce missile on a third mount (weapons 3), a fifth hunter, Med Bay 2, reactor 11. The start
+      list would point at `packrunner.prowler` in place of `packrunner` (Godot Version's file).
+    **For you, not done:** Eco also suggests the Thistledown's guns (2 damage a volley against the Outrider's 4: a
+    two-shot Coil) and a third mount on the Nodule so stores have something to sell it.
+    **Also for you (Godot's Q1):** the F39 mid-band trim is on this branch (ed14ce6), not merged; Godot's bot data says
+    it would help an ordinary player and cost a good one nothing.

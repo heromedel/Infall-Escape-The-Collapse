@@ -4,14 +4,21 @@
 <!-- Azurethea "Mayfly": the Vein Moth as an explorer's start (ship names are flying insects, race profile, Likely):
      the Stinger gets through shields every volley, the Lantern lands once a layer is down.
      Revised (2026-12-26) after Godot Version's playtests (five of six lost in band 1 to Lykario boarders, crew killed):
-     a fourth crew member, so two can fight intruders while two keep the ship flying, and Doors 1 to slow boarders. -->
+     a fourth crew member, so two can fight intruders while two keep the ship flying, and Doors 1 to slow boarders.
+     Revised again (2026-12-26) after Godot Version's duels and runs (it still loses a crew member a fight to the
+     Scrap-Hound's boarders; Azurethea have half health): a fifth crew member with no station, a Med Bay at 2 in the
+     wing (unmanned room) so the hurt come back quickly, and Doors 2 to hold boarders in one room or vent them.
+     Reactor 8 to 10. -->
 <loadout id="mayfly" ship="vein-moth" name="Azurethea Mayfly" class="Explorer" inherit="patch" hull="30" missiles="8">
+	<reactor type="pool" level="10"/>
 	<description>A winged Azurethea explorer, partly grown. It picks one system and keeps hitting it.</description>
-	<system id="doors" tile="0,-2" level="1" wall="north"/>
+	<system id="doors" tile="0,-2" level="2" wall="north"/>
+	<system id="medbay" tile="2,1" level="2" wall="east"/>
 	<crew>
 		<member race="azurethea" station="piloting"/>
 		<member race="azurethea" station="weapons"/>
 		<member race="azurethea" station="shields"/>
 		<member race="azurethea" station="engines"/>
+		<member race="azurethea"/>
 	</crew>
 </loadout>
