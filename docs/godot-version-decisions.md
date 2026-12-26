@@ -165,8 +165,6 @@ anything Claude added tagged Ai-Generated-Proposal.
   - The playtesters hunt it, spare the drive's room once the ship is half beaten, and fit the drive.
     `tools/vector_test.tscn` checks the rules.
 
-## 3. Squad Combat
-
 - **I — Built (2026-11-14), GDD 9D (Proposed, heromedel): events come from the situation.**
   - **No cluster is flagged in advance.** A store and a hazard are places and stay where the map puts them. At
     every other cluster, what the squad meets is rolled when it arrives.
@@ -211,6 +209,33 @@ anything Claude added tagged Ai-Generated-Proposal.
   - **Ai-Generated-Proposal:** the sizes for races the note doesn't give (Senti 40, Lykario 40, Malphen 60, Mecha
     80 in a border cluster), an inner cluster at 2.5 times a border one, the other races' distances, six jumps
     for a cluster's share to get on the road, and the rule for where a group goes next.
+
+- **K — Built (2026-12-26): what a place holds follows its state** (heromedel's night of 2026-12-26: "start working
+  on a next version that attempts to finish all missing pieces of the game"; Infall: Manager approving for him for
+  the night, each point for his review).
+  - **A store held against the squad** (heromedel, 2026-11-14: a doomed Senti store, "but a fight to get to it"). A
+    store is guarded when an event of kind `store_guard` fits it (its race, its states, the band): the squad meets
+    its keepers on every arrival and the store stays shut, with no yard, until an outcome opens it with `<store/>`.
+    Which stores are guarded is content: the doomed Senti archive, the Mecha contest at a border yard, the Lykario
+    toll and the Azurethea's guarded store (Infall: Lori, Ai-Generated-Proposal).
+  - **Hazards join the situation's roll** (GV 2I): in a hazard, the hazard's own events are one kind among the
+    others, so a nebula can hold a patrol or a distress call too, and whatever is met is met inside the hazard. The
+    collapse's edge is a hazard wherever a cluster is Doomed.
+  - **Store stock by state** (Infall: Eco, finding F21, Ai-Generated-Proposal): the counts of weapons, systems and
+    crew, whose goods (the occupier's, or the people on the road's) and the chance of a ship for sale follow the
+    cluster's states. Prices never change by state.
+  - **Conduct by state** (GDD 2R; Infall: Ship Designs, Ai-Generated-Proposal): how readily a race's squads
+    surrender or run depends on the state of the cluster they are met in, read from
+    `content/conduct/conduct-by-state.xml`. The fixed fights, pirates and mixed convoys keep their own.
+  - **Convoys and traders** (Infall: Ship Designs, Ai-Generated-Proposal): squads that travel with unarmed ships
+    never come looking for a fight. They are met through events (`squad="convoy"` picks one that fits the
+    cluster), and an unarmed ship pays nothing when destroyed, so civilians are never a way to earn (Infall: Eco,
+    F22 and F27).
+  - **A Short run's last fight** (Infall: Ship Designs and Infall: Eco, from playtests, Ai-Generated-Proposal): at
+    band 4 the Vector Frame is met with a lighter escort, or still fitting out with a heavier one, aimed at a third
+    of expert Short runs won (measured: 6 of 24).
+
+## 3. Squad Combat
 
 - **A — Decided (heromedel, 2026-10-31):** a hit lands on one tile: the system on that tile and the crew standing
   on it are hit, not the whole room; a beam hits only the tiles it passes through. Fires and breaches already
@@ -326,12 +351,14 @@ anything Claude added tagged Ai-Generated-Proposal.
 - **E — Decided (heromedel, 2026-11-01):** the multiplayer settings (GDD 4H–4N) are built at their defaults for now:
   only the Admiral pauses, the Admiral makes event choices while the others see them, an indicator shows who paused,
   and if the Admiral drops out the game pauses and saves until they return.
+  **Built in full (2026-12-26):** see GV 4L.
 - **F — Decided (heromedel, 2026-11-01):** players sharing a screen get split screen, each with their own camera,
   cards and selection: left and right for two, quarters for three or four. A setting,
   `Local Co-op View: Split > Shared`. Shared things (events, the pause and who paused) show once across the screen;
   a player's own windows open in their view. Over LAN each player has their own screen.
 - **G — Saved for later (heromedel, 2026-11-01):** the vote and lock-in options of the multiplayer settings, and
-  player profiles. (Assigning ships and crew moved to GV 4I.)
+  player profiles. (Assigning ships and crew moved to GV 4I.) The vote options are built (GV 4L, 2026-12-26); the
+  lock-in of Turn Mode (GDD 4I) and player profiles are still to come.
 - **H — Decided (heromedel, 2026-11-05):** one player setup menu, on the title and during a run: every player, their
   name and colour, which input they use (keyboard and mouse, or a controller), and what they command. Any player can
   leave and everyone else stays in.
@@ -351,6 +378,22 @@ anything Claude added tagged Ai-Generated-Proposal.
     cooldowns.
   - Tests: `tools/lan_run_test.sh` (a longer run over LAN, both machines' state compared), more checks in
     `coop_test`, and `CHAOS_PLAYERS` for the chaos tester.
+
+- **L — Built (2026-12-26), GDD 4H, 4J, 4L, 4M, 4N and 4O (Decided and Likely):** the multiplayer settings beyond
+  their defaults, on the Players tab; only the Admiral changes them (GDD 4G).
+  - `Event Choices: Admiral Makes Final Decision > Vote Determines Choice > Admiral Has Larger Vote`. A Commodore
+    may always vote on an event's choices, and the votes show under them for everyone. When the vote decides, an
+    even split goes the Admiral's way, and the Admiral pressing their choice again ends a stalled vote. One voice
+    for each machine, since a machine shows one window. Ai-Generated-Proposal: the Admiral's larger vote counts one
+    and a half, so it settles an even split and two Commodores together still outvote it.
+  - `Pause Control: Admiral > All > Majority > Any`. With All and Majority a press is a vote and a second press
+    takes it back; the open vote shows who has voted and how many it takes. The Admiral's second press ends it.
+  - Players who leave drop out of both counts.
+  - `Allow Admiral Transfer on Disconnect: Off > On`. On, an Admiral who drops out hands the role to the player
+    they named in the Players menu, else to the longest-connected one, and has it again on coming back. When the
+    host's own machine goes, the heir's machine opens to LAN and starts the run again from where every machine
+    stood (a fight in progress starts over, as on Continue), and the others join it by themselves.
+  - Tests: `tools/lan_vote_test.sh` (two machines) and `tools/lan_transfer_test.sh` (three).
 
 ## 5. Ships
 
@@ -392,6 +435,13 @@ anything Claude added tagged Ai-Generated-Proposal.
   Mecha's piece is the Hull Polarizer (GDD 8T).
 - **F — Built (2026-11-14), GDD 8R (heromedel):** the EVA Dock has a third button: crew of the ship who crossed to
   a squad-mate stay there and join its crew.
+
+- **H — Built (2026-12-26), Ai-Generated-Proposal (Infall: Ship Designs, Infall: Eco):** a starting ship for
+  every race. The title offers the Outrider, the Patrol Cutter, the Azurethea Mayfly, the Tentauri Thistledown (in
+  place of the Burr, which never passed band 3 as a start), the Mecha Scout Frame, the Lykario Packrunner, the Senti
+  Survey Picket and the Malphen Nodule. A starting ship has a player's hull, 30 at least, whatever the enemy design
+  it is taken from carries. The unlocks are stand-ins (reaching band 3, band 5, or a win) until the events in
+  Ship Designs' `start-unlocks.md` exist.
 
 ## 6. Jump Travel
 
@@ -637,8 +687,10 @@ anything Claude added tagged Ai-Generated-Proposal.
   other's weapons firing; each has its own gunner. The WEAPONS card has a row for each, the first at the bottom,
   and the number keys run row by row. A ship file labels them (`label="A"`, `label="B"`) and a weapon names its
   system. The Pirate Hijacker (Twinshot on A, Sporewing on B; its loadouts as the docs have them) and the Tentauri
-  scout and Pappus (one weapon on each) use it. Not built from 8M: slots set by a system's level, `maxSlots`, and
-  mounts kept for one system.
+  scout and Pappus (one weapon on each) use it. **Built 2026-12-26, the rest of 8M:** a weapon system holds
+  one weapon for each of its levels, up to six (levels 7 and 8 add bars only); a ship file may cap one with
+  `maxSlots`; a mount may belong to one system (`system="Weapons B"`), and an unmarked mount is shared. The ship
+  screen and the WEAPONS card show slots used and free. Not built: buying and moving mounts.
 - **K — Built (2026-11-14), GDD 8R (Proposed):** the EVA Dock. A crew member of a ship with one walks to an
   airlock, crosses to another ship in a suit and steps in at one of its airlocks: a squad-mate's, to repair or
   fight boarders there, or an enemy's, to board it; they come home the same way. The crossing takes the real
@@ -808,13 +860,15 @@ All built in the build of 2026-11-05.
 
 ## Later (the road map)
 
-- When the host quits a LAN game, hand the game to another player's machine instead of ending it (GDD 4N, Admiral
-  transfer).
+- Turn Mode's lock-in ("Send Commands", GDD 4I), player profiles (GV 4G), instant saves with their ship folders
+  (GDD 11C, 11D), a Classic settings group (GDD 1K), buying and moving mounts (GDD 8M), the Collection victory by
+  refitting The Colony Ship, and the mod folder with a sample ship.
 
 ## Decision log
 
 | Date | Decision |
 | --- | --- |
+| 2026-12-26 | The night's build on heromedel's word ("a next version that attempts to finish all missing pieces"): stores held against the squad, hazards in the situation's roll, stock and conduct by state, convoys (GV 2K); weapon slots by level (GV 8J); votes, pause control and Admiral transfer (GV 4L); a start for every race (GV 5H); 172 events from Infall: Lori and 47 squads from Infall: Ship Designs. Every design choice in it is for his review. |
 | 2026-11-14 | Built on heromedel's word: the Vector Drive victory in place of the Last Fleet (GV 2H), a setting for every victory (`Rim Victory`, `Tech Victory`, `Alliance Victory`), and the Alliance victory as all seven with Infall: Lori's rewritten talks and the Metastasis (GV 2G). |
 | 2026-10-31 | The doc started; today's decisions recorded (GV 2A–14D). |
 | 2026-10-31 | The GATOS are cats: the Galactic Alliance of Tabby Occupied Systems (GV 7A, race profiles). |

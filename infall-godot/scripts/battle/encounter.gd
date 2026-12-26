@@ -491,6 +491,30 @@ func _bring_boarders_home() -> void:
 			member.ship.visitors.erase(member)
 			ship.crew.erase(member)
 			surrendered_boarders.append(member)
+	_bring_those_outside_home()
+
+
+## Battlesuits still flying and crew still crossing when the fight ends dock at their own ships. A pilot was left
+## in their suit for good, able to do nothing in any later fight, when the last enemy fell while they were out.
+func _bring_those_outside_home() -> void:
+	for suit in suits:
+		if not suit.gone:
+			_suit_docks(suit)
+	suits.clear()
+	for crossing in crossings:
+		var member: CrewMember = crossing.member
+		if member.dead:
+			continue
+		member.in_suit = false
+		member.crossing = false
+		member.eva_to = null
+		if member.home.destroyed:
+			member.dead = true
+			note("crew_died", {"ship": member.home, "crew": member, "position": crossing.position})
+			continue
+		member.ship = member.home
+		_land(member, member.home, member.station_room if member.station_room >= 0 else 0)
+	crossings.clear()
 
 
 # --- Weapons --------------------------------------------------------------------------------------------------

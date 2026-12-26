@@ -100,6 +100,27 @@ func _ready() -> void:
 			check("a ship whose whole crew died aboard an exploding enemy is lost with them", away.crew_dead and fight.outcome == "won")
 		else:
 			check("and if they were the squad's last crew, the fight is lost", away.crew_dead and fight.outcome == "lost")
+	# A battlesuit still out when the last enemy falls docks: its suit_pilot is not left in the suit for good
+	var rng3 := RandomNumberGenerator.new()
+	rng3.seed = 7
+	var carrier := Ship.from_design(Library.ship("light-attack-frame.scout-frame"), 0, rng3)
+	var prey := Ship.from_design(Library.ship("pirate-hijacker.cutpurse"), 1, rng3)
+	var suit_fight := Encounter.new()
+	suit_fight.wallet = RunState.new()
+	suit_fight.setup([carrier], [prey], 7)
+	var launched := false
+	for tick in 400:
+		suit_fight.step()
+		if not launched and suit_fight.launch_suit(carrier, prey):
+			launched = true
+			break
+	var suit_pilot: CrewMember = null
+	for member in carrier.crew:
+		if member.in_suit:
+			suit_pilot = member
+	prey.damage_hull(999)
+	suit_fight.step()
+	check("a battlesuit out when the last enemy falls docks, and its suit_pilot is out of the suit", launched and suit_pilot != null and suit_fight.outcome == "won" and not suit_pilot.in_suit and suit_pilot.ship == carrier and not carrier.suit_out)
 	# Someone regrowing in a Growth Organ when the run is saved is still regrowing after a Continue
 	var grower := Ship.from_design(Library.ship("spawnling.nodule"), 0, RandomNumberGenerator.new())
 	var regrown: CrewMember = grower.crew[0]
