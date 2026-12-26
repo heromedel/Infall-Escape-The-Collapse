@@ -8,7 +8,7 @@
 	<squad id="lykario-pirates" name="Lykario Pirates" race="lykario" faction="pirate" where_races="any" where_states="Border,Abandoned,Unclaimed,Refugee,Occupied">
 		<tier bands="1-2"><ship design="outrider.scrap-hound" count="1"/></tier>
 		<tier bands="3-4"><ship design="packrunner.leaper" count="1"/><ship design="lykario-whelp.biter" count="0-1"/></tier>
-		<tier bands="5-6"><ship design="pirate-hijacker.howler" count="1"/><ship design="packrunner.raider" count="0-1"/></tier>
+		<tier bands="5-6"><ship design="pirate-hijacker.howler" count="1"/><ship design="packrunner.raider" count="1" easy="0"/></tier>
 		<tier bands="7-8"><ship design="lykario-den.ravager" count="1"/><ship design="pirate-hijacker.howler" count="1"/></tier>
 		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="35" escape_hull="0.25" targets="weapons,oxygen" hail="pirate"/>
 		<description>Lykario who left the packs to raid for themselves, in stolen hulls under fresh claw marks.</description>
@@ -64,7 +64,7 @@
 	</squad>
 	<squad id="lykario-ravagers" name="Lykario Ravagers" race="lykario" faction="lykario" where_races="lykario,any" where_states="Doomed,Collapsing">
 		<tier bands="2"><ship design="lykario-whelp" count="1"/></tier>
-		<tier bands="3"><ship design="lykario-whelp.biter" count="1"/><ship design="lykario-whelp" count="0-1"/></tier>
+		<tier bands="3"><ship design="lykario-whelp.biter" count="1"/><ship design="lykario-whelp" count="1" easy="0"/></tier>
 		<tier bands="4-5"><ship design="packrunner.raider" count="1"/><ship design="lykario-whelp.biter" count="1"/></tier>
 		<tier bands="6"><ship design="lykario-den.ravager" count="1"/></tier>
 		<tier bands="7-8"><ship design="lykario-den.ravager" count="1"/><ship design="packrunner.raider" count="1"/></tier>
@@ -72,7 +72,7 @@
 		<description>A doomed pack, oddly vicious and oddly cheerful. They hunt as if there's a tomorrow.</description>
 	</squad>
 	<squad id="lykario-den-guard" name="Lykario Den Guard" race="lykario" faction="lykario" where_races="lykario" where_states="Core,Doing Fine">
-		<tier bands="3-4"><ship design="lykario-whelp.scavenger" count="1"/><ship design="lykario-whelp" count="0-1"/></tier>
+		<tier bands="3-4"><ship design="lykario-whelp.scavenger" count="1"/><ship design="lykario-whelp" count="1" easy="0"/></tier>
 		<tier bands="5-6"><ship design="lykario-den" count="1"/></tier>
 		<tier bands="7-8"><ship design="lykario-den.alpha" count="1"/><ship design="lykario-den" count="1"/></tier>
 		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="35" escape_hull="0.25" targets="weapons,oxygen" hail="lykario"/>

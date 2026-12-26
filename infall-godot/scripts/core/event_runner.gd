@@ -760,10 +760,22 @@ func pick_squad(squad_id: String) -> SquadDef:
 ## squad="convoy" asks for travellers with unarmed ships among them (a convoy, traders, an ark), who are never
 ## picked otherwise: they don't come looking for a fight.
 func _pick_squad(squad_id: String) -> SquadDef:
-	if not squad_id.is_empty() and Library.squads.has(squad_id):
-		return Library.squads[squad_id]
 	var civil := squad_id == "convoy"
 	var cluster := run.cluster()
+	if not squad_id.is_empty() and Library.squads.has(squad_id):
+		var named: SquadDef = Library.squads[squad_id]
+		if named.sails_by(run.band()):
+			return named
+		# An event named a squad that doesn't sail this early (a den's pack in band 1): its own people's squad that does
+		var stand_ins: Array[SquadDef] = []
+		for squad in Library.squads.values():
+			if squad.faction == named.faction and squad.has_band(run.band()) and squad.is_civil() == named.is_civil() and not squad.id.begins_with("final"):
+				stand_ins.append(squad)
+		if not stand_ins.is_empty():
+			var fitting: Array[SquadDef] = stand_ins.filter(func(squad): return squad_weight(squad, named.race, cluster.states) >= 3.0)
+			var pool: Array[SquadDef] = fitting if not fitting.is_empty() else stand_ins
+			return pool[run.rng.randi_range(0, pool.size() - 1)]
+		civil = named.is_civil()
 	var race: String = cluster.occupier if cluster.occupier != "" else cluster.race
 	var options: Array[SquadDef] = []
 	var weights: Array[float] = []
@@ -814,7 +826,7 @@ func build_enemy_ships(squad: SquadDef) -> Array[Ship]:
 	var ships: Array[Ship] = []
 	var difficulty_hull := {"Easy": 0.8, "Normal": 1.0, "Hard": 1.25}.get(run.difficulty, 1.0) as float
 	var harder: int = 1 if String(run.fight_terms.get("harder", "")) == "yes" else 0
-	var fielded: Array[String] = squad.roll_ships(run.band() + harder, run.rng)
+	var fielded: Array[String] = squad.roll_ships(run.band() + harder, run.rng, run.difficulty == "Easy")
 	# An event's choice may keep some of them out of the fight for good (hold_back="1"): the lead ship always fights.
 	# hold_back="escorts" is a contest: the escorts watch, and come in when their ship is losing (apply_fight_terms).
 	var held := String(run.fight_terms.get("hold_back", ""))

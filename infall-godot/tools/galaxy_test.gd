@@ -53,8 +53,33 @@ func _ready() -> void:
 		if not same:
 			failures += 1
 	failures += _check_people_and_situations()
+	failures += _check_easy_squads()
 	print("PASS" if failures == 0 else "FAIL (%d)" % failures)
 	get_tree().quit()
+
+
+## On Easy the second ships of the heavier mid-band squads stay home; Normal fields them (heromedel, 2026-12-26).
+## And no state called Collapsing exists: content that says it means Doomed (GDD 2R).
+func _check_easy_squads() -> int:
+	var failures := 0
+	var squad: SquadDef = Library.squads.get("mecha-light-attack")
+	var rng := RandomNumberGenerator.new()
+	var normal := 0
+	var easy := 0
+	for roll in 40:
+		normal = maxi(normal, squad.roll_ships(3, rng).size())
+		easy = maxi(easy, squad.roll_ships(3, rng, true).size())
+	var checks := {
+		"a band 3 Mecha Light Attack is two frames on Normal (%d)" % normal: normal == 2,
+		"and one on Easy (%d)" % easy: easy == 1,
+		"bands with no Easy count are the same on Easy": squad.roll_ships(1, rng, true).size() == squad.roll_ships(1, rng).size(),
+		"no squad or event is set in a Collapsing state": Library.squads.values().all(func(each): return not each.where_states.has("Collapsing")) and Library.events.values().all(func(each): return not each.states.has("Collapsing")),
+		"what was written Collapsing is met in Doomed space": Library.squads["senti-evacuation"].where_states.has("Doomed"),
+	}
+	for name in checks:
+		print("  %s  %s" % ["PASS" if checks[name] else "FAIL", name])
+		failures += 0 if checks[name] else 1
+	return failures
 
 
 ## Populations (GV 2J) and events from the situation (GV 2I).

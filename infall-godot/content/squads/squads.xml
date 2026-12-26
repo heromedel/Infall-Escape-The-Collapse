@@ -34,7 +34,7 @@
 	<squad id="mecha-light-attack" name="Mecha Light Attack" race="mecha" faction="mecha" where_races="mecha" where_states="Border,Doing Fine,Core,Occupied">
 		<tier bands="1"><ship design="light-attack-frame.openstern" count="1"/></tier>
 		<tier bands="2"><ship design="light-attack-frame" count="1"/></tier>
-		<tier bands="3"><ship design="light-attack-frame" count="1"/><ship design="light-attack-frame.suitdock" count="1"/></tier>
+		<tier bands="3"><ship design="light-attack-frame" count="1"/><ship design="light-attack-frame.suitdock" count="1" easy="0"/></tier>
 		<tier bands="4-5"><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="0-1"/></tier>
 		<tier bands="6-8"><ship design="assault-frame.siege" count="1"/><ship design="assault-frame" count="1"/></tier>
 		<conduct surrender_chance="25" surrender_hull="0.3" escape_chance="50" escape_hull="0.3" targets="shields" hail="mecha"/>

@@ -35,13 +35,15 @@ static func from_xml(node: XmlTree) -> SquadDef:
 	def.race = node.get_attr("race", "terran")
 	def.faction = node.get_attr("faction", def.race)
 	def.where_races = node.get_attr("where_races", def.race).split(",", false)
-	def.where_states = node.get_attr("where_states", "").split(",", false)
+	def.where_states = EventDef.states_of(node.get_attr("where_states", ""))
 	for tier in node.all("tier"):
 		var bands := tier.get_attr("bands", "1-8").split("-")
 		var entry := {"low_band": int(bands[0]), "high_band": int(bands[bands.size() - 1]), "ships": []}
 		for ship in tier.all("ship"):
 			var counts := ship.get_attr("count", "1").split("-")
-			entry.ships.append({"design": ship.get_attr("design"), "min": int(counts[0]), "max": int(counts[counts.size() - 1])})
+			# easy="0": how many of this ship an Easy game fields (heromedel, 2026-12-26: on Easy the second ships
+			# of the heavier mid-band squads are left out; Normal and Hard keep the full count)
+			entry.ships.append({"design": ship.get_attr("design"), "min": int(counts[0]), "max": int(counts[counts.size() - 1]), "easy": ship.get_int("easy", -1)})
 		def.tiers.append(entry)
 	for extra in node.all("reinforce"):
 		for copy in extra.get_int("count", 1):
@@ -67,7 +69,7 @@ static func from_xml(node: XmlTree) -> SquadDef:
 
 
 ## The ship designs this squad fields in a band; empty when it has no tier for that band.
-func roll_ships(band: int, rng: RandomNumberGenerator) -> Array[String]:
+func roll_ships(band: int, rng: RandomNumberGenerator, easy: bool = false) -> Array[String]:
 	var picked: Array[String] = []
 	var best_tier: Dictionary = {}
 	var fitting: Array = tiers.filter(func(tier): return band >= tier.low_band and band <= tier.high_band)
@@ -78,9 +80,17 @@ func roll_ships(band: int, rng: RandomNumberGenerator) -> Array[String]:
 	if best_tier.is_empty():
 		return picked
 	for ship in best_tier.ships:
-		for copy in rng.randi_range(ship.min, ship.max):
+		var count := rng.randi_range(ship.min, ship.max)
+		if easy and int(ship.get("easy", -1)) >= 0:
+			count = mini(count, int(ship.easy))
+		for copy in count:
 			picked.append(ship.design)
 	return picked
+
+
+## Whether the squad is out by this band: at or past its earliest tier. Past its last tier it fields that one.
+func sails_by(band: int) -> bool:
+	return tiers.is_empty() or id.begins_with("final") or id.begins_with("rival") or tiers.any(func(tier): return band >= tier.low_band)
 
 
 func has_band(band: int) -> bool:

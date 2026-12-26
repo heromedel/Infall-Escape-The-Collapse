@@ -1,0 +1,170 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: Mecha events for Doing Fine and Core, the Mecha's thinnest
+     states (Infall: Production's gap list). Every text and every design choice is Ai-Generated-Proposal
+     (2026-12-26), for heromedel's review. All carry owners="mecha", so they happen in the Mecha's own space, not in
+     clusters they occupy.
+     Lore followed (race profiles, Mecha and 1, 2, 6 and 7): highly organized and tactical, greedy, and they enjoy a
+     victory. Doing fine, they are territorial: outmatched, they insist an interloper leaves; with the advantage,
+     they attack, and accept surrender only when they profit. In their core they help their own kind build, upgrade
+     and repair, and in their inner territories they may turn on one of their own who looks weak or suspicious.
+     They fight in battlesuits from an EVB Dock. Nobody is shown out of their suits.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, three pay Mawjig, one gives crew and none gives
+     a weapon. -->
+<events>
+	<event id="MECHA_FINE_LEAVE_OUR_SPACE" title="Leave Our Space" kind="neutral" races="mecha" owners="mecha" states="Doing Fine,Core" weight="1.2">
+		<text>A Mecha patrol pulls up in front of your squad. It is smaller than your squad, and it knows it. Its commander hails you anyway. "This is Mecha space. You will leave it. Now."</text>
+		<choice text="Leave.">
+			<outcome><text>"Correct." The patrol follows you all the way to the jump point, guns on you the whole time.</text></outcome>
+		</choice>
+		<choice text="Point out that you outnumber them.">
+			<outcome weight="2"><text>A long pause. "Then leave soon." The patrol pulls back to wait for friends.</text></outcome>
+			<outcome weight="1"><text>"Numbers are not everything." They open fire.</text><fight squad="mecha-territory"/></outcome>
+		</choice>
+		<choice text="Offer them a fee for passage." requires="mawjig:1.81">
+			<outcome><text>The commander takes the Mawjig at once. "Passage granted. Do not stop." They send you the safest lanes, so that you won't.</text><mawjig amount="-1.81"/><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_FINE_WEAK_ONE" title="The Weak One" kind="neutral" races="mecha" owners="mecha" states="Doing Fine" weight="1">
+		<text>Two Mecha ships are circling each other in the inner territory. One of them is damaged. The other hails you, pleased. "That one is weak. Weak is suspicious. Help me take it, and I will share what it carries."</text>
+		<choice text="Help them.">
+			<outcome><text>"Excellent."</text><fight squad="mecha-lone-frame" then="MECHA_FINE_WEAK_ONE_SHARED"/></outcome>
+		</choice>
+		<choice text="Warn the weak one.">
+			<outcome><text>The weak ship runs before the other can strike. Later, a short message arrives on your comms from it: a set of charts, and nothing else.</text><reveal/></outcome>
+		</choice>
+		<choice text="Stay out of Mecha business.">
+			<outcome><text>"Wise." Behind you, the two ships close on each other.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_FINE_WEAK_ONE_SHARED" title="Shared, Exactly" kind="message">
+		<text>The weak ship is broken. The other Mecha strips it in minutes and sends your share across, exactly as promised. It seems to enjoy every moment.
+
+"A good victory. Come back when you see weakness."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="high"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_CORE_OUR_OWN_KIND" title="Our Own Kind" kind="neutral" races="mecha" owners="mecha" states="Core" weight="1">
+		<text>A great Mecha yard in their core works on nothing but Mecha ships, building, upgrading and repairing them for their own kind. Its overseer hails you. "We do not work for outsiders. Unless they pay a great deal."</text>
+		<choice text="Pay a great deal." requires="mawjig:3.63">
+			<outcome><text>The yard's arms reach out and go over one of your systems. When they let go, it is stronger, and nothing about it is gentle.</text><mawjig amount="-3.63"/><upgrade/></outcome>
+		</choice>
+		<choice text="Haggle." requires="mawjig:2.42">
+			<outcome weight="1"><text>"Greedy. Good." The overseer accepts the lower price, and the yard goes to work.</text><mawjig amount="-2.42"/><upgrade/></outcome>
+			<outcome weight="1"><text>"No." The overseer closes the channel. That's the end of it.</text></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="MECHA_FINE_TROPHY_CONTEST" title="The Contest" kind="neutral" races="mecha" owners="mecha" states="Doing Fine,Core" weight="1">
+		<text>Mecha pilots are holding a contest, ship against ship, for a prize nobody will describe. One of them hails you. "Outsider. Enter. If you lose, we take a piece of your ship as a trophy. If you win, the prize is yours."</text>
+		<choice text="Enter.">
+			<outcome><text>"Good. Begin."</text><fight squad="mecha-lone-frame" then="MECHA_FINE_CONTEST_WON"/></outcome>
+		</choice>
+		<choice text="Watch instead.">
+			<outcome><text>The Mecha fight each other with a fierce, organized joy. Your gunners take notes.</text><xp skill="weapons" amount="25"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Then you are not interesting." They turn back to their contest.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_FINE_CONTEST_WON" title="The Prize" kind="message">
+		<text>You won. The Mecha are furious, and then, to your surprise, delighted. "A good victory. The prize is yours." The prize turns out to be a refit, done by the contest's own yard, whether you want it or not.</text>
+		<choice text="Continue...">
+			<outcome><upgrade/></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_FINE_VICTORY" title="A Victory Broadcast" kind="neutral" races="mecha" owners="mecha" states="Doing Fine" weight="1">
+		<text>A Mecha squadron has just won a battle, and it is broadcasting the victory on every channel, over and over. The squadron's commander hails you. "Did you see? Say that you saw."</text>
+		<choice text="Say you saw it.">
+			<outcome><text>"Correct. It was magnificent." The commander sends you a record of the whole battle. Your gunners learn a lot from it.</text><xp skill="weapons" amount="25"/></outcome>
+		</choice>
+		<choice text="Say you've seen better.">
+			<outcome><text>"Then you will see better now."</text><fight squad="mecha-light-attack"/></outcome>
+		</choice>
+		<choice text="Cloak and slip past." requires="system:cloaking">
+			<outcome><text>The commander is too busy enjoying the broadcast to notice you go.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_FINE_TARGET_PRACTICE" title="Target Practice" kind="neutral" races="mecha" owners="mecha" states="Doing Fine,Core" weight="1">
+		<text>A swarm of Mecha battlesuits is training in the cluster. They have decided your ships make good targets. Their instructor hails you. "Hold still. They need moving targets, but not too moving."</text>
+		<choice text="Hold still.">
+			<outcome><text>The suits make passes at your hulls for an hour. They hit you more than once. Your crews learn a lot about fighting off boarders.</text><hull amount="-2"/><xp skill="combat" amount="25"/></outcome>
+		</choice>
+		<choice text="Send your own suits out to spar." requires="system:eva-dock,evb-dock">
+			<outcome><text>Your suits and theirs spar for an hour. The instructor is impressed. "Your pilots are not completely useless." From the Mecha, that is high praise.</text><xp skill="combat" amount="25"/></outcome>
+		</choice>
+		<choice text="Refuse.">
+			<outcome><text>"Then you are a target that fights back. Better."</text><fight squad="mecha-territory"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_CORE_INSPECTION" title="Valuables" kind="neutral" races="mecha" owners="mecha" states="Core" weight="1">
+		<text>A Mecha inspection post stops every outsider who enters their core. Its inspector hails you. "Declare everything valuable aboard. Some of it will be confiscated. For safety."</text>
+		<choice text="Declare something.">
+			<outcome><text>The inspector confiscates exactly what you declared, and seems disappointed it wasn't more.</text><mawjig amount="-1.21"/></outcome>
+		</choice>
+		<choice text="Declare nothing.">
+			<outcome weight="1"><text>The inspector scans you and finds nothing worth taking. "Poor. Pass."</text></outcome>
+			<outcome weight="1"><text>The inspector scans you and finds what you didn't declare.</text><fight squad="mecha-territory"/></outcome>
+		</choice>
+		<choice text="Make your cargo look worthless." requires="system:hacking">
+			<outcome><text>Their scan finds nothing but junk. "Poor. Pass." You pass.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_FINE_EXERCISE" title="The Exercise" kind="neutral" races="mecha" owners="mecha" states="Doing Fine" weight="1">
+		<text>A Mecha fleet is running a tactical exercise, and it needs an enemy. Its commander hails you. "You will play the enemy. You will lose. We will pay you for losing well."</text>
+		<choice text="Play the enemy.">
+			<outcome><text>The Mecha fly rings around you with terrifying precision. You lose well. The commander pays exactly as agreed.</text><mawjig size="low"/><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Play to win.">
+			<outcome weight="1"><text>You win. The exercise stops. Nobody pays you. Nobody speaks to you either.</text></outcome>
+			<outcome weight="1"><text>The commander notices you're trying to win, and stops pretending.</text><fight squad="mecha-territory"/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="MECHA_FINE_LOST_SUIT" title="A Lost Suit" kind="distress" races="mecha" owners="mecha" states="Doing Fine,Core" weight="1">
+		<text>A single Mecha battlesuit is drifting, its thrusters dead. Its pilot hails you, furious and embarrassed at once. "Do not laugh. Tow me in. You will be rewarded. Probably."</text>
+		<choice text="Tow them in.">
+			<outcome weight="2"><text>You tow the suit back to its squadron. The squadron doesn't want it back. "A pilot who drifts is a weak pilot." The pilot looks at your ships. "You are stronger than them. I will fight for you instead."</text><crew race="mecha"/></outcome>
+			<outcome weight="1"><text>You tow the suit back to its squadron, and it rejoins them without a word of thanks.</text></outcome>
+		</choice>
+		<choice text="Laugh.">
+			<outcome><text>The pilot's squadron hears it.</text><fight squad="mecha-light-attack"/></outcome>
+		</choice>
+		<choice text="Leave them to drift."/>
+	</event>
+
+	<event id="MECHA_CORE_THIEF" title="A Thief in the Core" kind="neutral" races="mecha" owners="mecha" states="Core" weight="1">
+		<text>Someone has stolen from a Mecha yard in the core. The Mecha have decided it was the nearest outsiders. That is you. Their commander hails you. "Return what you took. Then we will only take a little more."</text>
+		<choice text="Show them your logs.">
+			<outcome weight="2"><text>The commander reads every log you have. "Not you. Unfortunate." They send you their charts, so you will go and be somewhere else.</text><reveal/></outcome>
+			<outcome weight="1"><text>"Logs can be changed." They aren't convinced.</text><fight squad="mecha-territory"/></outcome>
+		</choice>
+		<choice text="Pay them to go away." requires="mawjig:2.42">
+			<outcome><text>"Profitable. Accepted." They go off to blame somebody else.</text><mawjig amount="-2.42"/></outcome>
+		</choice>
+		<choice text="Help them find the real thief.">
+			<outcome><text>The real thief is a pirate crew hiding in the rocks. The Mecha watch while you deal with them.</text><fight squad="terran-pirates" then="MECHA_CORE_THIEF_FOUND"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_CORE_THIEF_FOUND" title="Recovered" kind="message">
+		<text>The pirates are beaten. The Mecha take back everything that was stolen, and then, after some thought, give you a share of it. "You have made us a profit. That is rare in an outsider."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="NOTHING_MECHA_CORE" title="Purple Lights" kind="nothing" races="mecha" owners="mecha" states="Core" weight="0.6" after_collapse="yes">
+		<text>The Mecha core is all dark ships and purple lights, moving in perfect order. Yards build, patrols sweep the lanes and nothing here is out of place. Everyone is watching you, and nobody says a word.</text>
+	</event>
+</events>

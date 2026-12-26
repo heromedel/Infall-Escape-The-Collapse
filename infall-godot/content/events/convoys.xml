@@ -92,7 +92,7 @@
 		<choice text="Fly on."/>
 	</event>
 
-	<event id="CONVOY_EXODUS" title="The Exodus" kind="distress" states="Refugee,Doomed,Collapsing" weight="1" after_collapse="yes">
+	<event id="CONVOY_EXODUS" title="The Exodus" kind="distress" states="Refugee,Doomed" weight="1" after_collapse="yes">
 		<text>A convoy of every race at once is crossing the cluster: GATOS haulers, Tentauri seedpods, an Azurethea skiff, ships nobody can name. They have nothing in common but the direction they are going. Raiders are shadowing them.</text>
 		<choice text="Fly between the convoy and the raiders.">
 			<outcome><text>The raiders decide you are the problem.</text><fight squad="terran-raiders" then="CONVOY_EXODUS_THANKS"/></outcome>

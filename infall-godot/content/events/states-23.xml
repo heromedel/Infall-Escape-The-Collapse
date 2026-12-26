@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: a third round of Lykario events, for Unclaimed (they had
+     two), Border, Core and Doing Fine (Infall: Production's gap list). Every text and every design choice is
+     Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Lykario 2, 5, 6, 8 and 9): they raid others seemingly for fun and join anyone for
+     a joint hunt. Small, independent dens that even attack each other. Stolen ships and stolen weapons that keep
+     their maker's name; crew teleporters and cloaking. Fast and fragile. Animal Senses sense Life Signs and are
+     never explained.
+     Rewards follow Infall: Eco's F36: of these ten choice events, three pay Mawjig, one gives crew and one gives a
+     weapon. -->
+<events>
+	<!-- Unclaimed -->
+	<event id="LYKARIO_UNCLAIMED_NEW_DEN" title="Our Cluster Now" kind="neutral" races="lykario,any" states="Unclaimed" weight="1">
+		<text>A young Lykario pack has decided this empty cluster is their new den. They hail you the moment you arrive, very serious. "This is our cluster now. Prove it isn't, or say it is."</text>
+		<choice text="Say it is.">
+			<outcome><text>"It is!" They howl so loudly your comms crackle. Then they send you their brand new charts of their brand new den.</text><reveal/></outcome>
+		</choice>
+		<choice text="Prove it isn't.">
+			<outcome><text>"Good! A fight for it!"</text><fight squad="lykario-lone-whelp"/></outcome>
+		</choice>
+		<choice text="Let {crew} welcome them properly." requires="crew:lykario">
+			<outcome><text>{crew} howls the old den-founding howl with them. The young pack is so moved that they show your crews every boarding trick they know.</text><xp skill="combat" amount="25"/></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_UNCLAIMED_THE_CHASE" title="Cut It Off" kind="neutral" races="lykario,any" states="Unclaimed" weight="1">
+		<text>A Lykario hunter is chasing a pirate smuggler across the empty cluster, and losing it. The hunter hails you, panting. "Cut it off! Half the hold is yours!"</text>
+		<choice text="Cut it off.">
+			<outcome><text>The smuggler turns to fight.</text><fight squad="terran-pirates" then="LYKARIO_UNCLAIMED_HALF_THE_HOLD"/></outcome>
+		</choice>
+		<choice text="Let the smuggler through.">
+			<outcome><text>The smuggler gets away. Later it sends you a thank you: a chart of its hiding places, now empty.</text><reveal/></outcome>
+		</choice>
+		<choice text="Stay out of it."/>
+	</event>
+
+	<event id="LYKARIO_UNCLAIMED_HALF_THE_HOLD" title="Half the Hold" kind="message">
+		<text>The smuggler surrenders. The hunter splits its hold down the middle, exactly as promised, and howls about it on every channel. "Good hunt! Best this year!"</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_UNCLAIMED_CALLING" title="Calling for the Pack" kind="neutral" races="lykario,any" states="Unclaimed" weight="1">
+		<text>A Lykario ship is drifting in the empty cluster, howling into space on every channel. It lost its packmates here, and it is calling for them. Nobody is answering.</text>
+		<choice text="Search the cluster for them." requires="system:sensors">
+			<outcome><text>Your sensors find an escape pod in the rocks, with one Lykario inside it, alive. The rest of the pack are gone. The survivor won't go back to the ship that was calling. "That ship gave up on us. You didn't." They come with you instead.</text><crew race="lykario"/></outcome>
+		</choice>
+		<choice text="Let {crew} howl back." requires="crew:lykario">
+			<outcome><text>{crew} howls with the lone ship for a long time. It doesn't bring the pack back. It helps. The lone ship sends you its charts before it goes home.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave them to it.">
+			<outcome><text>The howling follows you all the way to the jump point.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="NOTHING_LYKARIO_UNCLAIMED" title="Distant Howls" kind="nothing" races="lykario,any" states="Unclaimed" weight="0.6">
+		<text>Nobody claims this cluster, but somebody has been hunting in it. Scorch marks on the rocks, stripped wrecks, and somewhere far off, faintly, howling on an open channel.</text>
+	</event>
+
+	<!-- Border -->
+	<event id="LYKARIO_BORDER_RAID_SEASON" title="Raid Season" kind="neutral" races="lykario" states="Border" weight="1">
+		<text>It is raid season on the Lykario border. A pack is getting ready to raid the neighbours, for no reason except that it's fun. The packleader hails you. "Coming? Bring your biggest guns!"</text>
+		<choice text="Join the raid.">
+			<outcome><text>The pack goes over the border howling, and you go with them.</text><fight then="LYKARIO_BORDER_RAID_SPOILS"/></outcome>
+		</choice>
+		<choice text="Warn the neighbours.">
+			<outcome weight="1"><text>The neighbours are ready when the raid comes, and the pack goes home sulking. The neighbours send you their charts.</text><reveal/></outcome>
+			<outcome weight="1"><text>The pack hears about it before the neighbours do.</text><fight squad="lykario-border-pack"/></outcome>
+		</choice>
+		<choice text="Sit this one out.">
+			<outcome><text>"Boring!" They go without you.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_BORDER_RAID_SPOILS" title="Raid Spoils" kind="message">
+		<text>The raid is over. The pack comes back over the border howling, and the packleader splits the spoils with you, exactly. "Same time next year?"</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_BORDER_BORROWED_PILOT" title="Borrowed" kind="neutral" races="lykario" states="Border" weight="1">
+		<text>A Lykario pack has teleported a pilot off a neighbour's ship, as a joke. Now they don't know what to do with them. The packleader hails you. "Want a pilot? Ours now. Tell us a good story and you can have them."</text>
+		<choice text="Tell them a good story.">
+			<outcome><text>You tell them the best story you have. The pack howls with delight and teleports the pilot onto your bridge. The pilot asks you to drop them home, and sends you their charts when you do.</text><reveal/></outcome>
+		</choice>
+		<choice text="Pay for the pilot instead." requires="mawjig:1.21">
+			<outcome><text>"Boring, but fine." They take the Mawjig and teleport the pilot across. You drop them home.</text><mawjig amount="-1.21"/></outcome>
+		</choice>
+		<choice text="Tell them to send the pilot back.">
+			<outcome weight="1"><text>"Spoilsport." They teleport the pilot back where they found them.</text></outcome>
+			<outcome weight="1"><text>"Make us!"</text><fight squad="lykario-border-pack"/></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_BORDER_HOWL_BEACONS" title="Howl Beacons" kind="neutral" races="lykario" states="Border" weight="1">
+		<text>A Lykario hunter is setting beacons along the border that broadcast a howl on a loop, to tell the neighbours whose space this is. The neighbours keep shooting the beacons. The hunter hails you. "Cover me while I set the last one?"</text>
+		<choice text="Cover them.">
+			<outcome weight="2"><text>You fly circles around the hunter while they set the beacon. Nobody fires. Your pilots get a lot of practice flying tight circles.</text><xp skill="piloting" amount="25"/></outcome>
+			<outcome weight="1"><text>The neighbours fire.</text><fight/></outcome>
+		</choice>
+		<choice text="Set it somewhere they can't see it." requires="system:cloaking">
+			<outcome><text>You carry the beacon in under cloak. It howls from right under the neighbours' noses. The hunter is beside themselves with joy, and sends you their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<!-- Core -->
+	<event id="LYKARIO_CORE_BIGGEST_SHIP" title="The Biggest Ship" kind="neutral" races="lykario" states="Core" weight="1">
+		<text>Lykario dens in the core are arguing about who has stolen the biggest ship. Then they see yours. Every channel goes quiet at once. "Whose is that?"</text>
+		<choice text="Let them measure it.">
+			<outcome><text>They measure every ship in your squad, very carefully. Then they give you a trophy for having the biggest one, and go back to arguing.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Leave before they get ideas.">
+			<outcome><text>You leave fast. Your engineers learn a lot about leaving fast.</text><xp skill="engines" amount="25"/></outcome>
+		</choice>
+		<choice text="Tell them it's theirs if they can take it.">
+			<outcome><text>"Yes!"</text><fight squad="lykario-den-pack"/></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_CORE_THE_MOOT" title="The Moot" kind="neutral" races="lykario" states="Core" weight="1">
+		<text>Every den in the core is meeting to divide the year's hunting grounds. They can't agree on anything, so they want an outsider to draw the lots. "You. You don't care who wins."</text>
+		<choice text="Draw the lots.">
+			<outcome weight="2"><text>Everybody hates the result equally. That means it was fair. The dens send you their charts of the hunting grounds.</text><reveal/></outcome>
+			<outcome weight="1"><text>One den decides the lots were rigged.</text><fight squad="lykario-den-pack"/></outcome>
+		</choice>
+		<choice text="Let {crew} draw them." requires="crew:lykario">
+			<outcome><text>{crew} draws the lots with great ceremony. The dens accept it, since one of their own drew it. They send you the charts of every hunting ground.</text><reveal/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<!-- Doing Fine -->
+	<event id="LYKARIO_FINE_HIDE_AND_SEEK" title="Hide and Seek" kind="neutral" races="lykario" states="Doing Fine" weight="1">
+		<text>A Lykario pack is playing hide and seek with cloaked ships. They want you to play. "You seek! Ready? Go!" Every ship in the pack vanishes.</text>
+		<choice text="Seek with your sensors." requires="system:sensors">
+			<outcome><text>You find every one of them. The pack is outraged, then impressed, then sends you their charts in tribute.</text><reveal/></outcome>
+		</choice>
+		<choice text="Hide instead." requires="system:cloaking">
+			<outcome><text>You cloak and wait. It takes them an hour to find you. Your pilots have learned a great deal about sitting very still.</text><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Seek without sensors.">
+			<outcome><text>You find nobody. Eventually they decloak all around you, laughing, and go off to play with someone else.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_FINE_STRANGE_PACK" title="A Strange Pack" kind="neutral" races="lykario" states="Doing Fine" weight="1">
+		<text>A Lykario pack and a Mecha patrol are hunting pirates together, which nobody expected. The Lykario will join anyone for a hunt. The Mecha want the profit. The packleader hails you. "More the merrier! Come on!"</text>
+		<choice text="Join the hunt.">
+			<outcome><text>You go in alongside the strangest pack in the galaxy.</text><fight squad="terran-pirates" then="LYKARIO_FINE_STRANGE_SHARE"/></outcome>
+		</choice>
+		<choice text="Watch how they work together.">
+			<outcome><text>It shouldn't work, and it does. Your gunners take notes on both of them.</text><xp skill="weapons" amount="25"/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="LYKARIO_FINE_STRANGE_SHARE" title="Everyone's Share" kind="message">
+		<text>The pirates are beaten. The Mecha take their share very precisely. The Lykario grab theirs and throw one of the pirates' guns to you. "Yours! It still has its maker's name on it. Don't change it."</text>
+		<choice text="Continue...">
+			<outcome><weapon tier="low"/></outcome>
+		</choice>
+	</event>
+</events>

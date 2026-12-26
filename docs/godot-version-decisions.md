@@ -248,6 +248,17 @@ anything Claude added tagged Ai-Generated-Proposal.
     band 4 the Vector Frame is met with a lighter escort, or still fitting out with a heavier one, aimed at a third
     of expert Short runs won (measured: 6 of 24).
 
+- **L — Proposed (heromedel, 2026-12-26), built: squad sizes by difficulty.** Normal and Hard field every squad
+  at its full count ("expert winning about a fifth is decent"). On Easy, the second ship of the heavier squads in
+  bands 3 to 6 stays home: the 31 ships Infall: Eco's finding F39 picked, plus the Mecha Light Attack's second
+  frame at band 3. A squad file marks them with `easy="0"` (or `easy="1"` where two of a ship become one) on the
+  ship's line.
+  - **Built (2026-12-26), Ai-Generated-Proposal:** an event may name a squad that is not out yet in the band the
+    event is met in (a Lykario den's pack in band 1). The fight is then with a squad of the same people that is
+    out in that band. Before, the named squad's earliest tier was fielded, so a band 4 pair could be a first fight.
+- **M — Decided (heromedel, 2026-12-26):** there is no Collapsing state. A cluster the collapse is about to
+  swallow is Doomed (GDD 2R). Content that names Collapsing as a state is read as Doomed.
+
 ## 3. Squad Combat
 
 - **A — Decided (heromedel, 2026-10-31):** a hit lands on one tile: the system on that tile and the crew standing

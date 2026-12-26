@@ -24,7 +24,7 @@ const REQUIREMENTS := ["crew", "system", "mawjig", "hire", "weapon", "squad", "c
 const EFFECTS := ["mawjig", "hull", "repair", "crew", "crew_hurt", "crew_lose", "weapon", "system_damage", "upgrade", "ship", "unlock", "renew_contract",
 		"end_contract", "tech", "alliance_goal", "pledge", "tech_goal", "fight", "store", "event", "reveal", "xp", "vector_goal", "vector_trail", "vector_part", "vector_drive"]
 const KINDS := ["store", "store_guard", "hostile", "distress", "neutral", "nothing", "hazard", "items", "opening", "final", "message", "revisit", "wait", "contract", "surrender", "rival", "alliance"]
-const STATES := ["Doing Fine", "Struggling", "Doomed", "Refugee", "Core", "Border", "Occupied", "At War", "Abandoned", "Unclaimed", "Collapsing"]
+const STATES := ["Doing Fine", "Struggling", "Doomed", "Refugee", "Core", "Border", "Occupied", "At War", "Abandoned", "Unclaimed"]
 
 func _check_events() -> void:
 	var choices := 0
@@ -82,14 +82,26 @@ func _check_events() -> void:
 						print("PROBLEM: event %s: unknown ship %s" % [id, attrs.get("design", "")])
 					if effect.tag in ["pledge", "tech", "crew"] and attrs.get("race", "") not in ["", "region", "refugees"] and Library.race(attrs.race) == null:
 						print("PROBLEM: event %s: <%s> with unknown race %s" % [id, effect.tag, attrs.race])
+	var left_out_on_easy := 0
 	for squad in Library.squads.values():
+		for state in squad.where_states:
+			if state not in STATES:
+				print("PROBLEM: squad %s: unknown state %s" % [squad.id, state])
 		for tier in squad.tiers:
+			var least_on_easy := 0
 			for ship in tier.ships:
 				if Library.ship(ship.design) == null:
 					print("PROBLEM: squad %s: unknown ship %s" % [squad.id, ship.design])
+				if ship.easy > ship.max:
+					print("PROBLEM: squad %s: %s fields more on Easy (%d) than its count (%d)" % [squad.id, ship.design, ship.easy, ship.max])
+				left_out_on_easy += 1 if ship.easy >= 0 else 0
+				least_on_easy += mini(ship.min, ship.easy) if ship.easy >= 0 else ship.min
+			if least_on_easy == 0 and not tier.ships.is_empty() and tier.ships.any(func(ship): return ship.easy >= 0):
+				print("PROBLEM: squad %s, bands %d-%d: nothing is certain to be fielded on Easy" % [squad.id, tier.low_band, tier.high_band])
 		for design in squad.reinforcements:
 			if Library.ship(design) == null:
 				print("PROBLEM: squad %s: unknown reinforcement %s" % [squad.id, design])
+	print("ships with a smaller count on Easy: ", left_out_on_easy)
 	print("event choices checked: ", choices)
 
 

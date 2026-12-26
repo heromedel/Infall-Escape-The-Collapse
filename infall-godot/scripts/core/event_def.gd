@@ -29,7 +29,7 @@ static func from_xml(node: XmlTree) -> EventDef:
 	var bands := node.get_attr("bands", "1-8").split("-")
 	def.low_band = int(bands[0])
 	def.high_band = int(bands[bands.size() - 1])
-	def.states = node.get_attr("states", "").split(",", false)
+	def.states = states_of(node.get_attr("states", ""))
 	def.races = node.get_attr("races", "").split(",", false)
 	def.owners = node.get_attr("owners", "").split(",", false)
 	def.weight = node.get_float("weight", 1.0)
@@ -49,6 +49,17 @@ static func from_xml(node: XmlTree) -> EventDef:
 	if def.choices.is_empty():
 		def.choices.append({"text": "Continue...", "requires": "", "also": "", "outcomes": [{"weight": 1.0, "text": "", "effects": []}]})
 	return def
+
+
+## A list of cluster states as written. There is no Collapsing state: a cluster about to be swallowed is Doomed
+## (GDD 2R; heromedel, 2026-12-26), so content that says Collapsing means Doomed.
+static func states_of(written: String) -> PackedStringArray:
+	var states: PackedStringArray = []
+	for state in written.split(",", false):
+		var name := "Doomed" if state.strip_edges() == "Collapsing" else state.strip_edges()
+		if not states.has(name):
+			states.append(name)
+	return states
 
 
 static func _read_choice(node: XmlTree) -> Dictionary:

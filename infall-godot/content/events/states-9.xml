@@ -29,7 +29,7 @@
 		</choice>
 	</event>
 
-	<event id="MALPHEN_FINE_THE_TOLL" title="The Toll" kind="neutral" races="malphen" states="Doing Fine" weight="1">
+	<event id="MALPHEN_FINE_THE_TOLL" title="The Ring" kind="neutral" races="malphen" states="Doing Fine" weight="1">
 		<text>A ring of growth hangs around the jump point. A GATOS hauler ahead of you throws a crate of scrap into it. The ring opens, the hauler jumps, and the ring closes again.
 
 Nobody asked for anything. Nobody had to.</text>

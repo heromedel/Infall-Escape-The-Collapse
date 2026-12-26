@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: a third round of Malphen events, for Doomed, Unclaimed,
+     Abandoned, Border and Core (Infall: Production's gap list; the Malphen are still the lowest race). Every text
+     and every design choice is Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Malphen 1, 2, 4, 5 and 6): the Malphen never speak; events show them through
+     what they do. Doomed, they launch crew at ships they can take and absorb their own weaker ships. A doomed
+     region spreads into its neighbours instead of becoming refugees. Each ship's growth organ is its clone bay.
+     Infected debris is only a gamble when the player can see the risk, so these events show it.
+     The Malphen surrender (debris for escape) happens during a fight, so it is not an event here.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, three pay Mawjig, one gives crew and none gives
+     a weapon. -->
+<events>
+	<!-- Doomed -->
+	<event id="MALPHEN_DOOMED_SPREADING_OUT" title="Spreading Out" kind="neutral" races="malphen" states="Doomed" weight="1.2">
+		<text>The doomed Malphen region isn't dying quietly. It is spreading into the next cluster as fast as it can grow. Everything in its way is running. The lanes are full of fleeing ships, and the growth is close behind them.</text>
+		<choice text="Run with everyone else.">
+			<outcome weight="2"><text>You run until your engines scream, and you stay ahead of it. Your engineers will remember that run.</text><xp skill="engines" amount="25"/></outcome>
+			<outcome weight="1"><text>The growth catches the slowest ships, and yours are near the back.</text><fight squad="malphen-hunger"/></outcome>
+		</choice>
+		<choice text="Cloak and let it pass over you." requires="system:cloaking">
+			<outcome><text>The growth flows past on every side. It doesn't find you. When it has gone, the cluster is pink and silent.</text></outcome>
+		</choice>
+		<choice text="Cover the slowest ships.">
+			<outcome><text>You turn and hold the line while the slow ships get away. The growth turns on you instead.</text><fight squad="malphen-hunger"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_DOOMED_PODS_INCOMING" title="Pods Incoming" kind="distress" races="malphen" states="Doomed" weight="1">
+		<text>A doomed Malphen ship is firing crew pods at a GATOS station, one after another. The station's guns can't track them all. Each pod that lands bursts open inside. The station's last crew hail you from the control room.</text>
+		<choice text="Shoot the launcher.">
+			<outcome><text>The Malphen ship turns from the station to you.</text><fight squad="malphen-hunger"/></outcome>
+		</choice>
+		<choice text="Teleport the control room crew out." requires="system:crew-teleporter">
+			<outcome><text>You pull them out as the last pods land. The station is lost. One of the crew, a station gunner, asks to stay. "I'd like to shoot back for once."</text><crew race="terran"/></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<event id="MALPHEN_DOOMED_DEBRIS_FIELD" title="Matter Everywhere" kind="items" races="malphen" states="Doomed" weight="1">
+		<text>A doomed Malphen ship has torn itself apart, and the debris is drifting across the lane: chunks of matter worth a fortune. Some of the chunks are still moving on their own.</text>
+		<choice text="Grab what you can.">
+			<outcome weight="2"><text>You pull in chunk after chunk. None of them move once they're in your hold.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>One of them moves once it's in your hold. Your crews burn it out, but not before it gets into a system.</text><system_damage amount="1"/><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Scan for the ones that are still alive." requires="system:sensors">
+			<outcome><text>Your sensors light up every chunk that's still moving. You take the rest, and leave those alone.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Leave all of it."/>
+	</event>
+
+	<event id="MALPHEN_DOOMED_THE_ORGAN" title="Exposed" kind="neutral" races="malphen" states="Doomed" weight="1">
+		<text>A doomed Malphen ship has absorbed so many of its weaker ships that it has split open. Its growth organ is exposed, pulsing, growing new crew as fast as it can. Kill that and the ship can't grow back.</text>
+		<choice text="Go for the organ.">
+			<outcome><text>The ship defends it with everything it has left.</text><fight squad="malphen-hunger" then="MALPHEN_DOOMED_ORGAN_DEAD"/></outcome>
+		</choice>
+		<choice text="Leave it to grow."/>
+	</event>
+
+	<event id="MALPHEN_DOOMED_ORGAN_DEAD" title="Still" kind="message">
+		<text>The organ stops pulsing. The ship around it goes still at last. Inside it, everything it ever absorbed is still there, and now there's nothing to stop you taking it.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="high"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Unclaimed -->
+	<event id="MALPHEN_UNCLAIMED_SEED" title="A Seed" kind="neutral" races="malphen,any" states="Unclaimed" weight="1">
+		<text>A small Malphen growth is drifting through this empty cluster. It is about to settle on a rock. If it does, there will be a Malphen region here one day.</text>
+		<choice text="Burn it before it settles.">
+			<outcome weight="2"><text>It burns. Your gunners don't miss a shot.</text><xp skill="weapons" amount="25"/></outcome>
+			<outcome weight="1"><text>It doesn't burn easily.</text><fight squad="malphen-lone-polyp"/></outcome>
+		</choice>
+		<choice text="Leave it.">
+			<outcome><text>You watch it settle. By the time you jump, the rock is already turning pink.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_UNCLAIMED_FED_WELL" title="Fed Too Well" kind="neutral" races="malphen,any" states="Unclaimed" weight="1">
+		<text>A Malphen growth in this empty cluster has absorbed a whole abandoned mine. It is swollen and slow now, and the mine's scrap is scattered all around it, more than it could eat.</text>
+		<choice text="Collect the scrap.">
+			<outcome weight="2"><text>The growth is too full to care. You fill your holds.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>It isn't too full to care.</text><fight squad="malphen-overgrowth"/></outcome>
+		</choice>
+		<choice text="Let {crew} tell you when it's sleeping." requires="crew:lykario">
+			<outcome><text>{crew}'s Animal Senses tell you when the growth's Life Signs are at their slowest. You collect the scrap then, and it never stirs.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Leave it to digest."/>
+	</event>
+
+	<event id="NOTHING_MALPHEN_UNCLAIMED" title="Pink Rocks" kind="nothing" races="malphen,any" states="Unclaimed" weight="0.6">
+		<text>Nobody claims this cluster. Some of its rocks have a faint pink tinge, the beginnings of growth. Nothing moves. Not yet.</text>
+	</event>
+
+	<!-- Abandoned -->
+	<event id="MALPHEN_ABANDONED_LIGHTS_INSIDE" title="Lights Inside" kind="neutral" races="malphen" states="Abandoned" weight="1">
+		<text>The Malphen grew over an abandoned GATOS colony here, and then left it too. The colony is covered, dome and all. Through the growth you can still see its lights, still on, after everyone has gone.</text>
+		<choice text="Cut in and read the colony's logs.">
+			<outcome weight="2"><text>The growth inside is dead and dry. The colony's logs are still running, and full of charts.</text><reveal/></outcome>
+			<outcome weight="1"><text>Not all the growth inside is dead.</text><fight squad="malphen-overgrowth"/></outcome>
+		</choice>
+		<choice text="Download the logs from outside." requires="system:hacking">
+			<outcome><text>You reach the colony's systems through the growth without going near it. The logs are full of charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave the lights on."/>
+	</event>
+
+	<event id="MALPHEN_ABANDONED_PLATING" title="Under the Growth" kind="items" races="malphen" states="Abandoned" weight="1">
+		<text>Dead Malphen growth has hardened over a wrecked freighter, sealing its hull plates in place like a shell. The plates underneath are still good.</text>
+		<choice text="Cut the plates free.">
+			<outcome weight="2"><text>It's hard work, but the plates come free clean. Your crews bolt them on.</text><hull amount="3"/></outcome>
+			<outcome weight="1"><text>The plates come free, and so does something underneath them.</text><fight squad="malphen-lone-polyp"/></outcome>
+		</choice>
+		<choice text="Leave it."/>
+	</event>
+
+	<!-- Border -->
+	<event id="MALPHEN_BORDER_BURNER" title="The Burner" kind="distress" races="malphen" states="Border" weight="1">
+		<text>The neighbours have been burning a line through the Malphen growth to hold it back. Their burner ship broke down halfway along the line, inside the growth. Its crew hail you. "It's closing in. We can hear it on the hull."</text>
+		<choice text="Go in after them.">
+			<outcome><text>The growth closes in around you too.</text><fight squad="malphen-overgrowth" then="MALPHEN_BORDER_BURNER_OUT"/></outcome>
+		</choice>
+		<choice text="Tow them out from the edge.">
+			<outcome><text>You get a line on the burner from the edge and drag it out. The growth tears at both your hulls on the way.</text><hull amount="-3"/><reveal/></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<event id="MALPHEN_BORDER_BURNER_OUT" title="Out of the Growth" kind="message">
+		<text>The growth falls back. The burner's crew limp out behind you and, once they've stopped shaking, tune your weapons the way they tune their burners. "Hotter. It's the only thing that works on it."</text>
+		<choice text="Continue...">
+			<outcome><upgrade/></outcome>
+		</choice>
+	</event>
+
+	<!-- Core -->
+	<event id="MALPHEN_CORE_OLDEST_WRECK" title="The Oldest Wreck" kind="neutral" races="malphen" states="Core" weight="1">
+		<text>At the very centre of the Malphen mass is the oldest thing it ever absorbed: a ship so old that nobody can say whose it was. The growth around it is quiet.</text>
+		<choice text="Scan it from a distance." requires="system:sensors">
+			<outcome><text>Your sensors read what they can of it. It is older than any chart you have. Its old charts, though, still work.</text><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} record it." requires="crew:senti">
+			<outcome><text>{crew} records every detail of it from a distance and won't stop talking about it for days. They seem better at their work for it.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="Go closer.">
+			<outcome><text>The growth around it is quiet. It does not stay quiet.</text><fight squad="malphen-patient-mass"/></outcome>
+		</choice>
+		<choice text="Leave it to the mass."/>
+	</event>
+</events>

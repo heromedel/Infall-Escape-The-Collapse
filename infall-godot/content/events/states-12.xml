@@ -58,7 +58,7 @@
 		<choice text="Leave them to their work."/>
 	</event>
 
-	<event id="AZURETHEA_FINE_LONE_MOTH" title="Curious" kind="neutral" races="azurethea" states="Doing Fine" weight="1">
+	<event id="AZURETHEA_FINE_LONE_MOTH" title="May I Look?" kind="neutral" races="azurethea" states="Doing Fine" weight="1">
 		<text>A lone Azurethea explorer has been circling your squad for an hour, its wings catching the light. When you finally hail it, it answers at once.
 
 "I have never seen ships like yours. May I look?"</text>

@@ -10,6 +10,13 @@ func _ready() -> void:
 	var run := RunState.start(4242, "outrider")
 	run.mawjig = 5000
 	var runner := EventRunner.new(run)
+	# An event may name a squad that doesn't sail until later bands: in band 1 its own people's squad stands in
+	var early := 0
+	for roll in 20:
+		var stand_in := runner.pick_squad("lykario-den-pack")
+		early += 1 if stand_in.faction == "lykario" and stand_in.has_band(1) else 0
+	_check(early == 20, "a den's pack named in band 1 is a Lykario squad of band 1 (%d of 20)" % early)
+	_check(runner.pick_squad("lykario-lone-whelp").id == "lykario-lone-whelp", "a named squad that sails this early is itself")
 	# The hire hook (GDD 7G): the race's ship for the band, its length of contract, the event's pay times its rate
 	var offer_event: EventDef = Library.events["NEUTRAL_MERCENARY"]
 	var hire: Dictionary = offer_event.choices[0]

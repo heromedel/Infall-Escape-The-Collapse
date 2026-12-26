@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: more Tentauri events, for Struggling, Doomed, Unclaimed and
+     Abandoned (Infall: Production's gap list; the Tentauri had one Unclaimed event). Every text and every design
+     choice is Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Tentauri 1, 3, 4, 6, 7 and 8): two to a ship, speaking in step. Struggling, they
+     ally in joint operations more than they trade. Doomed, they are highly cooperative, even with aggressive races.
+     They adapt their weapons to whatever they need. Lone Tentauri ships are a common sight in other races'
+     territory, and they spread by starting small regions far apart.
+     Rewards follow Infall: Eco's F36: of these twelve events, three pay Mawjig, one gives crew and none gives a
+     weapon. -->
+<events>
+	<!-- Struggling -->
+	<event id="TENTAURI_STRUGGLING_THIN_SHIELD" title="Grown Too Thin" kind="neutral" races="tentauri" states="Struggling" weight="1">
+		<text>The Tentauri region's great shield is growing thin. In places you can see the stars through it. Two envoys hail you, in step.
+
+"It needs matter to grow back. We have none to spare. Do you?"</text>
+		<choice text="Give them matter for the shield." requires="mawjig:2.42">
+			<outcome><text>They feed it into the shield, and it thickens before your eyes. Afterwards the envoys tune your own shields the way they tune theirs.</text><mawjig amount="-2.42"/><upgrade/></outcome>
+		</choice>
+		<choice text="Let {crew} tend it." requires="crew:azurethea">
+			<outcome><text>{crew} tends the thin places the way the Azurethea tend their own living ships. It isn't matter, but it helps. The envoys send you their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="You have nothing to spare.">
+			<outcome><text>"We understand." They go back to watching their shield thin.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_STRUGGLING_ADAPTED" title="Adapted" kind="neutral" races="tentauri" states="Struggling" weight="1">
+		<text>A Tentauri pair hails you, in step, very politely. "We need better weapons, and we don't mind adapting. May we study yours? We will give back more than we take."</text>
+		<choice text="Let them study your weapons.">
+			<outcome><text>They spend an hour inside your weapons systems, talking in step the whole time. When they are done, one of your weapons works better than it did.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Let them watch your gunners instead.">
+			<outcome><text>They watch your gunners for an hour, then show them how a Tentauri would have done it. Your gunners learn more than they expected.</text><xp skill="weapons" amount="25"/></outcome>
+		</choice>
+		<choice text="Refuse.">
+			<outcome><text>"Of course. Weapons are private." They leave, in step.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_STRUGGLING_PIRATE_TAX" title="The Pirate Tax" kind="neutral" races="tentauri" states="Struggling" weight="1">
+		<text>Pirates are charging every Tentauri ship that leaves the region's shield. Two envoys hail you, in step. "We would like them to stop. We do not want to destroy them. We would like to make them leave. Will you join us?"</text>
+		<choice text="Join them.">
+			<outcome><text>The envoys raise their shields beside yours, and you go out together.</text><fight squad="terran-pirates" then="TENTAURI_STRUGGLING_TAX_LIFTED"/></outcome>
+		</choice>
+		<choice text="Pay the pirates' tax for the region." requires="mawjig:2.42">
+			<outcome><text>The pirates take the Mawjig and leave the region alone, for now. The envoys thank you, in step, and send you their charts.</text><mawjig amount="-2.42"/><reveal/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"We understand. We will manage." They don't sound sure.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_STRUGGLING_TAX_LIFTED" title="The Tax Lifted" kind="message">
+		<text>The pirates have gone, and they won't be back soon. The envoys give you what the pirates had already taken from them. "It is yours now. We would only lose it again."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="high"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Doomed -->
+	<event id="TENTAURI_DOOMED_TELL_THEM" title="Tell Them We're Alive" kind="neutral" races="tentauri" states="Doomed" weight="1">
+		<text>A Tentauri seedpod is flying with a Mecha fleet, as part of it. Its pair hails you on a quiet channel, in step. "We joined them because we had to. Our region doesn't know we are alive. If you pass the shield, will you tell them?"</text>
+		<choice text="Carry the message.">
+			<outcome><text>You find their region and pass the message on. The region's envoys listen in silence. Then they send you every chart they have. "Thank you. We thought they were gone."</text><reveal/></outcome>
+		</choice>
+		<choice text="Offer to get them out of the fleet.">
+			<outcome><text>"No. The Mecha protect us. That is the bargain." They cut the channel before the Mecha notice.</text></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="TENTAURI_DOOMED_NOTHING_TO_KEEP" title="Nothing to Keep" kind="neutral" races="tentauri" states="Doomed" weight="1">
+		<text>The Tentauri of this region are teaching anyone who will listen how they grow and hold their shields. Two of them hail you, in step. "We will not need the secrets where we are going. Somebody should have them."</text>
+		<choice text="Listen.">
+			<outcome><text>They teach your crews for hours, patiently, in step. Your crews come away holding their shields better than ever.</text><xp skill="shields" amount="25"/></outcome>
+		</choice>
+		<choice text="Let {crew} learn it for you." requires="crew:tentauri">
+			<outcome><text>{crew} works four stations beside the pair until they have it. Then they bring it back and tune your shields the same way.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Fly on.">
+			<outcome><text>"Of course. Somebody else will listen."</text></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_DOOMED_LAST_PAIR" title="The Last Pair" kind="distress" races="tentauri" states="Doomed" weight="1">
+		<text>Raiders are chasing a Tentauri Burr through the cluster. It is all that's left of its region's ships. Its pair hail you, in step, very calm. "Will you help us? Then we will help you."</text>
+		<choice text="Help them.">
+			<outcome><text>You turn to meet the raiders.</text><fight squad="terran-raiders" then="TENTAURI_DOOMED_HELP_YOU"/></outcome>
+		</choice>
+		<choice text="Shield them while they run." requires="system:shield-projector">
+			<outcome><text>Your layers cover the Burr until it reaches the jump point. The pair send you every chart they have before they jump.</text><reveal/></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<event id="TENTAURI_DOOMED_HELP_YOU" title="We Will Help You" kind="message">
+		<text>The raiders are gone. The Burr's pair hail you, in step. "Our region is gone. Our ship will not last. We can work four stations each. Will you have us?"</text>
+		<choice text="Continue...">
+			<outcome><crew race="tentauri"/><crew race="tentauri"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Unclaimed: lone Tentauri, far from home -->
+	<event id="TENTAURI_UNCLAIMED_STAKING_OUT" title="Staking Out" kind="neutral" races="tentauri,any" states="Unclaimed" weight="1">
+		<text>A Tentauri pair is planting the first seeds of a new region in this empty cluster, far from any other. A raider ship has seen them too, and is circling. The pair hail you, in step. "We would like this place. So would they."</text>
+		<choice text="Defend the planting.">
+			<outcome><text>The raider has friends.</text><fight squad="terran-raiders" then="TENTAURI_UNCLAIMED_PLANTED"/></outcome>
+		</choice>
+		<choice text="Help them plant faster.">
+			<outcome><text>Your crews help set the seeds before the raider makes up its mind. The first shield goes up just in time. Your crews come away with sore hands and a better feel for shields.</text><xp skill="shields" amount="25"/></outcome>
+		</choice>
+		<choice text="Leave them to it."/>
+	</event>
+
+	<event id="TENTAURI_UNCLAIMED_PLANTED" title="Planted" kind="message">
+		<text>The raiders are gone. The first seeds of the new region are already growing. The pair pay you, in step, with what they had saved for the planting. "We will not need it now. We have a home."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_UNCLAIMED_NOT_LOST" title="Not Lost" kind="neutral" races="tentauri,any" states="Unclaimed" weight="1">
+		<text>A lone Tentauri Pappus is flying slow circles through the empty cluster. When you hail it, two voices answer, in step, a little annoyed. "We are not lost. We are measuring. Please do not help."</text>
+		<choice text="Offer to help anyway.">
+			<outcome weight="1"><text>A long silence. "Fine. Fly the other side of the circle." It takes an hour. They pay you for your time, precisely.</text><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>"We said please do not help." They fly off to measure somewhere else.</text></outcome>
+		</choice>
+		<choice text="Ask what they're measuring.">
+			<outcome><text>"Everything." They send you a copy. It's a very good chart.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave them to it."/>
+	</event>
+
+	<event id="TENTAURI_UNCLAIMED_PASSING_THROUGH" title="Passing Quietly" kind="neutral" races="tentauri,any" states="Unclaimed" weight="1">
+		<text>A Tentauri Burr is hiding in the rocks of the empty cluster, its prismatic hull mottled to match them. Two voices hail you, in step, very quietly. "Please do not tell anyone we are here. We are going somewhere nobody else has gone."</text>
+		<choice text="Promise you won't.">
+			<outcome><text>"Thank you." Later, a chart arrives on your comms with no signature on it.</text><reveal/></outcome>
+		</choice>
+		<choice text="Ask where they're going.">
+			<outcome><text>"Somewhere." They don't say anything else, and soon you can't find them in the rocks at all.</text></outcome>
+		</choice>
+	</event>
+
+	<!-- Abandoned: what the Tentauri left -->
+	<event id="TENTAURI_ABANDONED_SHIELD_GHOST" title="Still Flickering" kind="neutral" races="tentauri" states="Abandoned" weight="1">
+		<text>The Tentauri left this region, but its great shield is still half alive. It flickers on and off across the lanes, with nobody left to tune it.</text>
+		<choice text="Fly through between flickers.">
+			<outcome weight="2"><text>Your pilots time it perfectly. It's the best flying they've done in a while.</text><xp skill="piloting" amount="25"/></outcome>
+			<outcome weight="1"><text>The shield flickers back on with one of your ships halfway through.</text><system_damage amount="1"/></outcome>
+		</choice>
+		<choice text="Open it with your own Shield Projector." requires="system:shield-projector">
+			<outcome><text>Your layers match the old shield, and it opens for you as if you were Tentauri. Inside, the old region's charts are still broadcasting.</text><reveal/></outcome>
+		</choice>
+		<choice text="Go around.">
+			<outcome><text>The long way round is through rocks.</text><hull amount="-2"/></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_ABANDONED_STILL_TUNING" title="Still Tuning" kind="neutral" races="tentauri" states="Abandoned" weight="1">
+		<text>An abandoned Tentauri yard is still working. Its machines reach out to tune the shields of any ship that docks, the way they tuned the Tentauri's own.</text>
+		<choice text="Dock and let it work.">
+			<outcome weight="2"><text>The machines tune your shields slowly and carefully, and let you go.</text><upgrade/></outcome>
+			<outcome weight="1"><text>The machines haven't been tuned themselves in a long time. They break something before they let you go.</text><system_damage amount="1"/></outcome>
+		</choice>
+		<choice text="Let {crew} check the machines first." requires="crew:tentauri">
+			<outcome><text>{crew} checks every machine, working four at once, and finds the faulty one. The rest tune your shields perfectly.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="TENTAURI_ABANDONED_MESSAGES" title="Messages for Each Other" kind="neutral" races="tentauri" states="Abandoned" weight="1">
+		<text>A beacon in the abandoned region is full of messages that Tentauri pairs left for each other before they went. Two voices on every one, in step. Most of them say where they were going.</text>
+		<choice text="Record them all.">
+			<outcome><text>Taken together, the messages make a chart of everywhere the Tentauri went from here.</text><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} listen to them." requires="crew:tentauri">
+			<outcome><text>{crew} listens to every message, very quietly. One of them is from someone they knew. They don't say who. They're better at everything for days afterwards.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="Leave them for whoever comes back."/>
+	</event>
+</events>

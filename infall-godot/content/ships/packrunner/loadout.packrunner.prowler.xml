@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A player starting ship, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's morning review.
+     Lykario "Prowler": a start loadout of the Packrunner, so the enemy Packrunner stays as it is. Proposed in place of the
+     plain Packrunner start after Godot Version's duels and runs (0 of 12 expert runs won, 6 ended in band 1: it lost
+     to the Malphen pair outright, 97% hull, and bled a crew member whenever it boarded; its only damage was one Fang).
+     - The Pounce (the Lykario's own light missile, all bands) on mount 1, weapons 3: hull damage through any shield.
+     - A fifth hunter (as Eco suggested), so a boarding pair can go while three fly and fight.
+     - Med Bay 2, so boarders come home and heal fast; Malphen crew have high health and win long fights.
+     - Reactor 9 to 11. The player's hull (30) comes from the run. -->
+<loadout id="prowler" ship="packrunner" name="Lykario Prowler" class="Prowler" inherit="patch" hull="30" missiles="8">
+	<description>A Lykario raider fitted out by its own pack: a teleporter, five hunters, and a missile of their own make.</description>
+	<reactor type="pool" level="11"/>
+	<system id="weapons" tile="1,-3" level="3" wall="north"/>
+	<system id="medbay" tile="-2,1" level="2" wall="west"/>
+	<weapons>
+		<weapon id="pounce" mount="1"/>
+		<weapon id="fang" mount="3"/>
+		<weapon id="snarl" mount="4"/>
+	</weapons>
+	<crew>
+		<member race="lykario" station="piloting"/>
+		<member race="lykario" station="weapons"/>
+		<member race="lykario" count="3"/>
+	</crew>
+</loadout>
