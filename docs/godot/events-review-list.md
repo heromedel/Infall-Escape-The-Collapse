@@ -28,8 +28,11 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
     of the veins, quick surrenders, a pilot outside without a suit. Three pay Mawjig, one gives crew.
 14. `events-states-13.xml`: 12 Senti events for Doing Fine and Core (and a follow-up): relays that want to record
     everything, a slow learner, an archive where nothing may leave. Three pay Mawjig, one gives crew (with an AAA).
+15. `events-states-14.xml`: 12 GATOS events for Doing Fine and Core (and a follow-up): patrols, gangs arguing over
+    turf, a bounty board, a station with room for every race, a core that won't believe in the collapse. Three pay
+    Mawjig, one gives crew.
 
-That makes 384 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 397 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you

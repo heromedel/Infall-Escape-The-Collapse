@@ -25,7 +25,7 @@
 	</event>
 
 	<event id="SENTI_FINE_WHY_MADE" title="The Same Question" kind="neutral" races="senti" states="Doing Fine" weight="1">
-		<text>A young Senti avatar flickers onto your bridge, broadcast from a relay nearby. "I am learning about Terrans. My array tells me Terrans made us. Is that true? Why did you make us?"</text>
+		<text>A young Senti avatar flickers onto your bridge, broadcast from a relay nearby. "I am learning about the GATOS. My array tells me the GATOS made us. Is that true? Why did you make us?"</text>
 		<choice text="Tell them the truth: you don't know.">
 			<outcome><text>The avatar thinks about it for a long time. "Neither do we. That is a good answer." It sends you its relay's charts before it fades.</text><reveal/></outcome>
 		</choice>
