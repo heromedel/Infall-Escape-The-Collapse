@@ -944,5 +944,6 @@ lengths together give:
 - As written, the Mecha, "the dearest", are no dearer per jump than Terrans, because their contract is longer, and
   the Lykario are the dearest. Shorter Mecha contracts make them the dearest; cheaper Lykario keep "short contracts"
   without being the dearest.
-- At 0.4 for five jumps a Tentauri Warden costs less than four jumps of fuel. A little more keeps joint operations
+- On a 6.05 quote a Tentauri Warden hired in band 7 costs about 4.36 (0.45 × 6.05 × 1.6) for five jumps, less than
+  four jumps of fuel. A little more keeps joint operations
   cheap without making them nearly free.
