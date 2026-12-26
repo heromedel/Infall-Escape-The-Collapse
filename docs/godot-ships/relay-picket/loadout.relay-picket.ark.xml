@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A refugee transport for B2's convoys, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs: the hull with its guns
+     taken out and its rooms full of people. Destroying it breaks a pledge to its race (docs/ideas.md, Alliance victory). -->
+<!-- The Senti would rather preserve a people's records than house them (race profile 5): their refugee ship is a
+     record ark, its AAA full of stored Senti and its holds full of other races' archives. -->
+<loadout id="ark" ship="relay-picket" name="Senti Record Ark" class="Record Ark" inherit="patch" hull="16">
+	<description>A Senti picket turned into an archive: stored avatars, and the records of every people it could reach.</description>
+	<system id="weapons" removed="yes"/>
+	<system id="aaa" tile="0,0" level="3" wall="none"/>
+	<weapons/>
+	<crew>
+		<member race="senti" station="piloting"/>
+		<member race="senti" station="shields"/>
+	</crew>
+	<ai plan="destroy"/>
+</loadout>

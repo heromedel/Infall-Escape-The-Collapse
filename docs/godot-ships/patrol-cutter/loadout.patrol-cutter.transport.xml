@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A refugee transport for B2's convoys, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs: the hull with its guns
+     taken out and its rooms full of people. Destroying it breaks a pledge to its race (docs/ideas.md, Alliance victory). -->
+<loadout id="transport" ship="patrol-cutter" name="GATOS Refugee Transport" class="Transport" inherit="patch" hull="16" missiles="0">
+	<description>A patrol cutter stripped of its guns, every room full of families and what they could carry.</description>
+	<system id="weapons" removed="yes"/>
+	<weapons/>
+	<crew>
+		<member race="terran" station="piloting"/>
+		<member race="terran" station="shields"/>
+		<member race="terran" count="4"/>
+	</crew>
+	<ai plan="destroy"/>
+</loadout>

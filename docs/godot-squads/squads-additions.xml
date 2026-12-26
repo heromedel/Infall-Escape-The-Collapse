@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- B2, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's morning review: squads to add to
+     content/squads/squads.xml, from hulls that exist. Each fills a gap in the table below; slots already covered by a
+     squad in the game are listed and not repeated. Behaviour by state is from each race profile's points 2-5.
+
+     Race       Struggling          Doomed               Border              Refugee convoy         Pirates
+     GATOS      gatos-checkpoint    gatos-holdouts NEW   gatos-border NEW    gatos-convoy NEW       terran-pirates, terran-scrappers
+     Mecha      mecha-raiders       mecha-raiders        mecha-light-attack  none: Mecha would rather turn raider (profile 5)  mecha-pirates NEW
+     Tentauri   tentauri-passage    tentauri-doomed NEW  tentauri-passage    they escort others' convoys (profile 5): a tier in each convoy
+     Azurethea  azurethea-wardens   azurethea-wardens    azurethea-wardens   azurethea-convoy NEW   none (near-pacifists)
+     Senti      senti-pickets       senti-census         senti-pickets       senti-ark NEW          none
+     Lykario    lykario-pack        lykario-pack         lykario-pack        lykario-stalkers NEW (doomed bands follow convoys, profile 5)
+     Malphen    malphen-growth      malphen-hunger NEW   malphen-growth      none: they never become refugees (profile 5)
+     Also new:  azurethea-explorers (Doing Fine), since the Wardens cover every other Azurethea state.
+
+     Convoys: the transports (patrol-cutter.transport, vein-moth.transport, relay-picket.ark) carry no guns. Their escorts
+     fight; destroying a transport breaks a pledge to its race (ideas.md, Alliance victory). -->
+<squads>
+	<squad id="gatos-border" name="GATOS Border Patrol" race="terran" faction="gatos" where_races="terran" where_states="Border,Doing Fine">
+		<tier bands="1-2"><ship design="outrider" count="1"/></tier>
+		<tier bands="2-3"><ship design="patrol-cutter" count="1"/></tier>
+		<tier bands="4-5"><ship design="patrol-cutter.scythe" count="1"/><ship design="outrider" count="0-1"/></tier>
+		<tier bands="5-6"><ship design="mercenary-gunship" count="1"/></tier>
+		<tier bands="7-8"><ship design="mercenary-gunship" count="1"/><ship design="patrol-cutter.reaper" count="1"/></tier>
+		<conduct surrender_chance="40" surrender_hull="0.35" escape_chance="25" escape_hull="0.25" targets="shields,weapons" hail="checkpoint"/>
+		<description>A GATOS front line: hired guns and patrol cutters holding the edge of a region that is still doing well.</description>
+	</squad>
+	<squad id="gatos-holdouts" name="GATOS Holdouts" race="terran" faction="gatos" where_races="terran" where_states="Doomed">
+		<tier bands="2-3"><ship design="patrol-cutter.scythe" count="1"/></tier>
+		<tier bands="4-5"><ship design="patrol-cutter.sledge" count="1"/><ship design="pirate-scrapper" count="0-1"/></tier>
+		<tier bands="6"><ship design="mercenary-gunship" count="1"/><ship design="patrol-cutter.sledge" count="1"/></tier>
+		<tier bands="7-8"><ship design="mercenary-gunship.desperate" count="1"/><ship design="patrol-cutter.reaper" count="1"/></tier>
+		<conduct surrender_chance="15" surrender_hull="0.2" escape_chance="10" escape_hull="0.15" targets="weapons,shields" hail="checkpoint"/>
+		<description>The last GATOS of a doomed hub, darker paint and scarier emblems, turning on outsiders.</description>
+	</squad>
+	<squad id="gatos-convoy" name="GATOS Refugee Convoy" race="terran" faction="gatos" where_races="terran,any" where_states="Refugee,Doomed,Struggling">
+		<tier bands="1-2"><ship design="patrol-cutter.transport" count="1"/><ship design="outrider" count="1"/></tier>
+		<tier bands="3-4"><ship design="patrol-cutter.transport" count="2"/><ship design="patrol-cutter" count="1"/></tier>
+		<tier bands="3-6"><ship design="patrol-cutter.transport" count="2"/><ship design="tentauri-warden" count="1"/></tier>
+		<tier bands="5-6"><ship design="patrol-cutter.transport" count="2"/><ship design="mercenary-gunship" count="1"/></tier>
+		<tier bands="7-8"><ship design="patrol-cutter.transport" count="3"/><ship design="mercenary-gunship" count="1"/><ship design="patrol-cutter.checkpoint" count="1"/></tier>
+		<conduct surrender_chance="60" surrender_hull="0.5" escape_chance="60" escape_hull="0.5" targets="weapons" hail="checkpoint"/>
+		<description>Families fleeing a falling cluster, with whatever escort they could hire. A Tentauri escort is a common sight.</description>
+	</squad>
+	<squad id="mecha-pirates" name="Mecha Pirates" race="mecha" faction="pirate" where_races="any" where_states="Border,Abandoned,Unclaimed,Refugee,Occupied">
+		<tier bands="2"><ship design="light-attack-frame.opensternsuitdock" count="1"/></tier>
+		<tier bands="3-4"><ship design="light-attack-frame.hullbreaker" count="1"/><ship design="light-attack-frame.openstern" count="0-1"/></tier>
+		<tier bands="5-6"><ship design="light-attack-frame.breacher" count="1"/><ship design="light-attack-frame.suitdock" count="1"/></tier>
+		<tier bands="7-8"><ship design="assault-frame" count="1"/><ship design="light-attack-frame.breacher" count="1"/></tier>
+		<conduct surrender_chance="35" surrender_hull="0.3" escape_chance="45" escape_hull="0.3" targets="weapons,shields" hail="mecha"/>
+		<description>Mecha who left their region to raid for themselves: still organised, still sure they'll come out ahead.</description>
+	</squad>
+	<squad id="tentauri-doomed" name="Tentauri Last Passage" race="tentauri" faction="tentauri" where_races="tentauri" where_states="Doomed">
+		<tier bands="2-3"><ship design="tentauri-scout.pappus" count="2"/></tier>
+		<tier bands="4-5"><ship design="spear-grass" count="1"/><ship design="tentauri-scout" count="1"/></tier>
+		<tier bands="6"><ship design="tentauri-warden.tender" count="1"/><ship design="spear-grass" count="1"/></tier>
+		<tier bands="7-8"><ship design="tentauri-warden.vanguard" count="1"/><ship design="spear-grass" count="1"/></tier>
+		<conduct surrender_chance="70" surrender_hull="0.4" escape_chance="70" escape_hull="0.35" targets="weapons,engines" hail="tentauri"/>
+		<description>Tentauri forcing a way out of a doomed region. They would rather make an ally of you than an enemy.</description>
+	</squad>
+	<squad id="azurethea-explorers" name="Azurethea Explorers" race="azurethea" faction="azurethea" where_races="azurethea" where_states="Doing Fine,Core">
+		<tier bands="1-2"><ship design="vein-moth" count="1"/></tier>
+		<tier bands="3-4"><ship design="moth-skiff" count="1"/><ship design="vein-moth" count="0-1"/></tier>
+		<tier bands="5-6"><ship design="hawkmoth" count="1"/></tier>
+		<tier bands="7-8"><ship design="hawkmoth" count="1"/><ship design="sporecarrier" count="1"/></tier>
+		<conduct surrender_chance="85" surrender_hull="0.6" escape_chance="50" escape_hull="0.4" targets="weapons" hail="azurethea"/>
+		<description>Explorers along a quiet vein. They rarely start a fight and readily accept surrender.</description>
+	</squad>
+	<squad id="azurethea-convoy" name="Azurethea Refugee Swarm" race="azurethea" faction="azurethea" where_races="azurethea,any" where_states="Refugee,Doomed">
+		<tier bands="1-2"><ship design="vein-moth.transport" count="1"/><ship design="vein-moth" count="1"/></tier>
+		<tier bands="3-4"><ship design="vein-moth.transport" count="2"/><ship design="moth-skiff" count="1"/></tier>
+		<tier bands="3-6"><ship design="vein-moth.transport" count="2"/><ship design="tentauri-warden" count="1"/></tier>
+		<tier bands="5-6"><ship design="vein-moth.transport" count="2"/><ship design="hawkmoth" count="1"/></tier>
+		<tier bands="7-8"><ship design="vein-moth.transport" count="3"/><ship design="sporecarrier" count="1"/></tier>
+		<conduct surrender_chance="80" surrender_hull="0.5" escape_chance="60" escape_hull="0.5" targets="weapons,piloting" hail="azurethea"/>
+		<description>An Azurethea region on the move. They become refugees willingly, and defend their own decisively.</description>
+	</squad>
+	<squad id="senti-ark" name="Senti Record Arks" race="senti" faction="senti" where_races="senti,any" where_states="Refugee,Doomed">
+		<tier bands="3-4"><ship design="relay-picket.ark" count="1"/><ship design="relay-picket" count="1"/></tier>
+		<tier bands="5-6"><ship design="relay-picket.ark" count="2"/><ship design="relay-picket.archive" count="1"/></tier>
+		<tier bands="7-8"><ship design="relay-picket.ark" count="2"/><ship design="relay-picket.archive" count="1"/><ship design="relay-picket" count="1"/></tier>
+		<conduct surrender_chance="45" surrender_hull="0.35" escape_chance="50" escape_hull="0.35" targets="sensors,shields,weapons" hail="senti"/>
+		<description>Senti carrying the records of a lost region, theirs and everyone else's. They would rather save the archive than the people.</description>
+	</squad>
+	<squad id="lykario-stalkers" name="Lykario Stalkers" race="lykario" faction="lykario" where_races="any" where_states="Refugee,Doomed,Abandoned">
+		<tier bands="1-2"><ship design="outrider.scrap-hound" count="1"/></tier>
+		<tier bands="3-4"><ship design="packrunner.chaser" count="1"/><ship design="outrider.scrap-hound" count="0-1"/></tier>
+		<tier bands="5-6"><ship design="pirate-hijacker.howler" count="1"/><ship design="packrunner" count="1"/></tier>
+		<tier bands="7-8"><ship design="pirate-hijacker.howler" count="1"/><ship design="packrunner.huntmaster" count="1"/></tier>
+		<conduct surrender_chance="15" surrender_hull="0.2" escape_chance="35" escape_hull="0.25" targets="weapons,oxygen" hail="lykario"/>
+		<description>A doomed pack following a refugee convoy, sure they'll be fine as long as they keep hunting.</description>
+	</squad>
+	<squad id="malphen-hunger" name="Malphen Hunger" race="malphen" faction="malphen" where_races="malphen,any" where_states="Doomed,Collapsing">
+		<tier bands="1"><ship design="polyp" count="3"/></tier>
+		<tier bands="2-3"><ship design="polyp" count="2"/><ship design="polyp.flak" count="2"/></tier>
+		<tier bands="4-5"><ship design="spawnling.swollen" count="1"/><ship design="polyp.flak" count="2"/></tier>
+		<tier bands="6"><ship design="spawnling.swarm" count="1"/><ship design="spawnling" count="1"/></tier>
+		<tier bands="7-8"><ship design="spawnling.broodmass" count="1"/><ship design="spawnling.swarm" count="1"/></tier>
+		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="20" escape_hull="0.2" targets="shields,engines" hail="malphen"/>
+		<description>A doomed mass absorbing its own weaker growths to keep the strongest going, and launching at anything it can take.</description>
+	</squad>
+</squads>
