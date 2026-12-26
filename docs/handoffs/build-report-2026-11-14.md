@@ -360,3 +360,96 @@ window.
 - A crew member still regrowing in a Growth Organ when the run is saved is whole again after a Continue.
 - A decimal read back from a save's text can differ in its sixteenth digit. No player could see it, and machines
   in a LAN game all start from the same loaded numbers.
+
+# The night of 2026-12-26: the next version
+
+heromedel: "make sure you have a backup of this version of the game … look at the plans, roadmap or game design
+document and start working on a next version that attempts to finish all missing pieces of the game, messaging
+Infall: Manager or other threads for help as needed such as checking lore, needing ship designs." Infall: Manager
+approved for him through the night; every design choice made is listed below for his review.
+
+The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-26`.
+
+## What was built
+
+| Piece | What a player sees |
+|---|---|
+| A Short run's last fight | At band 4 the Vector Frame is met with a lighter escort, or still fitting out with a heavier one. No Short run had been won |
+| Stores held against the squad (heromedel, 2026-11-14) | Some stores have keepers: the squad meets them on every arrival and the store stays shut until they are dealt with |
+| Hazards in the situation's roll (GV 2I) | A nebula or a storm can hold a patrol, a distress call or a trader, and whatever is met is met inside the hazard |
+| What a store sells follows the cluster's state (Eco F21) | A doomed store has little and no ships; an occupied one sells the occupier's goods; prices never change |
+| Conduct by state (GDD 2R) | The same race surrenders or runs sooner or later depending on the cluster it is met in |
+| Convoys and traders | Squads with unarmed ships are met through events only, and an unarmed ship pays nothing when destroyed |
+| Weapon slots by system level (GDD 8M) | A weapon system holds one weapon a level, up to six; the ship screen and the WEAPONS card show slots used and free |
+| A starting ship for every race | Eight starts on the title, each with a player's hull (30 at least) |
+| Event Choices and Pause Control (GDD 4H, 4L, 4M) | Commodores vote on an event's choices and on pausing, and everyone sees who voted for what |
+| Admiral transfer (GDD 4N, 4O) | With the setting on, an Admiral who drops out hands the role on and gets it back on returning; if the host's machine goes, another machine hosts the game from where it stood |
+| Captains | They store a charge weapon's volleys against shields, aim at the most crowded room or the medbay when a plan says so, and board from an EVA Dock |
+| A hacked room is seen | The room a hacking probe holds shows its crew, fires and breaches |
+| A dock with two kinds of battlesuit | It sends them out in turn |
+| Debug console | `event <ID>` opens any event |
+
+## Content from the helpers
+
+| | Before tonight | Now |
+|---|---|---|
+| Events | 159 | 490 |
+| Squads | 16 | 110 |
+| Weapons | 57 | 64 |
+| Hulls | 22 | 25 |
+| Loadouts | 29 | 80 |
+
+- **Infall: Lori:** events for every race in every state (Struggling, Doomed, Border, Refugee, Occupied,
+  Abandoned, four a state), hazards and linked chains, the shared pool, the convoy events, guarded stores, and
+  Malphen events for Doing Fine and Core. Her review list is `docs/godot/events-review-list.md` on `Cloud-C-Lori`.
+- **Infall: Ship Designs:** the Lykario Whelp and Den Ship, the Senti Index, 51 loadouts, seven weapons (Ink,
+  Lash, HB-DR Heavy Beam, Beam Battlesuit, Marrow Lance, Antenna, Pounce), squads for every race in every state,
+  conduct by state, and the Short run's tiers. Their review list is
+  `docs/godot-ships/morning-review-2026-12-26.md` on `Cloud-C-ShipDesign`.
+- **Infall: Eco:** store stock by state, the reward mix for events, the rule that civilians pay nothing, and the
+  targets the playtests below are measured against (`docs/economy-findings.md` F20 to F38 on `Cloud-C-Economy`).
+- **Infall: Production:** the gap list the order of work followed
+  (`docs/production-gap-list-2026-12-26.md` on `Cloud-C-Production-Flow`).
+
+## For heromedel's review (each an Ai-Generated-Proposal)
+
+1. **The Short run's last fight:** bands 1 to 4 meet the Vector Frame with two Light Attack Frames (one with a
+   suit dock), or the frame still fitting out (two shield layers, the hull beam only) with an Assault Frame and
+   two Light Attack Frames. Aimed at a third of expert Short runs won.
+2. **Which stores are guarded:** the doomed Senti archive, a Mecha contest at a border yard, a Lykario toll, an
+   Azurethea guarded store (Lori's events).
+3. **Store stock by state:** Eco's table (F21). The smallest count of any state the cluster is in applies.
+4. **Civilians pay nothing:** a ship with no weapons gives no Mawjig when destroyed, so convoys are never a way to
+   earn (Infall: Manager approved this for the night).
+5. **The eight starts and their unlocks:** the Thistledown in place of the Burr; unlocks are stand-ins (reaching
+   band 3, band 5, or a win) until the events in Ship Designs' `start-unlocks.md` exist.
+6. **The Admiral's larger vote counts one and a half,** and each machine has one voice in a vote.
+7. **When the host's machine goes** (Admiral transfer on), a fight in progress starts over on the new host, as on
+   Continue.
+8. **A captain's EVA boarding:** up to two crew cross, one at a time; at least three stay aboard.
+9. **Every new event, squad, loadout, hull and weapon** is its author's proposal; the review lists above have
+   them one by one.
+10. **The reward mix for events** (Eco F36, from counting the genre's own files): about 30% of events pay Mawjig,
+    9% give a crew member, 5% give a weapon; sizes 28% low, 45% medium, 27% high.
+
+## Bugs found and fixed
+
+| Bug | What a player would have seen |
+|---|---|
+| Four buying choices in the Tech events had their price check written where the game read nothing | "Buy the core" and three like it could be taken without the Mawjig. Found by Infall: Lori; the content check now refuses the form |
+| A crew member killed in the tick a fight ended stayed in the crew | Someone at less than no health, alive, after the last fight |
+| A battlesuit still out when the last enemy fell never docked | Its pilot stayed in the suit for good and could do nothing in later fights |
+| A loaded game could play its next fight differently from the game it was saved from | Nothing a solo player could see; a machine joining a LAN game could fall out of step. Where crew stood, a fire's half-done damage and who manned what were left over from the last fight and not in the save |
+| Someone regrowing in a Growth Organ was whole again after a Continue | (listed as not fixed in the bug hunt above) |
+
+## Not built
+
+- Turn Mode's lock-in (GDD 4I) and player profiles (GV 4G).
+- Instant saves with their ship folders (GDD 11C, 11D): left for heromedel, as Infall: Manager asked.
+- A Classic settings group (GDD 1K), buying and moving mounts (GDD 8M), the mod folder with a sample ship.
+- The Collection victory by refitting The Colony Ship.
+- Ship Designs' `final-vector-variants.xml` (escorts replaced from a pool at a second and third meeting) and
+  `mercenaries.xml` (the hired ship by race and band): both files are on `Cloud-C-ShipDesign`. The second needs
+  hiring events whose text does not name the hull.
+- No design carries an EVA Dock, so the captains' EVA boarding is only met if one is fitted.
+- Alliance and Vector Drive tuning: no number of either was changed.
