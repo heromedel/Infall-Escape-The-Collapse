@@ -31,7 +31,8 @@
 	</squad>
 	<squad id="lykario-scavengers" name="Lykario Scavengers" race="lykario" faction="lykario" where_races="any" where_states="Abandoned,Unclaimed">
 		<tier bands="1-2"><ship design="lykario-whelp" count="1"/></tier>
-		<tier bands="3-4"><ship design="lykario-whelp.scavenger" count="1"/></tier>
+		<tier bands="3"><ship design="lykario-whelp.scavenger" count="1"/></tier>
+		<tier bands="4"><ship design="lykario-whelp.scavenger" count="1"/><ship design="lykario-whelp" count="0-1"/></tier>
 		<tier bands="5-6"><ship design="lykario-whelp.scavenger" count="1"/><ship design="packrunner" count="1"/></tier>
 		<tier bands="7-8"><ship design="lykario-den" count="1"/><ship design="lykario-whelp.scavenger" count="1"/></tier>
 		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="35" escape_hull="0.25" targets="weapons,oxygen" hail="lykario"/>

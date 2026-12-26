@@ -11,7 +11,7 @@ for a race and role that lacked one (race profiles' tech tiers), built from part
 | **HB-DR Heavy Beam** | Mecha | high tech: heavy beams (profile 10) | 4 | beam, 3 damage, 2 rooms | 6–8 | 20.91 | Lancer Frame (pod 6, own power 5) |
 | **Beam Battlesuit** | Mecha | high tech: beam battlesuits (profile 10) | 0 | suit, 2 damage every 5 s | 5–8 | 14.52 | Lancer Frame, beside the laser suit |
 | **Marrow Lance** | Malphen | a heavy fleshy missile | 3 | missile, 3 damage, 30% infection | 6–8 | 16.43 | Bloom (in place of one Brood Swarm; weapons 6) |
-| **Antenna** | Azurethea | mid tech: disable and stun, no breach or fire (profile 10) | 1 | laser, 1 ion, 3 s stun | 2–8 | 7.02 | Sphinx Moth (in place of the Lantern) |
+| **Antenna** | Azurethea | mid tech: disable and stun, no breach or fire (profile 10) | 2 | laser, 2 shots, 1 ion and 2 s stun each | 2–8 | 11.78 | Sphinx Moth (in place of the Lantern; weapons 4) |
 | **Pounce** | Lykario | a missile of their own (most of their guns are stolen) | 1 | missile, 1 damage, 30% breach | 1–8 | 7.12 | Scavenger (in place of the Fang) |
 
 **Shield check** on each loadout that gets one (can it get through the shields its bands meet?):
@@ -24,3 +24,5 @@ for a race and role that lacked one (race profiles' tech tiers), built from part
 
 The Beam Battlesuit has no art yet (the game's missing-art fallback; Infall: Arty). No weapon names a genre title; each
 cites the genre baseline in `docs/reference`.
+
+Revised after Eco F37: the Antenna had the Tentauri Grasp's exact numbers, so it is now two shots (its own shape); the Pounce got its bands attribute.
