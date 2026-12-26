@@ -398,11 +398,11 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 
 | | Before tonight | Now |
 |---|---|---|
-| Events | 159 | 490 |
+| Events | 159 | 556 |
 | Squads | 16 | 110 |
 | Weapons | 57 | 64 |
 | Hulls | 22 | 25 |
-| Loadouts | 29 | 80 |
+| Loadouts | 29 | 81 |
 
 - **Infall: Lori:** events for every race in every state (Struggling, Doomed, Border, Refugee, Occupied,
   Abandoned, four a state), hazards and linked chains, the shared pool, the convoy events, guarded stores, and
@@ -464,8 +464,82 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 - Instant saves with their ship folders (GDD 11C, 11D): left for heromedel, as Infall: Manager asked.
 - Buying and moving mounts (GDD 8M). A Solo Run and Classic Weapon Balance (GDD 1K's examples).
 - The Collection victory by refitting The Colony Ship.
-- Ship Designs' `final-vector-variants.xml` (escorts replaced from a pool at a second and third meeting) and
-  `mercenaries.xml` (the hired ship by race and band): both files are on `Cloud-C-ShipDesign`. The second needs
-  hiring events whose text does not name the hull.
-- No design carries an EVA Dock, so the captains' EVA boarding is only met if one is fitted.
 - Alliance and Vector Drive tuning: no number of either was changed.
+- Waiting on the helpers' branches, not merged (the usage limit came first): Infall: Lori's later batches on
+  `Cloud-C-Lori` (21 At War events and `events-states-15` to `22`), and Infall: Eco's F39 trim on
+  `Cloud-C-ShipDesign` (see the playtests below).
+- No cluster is ever given the Collapsing state (found by Infall: Lori): events and squads tagged with it are only
+  met through their other states.
+
+## What the playtests show
+
+Playtesters: "expert" plays well, "watcher" plays like someone who watches the fight and reacts. Normal, Standard
+length, unless said. No number in the game was changed on these results.
+
+**The expert in the Outrider**, seeds 4000 to 4019: 6 of 20 won before tonight, 9 of 18 after the first merge (the
+new events gave too much), 5 of 20 after Lori's reward pass. Mawjig in hand at the end 41.8, then 74.7, then 59.0.
+The shape changed: before tonight 18 of 20 reached band 8 and lost there; now 11 of 20 are lost in bands 3 to 7 to
+ordinary squads, and 5 of the 9 that reach band 8 win.
+
+**The eight starts**, 12 games each, seeds 4600 to 4611 (won; then where the runs ended, band 1 to 8):
+
+| Start | Expert | Watcher |
+|---|---|---|
+| Outrider | 2 (0 0 1 2 1 3 1 4) | 1 (0 0 1 5 2 0 0 4) |
+| Patrol Cutter | 2 (0 1 0 0 2 5 0 4) | 0 (0 0 0 3 2 4 1 2) |
+| Thistledown | 2 (0 0 1 1 4 1 0 5) | 0 (0 1 1 2 3 1 2 2) |
+| Scout Frame | 1 (0 4 0 1 1 1 2 3) | 0 (0 2 4 1 1 1 0 3) |
+| Nodule | 0 (0 0 0 0 2 1 3 6) | 0 (0 0 1 4 1 1 0 5) |
+| Mayfly | 0 (3 1 3 1 1 1 0 2) | 0 (3 3 3 1 2 0 0 0) |
+| Packrunner | 0 (6 1 3 1 0 0 0 1) | 0 (3 7 1 0 1 0 0 0) |
+| Survey Picket | 0 (6 2 0 4 0 0 0 0) | 0 (4 4 2 1 1 0 0 0) |
+
+- The Packrunner, the Survey Picket and the Mayfly lose early with either player. Flown by captains on both sides
+  against band 1 enemies, the Packrunner loses 6 of 8 to the band 1 Malphen pair, the Survey Picket loses half its
+  hull to a Pappus, and the Mayfly loses a crew member a fight to boarders. The other five win every such duel. So it
+  is the ships; Infall: Ship Designs has the table and Infall: Eco has sent fixes (`economy-findings.md` F41).
+- The Nodule reaches band 8 more than any start and has not won: 5 runs lost to the Vector Frame with about 61
+  Mawjig unspent.
+- The watcher won 1 game in 96.
+
+**Easy** (Outrider): expert 1 of 10, watcher 1 of 10. On these few games Easy is no easier than Normal. Eco's
+suggestion (F41): on Easy, leave a squad's optional ships out.
+
+**The two squad scales** (heromedel: "Godot and his blind playtester agents and him can determine what feels
+right"). Measured with the playtesters, not with blind agents: that round was not run. The same seeds against all
+squads, only the squads from before tonight, and only tonight's:
+
+| Outrider, 12 games | All squads | Before tonight's only | Tonight's only |
+|---|---|---|---|
+| Expert won | 2 of 11 | 1 of 12 | 2 of 12 |
+| Expert Mawjig at the end | 73.3 | 42.2 | 96.0 |
+| Watcher won | 0 of 12 | 0 of 5 (cut short) | 0 of 4 (cut short) |
+
+Per fight, over every game played tonight, tonight's squads cost about twice the hull and crew of the older ones in
+bands 1 to 6 (expert, bands 3 to 4: 8% of hull a fight against 4%; bands 5 to 6: 12% against 7%), and they pay more.
+They do not lower the expert's win rate. For a watcher a band 3 to 4 fight with one of tonight's squads ends the run
+about one time in eight (12 of 88 fights), against one in sixteen for the older ones.
+
+**Reading (Ai-Generated-Proposal):** the older squads are too soft to matter to a good player (4% of hull a
+fight), tonight's are about right for one, and too hard in bands 1 to 4 for an ordinary one. Eco's F39 trim (the
+second ship optional in 31 tiers of bands 3 to 6) is not merged: on these numbers it would help the ordinary player
+and cost the good one nothing, but it is a difficulty change, and heromedel said he would judge that by playing.
+
+## Checks at the end of the night
+
+Compile clean. Content check: 556 events, 110 squads, 1,373 choices, no problems. Galaxy, mercenary, ship value,
+Vector, crew fight (all rules hold), fight (20 of 20) and save-and-load lockstep tests pass. Input 27 of 27, co-op
+22 of 22, quit mid-jump 3 of 3. LAN run, LAN vote and LAN transfer pass (the transfer test's rejoin check was
+sampling one instant and failed once the larger content made a rejoin slower; it now waits for the role). No chaos
+run was made on the final code. The Windows build exports; the mod folder beside the exe is untested on Windows.
+
+## Questions
+
+- **Q1.** Difficulty. An expert wins about a fifth to a quarter of games (7 of 32 in the Outrider tonight); you
+  called a third right. A watcher wins about 1 in 100. Leave it, apply Eco's F39 trim, or something else?
+- **Q2.** Easy is not easier in the playtests. Build Eco's `Easy squads: Lone escorts > As Normal`?
+- **Q3.** Three starts (Packrunner, Survey Picket, Mayfly) cannot get out of the first bands. Ship Designs has
+  fixes proposed by Eco. Until they land, hide those starts, or leave them as hard starts?
+- **Q4.** The Collapsing state is in the content's vocabulary and nothing sets it. Should clusters the collapse is
+  about to swallow get it?
+- Carried over, still open: the Alliance victory's hardness, and the Colony Ship's fitting price.

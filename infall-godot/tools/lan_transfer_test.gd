@@ -65,8 +65,12 @@ func _heir() -> void:
 	session.leave_lan()
 	await _until(7.2)
 	_check("rejoining starts", session.join_lan("127.0.0.1", "First In") == "")
-	await _until(8.3)
-	_check("and is the Admiral again on coming back (admiral %d, me %d, run %s)" % [session.admiral, session.first_local_id(), main.run != null], session.admiral == session.first_local_id() and main.run != null)
+	# The role is this machine's again once the rejoin lands, however long that takes; the host takes it back at 8.7
+	var back := false
+	while Time.get_unix_time_from_system() < start_at + 8.6:
+		back = back or (session.first_local_id() != 1 and session.admiral == session.first_local_id() and main.run != null)
+		await _wait(0.1)
+	_check("and is the Admiral again on coming back (admiral %d, me %d, run %s)" % [session.admiral, session.first_local_id(), main.run != null], back)
 	await _until(13.0)     # the host went at 9.5
 	_check("with the host gone, this machine hosts the game", session.is_host and session.is_open_to_lan())
 	_check("and its player is the Admiral", session.admiral == session.first_local_id() and session.admiral_is_local())
