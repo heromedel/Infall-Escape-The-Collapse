@@ -197,3 +197,21 @@ store stock table (E1).
 choices and 24 shared events (`docs/godot/events-shared.xml` on Cloud-C-Lori); Ship Designs loadouts and squads by
 state for all seven races, neutral convoys and start unlocks; Eco findings F20 to F33. If those land, the event count
 goes from 159 to about 320 and the squads past 105 in one night.
+
+## Fresh count (Production, 2026-12-26 about 02:20 MST, from Cloud-C-Godot-Version at b9320e9)
+
+| Content | Was (8197402) | Now | Alpha target |
+|---|---|---|---|
+| Hulls | 22 | 24 in the build; 25 with Ship Designs' Senti Index (`docs/godot-ships/alpha-set-count.md`, not yet merged) | 25 |
+| Loadouts | 30 | 55 in the build; 80 with Ship Designs' last batch of 25 | 80 |
+| Squads | 16 | 63 in 10 files: by race 35, by state 10, convoys 2, the original 16 | about 105 |
+| Weapons | 57 | 57 | 64 |
+| Systems | 27 | 27 | all |
+| Events | 159 | 338 in 20 files; 257 blue choices; 194 gated to a race (Mecha 46, Terran 32, Senti 27, Tentauri 25, Azurethea 24, Lykario 24, Malphen 17), 144 shared; 205 gated to a cluster state | about 770 |
+
+Rows closed tonight by the build: 2.1 weapon slots by level, 2.3 votes and the vote indicator (Event Choices and
+Pause Control settings), 2.7 the doomed Senti store behind a fight, 3.3 conduct by race and state, 1.1 regrowth
+across Continue, E1 store stock by state, part of 3.1 (captains store charge weapons). Still open from the first six:
+1.2 the Senti crew killers (no fix seen in the log), 2.4 Admiral transfer, 2.5 Turn Mode, 2.6 saves 11C and 11D,
+3.1 captains using the yard and EVA Dock, 3.2 captains using the Lymph Gland, Hacking, Mind Control and Hull
+Polarizer, 6.2 the mod folder. Weapons stay at 57 of 64.
