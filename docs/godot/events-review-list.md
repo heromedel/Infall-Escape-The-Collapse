@@ -25,7 +25,10 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
 11. `events-states-10.xml`: 12 Lykario events for Doing Fine and Core (and their 2 follow-ups): raids for fun,
     dens hunting each other, ships left on autopilot. Three pay Mawjig, one gives a crew member.
 
-That makes 345 events, counting the short follow-up messages. Each state event has at least one choice that changes
+12. `events-states-11.xml`: 12 Tentauri events for Doing Fine and Core (and a follow-up): calm shielded regions,
+    polite passage that they force when refused, a lone Tentauri whose other is gone. Two pay Mawjig, one gives crew.
+
+That makes 358 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you
