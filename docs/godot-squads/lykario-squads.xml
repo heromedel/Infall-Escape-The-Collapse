@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S8, Lykario squads per cluster state, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review.
+     Already in the game or added earlier: lykario-pack (most states), lykario-stalkers (squads-additions.xml: doomed
+     bands following refugee convoys). No Lykario refugee convoy (race profile 5). Behaviour from race profile 2-8:
+     raiding seemingly for fun, joint hunts, denial when struggling, oddly vicious but optimistic when doomed, small
+     independent border clusters that even attack each other. Sizes follow Eco's F6 budgets. Conduct by state also
+     from conduct-by-state.xml. -->
+<squads>
+	<squad id="lykario-joint-hunt" name="Lykario Joint Hunt" race="lykario" faction="lykario" where_races="lykario,any" where_states="Doing Fine,Struggling,Unclaimed">
+		<tier bands="1-2"><ship design="lykario-whelp" count="1"/></tier>
+		<tier bands="3"><ship design="packrunner" count="1"/><ship design="lykario-whelp" count="1"/></tier>
+		<tier bands="4-5"><ship design="packrunner.chaser" count="1"/><ship design="packrunner" count="1"/></tier>
+		<tier bands="6"><ship design="lykario-den" count="1"/></tier>
+		<tier bands="7-8"><ship design="lykario-den" count="1"/><ship design="packrunner.chaser" count="1"/></tier>
+		<conduct surrender_chance="25" surrender_hull="0.25" escape_chance="35" escape_hull="0.25" targets="weapons,oxygen" hail="lykario"/>
+		<description>Packs hunting together for the fun of it. They might ask you to join.</description>
+	</squad>
+	<squad id="lykario-border-pack" name="Lykario Border Pack" race="lykario" faction="lykario" where_races="lykario,any" where_states="Border,At War,Occupied">
+		<tier bands="1-2"><ship design="lykario-whelp" count="1"/></tier>
+		<tier bands="3-4"><ship design="lykario-whelp" count="2"/></tier>
+		<tier bands="5-6"><ship design="packrunner.huntmaster" count="1"/><ship design="lykario-whelp" count="1"/></tier>
+		<tier bands="7-8"><ship design="lykario-den" count="1"/><ship design="packrunner.huntmaster" count="1"/></tier>
+		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="35" escape_hull="0.25" targets="weapons,shields" hail="lykario"/>
+		<description>A small, independent pack holding the edge of Lykario space against everyone, other packs included.</description>
+	</squad>
+	<squad id="lykario-den-pack" name="Lykario Den" race="lykario" faction="lykario" where_races="lykario" where_states="Doing Fine,Core">
+		<tier bands="4-5"><ship design="packrunner.huntmaster" count="1"/><ship design="lykario-whelp" count="1"/></tier>
+		<tier bands="6"><ship design="lykario-den" count="1"/><ship design="lykario-whelp" count="0-1"/></tier>
+		<tier bands="7-8"><ship design="lykario-den" count="1"/><ship design="packrunner.huntmaster" count="1"/><ship design="lykario-whelp" count="1"/></tier>
+		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="30" escape_hull="0.25" targets="weapons,oxygen" hail="lykario"/>
+		<description>A pack at home, its den ship and its hunters. You came to them.</description>
+	</squad>
+	<squad id="lykario-lone-whelp" name="Lykario Lone Hunter" race="lykario" faction="lykario" where_races="lykario,any" where_states="Doing Fine,Struggling,Doomed,Border,Unclaimed,Abandoned">
+		<tier bands="1-3"><ship design="lykario-whelp" count="1"/></tier>
+		<tier bands="4-6"><ship design="packrunner.chaser" count="1"/></tier>
+		<tier bands="7-8"><ship design="lykario-den" count="1"/></tier>
+		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="40" escape_hull="0.3" targets="weapons" hail="lykario"/>
+		<description>A Lykario hunting alone, sure it's fine. It is not, entirely.</description>
+	</squad>
+</squads>

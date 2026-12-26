@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- S6, Azurethea loadouts by band range (GDD 5J), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. Ship names are flying insects, weapons insect parts (race profile, Likely). -->
-<!-- "Dragonfly", bands 4-6: the fast Moth Skiff with a second shield layer and a Hornet (2 damage, through shields)
+<!-- "Dragonfly", bands 4-6: the fast Moth Skiff with a second shield layer and a Mandible (hornet, 2 damage, through shields)
      in place of the Stinger. -->
 <loadout id="dragonfly" ship="moth-skiff" name="Azurethea Dragonfly" class="Dragonfly" inherit="patch" hull="10" missiles="8">
 	<reactor type="pool" level="12"/>
-	<description>A fast Azurethea hunter: two shield layers, and a Hornet that stings through shields.</description>
+	<description>A fast Azurethea hunter: two shield layers, and a Mandible that stings through shields.</description>
 	<system id="shields" tile="-1,-3" level="4" wall="north"/>
 	<system id="weapons" tile="1,-3" level="3" wall="north"/>
 	<weapons>
@@ -12,8 +12,8 @@
 		<weapon id="lanternfly" mount="4"/>
 	</weapons>
 	<ai plan="destroy">
-		<target system="weapons" weapon="Hornet" weight="0.85"/>
-		<target system="piloting" weapon="Lanternfly" when="enemyShieldsDown" weight="0.8"/>
-		<target system="shields" weapon="Lanternfly" weight="0.7"/>
+		<target system="weapons" weapon="Mandible" weight="0.85"/>
+		<target system="piloting" weapon="Ocellus" when="enemyShieldsDown" weight="0.8"/>
+		<target system="shields" weapon="Ocellus" weight="0.7"/>
 	</ai>
 </loadout>
