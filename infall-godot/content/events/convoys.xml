@@ -28,10 +28,10 @@
 			<outcome><text>The converter catches. The convoy forms up again, and its captains send you their charts as thanks.</text><mawjig amount="-1.21"/><reveal/></outcome>
 		</choice>
 		<choice text="Send an engineer across." requires="crew:terran">
-			<outcome><text>{crew} has the converter running within the hour. GATOS converters are easy to fix, and this one is GATOS. The convoy insists on paying.</text><mawjig size="low"/></outcome>
+			<outcome><text>{crew} has the converter running within the hour. GATOS converters are easy to fix, and this one is GATOS. Your engineers learn a few tricks watching.</text><xp skill="engines" amount="25"/></outcome>
 		</choice>
 		<choice text="Run a conduit from your AZC." requires="system:azc">
-			<outcome><text>Your ZeroPoint Core carries the dead ship until its converter wakes. The convoy pays you, and its escort dips its bow as it passes.</text><mawjig size="low"/></outcome>
+			<outcome><text>Your ZeroPoint Core carries the dead ship until its converter wakes. Its captains send you their charts, and its escort dips its bow as it passes.</text><reveal/></outcome>
 		</choice>
 		<choice text="Take what the stragglers have.">
 			<outcome><text>The escort turns back toward you.</text><fight squad="convoy" preys="yes"/></outcome>
@@ -45,7 +45,7 @@
 			<outcome><text>Their workshop ship patches your hulls while you fly together.</text><mawjig amount="-1.81"/><repair/></outcome>
 		</choice>
 		<choice text="Escort them to the next cluster.">
-			<outcome weight="1"><text>The raiders sniff around, see your squad, and leave. The convoy pays you anyway.</text><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>The raiders sniff around, see your squad, and leave. The convoy's boss sends you their charts anyway.</text><reveal/></outcome>
 			<outcome weight="1"><text>The raiders don't leave.</text><fight squad="terran-raiders" then="CONVOY_GATOS_ESCORT_PAID"/></outcome>
 		</choice>
 		<choice text="Attack them.">
@@ -106,7 +106,7 @@
 	<event id="CONVOY_EXODUS_THANKS" title="Every Race at Once" kind="message">
 		<text>The convoy's captains hail you together, in more languages than your comm can translate. The ones it can translate all say thank you. They send what they can spare.</text>
 		<choice text="Continue...">
-			<outcome><mawjig size="medium"/></outcome>
+			<outcome><mawjig size="high"/></outcome>
 		</choice>
 	</event>
 </events>

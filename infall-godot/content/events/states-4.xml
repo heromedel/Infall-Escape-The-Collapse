@@ -52,9 +52,6 @@
 		<choice text="Take the deal.">
 			<outcome><text>"Deal." The frame takes its place in your formation, already calculating its share.</text><ship design="light-attack-frame"/></outcome>
 		</choice>
-		<choice text="Take the pilot, not the frame.">
-			<outcome><text>"Worse deal. Still a deal." The pilot climbs across and leaves the frame drifting.</text><crew race="mecha"/></outcome>
-		</choice>
 		<choice text="Refuse.">
 			<outcome><text>"Your loss." The frame peels off to find a better partner.</text></outcome>
 		</choice>
@@ -80,10 +77,7 @@
 
 "Don't make trouble here. Please."</text>
 		<choice text="Report them to the Mecha.">
-			<outcome><text>The Mecha suddenly have a reason. They pay you a finder's fee and go to work.</text><mawjig size="medium"/></outcome>
-		</choice>
-		<choice text="Trade with the pirates." requires="mawjig:3.63">
-			<outcome><text>The pirates are glad of the business, and they sell cheap.</text><mawjig amount="-3.63"/><weapon tier="mid"/></outcome>
+			<outcome><text>The Mecha suddenly have a reason. They pay you a finder's fee and go to work.</text><mawjig size="low"/></outcome>
 		</choice>
 		<choice text="Take their hideout for yourself.">
 			<outcome><text>The pirates fight. The noise brings the Mecha too, and the Mecha see an advantage.</text><fight squad="terran-pirates" then="MECHA_BORDER_HIDEOUT_TAKEN"/></outcome>
@@ -94,7 +88,7 @@
 	<event id="MECHA_BORDER_HIDEOUT_TAKEN" title="Someone Else's Win" kind="message">
 		<text>The pirates are beaten. The Mecha who came to watch decide your squad looks tired, and that a win is a win.</text>
 		<choice text="Continue...">
-			<outcome><mawjig size="medium"/><fight squad="mecha-light-attack"/></outcome>
+			<outcome><mawjig size="high"/><fight squad="mecha-light-attack"/></outcome>
 		</choice>
 	</event>
 
@@ -125,21 +119,21 @@
 	<event id="MECHA_REFUGEE_PASSAGE_FEE" title="The Passage Fee" kind="neutral" races="mecha" states="Refugee" weight="1.2">
 		<text>A convoy of {refugees} needs to cross Mecha space. The Mecha will let it, for a fee nobody in the convoy can pay.</text>
 		<choice text="Pay the fee for them." requires="mawjig:4.84">
-			<outcome><text>The Mecha take the Mawjig and wave the convoy through. One of the refugees asks to stay with your squad.</text><mawjig amount="-4.84"/><crew race="refugees"/></outcome>
+			<outcome><text>The Mecha take the Mawjig and wave the convoy through. The refugees send their charts in thanks.</text><mawjig amount="-4.84"/><reveal/></outcome>
 		</choice>
 		<choice text="Escort them through without paying.">
 			<outcome><text>The Mecha see an advantage in a convoy that won't pay.</text><fight squad="mecha-light-attack" then="MECHA_CONVOY_THROUGH"/></outcome>
 		</choice>
 		<choice text="Let {crew} talk the fee down." requires="crew_with:mecha:servicing-core,evb-dock">
-			<outcome><text>{crew} convinces the Mecha that a convoy this poor is a bad deal either way. The fee halves.</text><mawjig amount="-2.42"/><crew race="refugees"/></outcome>
+			<outcome><text>{crew} convinces the Mecha that a convoy this poor is a bad deal either way. The fee halves, and the refugees send their charts in thanks.</text><mawjig amount="-2.42"/><reveal/></outcome>
 		</choice>
 		<choice text="Leave them to it."/>
 	</event>
 
 	<event id="MECHA_CONVOY_THROUGH" title="Through" kind="message">
-		<text>The convoy is through Mecha space. Its leader hails you, and one of the refugees comes aboard.</text>
+		<text>The convoy is through Mecha space. Its leader hails you, and sends you what the convoy can spare.</text>
 		<choice text="Continue...">
-			<outcome><crew race="refugees"/></outcome>
+			<outcome><mawjig size="high"/></outcome>
 		</choice>
 	</event>
 
@@ -147,9 +141,6 @@
 		<text>The Mecha here are hiring {refugees} for yard work, at the worst rates you've ever seen. The refugees are taking it anyway. One of them hails you quietly.
 
 "Is there anywhere better?"</text>
-		<choice text="Offer them a place in your crew.">
-			<outcome><text>They come aboard before the yard boss notices. The yard boss notices.</text><crew race="refugees"/><mawjig amount="-1.21"/></outcome>
-		</choice>
 		<choice text="Hire the whole crew for a job yourself." requires="mawjig:2.42">
 			<outcome><text>They work over your ships for a day, for twice what the Mecha offered. One of your systems comes out better for it.</text><mawjig amount="-2.42"/><upgrade/></outcome>
 		</choice>
@@ -158,7 +149,7 @@
 
 	<!-- Mecha, Occupied: the Mecha are the only occupier; the original race lives on as resistance, prisoners or
 	     refugees; stores nearly barren (GDD 2R). -->
-	<event id="MECHA_OCCUPIED_GARRISON" title="The Garrison" kind="hostile" races="mecha" states="Occupied" weight="1.2">
+	<event id="MECHA_OCCUPIED_GARRISON" title="The Garrison" kind="hostile" races="mecha" owners="terran,tentauri,azurethea,senti,lykario" states="Occupied" weight="1.2">
 		<text>The Mecha garrison here is busy keeping the {race} in line. A garrison frame hails you, bored.
 
 "Inspection. Everything you've got, out where we can see it. We take a share."</text>
@@ -176,7 +167,7 @@
 		</choice>
 	</event>
 
-	<event id="MECHA_OCCUPIED_RESISTANCE" title="The Resistance" kind="neutral" races="mecha" states="Occupied" weight="1">
+	<event id="MECHA_OCCUPIED_RESISTANCE" title="The Resistance" kind="neutral" races="mecha" owners="terran,tentauri,azurethea,senti,lykario" states="Occupied" weight="1">
 		<text>A {race} resistance cell hails you on a hidden channel. They have a plan to hit the Mecha garrison's supply depot, and one ship short.</text>
 		<choice text="Join the raid.">
 			<outcome><text>You hit the depot together.</text><fight squad="mecha-expansion" preys="yes" then="MECHA_OCCUPIED_DEPOT"/></outcome>
@@ -185,15 +176,15 @@
 			<outcome><text>You give the cell what you can spare. They pay you with their charts of every patrol route.</text><mawjig amount="-1.21"/><reveal/></outcome>
 		</choice>
 		<choice text="Sell them out to the Mecha.">
-			<outcome><text>The Mecha pay well for the cell's location.</text><mawjig size="medium"/></outcome>
+			<outcome><text>The Mecha pay for the cell's location.</text><mawjig size="low"/></outcome>
 		</choice>
 		<choice text="Decline."/>
 	</event>
 
 	<event id="MECHA_OCCUPIED_DEPOT" title="The Depot" kind="message">
-		<text>The depot is burning. The resistance shares what it took, and one of its fighters stays with your squad.</text>
+		<text>The depot is burning. The resistance shares what it took.</text>
 		<choice text="Continue...">
-			<outcome><mawjig size="medium"/><crew race="region"/></outcome>
+			<outcome><mawjig size="high"/></outcome>
 		</choice>
 	</event>
 
@@ -203,7 +194,7 @@
 		<text>A Mecha yard sits silent and dark. Empty frames still hang in their cradles. Even the Mecha gave up on this cluster.</text>
 		<choice text="Strip the frames.">
 			<outcome weight="2"><text>Mecha frames convert very well.</text><mawjig size="medium"/></outcome>
-			<outcome weight="1"><text>Scavengers got here first, and they're not sharing.</text><mawjig size="medium"/><fight squad="terran-scavengers"/></outcome>
+			<outcome weight="1"><text>Scavengers got here first, and they're not sharing.</text><mawjig size="high"/><fight squad="terran-scavengers"/></outcome>
 		</choice>
 		<choice text="Let {crew} wake one of the frames." requires="crew:mecha">
 			<outcome><text>{crew} integrates with the yard's last working cradle and brings one frame back to life. It's yours.</text><ship design="light-attack-frame" hull="6"/></outcome>
@@ -217,7 +208,7 @@
 			<outcome><text>You pick the best one.</text><weapon tier="mid"/></outcome>
 		</choice>
 		<choice text="Take everything.">
-			<outcome weight="1"><text>You strip the room and convert most of it.</text><weapon tier="low"/><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>You strip the room and convert all of it.</text><mawjig size="medium"/></outcome>
 			<outcome weight="1"><text>The trophies were wired to the station's last defences. They wake as you start loading.</text><hull amount="-6"/><weapon tier="mid"/></outcome>
 		</choice>
 		<choice text="Leave the trophies to their owners."/>
@@ -241,14 +232,14 @@
 	<event id="MALPHEN_STRUGGLING_HALF_EATEN" title="Half Eaten" kind="distress" races="malphen" states="Struggling" weight="1">
 		<text>A freighter drifts here, half swallowed by Malphen growth. Its life support is still running. Someone aboard is still alive.</text>
 		<choice text="Cut them out.">
-			<outcome weight="2"><text>You cut through the growth and pull a survivor out. They don't stop shaking for a day, but they ask to stay.</text><crew race="region"/></outcome>
-			<outcome weight="1"><text>The growth notices you cutting it.</text><crew race="region"/><fight squad="malphen-growth"/></outcome>
+			<outcome weight="2"><text>You cut through the growth and pull a survivor out. They don't stop shaking for a day, but they ask to stay.</text><crew race="terran"/></outcome>
+			<outcome weight="1"><text>The growth notices you cutting it.</text><crew race="terran"/><fight squad="malphen-growth"/></outcome>
 		</choice>
 		<choice text="Let {crew} find which part is still alive." requires="crew:lykario">
-			<outcome><text>{crew}'s Animal Senses find the survivor's Life Signs at once. They find the growth's too, and which way it is moving. You cut in where it isn't.</text><crew race="region"/></outcome>
+			<outcome><text>{crew}'s Animal Senses find the survivor's Life Signs at once. They find the growth's too, and which way it is moving. You cut in where it isn't.</text><crew race="terran"/></outcome>
 		</choice>
 		<choice text="Cut them out and rush them to your Medbay." requires="system:medbay">
-			<outcome><text>You cut fast and don't stop to be careful. The growth has its teeth in the survivor, but your Medbay gets them through it. A second survivor was hiding behind them.</text><crew race="region"/><crew race="region"/></outcome>
+			<outcome><text>You cut fast and don't stop to be careful. The growth has its teeth in the survivor, but your Medbay gets them through it. A second survivor was hiding behind them.</text><crew race="terran"/><crew race="terran"/></outcome>
 		</choice>
 		<choice text="You can't help them."/>
 	</event>
@@ -285,7 +276,7 @@
 	<event id="MALPHEN_BORDER_SPREADING" title="The Edge Moves" kind="distress" races="malphen" states="Border" weight="1.2">
 		<text>The Malphen mass is growing across the border into the next cluster. A small outpost there is in its path, and its people are packing as fast as they can.</text>
 		<choice text="Help them evacuate.">
-			<outcome><text>You carry what your holds can take. One of the outpost's crew stays with your squad.</text><crew race="region"/><mawjig amount="-1.21"/></outcome>
+			<outcome><text>You carry what your holds can take. It costs a jump's worth of Mawjig, and the outpost sends you its charts.</text><mawjig amount="-1.21"/><reveal/></outcome>
 		</choice>
 		<choice text="Burn back the edge while they pack.">
 			<outcome><text>You turn your weapons on the growth. The growth turns on you.</text><fight squad="malphen-overgrowth" then="MALPHEN_EDGE_HELD"/></outcome>
@@ -306,7 +297,7 @@
 			<outcome><text>The logs track the edge for years. From them you can see where it will go next, and where it won't.</text><reveal/></outcome>
 		</choice>
 		<choice text="Strip a beacon for parts.">
-			<outcome><text>It converts into a little Mawjig. The line has a gap in it now.</text><mawjig size="tiny"/></outcome>
+			<outcome><text>Its plating patches a hull. The line has a gap in it now.</text><hull amount="2"/></outcome>
 		</choice>
 		<choice text="Leave a beacon of your own.">
 			<outcome><text>You add today's date. Nobody will read it in time to matter.</text></outcome>
@@ -318,11 +309,11 @@
 	<event id="MALPHEN_REFUGEE_WRONG_WAY" title="The Wrong Way" kind="distress" races="malphen" states="Refugee" weight="1.2">
 		<text>A convoy of {refugees} has fled into Malphen space, because every other lane was closed. The growth hasn't noticed them yet.</text>
 		<choice text="Lead them back out.">
-			<outcome weight="2"><text>You lead the convoy out the way it came. One of the refugees asks to stay with you.</text><crew race="refugees"/></outcome>
-			<outcome weight="1"><text>The growth notices before you're clear.</text><crew race="refugees"/><fight squad="malphen-convoy-follower"/></outcome>
+			<outcome weight="2"><text>You lead the convoy out the way it came. Its pilots copy you their charts before you part.</text><reveal/></outcome>
+			<outcome weight="1"><text>The growth notices before you're clear.</text><fight squad="malphen-convoy-follower"/></outcome>
 		</choice>
 		<choice text="Let {crew} sense a way through." requires="crew:lykario">
-			<outcome><text>{crew}'s Animal Senses find the quiet parts of the mass. You take the convoy through them and out the other side. One of the refugees asks to stay with you, and the convoy pays what it can.</text><crew race="refugees"/><mawjig size="low"/></outcome>
+			<outcome><text>{crew}'s Animal Senses find the quiet parts of the mass. You take the convoy through them and out the other side. The convoy thanks you on every channel.</text></outcome>
 		</choice>
 		<choice text="Leave them."/>
 	</event>
@@ -331,7 +322,7 @@
 		<text>You find what's left of a refugee ship that fled into Malphen space. The growth has already been here. Most of the ship is part of the growth now.</text>
 		<choice text="Search the part that isn't.">
 			<outcome weight="2"><text>The ship's cargo hold is still clear. You take what's in it.</text><mawjig size="medium"/></outcome>
-			<outcome weight="1"><text>The growth is still digesting, and it doesn't like being interrupted.</text><mawjig size="medium"/><fight squad="malphen-growth"/></outcome>
+			<outcome weight="1"><text>The growth is still digesting, and it doesn't like being interrupted.</text><mawjig size="high"/><fight squad="malphen-growth"/></outcome>
 		</choice>
 		<choice text="Take their logs.">
 			<outcome><text>The logs show every lane they tried before this one, and why each was closed.</text><reveal/></outcome>
@@ -378,7 +369,7 @@
 		<text>Even the Malphen left this cluster. What's left of their growth hangs grey and still, around the wrecks it was eating when it died.</text>
 		<choice text="Search the wrecks inside it.">
 			<outcome weight="2"><text>The wrecks still hold cargo, if you cut through the dead growth to reach it.</text><mawjig size="medium"/></outcome>
-			<outcome weight="1"><text>Not all of it was dead.</text><mawjig size="medium"/><fight squad="malphen-overgrowth"/></outcome>
+			<outcome weight="1"><text>Not all of it was dead.</text><mawjig size="high"/><fight squad="malphen-overgrowth"/></outcome>
 		</choice>
 		<choice text="Let {crew} check for Life Signs first." requires="crew:lykario">
 			<outcome><text>{crew} says only one part is still alive. You stay out of it and take everything else.</text><mawjig size="medium"/></outcome>

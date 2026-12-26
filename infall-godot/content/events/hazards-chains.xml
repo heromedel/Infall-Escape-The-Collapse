@@ -14,17 +14,17 @@
 	<event id="HAZARD_ASTEROID_MINERS" title="The Miners' Rig" kind="hazard" hazard="asteroids" weight="1">
 		<text>A mining rig is pinned between two drifting asteroids, its crew trapped inside. Every time the rocks shift, its hull groans a little louder.</text>
 		<choice text="Push the rocks apart with your hulls.">
-			<outcome><text>It costs your hulls, but the rig comes free. One of the miners asks to come with you, and the rest send you their ore.</text><hull amount="-4"/><crew race="region"/><mawjig size="medium"/></outcome>
+			<outcome><text>It costs your hulls, but the rig comes free, and the miners send you their ore.</text><hull amount="-4"/><mawjig size="high"/></outcome>
 		</choice>
 		<choice text="Shoot the smaller rock apart.">
 			<outcome weight="2"><text>The rock shatters, and the rig drifts clear. The miners send you their ore as thanks.</text><mawjig size="medium"/></outcome>
-			<outcome weight="1"><text>The rock shatters, and so does part of the rig. The miners still thank you, quietly.</text><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>The rock shatters, and so does part of the rig. The miners still thank you, quietly.</text></outcome>
 		</choice>
 		<choice text="Let {crew} fly the rescue." requires="crew:lykario">
 			<outcome><text>{crew} threads your ship between the rocks with no room to spare and tows the rig out without a scratch. The miners can't stop talking about it.</text><xp skill="piloting" amount="25"/><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Layer your Shield Projector over the rig while you push." requires="system:shield-projector">
-			<outcome><text>Your layers take the grinding rock instead of your hulls. The rig comes free. One of the miners asks to come with you, and the rest send you their ore.</text><crew race="region"/><mawjig size="low"/></outcome>
+			<outcome><text>Your layers take the grinding rock instead of your hulls. The rig comes free without a scratch.</text></outcome>
 		</choice>
 		<choice text="Leave them."/>
 	</event>
@@ -32,17 +32,17 @@
 	<event id="HAZARD_ASTEROID_HOLLOW" title="The Hollow Rock" kind="hazard" hazard="asteroids" weight="1">
 		<text>One asteroid here is hollow. Someone has cut a hatch into it, and sealed it again.</text>
 		<choice text="Cut the hatch open.">
-			<outcome weight="2"><text>It's a smuggler's cache, and the smugglers aren't coming back for it.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
-			<outcome weight="1"><text>It's a smuggler's cache, and it's trapped. The blast scars your hull.</text><hull amount="-5"/><mawjig size="medium"/></outcome>
+			<outcome weight="2"><text>It's a smuggler's cache, and the smugglers aren't coming back for it.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>It's a smuggler's cache, and it's trapped. The blast scars your hull.</text><hull amount="-5"/><mawjig size="high"/></outcome>
 		</choice>
 		<choice text="Scan it before you cut." requires="system:sensors">
-			<outcome><text>Your scan finds the trap. You cut around it and take everything.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
+			<outcome><text>Your scan finds the trap. You cut around it and take everything.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Cut it open behind your polarized hull." requires="system:hull-polarizer">
-			<outcome><text>The trap goes off against your Hull Polarizer and does nothing at all. You take everything in the cache.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
+			<outcome><text>The trap goes off against your Hull Polarizer and does nothing at all. You take everything in the cache.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Send in someone your Growth Organ can grow back." requires="system:growth-organ">
-			<outcome><text>Your volunteer opens the hatch and sets off the trap. Your ship grows them back. The cache is yours.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
+			<outcome><text>Your volunteer opens the hatch and sets off the trap. Your ship grows them back. The cache is yours.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Leave it sealed."/>
 	</event>
@@ -57,7 +57,7 @@
 			<outcome><text>{crew} holds a Supershield between your ships and the star all the way in and all the way out. Not a mark on you.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Layer your Shield Projector against the flares." requires="system:shield-projector">
-			<outcome><text>Your projector stacks layer on layer between you and the star. The flares burn through a few of them, but your hulls barely feel it.</text><hull amount="-1"/><mawjig size="medium"/></outcome>
+			<outcome><text>Your projector stacks layer on layer between you and the star. The flares burn through a few of them, but your hulls barely feel it.</text><hull amount="-1"/><mawjig size="high"/></outcome>
 		</choice>
 		<choice text="Stay well back."/>
 	</event>
@@ -68,7 +68,7 @@
 			<outcome><text>You get a line on it and pull, deep in the glare. The heat costs you, but the ship comes out. Its pilot joins your crew.</text><hull amount="-5"/><crew race="region"/></outcome>
 		</choice>
 		<choice text="Teleport its crew off." requires="system:crew-teleporter">
-			<outcome><text>You pull the crew off one by one. The last of them comes across as their ship goes into the light. They give you everything they managed to carry.</text><crew race="region"/><mawjig size="low"/></outcome>
+			<outcome><text>You pull the crew off one by one. The last of them comes across as their ship goes into the light.</text><crew race="region"/></outcome>
 		</choice>
 		<choice text="Give its engines a burst from your Backup Battery." requires="system:backup-battery">
 			<outcome><text>You get a line on it and dump your battery's charge into its engines. They light just long enough to climb out of the glare. Its pilot joins your crew.</text><crew race="region"/></outcome>
@@ -98,7 +98,7 @@
 			<outcome><text>You leave the nebula with your engines hot. The raiders take the bait.</text><fight squad="terran-pirates" then="HAZARD_NEBULA_FREIGHTER_PAID"/></outcome>
 		</choice>
 		<choice text="Hide with them, and trade while you wait.">
-			<outcome><text>Hours pass in the dark. The freighter's captain sells you a weapon cheap, for the company.</text><mawjig amount="-2.42"/><weapon tier="low"/></outcome>
+			<outcome><text>Hours pass in the dark. The freighter's captain sells you spare plating cheap, for the company.</text><mawjig amount="-2.42"/><hull amount="5"/></outcome>
 		</choice>
 		<choice text="Leave them hiding."/>
 	</event>
@@ -106,7 +106,7 @@
 	<event id="HAZARD_NEBULA_FREIGHTER_PAID" title="All Clear" kind="message">
 		<text>The freighter comes out of the nebula once the raiders are gone. "I'd have been in there for days," its captain says, and pays you well.</text>
 		<choice text="Continue...">
-			<outcome><mawjig size="medium"/></outcome>
+			<outcome><mawjig size="high"/></outcome>
 		</choice>
 	</event>
 
@@ -115,7 +115,7 @@
 		<text>The storm is carrying more energy than your converters have seen in a long time. If you could catch some of it, you'd be paid for the trouble of flying through.</text>
 		<choice text="Open your cores to the storm.">
 			<outcome weight="2"><text>Your cores fill. It's the best charge you've had in days.</text><mawjig size="medium"/></outcome>
-			<outcome weight="1"><text>Your cores fill, and then something burns out.</text><mawjig size="medium"/><system_damage amount="1"/></outcome>
+			<outcome weight="1"><text>Your cores fill, and then something burns out.</text><mawjig size="high"/><system_damage amount="1"/></outcome>
 		</choice>
 		<choice text="Catch it in your Backup Battery." requires="system:backup-battery">
 			<outcome><text>The battery takes the surge, and your cores take it from the battery, slowly and safely.</text><mawjig size="medium"/></outcome>
@@ -129,7 +129,7 @@
 			<outcome><text>The scavengers are as weak in the storm as you are, and they don't like it either.</text><fight squad="terran-scavengers" then="HAZARD_ION_CONVOY_PAID"/></outcome>
 		</choice>
 		<choice text="Restart the convoy from your AZC." requires="system:azc">
-			<outcome><text>You run conduits to the nearest ships. Your ZeroPoint Core brings them back to life. The convoy's guns come on and the scavengers leave. Its captains pay you, and one of their crew asks to fly with you.</text><mawjig size="low"/><crew race="region"/></outcome>
+			<outcome><text>You run conduits to the nearest ships. Your ZeroPoint Core brings them back to life. The convoy's guns come on and the scavengers leave.</text></outcome>
 		</choice>
 		<choice text="Join the scavengers.">
 			<outcome><text>You take your share of the nearest ship. Its crew watch you do it through their windows.</text><mawjig size="medium"/></outcome>
@@ -141,9 +141,9 @@
 	</event>
 
 	<event id="HAZARD_ION_CONVOY_PAID" title="Lights On" kind="message">
-		<text>When the storm passes, the convoy's lights come back on one by one. Its captains pay you, and one of their crew asks to fly with someone who stays to fight.</text>
+		<text>When the storm passes, the convoy's lights come back on one by one. Its captains pay you, the way you pay someone who stays to fight.</text>
 		<choice text="Continue...">
-			<outcome><mawjig size="low"/><crew race="region"/></outcome>
+			<outcome><mawjig size="high"/></outcome>
 		</choice>
 	</event>
 
@@ -225,15 +225,15 @@
 	<event id="CHAIN_BOUNTY_FOUND" title="Found" kind="message">
 		<text>The pirate captain hails you before you can open fire.
 
-"Wait. The hub's paying you to bring me in? I'll pay you more to let me join you. I know every hiding place between here and the rim."</text>
+"Wait. The hub's paying you to bring me in? I'll pay you more to let me go. I know every hiding place between here and the rim."</text>
 		<choice text="Bring them in.">
 			<outcome><text>"Then come and get me."</text><fight squad="terran-pirates" then="CHAIN_BOUNTY_PAID"/></outcome>
 		</choice>
 		<choice text="Take their offer.">
-			<outcome><text>The captain comes aboard with a chart of every hiding place they promised, and the hub never sees its bounty paid.</text><crew race="terran"/><reveal/></outcome>
+			<outcome><text>The captain pays, sends a chart of every hiding place they know, and jumps away. The hub never sees its bounty paid.</text><mawjig size="low"/><reveal/></outcome>
 		</choice>
 		<choice text="Let {crew} read whether they're lying." requires="crew:lykario">
-			<outcome><text>{crew} watches the captain for a while and says they're telling the truth, this time. The captain comes aboard with their charts.</text><crew race="terran"/><reveal/></outcome>
+			<outcome><text>{crew} watches the captain for a while and says they're telling the truth, this time. The captain pays, and their charts are good.</text><mawjig size="low"/><reveal/></outcome>
 		</choice>
 	</event>
 
@@ -271,7 +271,7 @@
 	<event id="CHAIN_QUARANTINE_DONE" title="Clear Air" kind="message">
 		<text>The poisoners are gone. The passengers pay what they can, and their medic asks to stay with you. "You'll need someone who knows what to look for."</text>
 		<choice text="Continue...">
-			<outcome><mawjig size="medium"/><crew race="region"/></outcome>
+			<outcome><mawjig size="high"/><crew race="region"/></outcome>
 		</choice>
 	</event>
 

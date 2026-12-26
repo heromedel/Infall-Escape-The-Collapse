@@ -12,7 +12,7 @@
 		<text>An automated fuel depot is still running here, long after whoever built it stopped coming. Its converters are full of Mawjig, and its defence turret is still awake.</text>
 		<choice text="Take the Mawjig and outrun the turret.">
 			<outcome weight="2"><text>The turret tracks you the whole way in and the whole way out, but it misses. Your converters are full.</text><mawjig size="medium"/></outcome>
-			<outcome weight="1"><text>The turret doesn't miss.</text><hull amount="-5"/><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The turret doesn't miss.</text><hull amount="-5"/><mawjig size="high"/></outcome>
 		</choice>
 		<choice text="Shut the turret down first." requires="system:hacking">
 			<outcome><text>The turret goes to sleep. You take your time.</text><mawjig size="medium"/><mawjig size="low"/></outcome>
@@ -23,7 +23,7 @@
 	<event id="ITEMS_TWO_WRECKS" title="Two Wrecks" kind="items" weight="1">
 		<text>Two ships destroyed each other here, not long ago. Neither crew lived to salvage the other.</text>
 		<choice text="Salvage both.">
-			<outcome><text>It takes a while, but between them the wrecks hold a weapon and plenty to convert.</text><weapon tier="low"/><mawjig size="low"/></outcome>
+			<outcome><text>It takes a while, but between them the wrecks hold enough sound plating to patch your hulls.</text><repair amount="4"/></outcome>
 		</choice>
 		<choice text="Read their logs first.">
 			<outcome><text>Their logs show what they were fighting over: a lane neither of them lived to use. You can use it now.</text><reveal/></outcome>
@@ -33,7 +33,7 @@
 	<event id="ITEMS_SPACE_JUNK" title="Somebody's Junk" kind="items" weight="1.2">
 		<text>A cloud of junk drifts here, dumped by a passing freighter that had no more room for it. Most of it is worthless. Some of it isn't.</text>
 		<choice text="Sort through it.">
-			<outcome weight="3"><text>Your converters chew through the junk. It isn't much, but it's free.</text><mawjig size="low"/></outcome>
+			<outcome weight="3"><text>Most of it really is junk, but there is enough sound plating in it to patch a hull.</text><hull amount="3"/></outcome>
 			<outcome weight="1"><text>Under the junk is a crate of spare plating, still sealed.</text><hull amount="6"/></outcome>
 		</choice>
 		<choice text="Let {crew} pick out the good parts." requires="crew:mecha">
@@ -58,11 +58,11 @@
 	<event id="ITEMS_LOST_CARGO" title="Lost Cargo" kind="items" weight="1">
 		<text>A cargo pod drifts alone, its beacon still calling for the ship that lost it. Nobody is coming.</text>
 		<choice text="Open it.">
-			<outcome weight="2"><text>Supplies. You convert what you can't use.</text><mawjig size="low"/><hull amount="3"/></outcome>
+			<outcome weight="2"><text>Supplies, and spare plating.</text><hull amount="4"/></outcome>
 			<outcome weight="1"><text>Someone else heard the beacon too.</text><mawjig size="low"/><fight/></outcome>
 		</choice>
 		<choice text="Scan the area before you go in." requires="system:sensors">
-			<outcome><text>Your sensors find a raider waiting near the pod, engines cold. You wait it out, then take the pod.</text><mawjig size="low"/><hull amount="3"/></outcome>
+			<outcome><text>Your sensors find a raider waiting near the pod, engines cold. You wait it out, then take the pod: supplies, and spare plating.</text><hull amount="4"/></outcome>
 		</choice>
 	</event>
 
@@ -99,7 +99,7 @@
 			<outcome><text>They don't have much, but they make it last. They patch your hulls and fill you in on the lanes nearby.</text><mawjig amount="-1.81"/><hull amount="6"/><reveal/></outcome>
 		</choice>
 		<choice text="Leave them some Mawjig." requires="mawjig:1.21">
-			<outcome><text>They try to refuse, then don't. One of their young ones asks to go with you and see the galaxy.</text><mawjig amount="-1.21"/><crew race="region"/></outcome>
+			<outcome><text>They try to refuse, then don't. Their young ones see you off, waving from the rock.</text><mawjig amount="-1.21"/></outcome>
 		</choice>
 		<choice text="Fly on."/>
 	</event>
@@ -122,7 +122,7 @@
 	<event id="UNCLAIMED_MISSING_FOUND" title="The Missing Ships" kind="message">
 		<text>The raiders are gone. Their hideout is full of everything they took from the ships that went missing here.</text>
 		<choice text="Continue...">
-			<outcome><mawjig size="medium"/><weapon tier="low"/></outcome>
+			<outcome><mawjig size="high"/></outcome>
 		</choice>
 	</event>
 
@@ -134,7 +134,7 @@
 			<outcome><text>The charts are good. Very good.</text><mawjig amount="-1.81"/><reveal/></outcome>
 		</choice>
 		<choice text="Trade your own charts for theirs.">
-			<outcome><text>They're thrilled. Charts for charts, and they throw in a little Mawjig for the ones they didn't have.</text><reveal/><mawjig size="tiny"/></outcome>
+			<outcome><text>They're thrilled. Charts for charts, and they won't stop talking about the ones they didn't have.</text><reveal/></outcome>
 		</choice>
 		<choice text="Wish them luck."/>
 	</event>
@@ -142,11 +142,11 @@
 	<event id="UNCLAIMED_BETWEEN" title="Between Borders" kind="items" states="Unclaimed" weight="0.8">
 		<text>Two races once fought over this cluster, and both gave up on it. The wreckage of their old war is still here, untouched, because neither side will admit it was theirs.</text>
 		<choice text="Salvage the old war.">
-			<outcome weight="2"><text>Old wrecks, but good ones.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
-			<outcome weight="1"><text>An old mine field wakes up as you go in.</text><hull amount="-5"/><mawjig size="medium"/></outcome>
+			<outcome weight="2"><text>Old wrecks, but good ones.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>An old mine field wakes up as you go in.</text><hull amount="-5"/><mawjig size="high"/></outcome>
 		</choice>
 		<choice text="Scan for mines first." requires="system:sensors">
-			<outcome><text>Your sensors map the old mines. You salvage around them.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
+			<outcome><text>Your sensors map the old mines. You salvage around them.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Leave the old war alone."/>
 	</event>
@@ -167,7 +167,7 @@
 	<event id="ABANDONED_GROWTH_BURNED" title="Burned Out" kind="message">
 		<text>The growth is ash. The station is still yours to strip.</text>
 		<choice text="Continue...">
-			<outcome><mawjig size="medium"/></outcome>
+			<outcome><mawjig size="high"/></outcome>
 		</choice>
 	</event>
 
@@ -175,9 +175,6 @@
 		<text>A scavenger has claimed this whole abandoned cluster and calls themselves its king. Their kingdom is a field of wrecks and one very well armed ship.
 
 "Tribute, travellers. Or trade. The king is generous to those who trade."</text>
-		<choice text="Trade with the king." requires="mawjig:3.63">
-			<outcome><text>The king sells you the best thing in the kingdom.</text><mawjig amount="-3.63"/><weapon tier="mid"/></outcome>
-		</choice>
 		<choice text="Pay tribute." requires="mawjig:1.21">
 			<outcome><text>The king is pleased, and lets you salvage one wreck of your choice.</text><mawjig amount="-1.21"/><mawjig size="low"/></outcome>
 		</choice>
@@ -189,7 +186,7 @@
 	<event id="ABANDONED_KINGDOM_TAKEN" title="The Kingdom" kind="message">
 		<text>The king is gone. The kingdom is yours, for as long as you're here. You salvage as much of it as you can carry.</text>
 		<choice text="Continue...">
-			<outcome><mawjig size="medium"/><weapon tier="low"/></outcome>
+			<outcome><mawjig size="high"/></outcome>
 		</choice>
 	</event>
 
@@ -198,7 +195,7 @@
 
 "They said I'd slow them down. They were right. Are you leaving? Could I come?"</text>
 		<choice text="Bring them aboard.">
-			<outcome><text>They come aboard slowly, with one bag. They turn out to know a great deal about ships.</text><crew race="region"/></outcome>
+			<outcome><text>They come aboard slowly, with one bag, and ride with you to the next hub. They turn out to know a great deal about ships. They spend the whole crossing telling your engineers about it.</text><xp skill="engines" amount="25"/></outcome>
 		</choice>
 		<choice text="Leave them supplies." requires="mawjig:1.21">
 			<outcome><text>"Thank you. I'll be fine here." They send you their family's old charts.</text><mawjig amount="-1.21"/><reveal/></outcome>
@@ -216,7 +213,7 @@
 			<outcome><text>You pull them off a few at a time, until the liner's captain comes across last. They join your crew.</text><crew race="region"/></outcome>
 		</choice>
 		<choice text="Let {crew} smother the fire." requires="crew:azurethea">
-			<outcome><text>{crew} goes across and starves the fire of the air it needs, room by room. The liner is saved, and its captain pays everything they have.</text><mawjig size="medium"/></outcome>
+			<outcome><text>{crew} goes across and starves the fire of the air it needs, room by room. The liner is saved, and its captain can't stop thanking you.</text></outcome>
 		</choice>
 		<choice text="You can't risk it."/>
 	</event>
@@ -245,7 +242,7 @@
 			<outcome><text>The pack leaves its post with a happy howl. The Azurethea say nothing, but you can feel them watching.</text><mawjig amount="-9.66" by_band="yes"/><ship design="packrunner" contract="3" pay="9.66" by_band="yes"/></outcome>
 		</choice>
 		<choice text="Tell them to keep their word.">
-			<outcome><text>"Hunters keep their word," the captain grumbles. The Azurethea hear it, and send you something for it.</text><weapon tier="low" race="azurethea"/></outcome>
+			<outcome><text>"Hunters keep their word," the captain grumbles. The Azurethea hear it, and send you their charts for it.</text><reveal/></outcome>
 		</choice>
 		<choice text="Fly on."/>
 	</event>

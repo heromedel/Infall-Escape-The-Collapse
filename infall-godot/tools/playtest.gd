@@ -29,6 +29,8 @@ var skill := "watcher"
 var verbose := false
 var _last: Encounter
 var _fights: Dictionary = {}        # "band squad" -> what happened in every fight against it, for the balance table
+var _ship_offers := 0               # events that offered a ship; ships, crew, weapons and upgrades events gave
+var _event_gains := {"ships": 0, "crew": 0, "weapons": 0, "upgrades": 0}
 var _starved := 0                   # times a squad had to wait because it couldn't pay for a jump
 var goal := ""                      # "tech": the player goes for the Tech victory (GOAL=tech)
 const TECH_SPARE := 2500            # what a player going for the Tech victory keeps back when paying for a dear piece
@@ -112,6 +114,7 @@ func _summary(reports: Array) -> void:
 	names.sort_custom(func(a, b): return killers[a] > killers[b])
 	print("ended by  " + ", ".join(names.map(func(name): return "%s %d" % [name, killers[name]])))
 	print("waits for want of Mawjig: %d" % _starved)
+	print("from events, a game: ship offers %.1f, ships taken %.1f, crew %.1f, weapons %.1f, upgrades %.1f" % [_ship_offers / maxf(1.0, reports.size()), _event_gains.ships / maxf(1.0, reports.size()), _event_gains.crew / maxf(1.0, reports.size()), _event_gains.weapons / maxf(1.0, reports.size()), _event_gains.upgrades / maxf(1.0, reports.size())])
 	var games := maxf(1.0, reports.size())
 	var spent_keys := _spent.keys()
 	spent_keys.sort()
@@ -583,7 +586,19 @@ func _resolve(runner: EventRunner, event: EventDef) -> Dictionary:
 					best = value
 					choice = each
 	var pieces := _held(runner.run)
+	if choices.any(_offers_a_ship):
+		_ship_offers += 1
 	var result := runner.resolve(choice, runner.crew_for_choice(choice))
+	for line in result.lines:
+		var text := String(line)
+		if text.begins_with("+1 ship"):
+			_event_gains.ships += 1
+		elif text.begins_with("+1 crew"):
+			_event_gains.crew += 1
+		elif text.begins_with("Weapon: "):
+			_event_gains.weapons += 1
+		elif text.contains(" upgraded to level "):
+			_event_gains.upgrades += 1
 	_count_tech(runner.run, pieces, "event")
 	return result
 

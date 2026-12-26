@@ -11,13 +11,13 @@
 	<event id="SENTI_STRUGGLING_FAIR_EXCHANGE" title="A Fair Exchange" kind="neutral" races="senti" states="Struggling" weight="1.2">
 		<text>A Senti relay hails you, its light lines flickering. "We, The Senti-, will trade for your records. Every jump you have made, every ship you have met. We are short of everything else, but we can pay."</text>
 		<choice text="Sell them your logs.">
-			<outcome><text>They copy every log your squad keeps and pay without haggling.</text><mawjig size="medium"/></outcome>
+			<outcome><text>They copy every log your squad keeps and pay without haggling.</text><mawjig size="low"/></outcome>
 		</choice>
 		<choice text="Trade your logs for defence work.">
 			<outcome><text>Their technicians spend a day on your ships in exchange for the logs. One of your systems comes out stronger.</text><upgrade/></outcome>
 		</choice>
 		<choice text="Let them copy everything through your AAA." requires="system:aaa">
-			<outcome><text>Through your Armoured Avatar Array they take far more than logs, faster than any cable could. They pay for all of it, and do the defence work as well.</text><mawjig size="low"/><upgrade/></outcome>
+			<outcome><text>Through your Armoured Avatar Array they take far more than logs, faster than any cable could. In exchange, they do the defence work while they are in there.</text><upgrade/></outcome>
 		</choice>
 		<choice text="Keep your records."/>
 	</event>
@@ -29,11 +29,11 @@
 		<choice text="Give them the Mawjig." requires="mawjig:2.42">
 			<outcome><text>The relay brightens. In thanks it sends you every chart it holds.</text><mawjig amount="-2.42"/><reveal/></outcome>
 		</choice>
-		<choice text="Offer one of them a place in your AAA." requires="system:aaa">
-			<outcome><text>One avatar asks to be broadcast across. It arrives on your ship a moment later, already at work.</text><crew race="senti"/></outcome>
+		<choice text="Carry their avatars in your AAA." requires="system:aaa">
+			<outcome><text>The avatars broadcast across one after another and ride in your array to the next relay. Every one of them stays lit, and they leave you every chart they hold.</text><reveal/></outcome>
 		</choice>
 		<choice text="Run a conduit from your AZC to the relay." requires="system:azc">
-			<outcome><text>Your ZeroPoint Core carries the relay while its avatars sort out what they can save. Every one of them stays lit. In thanks, the relay sends its charts and one of its weapons.</text><reveal/><weapon tier="low" race="senti"/></outcome>
+			<outcome><text>Your ZeroPoint Core carries the relay while its avatars sort out what they can save. Every one of them stays lit. In thanks, the relay sends its charts.</text><reveal/></outcome>
 		</choice>
 		<choice text="Strip its battery for yourself.">
 			<outcome><text>You take the battery. Behind you, the relay goes dark, and its avatars with it.</text><mawjig size="medium"/></outcome>
@@ -63,13 +63,13 @@
 
 "We will be gone soon. Our records do not have to be. Carry them out for us."</text>
 		<choice text="Carry their records out.">
-			<outcome><text>They transfer their records to your ships in a single burst. Before the array fails, they send one of their weapons too.</text><weapon tier="mid" race="senti"/></outcome>
+			<outcome><text>They transfer their records to your ships in a single burst. Before the array fails, they send their charts too.</text><reveal/></outcome>
 		</choice>
 		<choice text="Offer to carry one of them too." requires="system:aaa">
-			<outcome><text>The records come across, and one avatar with them. The others go dark a moment later.</text><crew race="senti"/><weapon tier="low" race="senti"/></outcome>
+			<outcome><text>The records come across, and one avatar with them. The others go dark a moment later.</text><crew race="senti"/></outcome>
 		</choice>
 		<choice text="Power their array from your Backup Battery." requires="system:backup-battery">
-			<outcome><text>Your battery holds their array up a little longer. It is long enough to send everything: their records, their charts and their best weapon.</text><weapon tier="mid" race="senti"/><reveal/></outcome>
+			<outcome><text>Your battery holds their array up a little longer. It is long enough to send everything: their records, their charts and the tuning of their best systems.</text><upgrade/><reveal/></outcome>
 		</choice>
 		<choice text="Leave them."/>
 	</event>
@@ -88,17 +88,17 @@
 			<outcome weight="1"><text>The picket decides to take the charts some other way.</text><fight squad="senti-relay-guard"/></outcome>
 		</choice>
 		<choice text="Let {crew} link with the picket." requires="crew:senti">
-			<outcome><text>{crew} and the picket exchange everything in an instant. The picket is so pleased with what it gets that it pays for the difference.</text><reveal/><mawjig size="low"/></outcome>
+			<outcome><text>{crew} and the picket exchange everything in an instant. The picket is so pleased with what it gets that it waives the toll.</text><reveal/></outcome>
 		</choice>
 	</event>
 
 	<event id="SENTI_BORDER_ION_FIELD" title="Flickering" kind="distress" races="senti" states="Border" weight="1">
 		<text>The other side of this border has been firing ion into Senti space. A Senti ship drifts in the field, its crew flickering in and out of being.</text>
 		<choice text="Tow it out of the ion field.">
-			<outcome><text>The ion rakes your hull on the way out, but the ship's crew steady once they're clear. They send you one of their weapons.</text><hull amount="-3"/><weapon tier="low" race="senti"/></outcome>
+			<outcome><text>The ion rakes your hull on the way out, but the ship's crew steady once they're clear. They send you their charts.</text><hull amount="-3"/><reveal/></outcome>
 		</choice>
 		<choice text="Broadcast its crew into your AAA." requires="system:aaa">
-			<outcome><text>Your array catches one of its avatars before the field takes it. The rest broadcast home.</text><crew race="senti"/></outcome>
+			<outcome><text>Your array catches its avatars before the field takes them, and broadcasts them home. Their thanks come as charts.</text><reveal/></outcome>
 		</choice>
 		<choice text="Leave it."/>
 	</event>
@@ -110,13 +110,13 @@
 
 "We, The Senti-, will record every one of you, so that you are not lost. We cannot give you air." The refugees are not happy with the offer.</text>
 		<choice text="Take some of the refugees yourself.">
-			<outcome><text>Lifting them costs you Mawjig. One of them stays aboard as crew.</text><mawjig amount="-1.21"/><crew race="refugees"/></outcome>
+			<outcome><text>Lifting them costs you Mawjig. On the way, a pilot among them shows yours a few tricks.</text><mawjig amount="-1.21"/><xp skill="piloting" amount="25"/></outcome>
 		</choice>
 		<choice text="Pay for the air the Senti would need." requires="mawjig:2.42">
-			<outcome><text>"Logical," the Senti answer. They open a station to the refugees, and the refugees pay you back what they can.</text><mawjig amount="-2.42"/><mawjig size="low"/></outcome>
+			<outcome><text>"Logical," the Senti answer. They open a station to the refugees, and the refugees thank you over and over.</text><mawjig amount="-2.42"/></outcome>
 		</choice>
 		<choice text="Let {crew} find another way." requires="crew:senti">
-			<outcome><text>{crew} talks with the Senti in a burst of data and finds a relay they no longer use. The refugees move in. One of them asks to join your crew, and the Senti send their charts for the idea.</text><crew race="refugees"/><reveal/></outcome>
+			<outcome><text>{crew} talks with the Senti in a burst of data and finds a relay they no longer use. The refugees move in, and the Senti send their charts for the idea.</text><reveal/></outcome>
 		</choice>
 		<choice text="Leave."/>
 	</event>
@@ -124,13 +124,13 @@
 	<event id="SENTI_REFUGEE_MEDICAL_RECORDS" title="The Cure in the Archive" kind="distress" races="senti" states="Refugee" weight="1">
 		<text>A ship of {refugees} has a sickness aboard that its medics have never seen. The Senti have records of it, and a price for them.</text>
 		<choice text="Pay the Senti for the records." requires="mawjig:3.63">
-			<outcome><text>The records reach the ship's medics within the hour. When the sick are on their feet, one of them joins your crew.</text><mawjig amount="-3.63"/><crew race="refugees"/></outcome>
+			<outcome><text>The records reach the ship's medics within the hour. When the sick are on their feet, the refugees send you their charts.</text><mawjig amount="-3.63"/><reveal/></outcome>
 		</choice>
 		<choice text="Let {crew} ask for the records." requires="crew:senti">
-			<outcome><text>{crew} asks, Senti to Senti. The records come free. One of the cured refugees joins your crew.</text><crew race="refugees"/></outcome>
+			<outcome><text>{crew} asks, Senti to Senti. The records come free. When the sick are on their feet, the refugees send you their charts.</text><reveal/></outcome>
 		</choice>
 		<choice text="Treat the sick in your Medbay." requires="system:medbay">
-			<outcome><text>You bring the sickest aboard in shifts. Your Medbay doesn't know the sickness, but it keeps them alive until they beat it. One of them stays on as crew.</text><crew race="refugees"/></outcome>
+			<outcome><text>You bring the sickest aboard in shifts. Your Medbay doesn't know the sickness, but it keeps them alive until they beat it. The refugees send you their charts.</text><reveal/></outcome>
 		</choice>
 		<choice text="Leave."/>
 	</event>
@@ -144,7 +144,7 @@
 			<outcome><text>The array's guards come out to stop you.</text><fight squad="mecha-expansion" preys="yes" then="SENTI_OCCUPIED_ARRAY_LIT"/></outcome>
 		</choice>
 		<choice text="Restart it remotely." requires="system:hacking">
-			<outcome><text>You reach into the array and switch it back on. Avatars light up all over the cluster. The Senti send charts and a weapon before the Mecha work out what happened.</text><reveal/><weapon tier="low" race="senti"/></outcome>
+			<outcome><text>You reach into the array and switch it back on. Avatars light up all over the cluster. The Senti send charts before the Mecha work out what happened.</text><reveal/></outcome>
 		</choice>
 		<choice text="Leave."/>
 	</event>
@@ -154,7 +154,7 @@
 
 "We, The Senti-, will not forget this," the array broadcasts.</text>
 		<choice text="Continue...">
-			<outcome><reveal/><weapon tier="mid" race="senti"/></outcome>
+			<outcome><reveal/><mawjig size="high"/></outcome>
 		</choice>
 	</event>
 
@@ -163,10 +163,10 @@
 
 "Those records are ours. Buy them back for us, and we will pay you in what we still have."</text>
 		<choice text="Buy the records." requires="mawjig:4.84">
-			<outcome><text>The Mecha sell, the Senti pay. Their payment is a weapon worth more than the records cost.</text><mawjig amount="-4.84"/><weapon tier="mid" race="senti"/></outcome>
+			<outcome><text>The Mecha sell, the Senti pay. Their payment is a system tuned the way only the Senti can tune it.</text><mawjig amount="-4.84"/><upgrade/></outcome>
 		</choice>
 		<choice text="Let {crew} haggle in Mecha code." requires="crew_with:mecha:servicing-core,evb-dock">
-			<outcome><text>{crew} gets the records for half the price. The Senti pay in full anyway.</text><mawjig amount="-2.42"/><weapon tier="mid" race="senti"/></outcome>
+			<outcome><text>{crew} gets the records for half the price. The Senti pay in full anyway, and tune one of your systems.</text><mawjig amount="-2.42"/><upgrade/></outcome>
 		</choice>
 		<choice text="Leave."/>
 	</event>
@@ -177,11 +177,11 @@
 		<text>An abandoned Senti relay is still broadcasting. One avatar is left on it, greeting ships that stopped coming long ago.
 
 "We, The Senti-, welcome you." It doesn't seem to know that everyone else has gone.</text>
-		<choice text="Tell it, and offer it a place in your AAA." requires="system:aaa">
-			<outcome><text>The avatar is quiet for a long moment. Then it asks to come with you, and arrives on your ship a moment later.</text><crew race="senti"/></outcome>
+		<choice text="Tell it, and offer to carry it in your AAA." requires="system:aaa">
+			<outcome><text>The avatar is quiet for a long moment. Then it broadcasts across, and rides in your array to the next relay that still has Senti on it. Before it goes, it gives you every chart the old relay held.</text><reveal/></outcome>
 		</choice>
 		<choice text="Strip the relay.">
-			<outcome><text>You strip the relay and convert it. The greeting stops halfway through.</text><mawjig size="medium"/></outcome>
+			<outcome><text>You strip the relay and convert it. The greeting stops halfway through.</text><mawjig size="low"/></outcome>
 		</choice>
 		<choice text="Leave it broadcasting."/>
 	</event>
@@ -208,7 +208,7 @@
 		</choice>
 		<choice text="Tell them the truth about the collapse.">
 			<outcome weight="1"><text>They don't want to hear it. "You sound like prey," the packleader snarls.</text><fight squad="lykario-pack"/></outcome>
-			<outcome weight="1"><text>The pack laughs at you, all but one young hunter, who goes quiet and later asks to come with you.</text><crew race="lykario"/></outcome>
+			<outcome weight="1"><text>The pack laughs at you, all but one young hunter, who goes quiet. Later the hunter sends you the pack's charts, without a word.</text><reveal/></outcome>
 		</choice>
 		<choice text="Decline."/>
 	</event>
@@ -222,11 +222,11 @@
 
 	<event id="LYKARIO_STRUGGLING_STOLEN_GOODS" title="Stolen Goods" kind="neutral" races="lykario" states="Struggling" weight="1">
 		<text>A Lykario trader has a hold full of stolen weapons and, for once, is in a mood to sell.</text>
-		<choice text="Buy a weapon." requires="mawjig:3.63">
-			<outcome><text>It still has its maker's name on it. The trader doesn't say whose.</text><mawjig amount="-3.63"/><weapon tier="mid"/></outcome>
+		<choice text="Buy a weapon." requires="mawjig:7.26">
+			<outcome><text>It still has its maker's name on it. The trader doesn't say whose.</text><mawjig amount="-7.26"/><weapon tier="mid"/></outcome>
 		</choice>
-		<choice text="Let {crew} haggle, hunter to hunter." requires="crew:lykario" also="mawjig:1.81">
-			<outcome><text>{crew} and the trader growl at each other for a while. The price halves.</text><mawjig amount="-1.81"/><weapon tier="mid"/></outcome>
+		<choice text="Let {crew} haggle, hunter to hunter." requires="crew:lykario" also="mawjig:3.63">
+			<outcome><text>{crew} and the trader growl at each other for a while. The price halves.</text><mawjig amount="-3.63"/><weapon tier="mid"/></outcome>
 		</choice>
 		<choice text="Move on."/>
 	</event>
@@ -239,9 +239,6 @@
 "Everyone's running. So are we! Let us run with you. We'll be fine as long as we keep going."</text>
 		<choice text="Let them run with you.">
 			<outcome><text>The packrunner falls in at the edge of your formation, still howling.</text><ship design="packrunner"/></outcome>
-		</choice>
-		<choice text="Take one of them aboard instead.">
-			<outcome><text>The packrunner's youngest hunter jumps across, already talking. The others wish you good hunting and run on.</text><crew race="lykario"/></outcome>
 		</choice>
 		<choice text="Turn them down.">
 			<outcome><text>"Your loss!" They run on alone, laughing.</text></outcome>
@@ -257,10 +254,10 @@
 			<outcome><text>They take the Mawjig, laugh, and go looking for other prey.</text><mawjig amount="-2.42"/></outcome>
 		</choice>
 		<choice text="Let {crew} race their packleader for it." requires="crew:lykario">
-			<outcome><text>{crew} challenges the packleader to a race through the wrecks and wins by a whisker. The pack lets you go, cheering, and the packleader asks to come with you.</text><crew race="lykario"/></outcome>
+			<outcome><text>{crew} challenges the packleader to a race through the wrecks and wins by a whisker. The pack lets you go, cheering.</text><xp skill="piloting" amount="25"/></outcome>
 		</choice>
 		<choice text="Show them your Weapon Pod." requires="system:weapon-pod">
-			<outcome><text>The pack takes one look at the pod and howls with delight. "Now that's a hunter!" They want a race, not a fight, and you win it. The packleader sends a share of the last thing they caught.</text><mawjig size="low"/></outcome>
+			<outcome><text>The pack takes one look at the pod and howls with delight. "Now that's a hunter!" They want a race, not a fight, and you win it.</text><xp skill="piloting" amount="25"/></outcome>
 		</choice>
 		<choice text="Cloak and slip away." requires="system:cloaking">
 			<outcome><text>You vanish. The pack sniffs around for a while, then goes looking for other prey.</text></outcome>
@@ -274,7 +271,7 @@
 
 "Share the hunt, or be the next one."</text>
 		<choice text="Share the hunt.">
-			<outcome><text>The freighter doesn't fight back. You take your share of its hold.</text><mawjig size="medium"/></outcome>
+			<outcome><text>The freighter doesn't fight back. You take your share of its hold.</text><mawjig size="low"/></outcome>
 		</choice>
 		<choice text="Protect the freighter.">
 			<outcome><text>"Then you're the next one!"</text><fight squad="lykario-border-pack" then="LYKARIO_FREIGHTER_SAVED"/></outcome>
@@ -299,7 +296,7 @@
 			<outcome weight="1"><text>Both packs decide you'd be easier prey than each other.</text><fight squad="lykario-border-pack"/></outcome>
 		</choice>
 		<choice text="Let {crew} stop them both." requires="crew:lykario">
-			<outcome><text>{crew} howls something across both packs that you don't understand. They stop, embarrassed, and each sends you a share to forget it happened.</text><mawjig size="low"/><reveal/></outcome>
+			<outcome><text>{crew} howls something across both packs that you don't understand. They stop, embarrassed, and each sends you its charts to forget it happened.</text><reveal/></outcome>
 		</choice>
 	</event>
 
@@ -324,17 +321,17 @@
 			<outcome weight="1"><text>"Useful? Prove it." The pack comes for you first.</text><fight squad="lykario-stalkers"/></outcome>
 		</choice>
 		<choice text="Let {crew} pick out the fighters." requires="crew:lykario">
-			<outcome><text>{crew} walks the convoy and picks out everyone who can fight. They join the pack, proud. The pack lets the rest go. One of the fighters chooses your squad instead.</text><crew race="refugees"/></outcome>
+			<outcome><text>{crew} walks the convoy and picks out everyone who can fight. They join the pack, proud. The pack lets the rest go.</text></outcome>
 		</choice>
 		<choice text="Leave."/>
 	</event>
 
 	<event id="LYKARIO_CONVOY_SAVED" title="The Convoy Goes On" kind="message">
-		<text>The pack is gone. The convoy's leader hails you, and one of the refugees asks to come aboard.
+		<text>The pack is gone. The convoy's leader hails you, and the refugees send what they can spare.
 
 "We fight. We just needed someone to show us how."</text>
 		<choice text="Continue...">
-			<outcome><crew race="refugees"/><mawjig size="low"/></outcome>
+			<outcome><mawjig size="high"/></outcome>
 		</choice>
 	</event>
 
@@ -344,10 +341,10 @@
 			<outcome><text>The band doesn't run.</text><fight squad="lykario-stalkers" preys="yes"/></outcome>
 		</choice>
 		<choice text="Talk to the band first.">
-			<outcome><text>The band's leader laughs. "We're not hunting them. Anything that hunts them, we hunt. They just haven't noticed." The convoy, much relieved, pays you for finding out.</text><mawjig size="low"/></outcome>
+			<outcome><text>The band's leader laughs. "We're not hunting them. Anything that hunts them, we hunt. They just haven't noticed." The convoy is much relieved.</text></outcome>
 		</choice>
 		<choice text="Let {crew} sense what the band is doing." requires="crew:lykario">
-			<outcome><text>{crew}'s Animal Senses settle it at once: the band is guarding the convoy, not hunting it. The convoy pays you, and the band sends a hunter to run with your squad.</text><mawjig size="low"/><crew race="lykario"/></outcome>
+			<outcome><text>{crew}'s Animal Senses settle it at once: the band is guarding the convoy, not hunting it. The band howls you on your way.</text></outcome>
 		</choice>
 	</event>
 
@@ -389,14 +386,14 @@
 	<event id="LYKARIO_ABANDONED_DEN" title="The Empty Den" kind="items" races="lykario" states="Abandoned" weight="1.2">
 		<text>The pack that lived here is gone, but its den isn't empty. Stolen goods are piled to the ceiling. Lykario never leave a den unguarded, even when they leave it.</text>
 		<choice text="Take what you can carry.">
-			<outcome weight="2"><text>You take a weapon and as much as you can convert.</text><weapon tier="mid"/><mawjig size="low"/></outcome>
+			<outcome weight="2"><text>You take as much as you can convert.</text><mawjig size="low"/></outcome>
 			<outcome weight="1"><text>The den was trapped. Someone is hurt before you get the goods out.</text><crew_hurt amount="40"/><mawjig size="low"/></outcome>
 		</choice>
 		<choice text="Let {crew} go in first." requires="crew:lykario">
-			<outcome><text>{crew} walks straight past every trap without being told where they are. You take what you want.</text><weapon tier="mid"/><mawjig size="low"/></outcome>
+			<outcome><text>{crew} walks straight past every trap without being told where they are. You take what you want.</text><mawjig size="low"/></outcome>
 		</choice>
 		<choice text="Send in someone your Growth Organ can grow back." requires="system:growth-organ">
-			<outcome><text>Your volunteer walks into every trap in the den, and your ship grows them back afterwards, a little stranger than before. You take everything.</text><weapon tier="mid"/><mawjig size="medium"/></outcome>
+			<outcome><text>Your volunteer walks into every trap in the den, and your ship grows them back afterwards, a little stranger than before. You take everything.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Leave it."/>
 	</event>
@@ -404,7 +401,7 @@
 	<event id="LYKARIO_ABANDONED_LAST_HUNTER" title="The Last Hunter" kind="neutral" races="lykario" states="Abandoned" weight="1">
 		<text>One old Lykario is still here. The rest of the pack left without them, and they insist the pack is only out hunting and will be back any day now.</text>
 		<choice text="Invite them to hunt with you.">
-			<outcome><text>"Just until the pack gets back," the old hunter says, and comes aboard.</text><crew race="lykario"/></outcome>
+			<outcome><text>"Just until the pack gets back," the old hunter says. They hunt with you for a while and teach your crews a few tricks, then go home to wait.</text><xp skill="combat" amount="25"/></outcome>
 		</choice>
 		<choice text="Leave them some Mawjig." requires="mawjig:1.21">
 			<outcome><text>The old hunter won't take charity. They insist on trading their charts for it.</text><mawjig amount="-1.21"/><reveal/></outcome>

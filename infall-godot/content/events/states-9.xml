@@ -1,0 +1,213 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: Malphen events for Doing Fine and Core, the states the
+     Malphen had almost none in (Infall: Production's gap list). Every text and every design choice is
+     Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Malphen 1, 2, 5 and 8): a Malphen region doing fine is patient and quiet. It grows
+     into empty space, absorbs wrecks and rarely attacks ships that keep their distance. It can't be talked to, but
+     it can be paid in matter for passage. The Malphen never speak and never join a crew. The Azurethea and Tentauri
+     fear them most.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, three pay Mawjig, one gives a crew member and
+     none gives a weapon. -->
+<events>
+	<event id="MALPHEN_FINE_ROOM_TO_PASS" title="Room to Pass" kind="neutral" races="malphen" states="Doing Fine,Core" weight="1.2">
+		<text>A Malphen mass lies across the only clear lane out of this cluster, pink and purple, slowly breathing. It isn't moving toward you. It isn't moving out of the way either.</text>
+		<choice text="Wait for it to drift clear.">
+			<outcome weight="2"><text>It takes a long time, but the mass drifts on. You never find out whether it noticed you.</text></outcome>
+			<outcome weight="1"><text>While you wait, a tendril reaches out and brushes one of your ships. Your crew burn it off, but something in one system isn't right now.</text><system_damage amount="1"/></outcome>
+		</choice>
+		<choice text="Toss it some matter." requires="mawjig:1.21">
+			<outcome><text>You jettison a crate. The mass folds around it, and a gap opens in the lane. It closes again behind you.</text><mawjig amount="-1.21"/></outcome>
+		</choice>
+		<choice text="Go the long way round, through the rocks.">
+			<outcome><text>The rocks scrape your hulls, but nothing follows you.</text><hull amount="-2"/></outcome>
+		</choice>
+		<choice text="Let {crew} find where it's thin." requires="crew:lykario">
+			<outcome><text>{crew}'s Animal Senses find the place where the mass's Life Signs are weakest. You slip through there, and it barely stirs.</text></outcome>
+		</choice>
+		<choice text="Cut through it.">
+			<outcome><text>The mass wakes up all at once.</text><fight squad="malphen-patient-mass"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_FINE_THE_TOLL" title="The Toll" kind="neutral" races="malphen" states="Doing Fine" weight="1">
+		<text>A ring of growth hangs around the jump point. A GATOS hauler ahead of you throws a crate of scrap into it. The ring opens, the hauler jumps, and the ring closes again.
+
+Nobody asked for anything. Nobody had to.</text>
+		<choice text="Pay the toll." requires="mawjig:1.81">
+			<outcome><text>You throw in a crate of your own. The ring opens for you.</text><mawjig amount="-1.81"/></outcome>
+		</choice>
+		<choice text="Throw in your spare plating instead.">
+			<outcome><text>Your crews strip some plating off your hulls and throw it in. The ring takes it, and opens.</text><hull amount="-3"/></outcome>
+		</choice>
+		<choice text="Turn your gland's scent on it." requires="system:pheromone-gland,lymph-gland">
+			<outcome><text>The ring tastes your gland's scent and opens without being fed.</text></outcome>
+		</choice>
+		<choice text="Force the ring open.">
+			<outcome><text>The ring closes on you instead.</text><fight squad="malphen-patient-mass"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_FINE_BEFORE_ITS_GONE" title="Before It's Gone" kind="items" races="malphen" states="Doing Fine,Core" weight="1">
+		<text>A freighter wreck is sinking slowly into a Malphen growth. The growth is in no hurry. Half the wreck is already part of it. The other half still has its hold.</text>
+		<choice text="Salvage the half it hasn't reached.">
+			<outcome weight="2"><text>You work fast and get the hold out.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The growth reaches the hold while you're inside it. You get out with most of it, but your hull doesn't.</text><hull amount="-3"/><mawjig size="high"/></outcome>
+		</choice>
+		<choice text="Scan for where it's spreading first." requires="system:sensors">
+			<outcome><text>Your sensors show you where the growth will be in an hour. You stay out of its way and take the hold.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Leave it to the growth."/>
+	</event>
+
+	<event id="MALPHEN_FINE_THE_LONG_RECORD" title="The Long Record" kind="neutral" races="malphen" states="Doing Fine" weight="1">
+		<text>A Senti survey ship is holding position at the edge of the Malphen mass, as it has for a very long time. It hails you.
+
+"We, The Senti-, have recorded this mass since it was small. We need a sample from deep inside it. We cannot go ourselves. Our avatars do not come back."</text>
+		<choice text="Go in for the sample.">
+			<outcome><text>The mass lets you in. Then it doesn't let you out.</text><fight squad="malphen-patient-mass" then="MALPHEN_FINE_SAMPLE_DELIVERED"/></outcome>
+		</choice>
+		<choice text="Let {crew} find a way in it won't notice." requires="crew:lykario">
+			<outcome><text>{crew}'s Animal Senses lead you through the quiet parts of the mass to a growth that is barely alive. You cut a sample and leave as quietly as you came. The Senti pay exactly what they promised.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Ask to copy their records instead.">
+			<outcome><text>"Logical. Records should be shared." They send every chart of the mass they have ever made.</text><reveal/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="MALPHEN_FINE_SAMPLE_DELIVERED" title="Recorded" kind="message">
+		<text>The Senti take the sample without a word of thanks and start recording it at once. A moment later the payment arrives, exact to the last decimal.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="high"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_FINE_HAULING_OUT" title="Hauling Out" kind="neutral" races="malphen" states="Doing Fine" weight="1">
+		<text>A GATOS salvage tug is dragging wrecks out of the Malphen mass's path before it can absorb them. Its captain hails you, cheerful.
+
+"Fair warning, the growth doesn't like it. Want to help? Half of what we pull out is yours."</text>
+		<choice text="Help haul.">
+			<outcome weight="2"><text>The growth watches and does nothing. You haul until your engines ache, and the captain splits the haul fairly.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The growth stops watching.</text><fight squad="malphen-lone-polyp"/></outcome>
+		</choice>
+		<choice text="Haul with your polarized hull." requires="system:hull-polarizer">
+			<outcome><text>The growth reaches for your hull and finds nothing to hold on to. You haul more than the tug does, and the captain splits it fairly.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Wish them luck.">
+			<outcome><text>"Luck's for people who don't have a tug." The captain goes back to work.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="NOTHING_MALPHEN_CORE" title="The Middle of It" kind="nothing" races="malphen" states="Core" weight="0.6" after_collapse="yes">
+		<text>This is the oldest part of the Malphen mass. Every rock is covered. Every wreck is part of it. Nothing here attacks you, and nothing here needs to. Your sensors keep finding movement on every side, closer than it should be. Then they lose it again.</text>
+	</event>
+
+	<event id="MALPHEN_FINE_TAG_ALONG" title="Tag Along" kind="neutral" races="malphen" states="Doing Fine,Core" weight="1">
+		<text>A small Malphen growth has been following your squad since you arrived, always at the same distance. It never comes closer. It never falls behind.</text>
+		<choice text="Shoot it.">
+			<outcome><text>It doesn't run.</text><fight squad="malphen-lone-polyp"/></outcome>
+		</choice>
+		<choice text="Leave it some matter and see what it does." requires="mawjig:1.21">
+			<outcome><text>It folds around the crate and stops following. When you look back, it has grown a little.</text><mawjig amount="-1.21"/></outcome>
+		</choice>
+		<choice text="Let {crew} tell you what it wants." requires="crew:lykario">
+			<outcome><text>{crew} watches its Life Signs for a long time. "It's not hungry. It's curious." Soon after, it drifts away on its own, as if it has seen enough.</text></outcome>
+		</choice>
+		<choice text="Ignore it.">
+			<outcome weight="2"><text>It follows you to the jump point and stops there, as if it knows where its own space ends.</text></outcome>
+			<outcome weight="1"><text>Near the jump point it brushes one of your ships and leaves a patch of growth on the hull. Your crew burn it off.</text><hull amount="-2"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_FINE_SEALED_IN" title="Sealed In" kind="distress" races="malphen" states="Doing Fine,Core" weight="1">
+		<text>A freighter came too close to the Malphen mass. Growth is spreading through its systems, and its crew have sealed themselves into one room. They hail you, very calm, the way people are when they've stopped hoping.
+
+"Anyone. Please."</text>
+		<choice text="Cut your way in to them.">
+			<outcome><text>The growth fights you for every room. Your boarders come back hurt, but they bring the crew out with them. One of them, a pilot, asks to stay.</text><crew_hurt amount="25"/><crew race="terran"/></outcome>
+		</choice>
+		<choice text="Teleport them out." requires="system:crew-teleporter">
+			<outcome><text>You pull them out one by one before the growth reaches the room. The last one out is their pilot, who asks to stay.</text><crew race="terran"/></outcome>
+		</choice>
+		<choice text="Burn the infected half of the ship.">
+			<outcome><text>You burn the growth out from outside. It takes most of the freighter with it, but the sealed room holds. The crew get one engine lit and limp away.</text></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<event id="MALPHEN_FINE_TOO_CLOSE" title="Too Close" kind="distress" races="malphen" states="Doing Fine" weight="1">
+		<text>An Azurethea skiff has drifted to the edge of the Malphen mass and stopped dead, wings folded tight. Its pilot hails you, voice shaking.
+
+"I cannot make myself fly past it. Every time I try, my wings will not open."</text>
+		<choice text="Fly beside them past the growth.">
+			<outcome weight="2"><text>With your squad between them and the mass, the pilot's wings open at last. They send you every chart they carry, and fly for home.</text><reveal/></outcome>
+			<outcome weight="1"><text>The mass stirs as you pass.</text><fight squad="malphen-lone-polyp"/></outcome>
+		</choice>
+		<choice text="Tow them clear.">
+			<outcome><text>It's slow, but you tow the skiff away from the mass. Before they go, the pilot tends your hulls the way only the Azurethea can.</text><repair amount="3"/></outcome>
+		</choice>
+		<choice text="Let {crew} talk them through it." requires="crew:azurethea">
+			<outcome><text>{crew} talks to the pilot softly, one of their own, until the wings open. The skiff flies home, and its pilot sends you their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave them."/>
+	</event>
+
+	<event id="MALPHEN_FINE_IT_GROWS" title="It Grows" kind="neutral" races="malphen" states="Doing Fine,Core" weight="1">
+		<text>The Malphen mass is spreading into the cluster next door, and you can see it happen. Tendrils are crossing open space, slowly, toward the rocks on the far side. Your squad is between them.</text>
+		<choice text="Hold your ground.">
+			<outcome weight="2"><text>The tendrils part around your ships and go on. They were never interested in you.</text></outcome>
+			<outcome weight="1"><text>One of the tendrils is interested.</text><fight squad="malphen-patient-mass"/></outcome>
+		</choice>
+		<choice text="Get out of its way.">
+			<outcome><text>You pull back and watch. By the time you leave, the rocks on the far side are already turning pink.</text></outcome>
+		</choice>
+		<choice text="Fly through the gaps before they close.">
+			<outcome weight="2"><text>Your pilots thread the gaps between the tendrils as they close. It is the best flying they've done in weeks.</text><xp skill="piloting" amount="25"/></outcome>
+			<outcome weight="1"><text>One gap closes early. Your pilots learn from it, and your hull pays for the lesson.</text><hull amount="-3"/><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Chart the edge as it grows." requires="system:sensors">
+			<outcome><text>Your sensors record the whole thing. Nobody has charted the mass while it moved before.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_FINE_TOUCH_IT" title="Touch It" kind="neutral" races="malphen" states="Doing Fine" weight="1">
+		<text>A Lykario pack is hanging around the edge of the Malphen mass, daring each other to fly in and touch it. They see you and howl.
+
+"Your turn!"</text>
+		<choice text="Take the dare.">
+			<outcome weight="2"><text>You touch the mass and get out before it notices. The pack howls itself hoarse.</text><xp skill="piloting" amount="25"/></outcome>
+			<outcome weight="1"><text>The mass notices. You get out, but not before it takes a bite out of your hull. The pack howls even louder.</text><hull amount="-3"/><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Let {crew} take it for you." requires="crew:lykario">
+			<outcome><text>{crew} goes in alone, touches the mass and comes out laughing. The pack sends its charts across in tribute.</text><reveal/></outcome>
+		</choice>
+		<choice text="Refuse.">
+			<outcome><text>"Prey!" The pack laughs at you, and runs off to dare somebody else.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_FINE_HOW_FAST" title="How Fast" kind="neutral" races="malphen" states="Doing Fine,Core" weight="1">
+		<text>Two Tentauri are measuring how fast the Malphen mass is growing toward their region. They hail you, in step.
+
+"We need beacons set deep inside it. Our seedpod will not go nearer. We are afraid, and we are not ashamed of it."</text>
+		<choice text="Carry the beacons in.">
+			<outcome><text>The mass closes in behind you.</text><fight squad="malphen-patient-mass" then="MALPHEN_FINE_BEACONS_SET"/></outcome>
+		</choice>
+		<choice text="Set them behind your Shield Projector's layers." requires="system:shield-projector">
+			<outcome><text>Your layers keep the growth off while you set every beacon. The Tentauri tune your shields in thanks, the way they tune their own.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Let {crew} carry a Supershield in." requires="crew_with:tentauri:supershield">
+			<outcome><text>The Tentauri watch one of their own carry a shield into the mass, and set every beacon behind it. They tune your shields in thanks, the way they tune their own.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="MALPHEN_FINE_BEACONS_SET" title="Now We Will Know" kind="message">
+		<text>The beacons light up one by one, deep in the mass. The Tentauri hail you, in step.
+
+"Now we will know when it is time to leave. Thank you." They tune your shields the way they tune their own.</text>
+		<choice text="Continue...">
+			<outcome><upgrade/></outcome>
+		</choice>
+	</event>
+</events>
