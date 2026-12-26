@@ -17,14 +17,11 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
    mercenary encounters in Azurethea and Malphen space.
 8. `events-states-5.xml` to `events-states-8.xml`: a second round of state events, two more per race and state,
    lowest-count races first (Malphen and Lykario, then Azurethea and Tentauri, then Senti and GATOS, then Mecha).
-
 9. `events-convoys.xml`: 8 convoy events for the new unarmed convoy squads. Attacking a convoy pays nothing.
 10. `events-states-9.xml`: 12 Malphen events for Doing Fine and Core (and their 2 follow-ups), the states they
     had almost none in. The Malphen stay wordless and patient. Three pay Mawjig, one gives a crew member.
-
 11. `events-states-10.xml`: 12 Lykario events for Doing Fine and Core (and their 2 follow-ups): raids for fun,
     dens hunting each other, ships left on autopilot. Three pay Mawjig, one gives a crew member.
-
 12. `events-states-11.xml`: 12 Tentauri events for Doing Fine and Core (and a follow-up): calm shielded regions,
     polite passage that they force when refused, a lone Tentauri whose other is gone. Two pay Mawjig, one gives crew.
 
