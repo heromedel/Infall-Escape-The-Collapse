@@ -26,7 +26,17 @@ static func fit_weapon(ship: Ship, def: WeaponDef) -> bool:
 	if free.is_empty():
 		return false
 	var slot := WeaponSlot.create(def, free[0])
+	# Onto the weapon system with the most bars to spare for it (GDD 8L); a ship with one system has no choice
+	var most := -999
+	for system in ship.weapon_systems():
+		var spare: int = system.level
+		for fitted in ship.weapons_on(system):
+			spare -= fitted.def.power
+		if spare > most:
+			most = spare
+			slot.system = system
 	ship.weapons.append(slot)
+	ship.group_weapons()
 	ship.set_weapon_powered(slot, true)
 	return true
 
@@ -92,20 +102,63 @@ static func room_for_new_system(ship: Ship, def: SystemDef = null) -> int:
 
 
 static func install_system(ship: Ship, def: SystemDef, room_index: int) -> ShipSystem:
-	var cell := _free_airlock_cell(ship, room_index) if def.behaviour in DOCKS else _free_console_cell(ship, room_index)
 	var system := ShipSystem.new()
 	system.def = def
 	system.behaviour = def.behaviour
 	system.level = 2 if def.behaviour in ["shields"] else 1
+	place_system(ship, system, room_index)
+	return system
+
+
+const POLARIZER_HULL := 5      # the hull points a Mecha Hull Polarizer adds to its ship (GDD 8T)
+
+## Two ships trade systems of the same kind: each takes the other's tile.
+static func swap_systems(ship_a: Ship, system_a: ShipSystem, ship_b: Ship, system_b: ShipSystem) -> void:
+	var spot_a := [system_a.room, system_a.cell, system_a.wall]
+	var spot_b := [system_b.room, system_b.cell, system_b.wall]
+	remove_system(ship_a, system_a)
+	remove_system(ship_b, system_b)
+	for move in [[ship_b, system_a, spot_b], [ship_a, system_b, spot_a]]:
+		var ship: Ship = move[0]
+		var system: ShipSystem = move[1]
+		system.room = move[2][0]
+		system.cell = move[2][1]
+		system.wall = move[2][2]
+		system.own_power = system.level if ship.reactor_type == "none" else 0
+		system.power = 0
+		ship.systems.append(system)
+		ship.rooms[system.room].systems.append(system)
+
+
+## Puts a system, new or taken off another ship, on a free tile of a room: a dock on the room's airlock tile.
+static func place_system(ship: Ship, system: ShipSystem, room_index: int) -> void:
+	var cell := _free_airlock_cell(ship, room_index) if system.behaviour in DOCKS else _free_console_cell(ship, room_index)
 	system.room = room_index
 	system.cell = cell
 	system.wall = _wall_for(ship, cell)
-	if ship.reactor_type == "none":
-		system.own_power = system.level
+	system.own_power = system.level if ship.reactor_type == "none" else 0
+	system.power = 0
+	system.manned_by = null
 	ship.systems.append(system)
 	ship.rooms[room_index].systems.append(system)
+	if system.behaviour == "power_core":
+		ship.core_cell = cell
+	if system.behaviour == "hull_polarizer":
+		ship.max_hull += POLARIZER_HULL
+		ship.hull += POLARIZER_HULL
 	_join_conduits(ship, room_index)
-	return system
+
+
+## Takes a system off a ship, leaving its tile free.
+static func remove_system(ship: Ship, system: ShipSystem) -> void:
+	ship.systems.erase(system)
+	if system.room >= 0 and system.room < ship.rooms.size():
+		ship.rooms[system.room].systems.erase(system)
+	if system.manned_by:
+		system.manned_by = null
+	if system.behaviour == "hull_polarizer":
+		ship.max_hull = maxi(1, ship.max_hull - POLARIZER_HULL)
+		ship.hull = clampi(ship.hull, 1, ship.max_hull)
 
 
 static func _free_console_cell(ship: Ship, room_index: int) -> Vector2i:
@@ -157,14 +210,7 @@ static func _join_conduits(ship: Ship, room_index: int) -> void:
 				return
 
 
-## The bars an upgrade adds: one, or what completes a whole shield level (ShipSystem.bars_per_level).
-static func _bars_an_upgrade_adds(system: ShipSystem) -> int:
-	return system.bars_per_level() - system.level % system.bars_per_level()
-
-
 static func system_upgrade_price(system: ShipSystem) -> int:
-	if _bars_an_upgrade_adds(system) == 2:
-		return system.def.layer_upgrade_price(system.level / 2)
 	return system.def.upgrade_price(system.level)
 
 
@@ -172,10 +218,9 @@ static func upgrade_system(run: RunState, ship: Ship, system: ShipSystem) -> boo
 	var price := system_upgrade_price(system)
 	if price < 0 or not run.spend(price):
 		return false
-	var bars := _bars_an_upgrade_adds(system)
-	system.level += bars
+	system.level += 1
 	if ship.reactor_type == "none":
-		system.own_power = mini(system.level, system.own_power + bars)
+		system.own_power = mini(system.level, system.own_power + 1)
 	return true
 
 

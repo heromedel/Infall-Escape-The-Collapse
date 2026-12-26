@@ -23,6 +23,114 @@ when an event finds that this might be a way out but the squad has to find the t
 Colony Ship behind. The squad can then check what it is missing and get pointers to regions that might have it. Not
 fixed places on the map, since the collapse keeps moving. Text: `docs/godot/tech-victory.xml`.
 
+### Alliance victory, first plan (2026-11-14)
+
+**Proposed (heromedel, 2026-11-14):** get enough races to agree to build a Colony Ship convoy, escorting each other on
+a long caravan journey through hyperspace. The squad still gets to the rim, though the final battle could be
+different: maybe a battle against the races who refused and were not included, or, if somehow all were, a rogue
+Malphen ship. Races are convinced through stations and events, especially as their home worlds are lost, and
+especially through blue text events. His example: a Senti crew member on a ship with a databank (the Armoured Avatar
+Array) could have a blue response to a certain group of events: "We have our data backed up. Give us yours, prepare a
+data ship of your own to follow our colony ship, and we can escort many races through hyperspace and still have
+their data if they die along the way." Which events can start an alliance, how and when, needs thought, then a check
+by Infall: Lori.
+
+**Ai-Generated-Proposal (2026-11-14), Infall: Godot Version**, a first plan to correct; none of it is agreed:
+
+1. **A pledge per race.** A race joins the convoy once, by an alliance event in its own space. The squad's own race
+   is pledged from the start: The Colony Ship is the convoy's first ship.
+2. **The collapse does half the persuading.** How a race answers depends on the state of the cluster it is asked in.
+   Doing Fine: it refuses, or names a high price. Struggling: a favour or a fair price. Doomed or Refugee: it
+   agrees for passage. So the squad looks for each race where it is losing its space.
+3. **Each race asks in its own way.** GATOS: a contract. Azurethea: their refugees carried or protected. Mecha: a
+   deal that profits them. Tentauri: a joint operation flown beside them. Senti: records traded for records.
+   Lykario: a fair hunt, won. Malphen: no words, only matter given to it.
+4. **Blue text from the races already aboard (heromedel's example).** A crew member of a race, with the system
+   that race is known for on the same ship, opens a blue choice in the other races' alliance events. Senti with an
+   Armoured Avatar Array: "we will keep your people's records". Tentauri with a Supershield: "we will fly beside
+   you". Mecha: "here is what you gain". Azurethea with a Medbay: they tend the other race's wounded. Lykario: they
+   vouch for the hunt. GATOS: a hired escort. Each ally makes the next one easier to win.
+5. **When.** The Colony Ship proposes the convoy once the collapse is known and the squad has met a second race;
+   pledges can be won from then on, so this victory is worked at through most of a run.
+6. **Enough.** Four races of the seven, the squad's own among them.
+7. **At the rim.** Each pledged race sends a ship that fights beside the squad. The enemy is a squad of the races
+   that refused or were never asked. With all seven pledged, it is a rogue Malphen ship (heromedel).
+8. **A broken pledge.** A pledge is lost if the squad destroys that race's ships after it was given.
+
+**Infall: Lori's check (2026-11-14), against the lore and the race profiles, by point:**
+
+1. A race must also be winnable outside its own space, since its space may be swallowed: at its refugee convoys,
+   its stations and its ships elsewhere, and at its stores as well as in events.
+2. Not every race is easiest when doomed. The GATOS run the other way: doing well or struggling they come
+   together easily, doomed they turn on outsiders and refuse. Doomed Senti pledge data only. The Lykario pledge to
+   hunt for the convoy, not to ride in it; doomed is still their easiest state. The Mecha never join for passage
+   alone. The Azurethea and Tentauri fit the point as written.
+3. The GATOS doing fine or struggling ask "show us who else has joined". No race takes the Malphen in: a Malphen
+   pledge is best read as letting the convoy pass, or following at a distance. Open for heromedel: whether
+   pledging the Malphen should cost the Azurethea or Tentauri some goodwill.
+4. The Azurethea offer is breathable air for the other race's refugees, not a Medbay. The GATOS pair with the AZC,
+   the Lykario with Cloaking or the Crew Teleporter, the Mecha with the Cybernetic Servicing Core or the EVB Dock.
+   A blue choice should come only from a race on decent terms with the one being asked: a Lykario vouching to the
+   Azurethea should not help.
+8. Only for attacking that race's own ships first: not for defending against its pirates, raiders or mercenaries.
+
+**Proposed (heromedel, 2026-11-14, later the same day), changes to the Alliance victory:**
+
+- The Alliance victory was meant to be all seven races. Each contributes something that lets the convoy survive the
+  insanely long, multi-generational voyage between galaxies, since they would not be jumping there. It is the
+  peaceful victory, more or less.
+- Each race should be a little different, and some refuse under certain circumstances.
+- Every "with X aboard" option should come with a challenge or a second condition, or be reconsidered.
+- **Mecha:** they have to be struggling or doomed, and see a profit in it.
+- **Senti:** when doomed they are trying to kill the squad for its data. There can still be a store, but with a fight
+  to get to it, and several fights if it is a cluster or more deep in their territory. The squad can ask, but it
+  must buy or have the Senti databank (the Armoured Avatar Array) and agree to let them record all of its data,
+  biological data included.
+- **Malphen:** a system is mandatory to communicate with them at all, crudely, through pheromones, scent or organic
+  reactions: one Azurethea system (the Pheromone Gland) or one Malphen system (the Lymph Gland, GDD 8S), bought at a
+  Malphen or Azurethea store or on a ship the squad got somehow. Then the squad sends them resources or negotiates.
+- Asking at stores makes it semi-predictable, which may be better than not finding a way to do it.
+- **The last fight:** with every race in the convoy, a rogue Malphen squad opposes everyone. Maybe it does not even
+  know what it is doing: it sees a line of colony ships passing and wants to eat or infect them, out of instinct. A
+  Malphen Cancer Growth, or Cancer squad. **Ai-Generated-Proposal:** the name Malphen Metastasis.
+
+### A setting for every victory (2026-11-14)
+
+**Proposed (heromedel, 2026-11-14):** every victory should have a setting for whether it is allowed. The fallback
+victory shows as the Vector Drive victory by default and can be toggled to the old Last Fleet victory.
+
+Built in the Godot version: `docs/godot-version-decisions.md`, GV 2F to 2H.
+
+### Vector Drive victory (2026-11-14)
+
+**Proposed (heromedel, 2026-11-14):** this replaces the plain victory (reach the rim and beat the Last Fleet).
+
+- The Mecha have collected, or are collecting, the tech a single ship needs to jump to another galaxy: a special
+  **Mawjig Vector Drive**, which folds space.
+- If the squad can track that ship down and kill its crew, or defeat the ship and hope it did not destroy the drive,
+  it can take the drive and rig it to one of its own ships to jump to another galaxy.
+- **Catch 1:** if the ship's engine, the Vector Drive, is damaged when the ship is destroyed, the drive is destroyed
+  and can't be recovered. If it was repaired before the ship was destroyed, it can be recovered (and may still need
+  repair after it is installed).
+- **Catch 2:** at a refit yard it could be fitted to The Colony Ship for a large amount of Mawjig, like buying a
+  very expensive system, so that The Colony Ship can make the jump, with the scouts docking and going aboard.
+- It pits the Mecha as if they were the original enemies, though they are not evil, and the Terrans as the
+  aggressor. The goal of finding their ship can be mentioned early in a run, and again when the "how do we get out,
+  maybe with the right techs" event comes.
+- If the squad ends up fighting the Vector Drive ship several times, the ship recovers only some of its hull, not
+  all of it, and ships its squad lost are not always replaced with identical ones. Some variation in final fights
+  would be good.
+
+Built in the Godot version: `docs/godot-version-decisions.md`, GV 2H, which lists what was filled in to build it.
+
+### Collection victory by refitting The Colony Ship (2026-11-14)
+
+**Proposed (heromedel, 2026-11-14):** a possible route for the Collection victory, which should really be named the
+colony ship victory: refitting systems to The Colony Ship. A rough idea: the same systems as the Tech victory, but a
+refit to The Colony Ship costs the full system price and it needs about two of each. That is about eight times more
+expensive, and it weakens the squad. If events that affect The Colony Ship are ever added, knowing what systems it
+has can affect them. Colony ship upgrades have otherwise not been planned or discussed.
+
 ### ??? victory, alternate version (2026-10-21)
 
 Getting powerful enough to survive inside the collapse requires getting nearly to the rim, then becoming powerful
@@ -87,6 +195,9 @@ The stage 7 rival who wants your escape route could by default be a band of doom
   population, situation and so on.
 - **Proposed (2026-10-27):** with the right sensors, a player may be able to see the population of nearby clusters
   before jumping to them (see GDD 2E for sensor range).
+
+Built in the Godot version (2026-11-14): `docs/godot-version-decisions.md`, GV 2J, with the numbers in
+`infall-godot/content/situations/situations.xml`.
 
 ## Resources
 

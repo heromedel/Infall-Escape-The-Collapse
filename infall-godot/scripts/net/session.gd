@@ -35,6 +35,7 @@ var remote_hold := false              # the Admiral, on another machine, has a w
 var tick_progress := 0.0              # 0 to 1 between ticks, for smooth drawing
 
 var _queue: Array = []
+var _generation := 0                  # counts runs begun and ended, so an item still waiting from an earlier run is dropped
 var _tick_time := 0.0
 var _ticks_since_check := 0
 var _next_player_id := 1
@@ -312,6 +313,7 @@ func _send_outgoing() -> void:
 ## Plays the queue in order. An item may wait (the jump's flash); nothing after it is played until it finishes.
 func _play() -> void:
 	busy = true
+	var mine := _generation
 	while not _queue.is_empty():
 		catching_up = _queue.size() > 60
 		var item: Dictionary = _queue.pop_front()
@@ -333,6 +335,8 @@ func _play() -> void:
 				_record(item)
 				_pass_on(item)
 				await main.apply_order(item)
+				if mine != _generation:
+					return      # the run ended while this item waited (a jump's flash): the rest belongs to no run
 				_send_outgoing()
 	catching_up = false
 	busy = false
@@ -349,10 +353,20 @@ func _pass_on(item: Dictionary) -> void:
 # --- Starting and ending a run --------------------------------------------------------------------------------
 
 ## The host starts a run from an origin; every machine joined to it starts the same run.
+## Nothing of an earlier run is left playing or waiting. A run ended while an item waited (a jump's flash, cut short
+## by quitting to the title) used to leave the player of the queue busy for good: nothing was played after it, in
+## that run or any later one, so no window could be answered.
+func _forget_what_was_playing() -> void:
+	_generation += 1
+	_queue.clear()
+	busy = false
+	catching_up = false
+
+
 func start_run(new_origin: Dictionary) -> void:
 	origin = new_origin
 	stream.clear()
-	_queue.clear()
+	_forget_what_was_playing()
 	_ticks_since_check = 0
 	Settings.session_rules = origin.rules
 	if is_host and _peer:
@@ -364,7 +378,7 @@ func start_run(new_origin: Dictionary) -> void:
 func end_run() -> void:
 	origin = {}
 	stream.clear()
-	_queue.clear()
+	_forget_what_was_playing()
 	Settings.session_rules = {}
 	if is_host and _peer:
 		_end_run.rpc()
@@ -428,7 +442,7 @@ func leave_lan() -> void:
 		players.clear()
 		Settings.session_rules = {}
 		origin = {}
-		_queue.clear()
+		_forget_what_was_playing()
 		stream.clear()
 		_next_player_id = 1
 		admiral = 1
@@ -481,7 +495,7 @@ func _admiral_may_have_left(player_id: int) -> void:
 
 
 func _rejoin() -> void:
-	_queue.clear()
+	_forget_what_was_playing()
 	_hello.rpc_id(1, _join_name)
 
 
@@ -511,7 +525,7 @@ func _welcome(list: Array, admiral_id: int, run_origin: Dictionary, so_far: Arra
 	players.assign(list)
 	admiral = admiral_id
 	players_changed.emit()
-	_queue.clear()
+	_forget_what_was_playing()
 	origin = run_origin
 	if origin.is_empty():
 		main.wait_for_host()
@@ -532,7 +546,7 @@ func _players_list(list: Array, admiral_id: int) -> void:
 func _start_run(run_origin: Dictionary) -> void:
 	origin = run_origin
 	stream.clear()
-	_queue.clear()
+	_forget_what_was_playing()
 	Settings.session_rules = origin.rules
 	main.begin_run(origin)
 
@@ -540,7 +554,7 @@ func _start_run(run_origin: Dictionary) -> void:
 @rpc("authority", "reliable")
 func _end_run() -> void:
 	origin = {}
-	_queue.clear()
+	_forget_what_was_playing()
 	Settings.session_rules = {}
 	main.wait_for_host()
 

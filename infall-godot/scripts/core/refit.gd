@@ -4,7 +4,8 @@ extends RefCounted
 ## The store and the ship screen give these orders; every machine plays them here, so the run stays the same
 ## everywhere. Ships are named by their place in the squad, crew by their place in their ship's crew.
 
-const INSTALLABLE := ["medbay", "doors", "sensors", "crew-teleporter", "cloaking", "supershield", "evb-dock", "shields", "life-support"]
+const INSTALLABLE := ["medbay", "doors", "sensors", "crew-teleporter", "cloaking", "supershield", "evb-dock", "shields", "life-support", "hacking", "mind-control", "backup-battery", "eva-dock", "weapons", "lymph-gland"]
+const RACE_OWN := {"senti": {"hacking": "intrusion-array", "shields": "shield-projector", "medbay": "aaa"}, "azurethea": {"mind-control": "pheromone-gland"}}   # a race's own make of a system
 
 
 static func apply(run: RunState, order: Dictionary) -> void:
@@ -32,7 +33,7 @@ static func apply(run: RunState, order: Dictionary) -> void:
 			var race := Library.race(order.race)
 			var target: Ship = null
 			for each in ([ship] if ship else []) + run.living_ships():
-				if each.living_crew_count() < EventRunner.MAX_CREW_PER_SHIP:
+				if race and can_host(each, race):
 					target = each
 					break
 			ensure_stock(run)
@@ -46,17 +47,46 @@ static func apply(run: RunState, order: Dictionary) -> void:
 			var def := Library.system(order.id)
 			if def and ship and ShipOutfitter.install_refusal(ship, def, int(order.room)).is_empty() and run.spend(int(order.price)):
 				ensure_stock(run)
-				ShipOutfitter.install_system(ship, def, int(order.room))
+				var installed := ShipOutfitter.install_system(ship, def, int(order.room))
+				installed.make = run.cluster().race if run.cluster().race != "" else "terran"     # the store's own make
+				if def.behaviour == "weapons":
+					label_weapon_systems(ship)
 				run.cluster().store_stock.sold.append("system:" + def.id)
 				run.log_book.write("installed", {"system": def.id, "room": order.room}, "Installed %s on the %s." % [def.name, ship.name])
 		"buy_ship":
 			var design := Library.ship(order.id)
 			if design and run.living_ships().size() < EventRunner.MAX_SQUAD and run.spend(int(order.price)):
 				ensure_stock(run)
-				var bought := Ship.from_design(design, 0, run.rng, Settings.get_value("terran_conduits", true))
+				var bought := Ship.from_design(design, 0, run.rng, Settings.get_value("terran_conduits", false))
 				run.squad.append(bought)
 				run.cluster().store_stock.sold.append("ship")
 				run.log_book.write("bought_ship", {"design": design.id, "price": order.price}, "The %s joined the squad." % bought.name)
+		"buy_tech":
+			var race := RimTech.sold_at(run.cluster())
+			if run.tech_goal and race != "" and race == String(order.race) and not run.has_tech(race) and run.spend(RimTech.price(race, run.band())):
+				run.give_tech(race, "bought")
+		"move_system":
+			var to: Ship = run.squad[int(order.to)] if int(order.to) >= 0 and int(order.to) < run.squad.size() else null
+			var index := int(order.sys)
+			var system: ShipSystem = ship.systems[index] if ship and index >= 0 and index < ship.systems.size() else null
+			if system and to and has_yard(run.cluster()) and move_refusal(run, ship, system, to, int(order.room)).is_empty() and run.spend(move_price(ship, system)):
+				move_system(ship, system, to, int(order.room))
+				run.log_book.write("refit", {"system": system.def.id, "from": ship.design.id, "to": to.design.id}, "The %s was moved from the %s to the %s." % [system.def.name, ship.name, to.name])
+		"fit_tech":
+			var race := String(order.race)
+			if ship and has_yard(run.cluster()) and fit_refusal(run, race, ship, int(order.room)).is_empty() and run.spend(fit_price(race)):
+				fit_tech(run, race, ship, int(order.room))
+				run.log_book.write("fitted", {"race": race, "ship": ship.design.id}, "The %s was fitted to the %s." % [RimTech.name_of(race), ship.name])
+		"fit_vector":      # the Mawjig Vector Drive: to one of the squad's ships, or (no ship) to The Colony Ship at a yard
+			var fitted_to := ship if int(order.get("sq", -1)) >= 0 else null
+			if (fitted_to != null or int(order.get("sq", -1)) < 0) and VectorHunt.fit(run, fitted_to):
+				run.log_book.write("vector_fitted", {"to": run.vector_ship}, "The Mawjig Vector Drive was fitted to %s." % run.vector_ship)
+		"sell_ship":
+			if ship and has_yard(run.cluster()) and sell_ship_refusal(run, ship).is_empty():
+				var price := sell_ship_price(run, ship)
+				run.squad.erase(ship)
+				run.earn(price)
+				run.log_book.write("sold_ship", {"design": ship.design.id, "price": price}, "The %s was sold for %s." % [ship.name, Mawjig.format(price)])
 		"sell":
 			var index := int(order.index)
 			if index >= 0 and index < run.cargo.size() and run.cargo[index] == order.id:
@@ -106,7 +136,215 @@ static func _member(ship: Ship, order: Dictionary) -> CrewMember:
 	return ship.crew[index] if ship and index >= 0 and index < ship.crew.size() else null
 
 
+# --- A further weapon system (GDD 8M; Infall: Eco, finding F10) -------------------------------------------------
+
+const WEAPON_SYSTEM_STEP := 121      # each further weapon system costs a jump's Mawjig more to install than the one before
+
+## What a store asks to install one more weapon system on a ship: 4.84 for a first, 1.21 more for each it has.
+static func weapon_system_price(ship: Ship, scale: float) -> int:
+	var def := Library.system("weapons")
+	return Mawjig.amount((def.buy_price + WEAPON_SYSTEM_STEP * ship.weapon_systems().size()) * scale / 100.0)
+
+
+## Weapon systems on one ship are told apart by a letter (GDD 8L): A, B, C, in the order they were fitted.
+static func label_weapon_systems(ship: Ship) -> void:
+	var taken := {}
+	for system in ship.weapon_systems():
+		if system.label != "":
+			taken[system.label] = true
+	if ship.weapon_systems().size() < 2:
+		return
+	for system in ship.weapon_systems():
+		if system.label == "":
+			for letter in ["A", "B", "C", "D", "E", "F"]:
+				if not taken.has(letter):
+					system.label = letter
+					taken[letter] = true
+					break
+	ship.group_weapons()
+
+
+# --- The refit yard (GV 5E; heromedel, 2026-11-14) --------------------------------------------------------------
+# Some stores can move a system from one of the squad's ships to another, for a quarter of its value, and buy a ship.
+
+const MOVE_SHARE := 0.25
+const SHIP_SALE_SHARE := 0.5      # of what a store asks for the design (Infall: Eco)
+
+## Whether this cluster's store has a refit yard: wherever a shipyard has a ship for sale, and half the other stores.
+static func has_yard(cluster: Dictionary) -> bool:
+	if not cluster.get("store", false) and cluster.kind != "store":
+		return false
+	var stock: Dictionary = cluster.get("store_stock", {})
+	return String(stock.get("ship", "")) != "" or int(cluster.seed) % 2 == 0
+
+
+## What a system is worth at its level, in cents: its price and the upgrades paid for; a core by its level's steps.
+static func system_value(ship: Ship, system: ShipSystem) -> int:
+	var total := 0
+	if system.behaviour == "power_core":
+		for step in mini(ship.reactor_level, ShipOutfitter.AZC_STEP_PRICES.size()):
+			total += ShipOutfitter.AZC_STEP_PRICES[step]
+		return total
+	total = system.def.buy_price
+	for level in range(1, system.level):
+		total += maxi(0, system.def.upgrade_price(level))
+	return total
+
+
+static func move_price(ship: Ship, system: ShipSystem) -> int:
+	return Mawjig.no_trailing_zero(int(round(system_value(ship, system) * MOVE_SHARE)))
+
+
+## Why a system can't go from one ship to another at all, or "" when some room of the other ship may take it.
+static func move_refusal_between(run: RunState, from: Ship, system: ShipSystem, to: Ship) -> String:
+	if from.is_mercenary() or to.is_mercenary():
+		return "A mercenary's ship isn't yours to refit."
+	if system.behaviour in ["weapons", "weapon_pod"] and not from.weapons_on(system).is_empty():
+		return "Move its weapons to the hold first."
+	if from == to:      # to another tile or room of the same ship (GDD 5N)
+		if ShipOutfitter.room_for_new_system(to, system.def) < 0:
+			return "The %s has no other tile that can take it." % to.name
+		return "" if run.mawjig >= move_price(from, system) else "Not enough Mawjig."
+	var theirs := traded_for(system, to)
+	if theirs != null:
+		return ""       # a ship that has that kind of system trades its own for this one
+	if system.behaviour == "power_core":
+		return "The %s has a reactor of its own, with no core to trade." % to.name
+	if ShipOutfitter.room_for_new_system(to, system.def) < 0:
+		return "The %s has no room that can take it." % to.name
+	if run.mawjig < move_price(from, system):
+		return "Not enough Mawjig."
+	return ""
+
+
+static func move_refusal(run: RunState, from: Ship, system: ShipSystem, to: Ship, room: int) -> String:
+	var why := move_refusal_between(run, from, system, to)
+	if not why.is_empty() or traded_for(system, to) != null:
+		return why
+	return ShipOutfitter.install_refusal(to, system.def, room)
+
+
+## What the squad is warned of before a system that a ship can't do without is moved off it, or "".
+static func move_warning(from: Ship, system: ShipSystem) -> String:
+	match system.behaviour:      # Infall: Lori's wording
+		"power_core":
+			return "The %s will be left without a power core. None of its systems will have power." % from.name
+		"oxygen":
+			return "The %s will have no Life Support. Its air will run out, and its crew may suffocate." % from.name
+		"piloting":
+			return "The %s will have no Piloting, so it won't be able to jump." % from.name
+		"engines":
+			return "The %s will have no Engines. It can't charge its Jigawatt Drive, so it won't be able to jump." % from.name
+	return ""
+
+
+## Moves a system to another ship: into a room, or, when that ship has a system of the same kind, in trade for it.
+static func move_system(from: Ship, system: ShipSystem, to: Ship, room: int) -> void:
+	var theirs := traded_for(system, to)
+	if theirs != null:
+		ShipOutfitter.swap_systems(from, system, to, theirs)
+		if system.behaviour == "power_core":
+			var level := to.reactor_level
+			to.reactor_level = from.reactor_level
+			from.reactor_level = level
+	else:
+		ShipOutfitter.remove_system(from, system)
+		ShipOutfitter.place_system(to, system, room)
+	for each in [from, to]:
+		each.settle_power()
+		each.assign_stations()
+
+
+## Whether the move is a trade, and for what: the other ship's system of the same kind, or null.
+static func traded_for(system: ShipSystem, to: Ship) -> ShipSystem:
+	if to.systems.has(system) or system.behaviour == "weapons":
+		return null     # a move within one ship is no trade; and a ship may carry several weapon systems (GDD 8L)
+	return to.system_by(system.behaviour)
+
+
+# --- Fitting a piece of the Tech victory from the hold (GV 2F) ---------------------------------------------------
+
+static func fit_price(race: String) -> int:
+	var def := Library.system(RimTech.pieces[race].system) if RimTech.pieces.has(race) else null
+	return Mawjig.no_trailing_zero(int(round(def.buy_price * MOVE_SHARE))) if def else 0
+
+
+## Why a piece in the hold can't be fitted to a ship, or "". A ship that has that kind of system has it rebuilt as
+## the piece, where it stands; otherwise the piece needs a room.
+static func fit_refusal(run: RunState, race: String, ship: Ship, room: int = -1) -> String:
+	if not run.tech.has(race) or not RimTech.pieces.has(race):
+		return "That piece isn't in the hold."
+	var def := Library.system(RimTech.pieces[race].system)
+	if def == null or ship.is_mercenary():
+		return "It can't be fitted to that ship."
+	if def.behaviour == "power_core" and ship.system_by("power_core") == null:
+		return "The %s has a reactor of its own, with no core to replace." % ship.name
+	if run.mawjig < fit_price(race):
+		return "Not enough Mawjig."
+	if ship.system_by(def.behaviour) != null:
+		return ""
+	if ShipOutfitter.room_for_new_system(ship, def) < 0:
+		return "The %s has no room that can take it." % ship.name
+	return "" if room < 0 else ShipOutfitter.install_refusal(ship, def, room)
+
+
+static func fit_tech(run: RunState, race: String, ship: Ship, room: int) -> void:
+	var def := Library.system(RimTech.pieces[race].system)
+	var own := ship.system_by(def.behaviour)
+	if own != null:
+		own.def = def          # the ship's own system is rebuilt as the piece, keeping its tile and its level
+		own.level = mini(own.level, def.max_level)
+		own.make = race
+	else:
+		var system := ShipOutfitter.install_system(ship, def, room)
+		system.make = race
+	run.tech.erase(race)
+	ship.settle_power()
+	ship.assign_stations()
+
+
+## What a yard pays for a ship (Infall: Eco, finding F17): half of what a store asks for its design, less 1.21 for
+## each missing hull point, each broken system bar (2.42 for Piloting, Engines and Life Support) and each breach;
+## 15 points come off the half for each core system it lacks, never below 5%. Never below nothing.
+const CORE_SYSTEMS := ["piloting", "engines", "oxygen"]
+
+static func sell_ship_price(run: RunState, ship: Ship) -> int:
+	var share := SHIP_SALE_SHARE
+	for behaviour in CORE_SYSTEMS:
+		if ship.system_by(behaviour) == null:
+			share -= 0.15
+	var price := ship_price(run, ship.design, 1.0) * maxf(0.05, share)
+	price -= 121.0 * (ship.max_hull - ship.hull)
+	for system in ship.systems:
+		price -= (242.0 if system.behaviour in CORE_SYSTEMS else 121.0) * system.damage
+	for room in ship.rooms:
+		price -= 121.0 * room.breaches.size()
+	return Mawjig.no_trailing_zero(maxi(0, int(round(price))))
+
+
+static func sell_ship_refusal(run: RunState, ship: Ship) -> String:
+	if ship.is_mercenary():
+		return "A mercenary's ship isn't yours to sell."
+	if run.own_ships().size() <= 1:
+		return "The squad can't sell its last ship."
+	return ""
+
+
 ## Per hull point by band: 0.48 in bands 1-3, 0.73 in 4-6, 0.97 in 7-8 (mawjig-cost-table.md).
+## Whether a ship can take on a crew member of a race: a bunk free, and for a Senti, room in its Armoured Avatar
+## Array (race profiles, Senti 9: a ship needs an array to host even one).
+static func can_host(ship: Ship, race: RaceDef) -> bool:
+	return ship.living_crew_count() < EventRunner.MAX_CREW_PER_SHIP and (not race.broadcast or ship.avatar_room() > 0)
+
+
+## What a store asks for a ship: a share of its value by difficulty (Infall: Eco, 2026-11-14: Easy 50%, Normal 75%,
+## Hard 100%), times the cluster's price scale.
+const SHIP_PRICE_SHARE := {"Easy": 0.5, "Normal": 0.75, "Hard": 1.0}
+
+static func ship_price(run: RunState, design: ShipDesign, scale: float) -> int:
+	return Mawjig.amount(design.value * SHIP_PRICE_SHARE.get(run.difficulty, 0.75) * scale / 100.0)
+
+
 static func repair_price(run: RunState) -> int:
 	var band := run.band()
 	return 48 if band <= 3 else (73 if band <= 6 else 97)
@@ -171,17 +409,20 @@ static func ensure_stock(run: RunState) -> void:
 		systems.erase("evb-dock")
 	if race != "lykario":
 		systems.erase("cloaking")
+	if race != "malphen":
+		systems.erase("lymph-gland")
 	for index in range(systems.size() - 1, 0, -1):   # shuffled with the cluster's own numbers, the same on every machine
 		var other := rng.randi_range(0, index)
 		var swap = systems[index]
 		systems[index] = systems[other]
 		systems[other] = swap
 	for index in mini(2 if short else 3, systems.size()):
-		stock.systems.append(systems[index])
+		stock.systems.append(RACE_OWN.get(race, {}).get(systems[index], systems[index]))
 	var crew_races := [race, "terran"] if race != "malphen" else ["terran"]
 	for count in (1 if short else 2):
 		stock.crew.append(crew_races[rng.randi_range(0, crew_races.size() - 1)])
-	if (cluster.race == "terran" and cluster.rank != "border" and rng.randf() < 0.45) or (cluster.states.has("Refugee") and rng.randf() < 0.5):
+	var late: bool = int(cluster.band) >= 4 and rng.randf() < 0.35      # from band 4 on, more stores have a ship to sell (Infall: Eco, 2026-11-14)
+	if (cluster.race == "terran" and cluster.rank != "border" and rng.randf() < 0.45) or (cluster.states.has("Refugee") and rng.randf() < 0.5) or late:
 		var ships := {"terran": ["patrol-cutter", "outrider"], "tentauri": ["tentauri-scout"], "azurethea": ["moth-skiff"], "lykario": ["packrunner"], "senti": ["relay-picket"], "mecha": ["light-attack-frame"]}.get(race, ["patrol-cutter"]) as Array
 		stock.ship = ships[rng.randi_range(0, ships.size() - 1)]
 	cluster.store_stock = stock

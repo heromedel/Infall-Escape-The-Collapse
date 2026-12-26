@@ -26,9 +26,8 @@ the Last Fleet. Lose when every scout ship is gone (GDD 1F).
 | Fire once / autofire | Aim normally fires once (yellow mark); hold Ctrl to switch. V or AUTOFIRE flips the default (red mark) | |
 | Power a system | Click its bars to add power, right click to remove. On the AZC (Terran conduit ships), click to switch a system on or off | |
 | Power a weapon | Right click its slot | |
-| Doors | Click a door; OPEN DOORS / CLOSE DOORS / VENT buttons | |
-| Board, recall, launch suit, cloak | T (BOARD), RECALL, E (LAUNCH SUIT), C (CLOAK) | |
-| Crew back to stations | Z | |
+| Doors | Click a door; the open and close buttons on the Doors subsystem (open pressed twice opens the airlocks) | |
+| Use a system | The small buttons above it: send and recall boarders (T, R), cloak (C), hack (N), mind control (M), the battery, launch a suit (B) | |
 | Zoom | Mouse wheel | RT / R2 in, LT / L2 out |
 | Pan | Middle drag, arrow keys | Right stick |
 | Frame the whole fight | Home | |
@@ -94,9 +93,60 @@ the points are in `docs/godot-version-decisions.md` (GV 2D, 3K, 4K, 5B, 5C, 7Gâ€
   (`tools/lan_run_test.sh`, `CHAOS_PLAYERS=2 tools/chaos.sh`).
 - Beams deal damage again (they had not since tile targeting).
 - After heromedel's answers the next morning: keys as the genre has them and number keys for event choices; each
-  status card folds on its own; Specific Power Color with every species' colour and a picker; `Shield Levels: By
-  Bar > By Layer` (By Layer makes a shield level a whole layer, GDD 8H); a two-ship first Malphen squad and the
+  status card folds on its own; Specific Power Color with every species' colour and a picker; shield power
+  moving in pairs as in the genre; a two-ship first Malphen squad and the
   GATOS Scrappers; a dock goes at an airlock (GDD 5D).
+
+## Added on 2026-11-14 (finishing the game)
+
+How it was tested and what the playtesters found is in `docs/handoffs/build-report-2026-11-14.md`; the points are in
+`docs/godot-version-decisions.md`. In short:
+
+- **A classic reactor by default:** `Terran Ship Conduits: Off > On`. Every ship's power is a pool of bars unless
+  the setting is turned on.
+- **Hacking and Mind Control** (the Senti's Intrusion Array, the Azurethea's Pheromone Gland), and the **Backup
+  Battery**: the genre's systems with its timings, for the player and for enemy captains.
+- **The Senti:** the Shield Projector (one bar a layer, up to eight, back half as fast), the Armoured Avatar Array
+  (one Senti per bar of power; struck-down Senti are broadcast again), and the docs' Relay Picket.
+- **The end of a run:** Infall: Lori's events for bands 6 to 8, the Last Fleet's hail with four choices, and the
+  end screens.
+- **A system's controls are icon buttons on the system,** as in the genre; no SPECIALS card and no VENT button.
+- **How to Play** on the title and pause menus, and `Hints in Early Fights: On > Off`.
+- **A store ship costs 75% of its value** on Normal (Infall: Eco), in place of 115%.
+- **Playtesters** (`tools/playtest`): three bots that play whole runs, careless, watcher and expert.
+- A hull's stripe takes the ship's power colour (the Patrol Cutter).
+- **The EVA Dock** (GDD 8R): crew cross to another ship in a suit, to help a squad-mate or board an enemy.
+- **The three Senti crew killers** and their anti-crew weapons, in the squad Senti Census.
+- **Several weapon systems on one ship** (GDD 8L): each its own row of slots; the Pirate Hijacker and the Tentauri
+  scout have Weapons A and B.
+- `Beams vs Shields: Penetrate (Classic) > Hit (Damages Shields First)` (GDD 8Q), and the Doors subsystem's two
+  buttons, doors and airlocks, each flipping between open and close.
+
+- **Captains weigh the fight** (GV 3L): damage coming in against damage going out and both hulls, to change
+  tactics, surrender or run; a change is held for 15 s.
+- **The galaxy changes after every jump** (GV 2E): refugees move, borders are at war, fronts shift.
+- **Seven more enemy ships from Infall: Ship Designs:** the Quiet Ledger and Final Archive, the Howler, Hawkmoth,
+  Breacher, Sellsword and Spear Grass, each beside the ship its squad already fields in those bands.
+- **The Tech victory and its rival** (GV 2F): the best technology of the other races, fitted to one ship. The search
+  starts two bands from the rim; the map points to regions. Commodore Marlowe's Long Odds hunts a squad that is
+  collecting, and ambushes it at the rim. `Tech Victory: On > Off` and `Tech Victory Pieces: One of Each Pair >
+  All Seven`.
+- **The Vector Drive victory** (GV 2H), in place of the Last Fleet at the rim: the Mecha's Vector Frame waits along
+  the rim with a drive that can leave the galaxy. Destroy it with the drive damaged and the drive is gone; beaten
+  down, it folds away unless the drive is damaged or jammed. The drive goes to one of your ships (that ship leaves
+  alone) or, at a refit yard, to The Colony Ship (everyone leaves). `Rim Victory: Vector Drive > Last Fleet`.
+- **Events come from the situation** (GDD 9D, GV 2I): no cluster is flagged hostile in advance. What the squad meets
+  is rolled on arrival from who holds the cluster, the squad's race, the cluster's states, people on the road and
+  the squad's reputation there. The weights are in `content/situations/situations.xml`.
+- **Populations** (GV 2J): every cluster has people, in Gatillions. They leave ahead of the collapse and move
+  outward; sensors show them on the map.
+- **The Alliance victory** (GV 2G) needs all seven peoples, each with its own terms; the last fight is the
+  Metastasis. `Alliance Victory: On > Off`.
+- **Leaving a fight** (GDD 6F, GV 3N): each ship jumps clear on its own charged drive at no cost; the squad's jump
+  to another cluster costs the 1.21.
+- **Refit yards** (GDD 5N, GV 5E): move or trade a system between ships for a quarter of its value, fit a piece
+  from the hold, sell a ship. The EVA Dock's third button lets crew who crossed to a squad-mate stay.
+- The playtesters can go for the Tech victory (`GOAL=tech`), and the expert buys systems.
 
 ## Filled in from the genre or the lore (Ai-Generated-Proposals, 2026-10-31)
 
@@ -142,6 +192,8 @@ share a screen (three across and two down for five or six). The Admiral leaving 
 - The vote and lock-in multiplayer settings, and player profiles (GV 4G).
 - The Tech victory and other victory paths (ideas); the win is reaching the rim.
 - Augments and drones (the design moves drones into EVB suits and race systems).
+- The Senti system battery, and from GDD 8M: weapon slots set by a system's level and mounts kept for one system.
+- The other victory paths (ideas): the only win is reaching the rim and beating the Last Fleet.
 
 ## Crew art still to fill in (GV 7F)
 

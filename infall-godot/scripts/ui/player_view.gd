@@ -305,7 +305,7 @@ func frame_everything(instant: bool = false) -> void:
 	var centre := rect.get_center().rotated(camera.rotation)
 	# Turned horizontal, the squads run across the screen: keep them clear of the cards at the corners too
 	var turned := not is_zero_approx(camera.rotation)
-	camera.frame(Rect2(centre - rect.size * 0.5, rect.size), view_size(), 250.0 if turned else 104.0, 160.0 if turned else 150.0, 220.0 if turned else 60.0)
+	camera.frame(Rect2(centre - rect.size * 0.5, rect.size), view_size(), 250.0 if turned else 138.0, 160.0 if turned else 150.0, 220.0 if turned else 60.0)
 	if instant:
 		camera.zoom = Vector2.ONE * camera.target_zoom
 		camera.position = camera.target_position
@@ -404,7 +404,34 @@ func _mouse_button(event: InputEventMouseButton) -> void:
 
 
 func _click_while_aiming() -> void:
-	if hover_ship == null or hover_ship.side != 1 or hover_ship.is_gone():
+	if aim_mode == "eva":
+		if hover_ship and selected_ship and hover_ship != selected_ship and not hover_ship.is_gone():
+			var dock := selected_ship.system_by("eva_dock")
+			var going: Array = []
+			for index in selected_ship.crew.size():
+				var member: CrewMember = selected_ship.crew[index]
+				if member.selected and member.is_active():
+					going.append(index)
+			if going.is_empty() and dock:
+				for index in selected_ship.crew.size():
+					var member: CrewMember = selected_ship.crew[index]
+					if member.is_active() and member.ship == selected_ship and selected_ship.room_at(member.cell) == dock.room:
+						going.append(index)
+			_give({"k": "eva", "s": _index(selected_ship), "ts": _index(hover_ship), "crew": going})
+			cancel_aim()
+		return
+	if aim_mode == "tend":
+		if hover_ship != null and hover_ship == selected_ship and hover_room >= 0:
+			_give({"k": "tend", "s": _index(selected_ship), "room": hover_room})
+			cancel_aim()
+		return
+	if aim_mode == "mind":
+		if hover_crew and hover_crew.side != 0 and selected_ship:
+			_give({"k": "mind", "s": _index(selected_ship), "home": _index(hover_crew.home), "crew": hover_crew.home.crew.find(hover_crew)})
+			cancel_aim()
+		return
+	var helps: bool = aim_mode == "weapon" and aim_slot != null and aim_slot.def.helps_own_side()     # a healing or repair bomb goes to the squad's own ships too
+	if hover_ship == null or (hover_ship.side != 1 and not helps) or hover_ship.is_gone():
 		var suit := _suit_under_pointer()
 		if aim_mode == "weapon" and suit:
 			_give({"k": "aim_suit", "s": _index(aim_ship), "w": aim_ship.weapons.find(aim_slot), "suit": encounter.suits.find(suit), "auto": _aim_is_autofire()})
@@ -430,6 +457,14 @@ func _click_while_aiming() -> void:
 		"suit":
 			_give({"k": "suit", "s": _index(selected_ship), "ts": _index(hover_ship)})
 			cancel_aim()
+		"hack":
+			if hover_room >= 0 and not hover_ship.rooms[hover_room].systems.is_empty():
+				var held: ShipSystem = hover_ship.rooms[hover_room].systems[0]
+				for system in hover_ship.rooms[hover_room].systems:
+					if system.cell == hover_cell:
+						held = system
+				_give({"k": "hack", "s": _index(selected_ship), "ts": _index(hover_ship), "sys": hover_ship.systems.find(held)})
+				cancel_aim()
 
 
 func _finish_beam() -> void:
@@ -499,6 +534,10 @@ func _key(event: InputEventKey) -> void:
 		KEY_C:
 			if selected_ship:
 				cloak(selected_ship)
+		KEY_N:
+			start_hack()
+		KEY_M:
+			start_mind_control()
 		KEY_Z:
 			if selected_ship:
 				set_all_doors(selected_ship, true, false)       # pressed again, it opens the airlocks too
@@ -675,6 +714,68 @@ func start_suit_launch() -> void:
 		aim_mode = "suit"
 
 
+func start_eva() -> void:
+	if selected_ship and selected_ship.system_by("eva_dock") and selected_ship.system_power(selected_ship.system_by("eva_dock")) > 0:
+		aim_mode = "eva"
+
+
+func recall_eva() -> void:
+	if selected_ship:
+		_give({"k": "eva_home", "s": _index(selected_ship)})
+
+
+## Crew of the selected ship who crossed to a squad-mate's ship stay and join its crew.
+func stay_aboard() -> void:
+	if selected_ship:
+		_give({"k": "eva_stay", "s": _index(selected_ship)})
+
+
+## Every ship whose drive is charged jumps clear of the fight (GV 3N).
+func jump_out_all() -> void:
+	_give({"k": "jump_out_all"})
+
+
+## The squad leaves with the ships that are clear; the ones still fighting are lost.
+func abandon_the_rest() -> void:
+	_give({"k": "abandon"})
+
+
+## The selected ship jumps out of the fight on its own (GV 3N).
+func jump_out() -> void:
+	if selected_ship and encounter.can_jump_out(selected_ship):
+		_give({"k": "jump_out", "s": _index(selected_ship)})
+
+
+func use_battery() -> void:
+	if selected_ship:
+		_give({"k": "battery", "s": _index(selected_ship)})
+
+
+## Hacking: the first press aims the probe; once it holds, each press is a pulse.
+func start_hack() -> void:
+	if selected_ship == null or selected_ship.hacker() == null or not encounter.in_fight():
+		return
+	if selected_ship.hack_system == null:
+		aim_mode = "hack"
+	else:
+		_give({"k": "pulse", "s": _index(selected_ship)})
+
+
+## The Lymph Gland tends a room of its own ship: the next click on one of that ship's rooms.
+func start_tend() -> void:
+	if selected_ship and encounter.can_tend(selected_ship):
+		aim_mode = "tend"
+	elif selected_ship and selected_ship.system_by("lymph_gland"):
+		hud.flash_message("The Lymph Gland isn't ready.")
+
+
+func start_mind_control() -> void:
+	if selected_ship and encounter.can_mind_control(selected_ship) and encounter.in_fight():
+		aim_mode = "mind"
+	elif selected_ship and selected_ship.system_by("mind_control"):
+		hud.flash_message("Mind Control isn't ready.")
+
+
 func cloak(ship: Ship) -> void:
 	_give({"k": "cloak", "s": _index(ship)})
 
@@ -751,6 +852,15 @@ func set_all_doors(ship: Ship, open: bool, airlocks: bool) -> void:
 	Sfx.play("door")
 
 
+## The Doors subsystem's buttons: every inner door, or every airlock, opened or closed, and nothing else.
+func set_doors(ship: Ship, open: bool, airlocks: bool) -> void:
+	if not ship.doors_controllable():
+		hud.flash_message("The Doors system isn't working.")
+		return
+	_give({"k": "doors", "s": _index(ship), "open": open, "airlocks": airlocks, "only": true})
+	Sfx.play("door")
+
+
 func return_to_stations() -> void:
 	if selected_ship:
 		_give({"k": "stations", "s": _index(selected_ship)})
@@ -776,7 +886,7 @@ func _draw_marks() -> void:
 	var room_rect := Rect2(design.cell_top_left(room.rect.position), Vector2(room.rect.size) * ShipDesign.TILE)
 	var tile_rect := Rect2(design.cell_top_left(hover_cell), Vector2.ONE * ShipDesign.TILE).grow(-2.5)
 	var mark := Color.TRANSPARENT
-	if aim_mode in ["weapon", "beam"] and hover_ship.side == 1:
+	if aim_mode in ["weapon", "beam"] and (hover_ship.side == 1 or (aim_slot != null and aim_slot.def.helps_own_side())):
 		mark = UiColours.TARGET_YELLOW if not _aim_is_autofire() else UiColours.ENEMY_RED
 		canvas.draw_rect(room_rect.grow(-1.5), Color(mark, 0.35), false, 3.0)
 	elif aim_mode != "" and hover_ship.side == 1:

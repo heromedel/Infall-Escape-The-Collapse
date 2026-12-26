@@ -26,6 +26,15 @@ func load_all() -> void:
 	_load_ships()
 	_load_squads()
 	_load_events()
+	var tech := XmlTree.load_file(CONTENT + "/tech/tech.xml")
+	if tech:
+		RimTech.load_from(tech)
+	var alliance := XmlTree.load_file(CONTENT + "/alliance/alliance.xml")
+	if alliance:
+		Alliance.load_from(alliance)
+	var situations := XmlTree.load_file(CONTENT + "/situations/situations.xml")
+	if situations:
+		Situations.load_from(situations)
 	for problem in problems:
 		push_warning(problem)
 

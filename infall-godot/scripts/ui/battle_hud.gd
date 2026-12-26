@@ -187,7 +187,7 @@ func _card_size(id: String, ship: Ship) -> Vector2:
 		"weapons":
 			if ship.weapons.filter(func(s): return s.def.type != "suit").is_empty() and ship.system_by("weapons") == null:
 				return Vector2.ZERO
-			return Vector2(maxi(_weapon_slots(ship).size(), 1) * (WEAPON_SLOT.x + 8) + 16, WEAPON_SLOT.y + 74)
+			return _weapons_card_size(ship)
 		"specials":
 			var count := _special_buttons(ship).size()
 			return Vector2(170, count * 38.0 + 40.0) if count > 0 else Vector2.ZERO
@@ -451,7 +451,7 @@ func _draw_squad_tabs(at: Vector2) -> float:
 		var chosen := ship == screen.selected_ship
 		var gone := ship.is_gone()
 		UiKit.draw_frame(self, rect, UiColours.PANEL_LIGHT if chosen else UiColours.PANEL, UiColours.BORDER if chosen else UiColours.BORDER_DIM, 7.0)
-		UiKit.draw_text(self, rect.position + Vector2(10, 22), ship.name if not gone else ship.name + " (lost)", 15, UiColours.TEXT if not gone else UiColours.TEXT_DIM, UiKit.font_bold())
+		UiKit.draw_text(self, rect.position + Vector2(10, 22), ship.name if not gone else ship.name + (" (clear)" if ship.escaped and not ship.destroyed else " (lost)"), 15, UiColours.TEXT if not gone else UiColours.TEXT_DIM, UiKit.font_bold())
 		if not gone:
 			var fraction := float(ship.hull) / ship.max_hull
 			draw_rect(Rect2(rect.position + Vector2(10, 27), Vector2(150 * fraction, 3)), UiColours.hull_colour(fraction))
@@ -481,7 +481,7 @@ func _draw_ship_card(ship: Ship, card_at: Vector2) -> void:
 	# Shields
 	var shield_at := at + Vector2(16, 100)
 	UiKit.draw_text(self, shield_at + Vector2(0, 16), "SHIELDS", 15, UiColours.TEXT_DIM, UiKit.font_bold())
-	var max_layers := maxi(ship.max_shield_layers(), ship.system_by("shields").level / 2 if ship.system_by("shields") else 0)
+	var max_layers := maxi(ship.max_shield_layers(), ship.shield_layer_capacity())
 	var x := 86.0
 	for index in max_layers:
 		var centre := shield_at + Vector2(x + 12, 10)
@@ -543,11 +543,17 @@ func _draw_crew_list(ship: Ship, at: Vector2) -> void:
 		_region(rect, func(): screen.select_crew_member(member, Input.is_key_pressed(KEY_SHIFT)), _crew_tooltip(member))
 		y += 54
 	var buttons_at := Vector2(at.x, y + 4)
-	_button(Rect2(buttons_at, Vector2(142, 32)), "STATIONS", func(): screen.return_to_stations(), "Send this ship's crew back to their saved stations. Hotkey: Enter")
-	_button(Rect2(buttons_at + Vector2(148, 0), Vector2(142, 32)), "SAVE POSTS", func(): screen.save_stations(), "Save where every crew member stands now as their station.")
+	_button(Rect2(buttons_at, Vector2(142, 32)), "TO STATIONS", func(): screen.return_to_stations(), "Send this ship's crew back to their saved stations. Hotkey: Enter")
+	_button(Rect2(buttons_at + Vector2(148, 0), Vector2(142, 32)), "SAVE STATIONS", func(): screen.save_stations(), "Save where every crew member stands now as their station.")
 
 
 func _crew_status(member: CrewMember) -> String:
+	if member.offline:
+		return "not broadcast"
+	if member.mind_ticks > 0:
+		return "mind controlled!"
+	if member.crossing:
+		return "crossing in a suit"
 	if member.in_suit:
 		return "in a battlesuit"
 	if member.suffocating:
@@ -577,6 +583,8 @@ func _crew_status(member: CrewMember) -> String:
 ## Where they are doing it: the station they man, the system they repair, the room they stand in or are
 ## walking to.
 func _crew_place(member: CrewMember) -> String:
+	if member.offline:
+		return "held in the array"
 	if member.in_suit:
 		return "outside"
 	var ship := member.ship
@@ -640,7 +648,9 @@ func _button(rect: Rect2, text: String, action: Callable, tooltip: String = "", 
 # --- Power ----------------------------------------------------------------------------------------------------
 
 const SYSTEM_COLUMN := 44.0
-const POWER_HEIGHT := 170.0
+const POWER_HEIGHT := 182.0
+const ICON_BASE := 42.0             # how far above the card's bottom a system's icon sits; its short name goes under it
+const SHORT_NAMES := {"eva_dock": "EVA", "shields": "SHLD", "engines": "ENG", "weapons": "WPN", "oxygen": "AIR", "medbay": "MED", "teleporter": "TELE", "cloaking": "CLOAK", "evb_dock": "EVB", "hacking": "HACK", "mind_control": "MIND", "aaa": "ARRAY", "supershield": "SUPER", "piloting": "PILOT", "sensors": "SENS", "doors": "DOORS", "battery": "BATT", "growth_organ": "GROW", "servicing_core": "CORE", "clone_bay": "GROW", "lymph_gland": "LYMPH", "hull_polarizer": "HULL"}
 const POWER_BAR := 9.0
 
 
@@ -658,18 +668,19 @@ func _draw_power(ship: Ship, at: Vector2) -> void:
 	var bar_height := POWER_BAR
 	var rect := Rect2(at, _card_size("power", ship))
 	UiKit.draw_frame(self, rect, _panel())
+	UiKit.draw_text(self, at + Vector2(12, 22), "SYSTEMS", 13, UiColours.TEXT_DIM, UiKit.font_bold())
 	# The power source: reactor bars, the AZC, or nothing for a self-powered ship
-	var source_at := Vector2(x + 14, bottom - 30)
+	var source_at := Vector2(x + 14, bottom - ICON_BASE)
 	match ship.reactor_type:
 		"pool":
 			var total := ship.reactor_total()
 			var free := ship.reactor_free()
-			var shown := mini(total, 14)
+			var shown := mini(total, 10)
 			for index in shown:
 				var cell := Rect2(source_at + Vector2(0, -index * (bar_height + 2) - bar_height), Vector2(30, bar_height))
 				draw_rect(cell, UiColours.player_power(ship.race) if index < free else UiColours.BAR_EMPTY)
-			UiKit.draw_text(self, source_at + Vector2(38, -2), "%d / %d" % [free, total], 15, UiColours.TEXT, UiKit.font_bold())
-			UiKit.draw_text(self, source_at + Vector2(38, 18), "REACTOR", 12, UiColours.TEXT_DIM, UiKit.font_bold())
+			UiKit.draw_text(self, source_at + Vector2(38, -2), "%d of %d" % [free, total], 15, UiColours.TEXT, UiKit.font_bold())
+			UiKit.draw_text(self, source_at + Vector2(38, 18), "POWER FREE", 11, UiColours.TEXT_DIM, UiKit.font_bold())
 			_region(Rect2(source_at + Vector2(0, -150), Vector2(100, 170)), Callable(), "Reactor: free power is lit. Click a system's bars to give it power; right click takes it away.")
 		"core":
 			var running := ship.core_load()
@@ -687,16 +698,17 @@ func _draw_power(ship: Ship, at: Vector2) -> void:
 			UiKit.draw_text(self, source_at + Vector2(0, 16), "POWERED", 14, UiColours.TEXT_DIM, UiKit.font_bold())
 	x += 120.0
 	for system in main_systems:
-		_draw_system_column(ship, system, Vector2(x, bottom - 30), SYSTEM_COLUMN, bar_height, true)
+		_draw_system_column(ship, system, Vector2(x, bottom - ICON_BASE), SYSTEM_COLUMN, bar_height, true)
 		x += SYSTEM_COLUMN
 
 
 ## The subsystems (piloting, sensors, doors and the like): their own card, docked beside the systems at first.
 func _draw_subsystems(ship: Ship, at: Vector2) -> void:
 	UiKit.draw_frame(self, Rect2(at, _card_size("subsystems", ship)), _panel())
+	UiKit.draw_text(self, at + Vector2(12, 22), "SUBSYSTEMS", 13, UiColours.TEXT_DIM, UiKit.font_bold())
 	var x := at.x + 10.0
 	for system in _power_systems(ship, false):
-		_draw_system_column(ship, system, Vector2(x, at.y + POWER_HEIGHT - 30), SYSTEM_COLUMN, POWER_BAR, false)
+		_draw_system_column(ship, system, Vector2(x, at.y + POWER_HEIGHT - ICON_BASE), SYSTEM_COLUMN, POWER_BAR, false)
 		x += SYSTEM_COLUMN
 
 
@@ -705,11 +717,8 @@ func _draw_system_column(ship: Ship, system: ShipSystem, base: Vector2, column: 
 	var level := system.level
 	var colour := UiColours.player_power(ship.race)      # Player Power Color (GDD 14D)
 	var bar_width := column - 14.0
-	var step := system.bars_per_level()
 	for index in level:
 		var cell := Rect2(base + Vector2(4, -index * (bar_height + 2) - bar_height - 22), Vector2(bar_width, bar_height))
-		if index % step < step - 1:
-			cell = cell.grow_side(SIDE_TOP, 2.0)     # a level of two bars is drawn as one block, with no gap
 		var fill := UiColours.BAR_EMPTY
 		var from_top := level - 1 - index
 		if from_top < system.damage:
@@ -734,6 +743,12 @@ func _draw_system_column(ship: Ship, system: ShipSystem, base: Vector2, column: 
 		var flash := 0.5 + 0.5 * sin(_time * 9.0)
 		draw_circle(icon_centre + Vector2(-12, -12), 5, Color(UiColours.DAMAGED_RED, flash))
 	var rect := Rect2(base + Vector2(0, -level * (bar_height + 2) - 30), Vector2(column - 4, level * (bar_height + 2) + 48))
+	var short_name: String = SHORT_NAMES.get(system.behaviour, system.def.name.left(5).to_upper()) + (" " + system.label if not system.label.is_empty() else "")
+	UiKit.draw_text(self, icon_centre + Vector2(-column * 0.5, 28), short_name, 9, UiColours.TEXT_DIM, UiKit.font_bold(), HORIZONTAL_ALIGNMENT_CENTER, column)
+	var button_at := Vector2(base.x + 1, maxf(base.y + ICON_BASE - POWER_HEIGHT + 26.0, rect.position.y - 22.0))
+	for entry in _system_buttons(ship, system):
+		_icon_button(Rect2(button_at, Vector2(column - 8, 20)), entry[0], entry[1], entry[2], entry[3], entry[4])
+		button_at.y -= 23.0
 	var tooltip := _system_tooltip(ship, system)
 	if main and ship.reactor_type != "none":
 		_region(rect, func(): screen.system_power(ship, system, true), tooltip, func(): screen.system_power(ship, system, false))
@@ -743,7 +758,7 @@ func _draw_system_column(ship: Ship, system: ShipSystem, base: Vector2, column: 
 
 func _system_tooltip(ship: Ship, system: ShipSystem) -> String:
 	var lines := PackedStringArray()
-	lines.append("%s (level %d)" % [system.display_name(), system.shown_level()])
+	lines.append("%s (level %d)" % [system.display_name(), system.level])
 	lines.append(system.def.description)
 	var note := system.def.level_note(system.level if system.behaviour != "shields" else system.level)
 	if not note.is_empty():
@@ -786,23 +801,48 @@ func _weapon_slots(ship: Ship) -> Array:
 	return ship.weapons.filter(func(s): return s.def.type != "suit")
 
 
-func _draw_weapons(ship: Ship, card_at: Vector2) -> void:
-	var weapons_system := ship.system_by("weapons")
+## The weapons a row at a time: one row for each weapon system the ship carries (GDD 8L), [system, its weapons].
+func _weapon_rows(ship: Ship) -> Array:
 	var slots := _weapon_slots(ship)
+	var systems := ship.weapon_systems()
+	if systems.size() <= 1:
+		return [[systems[0] if not systems.is_empty() else null, slots]]
+	var rows: Array = []
+	for system in systems:
+		rows.append([system, slots.filter(func(slot: WeaponSlot): return ship.weapon_system_of(slot) == system)])
+	return rows
+
+
+func _weapons_card_size(ship: Ship) -> Vector2:
+	var rows := _weapon_rows(ship)
+	var widest := 1
+	for row in rows:
+		widest = maxi(widest, row[1].size())
+	return Vector2(widest * (WEAPON_SLOT.x + 8) + 16, rows.size() * (WEAPON_SLOT.y + 30) + 44)
+
+
+## Each weapon system is its own row of slots, stacked upward with the first at the bottom, so the number keys keep
+## their meaning (GDD 8L).
+func _draw_weapons(ship: Ship, card_at: Vector2) -> void:
+	var rows := _weapon_rows(ship)
 	var slot_size := WEAPON_SLOT
-	var count := maxi(slots.size(), 1)
-	var width := count * (slot_size.x + 8) + 16
-	var at := card_at + Vector2(8, 30)
-	var rect := Rect2(card_at, Vector2(width, slot_size.y + 40 + 34))
+	var card := _weapons_card_size(ship)
+	var width := card.x
+	var rect := Rect2(card_at, card)
 	UiKit.draw_frame(self, rect, _panel())
-	UiKit.draw_text(self, at + Vector2(0, -10), "WEAPONS", 15, UiColours.TEXT_DIM, UiKit.font_bold())
-	if weapons_system:
-		var capacity := ship.weapon_capacity() if ship.reactor_type != "pool" else weapons_system.working_bars()
-		UiKit.draw_text(self, at + Vector2(90, -10), "%d / %d power" % [ship.powered_weapon_load(), maxi(0, capacity)], 14, UiColours.TEXT_DIM)
-	for index in slots.size():
-		var slot: WeaponSlot = slots[index]
-		var slot_rect := Rect2(at + Vector2(index * (slot_size.x + 8), 0), slot_size)
-		_draw_weapon_slot(ship, slot, ship.weapons.find(slot), slot_rect)
+	var at := card_at + Vector2(8, 30 + (rows.size() - 1) * (slot_size.y + 30))
+	for index in rows.size():
+		var weapons_system: ShipSystem = rows[index][0]
+		var row_at := card_at + Vector2(8, 30 + (rows.size() - 1 - index) * (slot_size.y + 30))
+		var title := "WEAPONS" if weapons_system == null or weapons_system.label.is_empty() else "WEAPONS %s" % weapons_system.label
+		UiKit.draw_text(self, row_at + Vector2(0, -10), title, 15, UiColours.TEXT_DIM, UiKit.font_bold())
+		if weapons_system:
+			var capacity := ship.weapon_capacity(weapons_system) if ship.reactor_type != "pool" else weapons_system.working_bars()
+			UiKit.draw_text(self, row_at + Vector2(112 if not weapons_system.label.is_empty() else 90, -10), "%d / %d power" % [ship.powered_weapon_load(weapons_system), maxi(0, capacity)], 14, UiColours.TEXT_DIM)
+		var row_slots: Array = rows[index][1]
+		for place in row_slots.size():
+			var slot: WeaponSlot = row_slots[place]
+			_draw_weapon_slot(ship, slot, ship.weapons.find(slot), Rect2(row_at + Vector2(place * (slot_size.x + 8), 0), slot_size))
 	var auto_rect := Rect2(at + Vector2(width - 16 - 150, slot_size.y + 6), Vector2(150, 30))
 	_button(auto_rect, "AUTOFIRE", func(): screen.toggle_autofire(), "Autofire: weapons keep firing at their targets every time they charge. Hold Ctrl while aiming to do the opposite for that shot. Hotkey: V", true, screen.autofire_default)
 
@@ -810,7 +850,7 @@ func _draw_weapons(ship: Ship, card_at: Vector2) -> void:
 func _draw_weapon_slot(ship: Ship, slot: WeaponSlot, index: int, rect: Rect2) -> void:
 	var armed := screen.aim_slot == slot
 	var needed := slot.charge_needed(ship.tech)
-	var charge := clampf(slot.charge / maxf(1.0, needed), 0.0, 1.0)
+	var charge := clampf(slot.charge / maxf(1.0, needed * slot.def.charges), 0.0, 1.0)
 	var border := UiColours.BORDER_DIM
 	if armed:
 		border = UiColours.ENEMY_RED if screen._aim_is_autofire() else UiColours.TARGET_YELLOW
@@ -828,6 +868,8 @@ func _draw_weapon_slot(ship: Ship, slot: WeaponSlot, index: int, rect: Rect2) ->
 	var state := "OFF"
 	if slot.powered:
 		state = "READY" if charge >= 1.0 else "%.1fs" % ((needed - slot.charge) / 20.0)
+		if slot.def.charges > 1 and slot.charge >= needed:
+			state = "READY x%d" % slot.stored_volleys(ship.tech)
 		if slot.def.defensive and not slot.has_target() and charge >= 1.0:
 			state = "DEFENDING"
 	UiKit.draw_text(self, rect.position + Vector2(rect.size.x - 10, 42), state, 13, UiColours.POWER_GREEN if charge >= 1.0 and slot.powered else UiColours.TEXT_DIM, UiKit.font_bold(), HORIZONTAL_ALIGNMENT_RIGHT, 0)
@@ -841,25 +883,118 @@ func _draw_weapon_slot(ship: Ship, slot: WeaponSlot, index: int, rect: Rect2) ->
 # --- Specials, the drive and the squad's resources -------------------------------------------------------------
 
 ## The special system buttons: boarding, suits, cloaking and the doors.
-func _special_buttons(ship: Ship) -> Array:
-	var buttons: Array = []
+## The buttons a system has, drawn above its bars as the genre does: [glyph, action, tooltip, enabled, cooldown].
+## Doors: open and close. Teleporter: send and recall. Cloaking, hacking, mind control, the battery and the EVB
+## Dock: one to use it.
+func _system_buttons(ship: Ship, system: ShipSystem) -> Array:
 	var encounter := screen.encounter
-	var teleporter := ship.system_by("teleporter")
-	if teleporter:
-		var ready := encounter.can_teleport(ship)
-		buttons.append(["BOARD", func(): screen.start_teleport(), "Send the crew standing in the teleporter room to an enemy room. Hotkey: T", ready and encounter.in_fight(), ship.teleporter_cooldown])
-		buttons.append(["RECALL", func(): screen.recall_boarders(), "Bring every boarder home. Hotkey: R", ready, -1])
-	var dock := ship.system_by("evb_dock")
-	if dock:
-		buttons.append(["LAUNCH SUIT", func(): screen.start_suit_launch(), "A crew member in the EVB Dock room suits up and flies out to fight an enemy ship. Each launch uses a new suit (%s Mawjig). Hotkey: B" % Mawjig.format(Library.weapon(ship.suits[0]).cost_per_volley if not ship.suits.is_empty() else 21), not ship.suit_out and ship.evb_cooldown <= 0 and encounter.in_fight(), ship.evb_cooldown])
-	var cloak := ship.system_by("cloaking")
-	if cloak:
-		buttons.append(["CLOAK", func(): screen.cloak(ship), "Hide the ship: most shots miss and its weapons hold their charge. Hotkey: C", ship.cloak_ticks <= 0 and ship.cloak_cooldown <= 0 and ship.system_power(cloak) > 0, ship.cloak_cooldown])
-	if ship.has_system("doors"):
-		buttons.append(["OPEN DOORS", func(): screen.set_all_doors(ship, true, false), "Opens every inner door. Press again while they are all open to open the airlocks too. Hotkey: Z", ship.doors_controllable(), -1])
-		buttons.append(["CLOSE DOORS", func(): screen.set_all_doors(ship, false, false), "Close every door, airlocks too. Hotkey: X", ship.doors_controllable(), -1])
-		buttons.append(["VENT", func(): screen.set_all_doors(ship, true, true), "Open the airlocks to vent air and fires into space.", ship.doors_controllable(), -1])
-	return buttons
+	var fighting := encounter.in_fight()
+	match system.behaviour:
+		"doors":
+			# Two buttons (heromedel, 2026-11-14): the inner doors and the airlocks. Each opens them all, and
+			# turns into its close button as soon as one of its kind is open.
+			var inner_open := ship.doors.any(func(door: ShipDoor): return not door.to_space and door.held_open)
+			var lock_open := ship.doors.any(func(door: ShipDoor): return door.to_space and door.held_open)
+			return [
+				["close" if inner_open else "open", func(): screen.set_doors(ship, not inner_open, false), "Close every inner door." if inner_open else "Open every inner door. Hotkeys: Z opens the doors (again: the airlocks too), X closes everything.", ship.doors_controllable(), -1],
+				["close_air" if lock_open else "open_air", func(): screen.set_doors(ship, not lock_open, true), "Close every airlock." if lock_open else "Open every airlock: the air and any fire in the rooms beside them go out into space.", ship.doors_controllable(), -1]]
+		"teleporter":
+			var ready := encounter.can_teleport(ship)
+			return [
+				["send", func(): screen.start_teleport(), "Send the crew standing in the teleporter room to an enemy room. Hotkey: T", ready and fighting, ship.teleporter_cooldown],
+				["recall", func(): screen.recall_boarders(), "Bring every boarder home. Hotkey: R", ready, -1]]
+		"evb_dock":
+			return [["go", func(): screen.start_suit_launch(), "A crew member in the EVB Dock room suits up and flies out to fight an enemy ship. Each launch uses a new suit (%s Mawjig). Hotkey: B" % Mawjig.format(Library.weapon(ship.suits[0]).cost_per_volley) if not ship.suits.is_empty() else "No suits left.", fighting and ship.evb_cooldown <= 0 and not ship.suits.is_empty() and not ship.suit_out and ship.system_power(system) > 0, ship.evb_cooldown]]
+		"eva_dock":
+			return [
+				["send", func(): screen.start_eva(), "Send crew across to another ship in EVA suits: the crew you have selected, or whoever stands in the dock's room. Then click the ship, a squad-mate's or an enemy's.", ship.system_power(system) > 0, -1],
+				["recall", func(): screen.recall_eva(), "Call home every crew member of this ship who is aboard another.", ship.system_power(system) > 0, -1],
+				["stay", func(): screen.stay_aboard(), "Crew of this ship who crossed to a squad-mate stay there and join its crew.", ship.crew.any(func(member: CrewMember): return member.ship != ship and member.ship.side == ship.side and member.is_active() and not member.crossing), -1]]
+		"cloaking":
+			return [["cloak", func(): screen.cloak(ship), "Hide the ship: most shots miss and its weapons hold their charge. Hotkey: C", ship.cloak_ticks <= 0 and ship.cloak_cooldown <= 0 and ship.system_power(system) > 0, ship.cloak_cooldown]]
+		"battery":
+			return [["bolt", func(): screen.use_battery(), "Switch on the Backup Battery: %d extra power for 30 s, then 20 s to recharge." % (2 * system.level), encounter.can_use_battery(ship), ship.battery_cooldown]]
+		"lymph_gland":
+			var tend := ["mend", func(): screen.start_tend(), "Tend one of this ship's rooms: click it. Repairs there go twice as fast and your crew in it are healed, to three quarters of their health.", encounter.can_tend(ship), ship.lymph_cooldown]
+			if ship.system_by("hacking") != null:
+				return [tend]
+			if ship.hack_system == null:
+				return [["probe", func(): screen.start_hack(), "Swell one enemy system shut: click its room. The gland holds it for the fight. Hotkey: N", fighting and ship.system_power(system) > 0, -1], tend]
+			return [["pulse", func(): screen.start_hack(), "Shut down the %s of the %s for a few seconds (%s Mawjig). Hotkey: N" % [ship.hack_system.def.name, ship.hack_target.name, Mawjig.format(Encounter.HACK_COST)], encounter.can_hack(ship) and fighting, ship.hack_cooldown], tend]
+		"hacking":
+			if ship.hack_system == null:
+				return [["probe", func(): screen.start_hack(), "Latch %s onto one enemy system: click its room. It holds there for the fight. Hotkey: N" % system.def.name, fighting and ship.system_power(system) > 0, -1]]
+			return [["pulse", func(): screen.start_hack(), "Shut down the %s of the %s for a few seconds (%s Mawjig). Hotkey: N" % [ship.hack_system.def.name, ship.hack_target.name, Mawjig.format(Encounter.HACK_COST)], encounter.can_hack(ship) and fighting, ship.hack_cooldown]]
+		"mind_control":
+			return [["mind", func(): screen.start_mind_control(), "Take over one enemy crew member you can see, aboard their ship or yours: click them (%s Mawjig). Hotkey: M" % Mawjig.format(Encounter.MIND_COST), encounter.can_mind_control(ship) and fighting, ship.mind_cooldown]]
+	return []
+
+
+## A small button with a drawn sign on it, for a system's own controls.
+func _icon_button(rect: Rect2, glyph: String, action: Callable, tooltip: String, enabled: bool, cooldown: int) -> void:
+	_button(rect, "", action, tooltip, enabled)
+	var colour := UiColours.TEXT if enabled else Color(UiColours.TEXT_DIM, 0.5)
+	var c := rect.get_center()
+	match glyph:
+		"open", "open_air":       # two door leaves apart, arrows pointing out
+			draw_line(c + Vector2(-7, -6), c + Vector2(-7, 6), colour, 2.2)
+			draw_line(c + Vector2(7, -6), c + Vector2(7, 6), colour, 2.2)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-15, 0), c + Vector2(-10, -4), c + Vector2(-10, 4)]), colour)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(15, 0), c + Vector2(10, -4), c + Vector2(10, 4)]), colour)
+		"close":                  # two door leaves together, arrows pointing in
+			draw_line(c + Vector2(-2, -6), c + Vector2(-2, 6), colour, 2.2)
+			draw_line(c + Vector2(2, -6), c + Vector2(2, 6), colour, 2.2)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-7, 0), c + Vector2(-12, -4), c + Vector2(-12, 4)]), colour)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(7, 0), c + Vector2(12, -4), c + Vector2(12, 4)]), colour)
+		"close_air":              # the airlock's leaves, arrows pointing in
+			draw_line(c + Vector2(-7, -6), c + Vector2(-7, 6), colour, 2.2)
+			draw_line(c + Vector2(7, -6), c + Vector2(7, 6), colour, 2.2)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-10, 0), c + Vector2(-15, -4), c + Vector2(-15, 4)]), colour)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(10, 0), c + Vector2(15, -4), c + Vector2(15, 4)]), colour)
+		"send":      # an arrow out
+			draw_line(c + Vector2(0, 6), c + Vector2(0, -2), colour, 2.5)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(0, -7), c + Vector2(-6, -1), c + Vector2(6, -1)]), colour)
+		"mend":      # a cross: tend this room
+			draw_line(c + Vector2(-6, 0), c + Vector2(6, 0), colour, 2.6)
+			draw_line(c + Vector2(0, -6), c + Vector2(0, 6), colour, 2.6)
+		"stay":      # a house: this is home now
+			draw_polyline(PackedVector2Array([c + Vector2(-7, 0), c + Vector2(0, -7), c + Vector2(7, 0)]), colour, 2.0, true)
+			draw_rect(Rect2(c + Vector2(-5, 0), Vector2(10, 7)), colour, false, 2.0)
+		"recall":    # an arrow home
+			draw_line(c + Vector2(0, -6), c + Vector2(0, 2), colour, 2.5)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(0, 7), c + Vector2(-6, 1), c + Vector2(6, 1)]), colour)
+		"cloak":     # an eye, struck through
+			draw_arc(c + Vector2(0, 5), 10, PI * 1.2, PI * 1.8, 8, colour, 1.6, true)
+			draw_arc(c + Vector2(0, -5), 10, PI * 0.2, PI * 0.8, 8, colour, 1.6, true)
+			draw_circle(c, 2.2, colour)
+			draw_line(c + Vector2(-8, 6), c + Vector2(8, -6), colour, 1.6, true)
+		"bolt":      # a lightning bolt
+			draw_polyline(PackedVector2Array([c + Vector2(3, -7), c + Vector2(-4, 1), c + Vector2(2, 1), c + Vector2(-3, 7)]), colour, 2.0, true)
+		"probe":     # a probe on its way: a dot and an arrow to a box
+			draw_circle(c + Vector2(-10, 0), 2.2, colour)
+			draw_line(c + Vector2(-7, 0), c + Vector2(1, 0), colour, 1.8)
+			draw_colored_polygon(PackedVector2Array([c + Vector2(5, 0), c + Vector2(0, -4), c + Vector2(0, 4)]), colour)
+			draw_rect(Rect2(c + Vector2(7, -5), Vector2(7, 10)), colour, false, 1.6)
+		"pulse":     # a pulse: a flat line with a spike
+			draw_polyline(PackedVector2Array([c + Vector2(-12, 2), c + Vector2(-5, 2), c + Vector2(-2, -6), c + Vector2(2, 6), c + Vector2(5, 2), c + Vector2(12, 2)]), colour, 1.8, true)
+		"mind":      # a spiral
+			draw_arc(c, 6.5, 0, PI * 1.5, 12, colour, 1.6, true)
+			draw_arc(c + Vector2(0, 1.5), 3.2, PI * 0.5, PI * 2.0, 10, colour, 1.6, true)
+		_:           # launch: an arrow away
+			draw_colored_polygon(PackedVector2Array([c + Vector2(-5, -6), c + Vector2(7, 0), c + Vector2(-5, 6)]), colour)
+	if glyph.ends_with("_air"):
+		# Air between the leaves: two wavy lines
+		for row in [-2.5, 2.5]:
+			var wave := PackedVector2Array()
+			for step in 9:
+				wave.append(c + Vector2(-4.0 + step, row + sin(step * 0.8) * 1.2))
+			draw_polyline(wave, colour, 1.1, true)
+	if cooldown > 0:
+		draw_rect(Rect2(rect.position + Vector2(3, rect.size.y - 4), Vector2((rect.size.x - 6) * clampf(1.0 - cooldown / 600.0, 0.0, 1.0), 2.5)), UiColours.ACCENT)
+
+
+func _special_buttons(_ship: Ship) -> Array:
+	return []       # every special is a button on its own system now (heromedel, 2026-11-14: as the genre has them)
 
 
 func _draw_specials(ship: Ship, at: Vector2) -> void:
@@ -901,8 +1036,15 @@ func _draw_top_centre(at: Vector2) -> void:
 	draw_rect(Rect2(bar.position, Vector2(bar.size.x * charge, bar.size.y)), UiColours.ACCENT if charge < 1.0 else UiColours.POWER_GREEN)
 	var drive_text := "READY" if charge >= 1.0 else ("CHARGING" if _any_charging() else "NEEDS PILOT + ENGINES")
 	UiKit.draw_text(self, drive_at + Vector2(0, 56), drive_text, 12, UiColours.TEXT_DIM, UiKit.font_bold())
-	var can_jump := encounter.can_squad_jump() and screen.hold_pause == false
-	_button(Rect2(drive_at + Vector2(184, 6), Vector2(96, 44)), "JUMP", func(): screen.jump_pressed.emit(screen), "Open the map and jump the squad to another cluster (1.21 Mawjig). In a fight the drive must charge first, and needs a pilot. Hotkey: J", can_jump, can_jump and _time - floor(_time) < 0.5)
+	# In a fight with more than one ship, the selected ship's own drive shows under the squad's, and it can jump
+	# out on its own once it is charged (GV 3N)
+	var own: Ship = screen.selected_ship
+	if fighting and own and own.side == 0 and not own.is_gone() and encounter.living(0).size() > 1:
+		draw_rect(Rect2(bar.position + Vector2(0, bar.size.y + 2), Vector2(bar.size.x * 0.5 * own.jump_charge, 3)), UiColours.ACCENT if own.jump_charge < 1.0 else UiColours.POWER_GREEN)
+		var out_ready := encounter.can_jump_out(own) and screen.hold_pause == false
+		_button(Rect2(drive_at + Vector2(184, 44), Vector2(96, 22)), "SHIP OUT", func(): screen.jump_out(), "SHIP OUT: jump only the %s clear of the fight, once its own drive is charged (the thin bar). It costs nothing and it comes back if the fight is won. JUMP is the whole squad leaving for another cluster." % own.name, out_ready, out_ready and _time - floor(_time) < 0.5)
+	var can_jump := screen.hold_pause == false and (fighting or encounter.can_squad_jump())
+	_button(Rect2(drive_at + Vector2(184, 6), Vector2(96, 36 if fighting else 44)), "JUMP", func(): screen.jump_pressed.emit(screen), "Open the map and jump the squad to another cluster (1.21 Mawjig). In a fight each ship first jumps clear on its own charged drive, which needs a pilot; the squad then leaves with the ships that are clear. Hotkey: J", can_jump, encounter.can_squad_jump() and screen.hold_pause == false and _time - floor(_time) < 0.5)
 	_button(Rect2(drive_at + Vector2(288, 6), Vector2(66, 21)), "SHIP", func(): screen.ship_screen_pressed.emit(screen), "Upgrade systems, manage weapons and crew. Hotkey: U", not fighting)
 	if fighting:
 		_button(Rect2(drive_at + Vector2(288, 29), Vector2(66, 21)), "HAIL", func(): screen.hail_pressed.emit(screen), "Hail the enemy squad: ask for surrender, or offer terms.", true)
@@ -929,6 +1071,7 @@ func _draw_top_centre(at: Vector2) -> void:
 		draw_circle(swatch, 6.5, Color(others[index].colour))
 		if screen.session.is_admiral(others[index].id):
 			draw_arc(swatch, 8.5, 0, TAU, 16, Color("#ffd46b"), 1.6, true)
+	UiKit.draw_text(self, players_rect.position + Vector2(22, 64), "PLAYERS", 9, UiColours.TEXT_DIM, UiKit.font_bold(), HORIZONTAL_ALIGNMENT_CENTER, 0)
 	if encounter.hazard != "":
 		var hazard_text: String = {"asteroids": "ASTEROID FIELD", "sun": "CLOSE TO A STAR: FLARES", "nebula": "NEBULA: SENSORS BLIND", "ion_storm": "ION STORM: HALF POWER", "collapse_edge": "COLLAPSE EDGE: HULL SHEAR"}.get(encounter.hazard, "")
 		UiKit.draw_text(self, Vector2(centre, rect.end.y + 22), hazard_text, 15, UiColours.WARNING, UiKit.font_bold(), HORIZONTAL_ALIGNMENT_CENTER, 0)
@@ -1015,9 +1158,20 @@ func _draw_floating_status(ship: Ship) -> void:
 	elif ship.surrendered:
 		state = "SURRENDERED"
 	elif ship.charging_escape:
-		state = "JUMPING %d%%" % int(ship.jump_charge * 100.0)
+		state = ("FOLDING %d%%" if ship.fold_ticks > 0 else "JUMPING %d%%") % int(ship.jump_charge * 100.0)
 	elif ship.is_cloaked():
 		state = "CLOAKED"
+	elif ship.side == 1 and screen.encounter.squad and screen.encounter.squad.breaks_off_at > 0.0 and screen.encounter.squad.break_off_design in ["", ship.design.base_id]:
+		state = screen.encounter.squad.augment.to_upper()       # it will jump away when its hull falls far enough
+		if screen.encounter.squad.break_off_design != "":
+			# The Vector Frame's drive, kept short so it fits beside the ship's name: jammed or spent it can't fold
+			# away; damaged, it can't either, and is lost with the ship
+			var drive := ship.system_by_id(screen.encounter.squad.break_off_needs)
+			state = "DRIVE READY"
+			if drive and drive.is_damaged():
+				state = "DRIVE DAMAGED"
+			elif screen.encounter.no_escape:
+				state = "DRIVE JAMMED"
 	else:
 		state = "EVADE %d%%" % ship.evasion()
 	UiKit.draw_text(self, rect.position + Vector2(width - 10, 19), state, 12, UiColours.WARNING if state != "EVADE %d%%" % ship.evasion() else UiColours.TEXT_DIM, UiKit.font_bold(), HORIZONTAL_ALIGNMENT_RIGHT, 0)
@@ -1026,7 +1180,7 @@ func _draw_floating_status(ship: Ship) -> void:
 	for index in ship.max_hull:
 		draw_rect(Rect2(rect.position + Vector2(10 + index * segment, 26), Vector2(maxf(1.0, segment - 1.5), 10)), UiColours.hull_colour(fraction) if index < ship.hull else UiColours.BAR_EMPTY)
 	var pip_x := 10.0
-	var layers := ship.system_by("shields").level / 2 if ship.system_by("shields") else 0
+	var layers := ship.shield_layer_capacity()
 	for index in layers:
 		draw_circle(rect.position + Vector2(pip_x + 6, 49), 6, UiColours.SHIELD_BLUE if index < ship.shield_layers else Color(0.15, 0.15, 0.25))
 		# the layer coming back shows how far along it is, as a bar under its empty pip (reference frame 17)
@@ -1062,8 +1216,10 @@ func _draw_overlays() -> void:
 			var by := screen.battle.paused_by
 			line = ("paused by %s · " % session.titled_name(by) if by > 0 else "") + ("press Space to resume" if screen.is_admiral() else "%s resumes" % session.titled_name(session.admiral))
 		UiKit.draw_text(self, Vector2(centre.x, 178), line, 17, UiColours.TEXT_DIM, null, HORIZONTAL_ALIGNMENT_CENTER, 0)
+	if screen.aim_mode == "" and _wants_a_hint():
+		_draw_notice("To attack: click a weapon at the bottom, then a room of the enemy ship. Space pauses.", 226, UiColours.TARGET_YELLOW)
 	if screen.aim_mode != "":
-		var hint: String = {"weapon": "Click a tile of an enemy ship to aim. Right click cancels.", "beam": "Press on an enemy tile and drag to aim the beam's sweep.", "teleport": "Click an enemy room to send boarders.", "suit": "Click an enemy ship to send the battlesuit."}.get(screen.aim_mode, "")
+		var hint: String = {"weapon": "Click a tile of an enemy ship to aim. Right click cancels.", "beam": "Press on an enemy tile and drag to aim the beam's sweep.", "teleport": "Click an enemy room to send boarders.", "suit": "Click an enemy ship to send the battlesuit.", "eva": "Click a ship to send the crew across to it. Right click cancels.", "hack": "Click an enemy system to latch the probe onto it. Right click cancels.", "tend": "Click a room of this ship for the Lymph Gland to tend. Right click cancels.", "mind": "Click an enemy crew member you can see to take them over. Right click cancels."}.get(screen.aim_mode, "")
 		_draw_notice(hint, size.y - 300, UiColours.TARGET_YELLOW)
 		var mouse := get_local_mouse_position()
 		var colour := UiColours.ENEMY_RED if screen._aim_is_autofire() else UiColours.TARGET_YELLOW
@@ -1081,6 +1237,17 @@ func _draw_overlays() -> void:
 
 
 ## A line of text on a dark plate, centred on the screen, so it reads over any ship or star.
+## A new player's first fights: nothing is aimed yet and the squad has never beaten a ship (GDD 2G, stage 1).
+func _wants_a_hint() -> bool:
+	if not Settings.get_value("hints", true) or screen.run == null or not screen.encounter.in_fight() or screen.run.stats.ships_destroyed > 0:
+		return false
+	for ship in screen.encounter.living(0):
+		for slot in ship.weapons:
+			if slot.has_target():
+				return false
+	return true
+
+
 func _draw_notice(text: String, baseline: float, colour: Color, alpha: float = 1.0) -> void:
 	var font := UiKit.font_bold()
 	var width := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, 19).x
@@ -1103,7 +1270,7 @@ func _draw_room_info(ship: Ship, room_index: int) -> void:
 			console = system
 	if console:
 		lines.append(console.display_name())
-		lines.append("Level %d · power %d" % [console.shown_level(), ship.system_power(console)])
+		lines.append("Level %d · power %d" % [console.level, ship.system_power(console)])
 		if console.damage > 0:
 			lines.append("%d bar%s damaged" % [console.damage, "" if console.damage == 1 else "s"])
 		if console.ion > 0:

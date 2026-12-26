@@ -15,6 +15,7 @@ var max_health: float = 100.0
 var xp: Dictionary = {}            # skill -> XP, kept in decimals, shown whole
 var side: int = 0                  # 0 player, 1 enemy
 var home: Ship                     # the ship whose crew they are
+var mind_ticks: int = 0            # held by an enemy's mind control for this long: they fight for the other side
 var ship: Ship                     # the ship they are on now (boarding changes it)
 var cell: Vector2i                 # the tile they stand on or are leaving
 var position := Vector2.ZERO        # local pixels on `ship`
@@ -33,6 +34,12 @@ var assigned: Array = []             # GV 4I: player ids of their own; empty fol
 var own_assignment := false          # assigned on their own, not with their ship                 # GV 15A: -1 none, 0 Sgt. up to 5 Cpt.
 var contract_id: int = 0           # a hired mercenary: the contract they came with (GV 7C); 0 for the squad's own
 var in_suit: bool = false
+var regrowing: bool = false         # dead, and being regrown by their ship's Growth Organ (GDD 8S)
+var eva_to: Ship = null            # ordered across to this ship in an EVA suit: walking to an airlock first (GDD 8R)
+var crossing: bool = false         # out between ships in an EVA suit
+var eva_air: int = 0               # ticks of air left in their EVA suit; it refills aboard their own squad's ships
+var offline: bool = false          # a Senti held in their ship's array: not broadcast, so nowhere aboard, but not dead
+var rebroadcast_ticks: int = 0     # how long until the array can broadcast them again after they were killed
 var teleporting_ticks: int = 0
 var integrate_ticks: int = 0       # Mecha: time spent getting into a system
 var suffocating: bool = false
@@ -112,11 +119,22 @@ func speed_pixels_per_tick() -> float:
 
 
 func is_active() -> bool:
-	return not dead and not in_suit and teleporting_ticks <= 0
+	return not dead and not in_suit and not offline and teleporting_ticks <= 0
 
 
+## Whether their own side can give them orders: not while stunned, and not while an enemy's mind control holds them.
 func can_act() -> bool:
-	return is_active() and stun_ticks <= 0
+	return is_active() and stun_ticks <= 0 and mind_ticks <= 0
+
+
+## Mind control puts them on the other side for a while; when it wears off they are their home ship's again.
+func end_mind_control() -> void:
+	if mind_ticks > 0 or (home != null and side != home.side):
+		mind_ticks = 0
+		side = home.side if home else side
+		melee_with = null
+		aim_at = null
+		path.clear()
 
 
 func is_moving() -> bool:
@@ -132,7 +150,7 @@ func is_boarding() -> bool:
 
 
 func to_save() -> Dictionary:
-	return {"name": name, "race": race.id, "health": health, "xp": xp.duplicate(), "station": station_room, "contract": contract_id, "rank": rank, "assigned": assigned.duplicate(), "own_assignment": own_assignment, "subtype": subtype}
+	return {"name": name, "race": race.id, "health": health, "xp": xp.duplicate(), "station": station_room, "post": station_preference, "contract": contract_id, "rank": rank, "assigned": assigned.duplicate(), "own_assignment": own_assignment, "subtype": subtype}
 
 
 static func from_save(data: Dictionary) -> CrewMember:
@@ -142,6 +160,7 @@ static func from_save(data: Dictionary) -> CrewMember:
 	for skill in saved_xp:
 		member.xp[skill] = float(saved_xp[skill])
 	member.station_room = int(data.get("station", -1))
+	member.station_preference = String(data.get("post", ""))     # the console they man: without it a loaded ship gave a newcomer a console already taken
 	member.contract_id = int(data.get("contract", 0))
 	member.rank = int(data.get("rank", -1))
 	member.subtype = data.get("subtype", "")

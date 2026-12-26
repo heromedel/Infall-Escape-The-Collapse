@@ -51,6 +51,7 @@ static func walk_to(member: CrewMember, goal: Vector2i, from_player: bool = fals
 	member.path = route
 	member.destination = goal
 	member.player_ordered = from_player
+	member.eva_to = null          # a new order replaces an order to cross to another ship
 	member.melee_with = null      # walking off a shared tile ends that melee; the one left behind may follow
 	return true
 
@@ -91,7 +92,7 @@ static func door_between(ship: Ship, a: Vector2i, b: Vector2i) -> ShipDoor:
 
 ## One tick for one crew member.
 static func tick(member: CrewMember, encounter: Encounter) -> void:
-	if member.dead or member.in_suit:
+	if member.dead or member.in_suit or member.offline:
 		return
 	if member.teleporting_ticks > 0:
 		member.teleporting_ticks -= 1
@@ -103,6 +104,11 @@ static func tick(member: CrewMember, encounter: Encounter) -> void:
 	if member.hit_ticks > 0:
 		member.hit_ticks -= 1
 	_fly_shot(member, encounter)
+	if member.mind_ticks > 0:
+		member.mind_ticks -= 1
+		if member.mind_ticks == 0:
+			member.end_mind_control()
+			encounter.note("mind_control_ended", {"crew": member})
 	if member.stun_ticks > 0:
 		member.stun_ticks -= 1
 		member.task = "stunned"
@@ -139,6 +145,9 @@ static func _step(member: CrewMember) -> void:
 	var ship := member.ship
 	var next: Vector2i = member.path[0]
 	var door := door_between(ship, member.cell, next)
+	if door and door.locked_ticks > 0:
+		member.task = "waiting"       # sealed by a lockdown bomb: nobody passes until it lifts
+		return
 	if door and not door.is_open():
 		var hostile := member.side != ship.side
 		if hostile and ship.doors_controllable():
@@ -176,7 +185,7 @@ static func _work(member: CrewMember, encounter: Encounter) -> void:
 		return
 	member.melee_with = null
 	member.aim_at = null
-	var at_home := ship == member.home
+	var at_home := ship == member.home and member.mind_ticks <= 0
 	if at_home:
 		# 2. Fires, breaches, system damage, conduits, infection: the genre's order of trouble
 		if not room.fires.is_empty():
@@ -241,6 +250,8 @@ static func _repair_system(member: CrewMember, system: ShipSystem, ship: Ship, e
 	var speed := Ship.REPAIR_PER_TICK * _repair_speed(member, ship)
 	if member.skill_level(system.behaviour) > 0:
 		speed *= 1.0 + SKILLED_REPAIR_BONUS     # they know this system (GDD 7H)
+	if ship.lymph_ticks > 0 and system.room == ship.lymph_room and member.side == ship.side:
+		speed *= Ship.LYMPH_REPAIR      # a Lymph Gland is tending this room (GDD 8S)
 	if system.spored:
 		system.spore_progress += speed
 		if system.spore_progress >= 100.0:

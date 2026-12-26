@@ -63,10 +63,19 @@ var jump_charge: float = 0.0
 var cloak_ticks: int = 0
 var cloak_cooldown: int = 0
 var teleporter_cooldown: int = 0
+var hack_target: Ship = null        # the ship this ship's hacking probe is latched onto, for the fight
+var hack_system: ShipSystem = null  # and the system it holds
+var hack_cooldown: int = 0
+var battery_ticks: int = 0          # the Backup Battery is giving its extra power for this long
+var battery_cooldown: int = 0
+var mind_cooldown: int = 0
 var evb_cooldown: int = 0
 var suit_out: bool = false
 var destroyed: bool = false
 var escaped: bool = false
+var held_back: bool = false        # an escort watching a contest from outside the fight, until its lead ship is losing
+var fold_ticks: int = 0            # how far the Vector Frame has charged its fold out of the fight
+var late_ticks: int = 0            # an ally still on its way to the fight: it arrives when this runs out
 var surrendered: bool = false
 var crew_dead: bool = false
 ## A hired mercenary's contract (GV 7C), empty for the squad's own ships: {id, jumps, jumps_left, pay, crew_at_start}.
@@ -81,7 +90,7 @@ var event_sink: Callable            # Encounter.note: what happened, for the scr
 
 
 ## Builds a fresh ship from a design, with its starting crew.
-static func from_design(ship_design: ShipDesign, ship_side: int, rng: RandomNumberGenerator, conduits_on: bool = true) -> Ship:
+static func from_design(ship_design: ShipDesign, ship_side: int, rng: RandomNumberGenerator, conduits_on: bool = false) -> Ship:
 	var ship := Ship.new()
 	ship.design = ship_design
 	ship.name = ship_design.name
@@ -101,7 +110,10 @@ static func from_design(ship_design: ShipDesign, ship_side: int, rng: RandomNumb
 	for entry in ship_design.weapons:
 		var weapon_def := Library.weapon(entry.id)
 		if weapon_def:
-			ship.weapons.append(WeaponSlot.create(weapon_def, entry.mount))
+			var slot := WeaponSlot.create(weapon_def, entry.mount)
+			slot.system = ship.weapon_system_labelled(entry.get("system", ""))
+			ship.weapons.append(slot)
+	ship.group_weapons()
 	ship.suits.assign(ship_design.suits)
 	var taken: Array = []
 	for entry in ship_design.crew:
@@ -134,6 +146,7 @@ func _build_layout() -> void:
 			system.def = def
 			system.behaviour = def.behaviour
 			system.label = entry.label
+			system.make = design.race
 			system.level = entry.level
 			system.own_power = entry.own_power
 			system.room = entry.room
@@ -201,6 +214,12 @@ func assign_stations() -> void:
 		if not member.station_preference.is_empty():
 			system = system_by(member.station_preference)
 		if member.station_room >= 0 and member.station_room < rooms.size() and system == null:
+			# Posted to a room by hand, or loaded from a save older than "post": the console there is theirs
+			for candidate in CONSOLE_ORDER:
+				var theirs := system_by(candidate)
+				if theirs and theirs.room == member.station_room and not taken.has(theirs):
+					taken.append(theirs)
+					break
 			continue
 		if system == null or taken.has(system):
 			system = null
@@ -305,7 +324,7 @@ func _everyone_aboard() -> Array[CrewMember]:
 func crew_present() -> Array[CrewMember]:
 	var found: Array[CrewMember] = []
 	for member in crew + visitors:
-		if member.ship == self and not member.dead and not member.in_suit:
+		if member.ship == self and not member.dead and not member.in_suit and not member.offline:
 			found.append(member)
 	return found
 
@@ -422,7 +441,7 @@ func system_power(system: ShipSystem) -> int:
 	match reactor_type:
 		"pool":
 			if system.behaviour == "weapons":
-				bars = mini(usable, powered_weapon_load())
+				bars = mini(usable, powered_weapon_load(system))
 			elif system.def.draws_power:
 				bars = mini(usable, system.power)
 			else:
@@ -437,17 +456,71 @@ func system_power(system: ShipSystem) -> int:
 	return bars
 
 
-func powered_weapon_load() -> int:
+# A ship may carry several weapon systems (GDD 8L). Each weapon is fitted to one of them and draws on that system's
+# bars only: damage or ion to a weapon system takes its own weapons down and leaves the other system's firing.
+
+## The ship's weapon systems, in the order its file lists them.
+func weapon_systems() -> Array[ShipSystem]:
+	var found: Array[ShipSystem] = []
+	for system in systems:
+		if system.behaviour == "weapons":
+			found.append(system)
+	return found
+
+
+## The weapon system with this label ("A", "B"); the first one when the label is empty or unknown.
+func weapon_system_labelled(label: String) -> ShipSystem:
+	var first: ShipSystem = null
+	for system in systems:
+		if system.behaviour == "weapons":
+			if first == null:
+				first = system
+			if label != "" and system.label == label:
+				return system
+	return first
+
+
+## The weapon system a weapon is fitted to.
+func weapon_system_of(slot: WeaponSlot) -> ShipSystem:
+	return slot.system if slot.system != null and systems.has(slot.system) else system_by("weapons")
+
+
+## Keeps the weapons in the order of their weapon systems, so the first system's weapons come first and the number
+## keys keep their meaning row by row (GDD 8L).
+func group_weapons() -> void:
+	var grouped: Array[WeaponSlot] = []
+	for system in weapon_systems():
+		for slot in weapons:
+			if weapon_system_of(slot) == system:
+				grouped.append(slot)
+	for slot in weapons:
+		if not grouped.has(slot):
+			grouped.append(slot)
+	weapons = grouped
+
+
+## The weapons fitted to one weapon system.
+func weapons_on(system: ShipSystem) -> Array[WeaponSlot]:
+	var found: Array[WeaponSlot] = []
+	for slot in weapons:
+		if weapon_system_of(slot) == system:
+			found.append(slot)
+	return found
+
+
+## The power the switched-on weapons draw: on one weapon system, or on all of them.
+func powered_weapon_load(system: ShipSystem = null) -> int:
 	var load := 0
 	for slot in weapons:
-		if slot.powered:
+		if slot.powered and (system == null or weapon_system_of(slot) == system):
 			load += slot.def.power
 	return load
 
 
-## Bars the weapons can draw on: what the weapons system can carry.
-func weapon_capacity() -> int:
-	var system := system_by("weapons")
+## Bars a weapon system's weapons can draw on: what that system can carry.
+func weapon_capacity(system: ShipSystem = null) -> int:
+	if system == null:
+		system = system_by("weapons")
 	if system == null or system.spored:
 		return 0
 	var usable := system.working_bars()
@@ -477,7 +550,13 @@ func system_power_without_weapons(system: ShipSystem) -> int:
 
 
 func reactor_total() -> int:
-	return maxi(0, reactor_level - reactor_penalty)
+	return maxi(0, reactor_level - reactor_penalty + battery_power())
+
+
+## The extra power a running Backup Battery gives: two bars a level, as in the genre.
+func battery_power() -> int:
+	var battery := system_by("battery")
+	return 2 * battery.usable_bars() if battery and battery_ticks > 0 else 0
 
 
 func reactor_used() -> int:
@@ -486,7 +565,7 @@ func reactor_used() -> int:
 		if not system.def.draws_power:
 			continue
 		if system.behaviour == "weapons":
-			used += powered_weapon_load()
+			used += powered_weapon_load(system)
 		else:
 			used += system.power
 	return used
@@ -498,7 +577,7 @@ func reactor_free() -> int:
 
 ## How many power-hungry systems the AZC runs at once (2 per level).
 func core_capacity() -> int:
-	return maxi(0, reactor_level * 2 - core_capacity_penalty)
+	return maxi(0, reactor_level * 2 - core_capacity_penalty + battery_power() / 2)
 
 
 func core_load() -> int:
@@ -538,9 +617,14 @@ func refresh_conduit_power() -> void:
 				todo.append(next)
 
 
-## The bars one press gives a system: one, or what completes a whole shield level (ShipSystem.bars_per_level).
+## The bars one press gives a system, and takes from it: its power step, or what evens out a part step.
 func _bars_a_press_adds(system: ShipSystem) -> int:
-	return system.bars_per_level() - system.power % system.bars_per_level()
+	return system.power_step() - system.power % system.power_step()
+
+
+func _bars_a_press_takes(system: ShipSystem) -> int:
+	var part := system.power % system.power_step()
+	return part if part > 0 else mini(system.power, system.power_step())
 
 
 func can_add_power(system: ShipSystem) -> bool:
@@ -549,7 +633,7 @@ func can_add_power(system: ShipSystem) -> bool:
 	match reactor_type:
 		"pool":
 			if system.behaviour == "weapons":
-				return _next_unpowered_weapon() != null
+				return _next_unpowered_weapon(system) != null
 			var bars := _bars_a_press_adds(system)
 			return system.power + bars <= system.working_bars() and reactor_free() >= bars
 		"core":
@@ -563,7 +647,7 @@ func add_power(system: ShipSystem) -> bool:
 	match reactor_type:
 		"pool":
 			if system.behaviour == "weapons":
-				return set_weapon_powered(_next_unpowered_weapon(), true)
+				return set_weapon_powered(_next_unpowered_weapon(system), true)
 			system.power += _bars_a_press_adds(system)
 		"core":
 			system.enabled = true
@@ -577,14 +661,13 @@ func remove_power(system: ShipSystem) -> bool:
 		"pool":
 			if system.behaviour == "weapons":
 				for index in range(weapons.size() - 1, -1, -1):
-					if weapons[index].powered:
+					if weapons[index].powered and weapon_system_of(weapons[index]) == system:
 						return set_weapon_powered(weapons[index], false)
 				return false
 			system.power_lost = 0
 			if system.power <= 0:
 				return false
-			var odd := system.power % system.bars_per_level()
-			system.power -= odd if odd > 0 else system.bars_per_level()
+			system.power -= _bars_a_press_takes(system)
 		"core":
 			if not system.enabled:
 				return false
@@ -592,9 +675,9 @@ func remove_power(system: ShipSystem) -> bool:
 	return true
 
 
-func _next_unpowered_weapon() -> WeaponSlot:
+func _next_unpowered_weapon(system: ShipSystem = null) -> WeaponSlot:
 	for slot in weapons:
-		if not slot.powered and _weapon_fits(slot):
+		if not slot.powered and (system == null or weapon_system_of(slot) == system) and _weapon_fits(slot):
 			return slot
 	return null
 
@@ -607,15 +690,15 @@ func can_power_weapon(slot: WeaponSlot) -> bool:
 func _weapon_fits(slot: WeaponSlot) -> bool:
 	if slot.def.type == "suit":
 		return false
-	var capacity := weapon_capacity()
+	var system := weapon_system_of(slot)
+	if system == null:
+		return false
+	var capacity := weapon_capacity(system)
 	if reactor_type == "pool":
-		var system := system_by("weapons")
-		if system == null:
-			return false
 		capacity = system.working_bars()
 		if reactor_free() < slot.def.power:
 			return false
-	return powered_weapon_load() + slot.def.power <= capacity
+	return powered_weapon_load(system) + slot.def.power <= capacity
 
 
 func set_weapon_powered(slot: WeaponSlot, on: bool) -> bool:
@@ -669,12 +752,12 @@ func power_everything() -> void:
 	if reactor_type == "core":
 		for system in order:
 			system.enabled = false
-		for behaviour in ["shields", "engines", "weapons", "oxygen", "medbay", "teleporter", "evb_dock", "supershield", "cloaking"]:
+		for behaviour in ["aaa", "shields", "engines", "weapons", "oxygen", "medbay", "clone_bay", "hacking", "lymph_gland", "mind_control", "teleporter", "evb_dock", "supershield", "cloaking"]:
 			var system := system_by(behaviour)
 			if system and system.def.draws_power and core_load() < core_capacity():
 				system.enabled = true
 	elif reactor_type == "pool":
-		for behaviour in ["shields", "engines", "supershield", "oxygen", "weapons", "medbay", "teleporter", "evb_dock", "cloaking"]:
+		for behaviour in ["aaa", "shields", "engines", "supershield", "oxygen", "weapons", "medbay", "clone_bay", "hacking", "lymph_gland", "mind_control", "teleporter", "evb_dock", "cloaking"]:
 			var system := system_by(behaviour)
 			if system == null or system.behaviour == "weapons":
 				continue
@@ -690,26 +773,34 @@ func settle_power() -> void:
 		for system in systems:
 			if system.def.draws_power and system.behaviour != "weapons":
 				var kept := clampi(system.power, 0, system.working_bars())
+				kept -= kept % system.power_step()     # a shield layer that loses a bar gives up the other too
 				system.power_lost += system.power - kept
 				system.power = kept
 		while reactor_used() > reactor_total():
 			var dropped := false
 			for system in systems:
 				if system.def.draws_power and system.behaviour != "weapons" and system.power > 0:
-					system.power -= 1
+					system.power -= _bars_a_press_takes(system)
 					dropped = true
 					break
 			if not dropped:
 				break
-	var capacity := weapon_capacity()
-	if reactor_type == "pool":
-		capacity = mini(capacity, powered_weapon_load() + reactor_free())
-	for index in range(weapons.size() - 1, -1, -1):
-		if powered_weapon_load() <= capacity:
-			break
-		if weapons[index].powered:
-			weapons[index].powered = false
-			weapons[index].power_lost = true
+	# Each weapon system sheds its own weapons, the last fitted first, when it can no longer carry them
+	for system in weapon_systems():
+		var capacity := weapon_capacity(system)
+		if reactor_type == "pool":
+			capacity = mini(capacity, powered_weapon_load(system) + reactor_free())
+		for index in range(weapons.size() - 1, -1, -1):
+			if powered_weapon_load(system) <= capacity:
+				break
+			if weapons[index].powered and weapon_system_of(weapons[index]) == system:
+				weapons[index].powered = false
+				weapons[index].power_lost = true
+	if weapon_systems().is_empty():
+		for slot in weapons:
+			if slot.powered:
+				slot.powered = false
+				slot.power_lost = true
 
 
 ## Gives back, as the genre does, the power damage or ion took once the bars work again. If the reactor's power has
@@ -717,12 +808,13 @@ func settle_power() -> void:
 func give_back_power() -> void:
 	if reactor_type == "pool":
 		for system in systems:
-			while system.power_lost > 0 and system.power < system.working_bars():
-				if reactor_free() <= 0:
+			var step := system.power_step()
+			while system.power_lost >= step and system.power + step <= system.working_bars():
+				if reactor_free() < step:
 					system.power_lost = 0
 					break
-				system.power += 1
-				system.power_lost -= 1
+				system.power += step
+				system.power_lost -= step
 	for slot in weapons:
 		if not slot.power_lost or slot.powered:
 			continue
@@ -735,11 +827,11 @@ func give_back_power() -> void:
 
 ## Whether the weapons system itself has the bars for a weapon, whatever the reactor has free.
 func _weapon_room(slot: WeaponSlot) -> bool:
-	var system := system_by("weapons")
+	var system := weapon_system_of(slot)
 	if system == null:
 		return false
-	var capacity := system.working_bars() if reactor_type == "pool" else weapon_capacity()
-	return powered_weapon_load() + slot.def.power <= capacity
+	var capacity := system.working_bars() if reactor_type == "pool" else weapon_capacity(system)
+	return powered_weapon_load(system) + slot.def.power <= capacity
 
 
 # --- Combat numbers -------------------------------------------------------------------------------------------
@@ -771,7 +863,14 @@ func evasion() -> int:
 
 
 func max_shield_layers() -> int:
-	return system_power(system_by("shields")) / 2
+	var shields := system_by("shields")
+	return system_power(shields) / shields.def.bars_per_layer if shields else 0
+
+
+## The layers the shields could hold at their level, whatever their power or damage now.
+func shield_layer_capacity() -> int:
+	var shields := system_by("shields")
+	return shields.level / shields.def.bars_per_layer if shields else 0
 
 
 func can_charge_jump() -> bool:
@@ -814,6 +913,9 @@ func tick(in_fight: bool, rng: RandomNumberGenerator) -> void:
 	_tick_manning()
 	_tick_shields()
 	_tick_supershield()
+	_tick_avatars()
+	_tick_growths()
+	_tick_lymph()
 	_tick_jump_drive(in_fight)
 	_tick_cooldowns()
 	_tick_air()
@@ -862,13 +964,197 @@ func _tick_shields() -> void:
 	if shields == null or shield_layers >= max_layers:
 		shield_progress = 0.0
 		return
-	var rate := 1.0
+	var rate := shields.def.recharge
 	if shields.manned_by:
-		rate += [0.1, 0.2, 0.3][shields.manned_by.skill_level("shields")]
+		rate += [0.1, 0.2, 0.3][shields.manned_by.skill_level("shields")] * shields.def.recharge
 	shield_progress += rate
 	if shield_progress >= SHIELD_LAYER_TICKS:
 		shield_progress = 0.0
 		shield_layers += 1
+
+
+# --- The Armoured Avatar Array (race profiles, Senti 6 and 9) -------------------------------------------------
+# A Senti is a hologram broadcast from their ship's array: one per bar of the array's power (heromedel,
+# 2026-11-13). When damage or ion leaves the array too little power, the Senti over the limit are held in it until
+# it works again; they don't die from this. A Senti killed in a fight is broadcast again from the array after a
+# while (as the genre's clone bay does, 12, 9 or 7 s by power). Aboard their own ship the array also mends them.
+
+const BATTERY_TICKS := 600            # 30 s of extra power, then 20 s to recharge (the genre's)
+const BATTERY_COOLDOWN_TICKS := 400
+const REBROADCAST_TICKS := [240, 240, 180, 140]
+const ARRAY_MEND_PER_TICK := 0.1        # health a tick per bar of power (Ai-Generated-Proposal): a third of a medbay
+
+
+## Whether a crew member of this ship is an avatar its array holds: they can be struck down but not killed.
+func holds_avatar(member: CrewMember) -> bool:
+	return member.race.broadcast and member.home == self and system_by("aaa") != null and not destroyed
+
+
+## Takes a struck-down avatar back into the array, to be broadcast again later.
+func take_back_avatar(member: CrewMember) -> void:
+	var array := system_by("aaa")
+	member.offline = true
+	member.rebroadcast_ticks = REBROADCAST_TICKS[clampi(system_power(array), 0, 3)]
+	member.health = member.max_health
+	member.end_mind_control()
+	member.path.clear()
+	member.melee_with = null
+	member.aim_at = null
+	member.stun_ticks = 0
+	if member.ship != self:
+		member.ship.visitors.erase(member)
+		member.ship = self
+
+
+func _tick_avatars() -> void:
+	var array := system_by("aaa")
+	if array == null:
+		return
+	var slots := system_power(array)
+	var shown := 0
+	for member in crew:
+		if not member.race.broadcast or member.dead or member.offline:
+			continue
+		shown += 1
+		if shown > slots:
+			take_back_avatar(member)      # the array can't hold this many now
+			member.rebroadcast_ticks = 0  # they come back as soon as it can
+			shown -= 1
+		elif member.ship == self:
+			member.health = minf(member.max_health, member.health + ARRAY_MEND_PER_TICK * slots)
+	for member in crew:
+		if not member.offline or member.dead or member.regrowing or shown >= slots:
+			continue
+		if member.rebroadcast_ticks > 0:
+			member.rebroadcast_ticks -= 1
+			continue
+		member.offline = false
+		var cell := free_cell_in_room(array.room, side, member)
+		member.cell = cell
+		member.destination = cell
+		member.position = design.cell_centre(cell)
+		member.previous_position = member.position
+		member.teleporting_ticks = 10
+		shown += 1
+
+
+# --- The Malphen systems (GDD 8S) --------------------------------------------------------------------------------
+
+const REGROW_TICKS := [0, 400, 300, 200]       # how long the Growth Organ takes to regrow a crew member, by its power
+const REGROWN_HEALTH := 0.5                    # of their full health, when they step out
+const LYMPH_TICKS := [0, 200, 300, 400]        # how long a room is tended, by the Lymph Gland's power
+const LYMPH_COOLDOWN_TICKS := 400
+const LYMPH_HEAL_PER_TICK := [0.0, 0.06, 0.09, 0.12]
+const LYMPH_HEAL_CAP := 0.75                   # tending a room heals crew to three quarters of their health, no more
+const LYMPH_REPAIR := 2.0                      # repairs in a tended room go this many times as fast
+const JUMP_HEAL := 0.25                        # of full health, for all aboard on a jump, with a gland and an organ
+
+var lymph_room: int = -1
+var lymph_ticks: int = 0
+var lymph_cooldown: int = 0
+
+
+## The system a ship hacks with: Hacking (or a race's own make of it), or a Malphen Lymph Gland.
+func hacker() -> ShipSystem:
+	var hacking := system_by("hacking")
+	return hacking if hacking else system_by("lymph_gland")
+
+
+## Whether a crew member who dies is regrown: their own ship has a Growth Organ that isn't broken.
+func regrows(member: CrewMember) -> bool:
+	var organ := system_by("clone_bay")
+	return member.home == self and organ != null and not organ.is_broken() and not destroyed
+
+
+## The organ takes a dead crew member back, to step out of it again later.
+func take_back_growth(member: CrewMember) -> void:
+	member.offline = true
+	member.regrowing = true
+	member.rebroadcast_ticks = REGROW_TICKS[clampi(system_by("clone_bay").level, 1, 3)]
+	member.health = member.max_health * REGROWN_HEALTH
+	member.end_mind_control()
+	member.path.clear()
+	member.melee_with = null
+	member.aim_at = null
+	member.stun_ticks = 0
+	if member.ship != self:
+		member.ship.visitors.erase(member)
+		member.ship = self
+
+
+## Growths wait while the organ has no power, and are lost with it if it is destroyed.
+func _tick_growths() -> void:
+	var organ := system_by("clone_bay")
+	for member in crew:
+		if not member.regrowing or member.dead:
+			continue
+		if organ == null or organ.is_broken():
+			member.regrowing = false
+			member.offline = false
+			member.dead = true
+			continue
+		if system_power(organ) <= 0:
+			continue
+		member.rebroadcast_ticks -= 1
+		if member.rebroadcast_ticks > 0:
+			continue
+		member.regrowing = false
+		member.offline = false
+		var cell := free_cell_in_room(organ.room, side, member)
+		member.cell = cell
+		member.destination = cell
+		member.position = design.cell_centre(cell)
+		member.previous_position = member.position
+		member.teleporting_ticks = 10
+
+
+## The Lymph Gland tends one room of its own ship for a while: repairs go faster there (CrewBrain) and allied crew in
+## it are healed, to three quarters of their health at most.
+func tend_room(room_index: int) -> bool:
+	var gland := system_by("lymph_gland")
+	if gland == null or system_power(gland) <= 0 or lymph_cooldown > 0 or room_index < 0 or room_index >= rooms.size():
+		return false
+	lymph_room = room_index
+	lymph_ticks = LYMPH_TICKS[clampi(system_power(gland), 1, 3)]
+	lymph_cooldown = lymph_ticks + LYMPH_COOLDOWN_TICKS
+	return true
+
+
+func _tick_lymph() -> void:
+	if lymph_ticks <= 0:
+		return
+	lymph_ticks -= 1
+	var gland := system_by("lymph_gland")
+	if gland == null or system_power(gland) <= 0:
+		lymph_ticks = 0
+		return
+	var rate: float = LYMPH_HEAL_PER_TICK[clampi(system_power(gland), 1, 3)]
+	for member in crew_in_room(lymph_room, side):
+		if member.health < member.max_health * LYMPH_HEAL_CAP:
+			member.health = minf(member.max_health * LYMPH_HEAL_CAP, member.health + rate)
+
+
+## On a jump a working Lymph Gland heals everyone aboard a little, if the ship also has a Growth Organ.
+func jump_heal() -> void:
+	var gland := system_by("lymph_gland")
+	var organ := system_by("clone_bay")
+	if gland == null or organ == null or gland.is_broken() or organ.is_broken():
+		return
+	for member in crew:
+		if not member.dead and member.ship == self:
+			member.health = minf(member.max_health, member.health + member.max_health * JUMP_HEAL)
+
+
+## How many more Senti this ship's array could host, at its level (not its power now).
+func avatar_room() -> int:
+	var array := system_by("aaa")
+	if array == null:
+		return 0
+	var hosted := 0
+	for member in crew:
+		if member.race.broadcast and not member.dead:
+			hosted += 1
+	return maxi(0, array.level - hosted)
 
 
 func _tick_supershield() -> void:
@@ -903,6 +1189,23 @@ func _tick_cooldowns() -> void:
 			cloak_cooldown = 400
 	elif cloak_cooldown > 0:
 		cloak_cooldown -= 1
+	for system in systems:
+		if system.hacked_ticks > 0:
+			system.hacked_ticks -= 1
+	if battery_ticks > 0:
+		battery_ticks -= 1
+		if battery_ticks == 0:
+			battery_cooldown = BATTERY_COOLDOWN_TICKS
+	elif battery_cooldown > 0:
+		battery_cooldown -= 1
+	var hacking := hacker()
+	if hack_cooldown > 0 and hacking and system_power(hacking) > 0:
+		hack_cooldown -= 1
+	if lymph_cooldown > 0 and hacking and system_power(hacking) > 0:
+		lymph_cooldown -= 1
+	var mind := system_by("mind_control")
+	if mind_cooldown > 0 and mind and system_power(mind) > 0:
+		mind_cooldown -= 1
 	var teleporter := system_by("teleporter")
 	if teleporter_cooldown > 0 and teleporter and system_power(teleporter) > 0:
 		teleporter_cooldown -= 1
@@ -912,6 +1215,8 @@ func _tick_cooldowns() -> void:
 	if evb_cooldown > 0 and dock and system_power(dock) > 0:
 		evb_cooldown -= 1
 	for door in doors:
+		if door.locked_ticks > 0:
+			door.locked_ticks -= 1
 		if door.passing_ticks > 0:
 			door.passing_ticks -= 1
 		if door.broken_open_ticks > 0:
@@ -1044,6 +1349,7 @@ func damage_system(system: ShipSystem, bars: int) -> void:
 	var before := system.damage
 	system.damage = mini(system.level, system.damage + bars)
 	if system.damage > before:
+		system.was_damaged = true
 		_note("system_damaged", {"system": system})
 
 
@@ -1134,6 +1440,19 @@ func begin_encounter() -> void:
 	cloak_cooldown = 0
 	teleporter_cooldown = 240
 	evb_cooldown = 60
+	battery_ticks = 0
+	battery_cooldown = 0
+	hack_target = null
+	hack_system = null
+	hack_cooldown = 0
+	lymph_room = -1
+	lymph_ticks = 0
+	lymph_cooldown = 0
+	mind_cooldown = 0
+	for system in systems:
+		system.hacked_ticks = 0
+	for member in crew:
+		member.end_mind_control()
 	charging_escape = false
 	surrendered = false
 	for slot in weapons:
@@ -1157,10 +1476,21 @@ func to_save() -> Dictionary:
 	}
 	for system in systems:
 		data.systems.append({"id": system.def.id, "label": system.label, "level": system.level, "damage": system.damage,
-				"room": system.room, "cell": [system.cell.x, system.cell.y], "wall": system.wall, "own_power": system.own_power,
-				"power": system.power, "enabled": system.enabled})
+				"room": system.room, "cell": [system.cell.x, system.cell.y], "wall": system.wall, "own_power": system.own_power, "make": system.make,
+				"power": system.power, "enabled": system.enabled,
+				# What a fight left half done: power that damage took and is owed back, a repair or a sabotage under way
+				"power_lost": system.power_lost, "repair": system.repair_progress, "ion": system.ion, "ion_ticks": system.ion_ticks, "spored": system.spored})
 	for slot in weapons:
-		data.weapons.append({"id": slot.def.id, "mount": slot.mount_id, "powered": slot.powered})
+		data.weapons.append({"id": slot.def.id, "mount": slot.mount_id, "powered": slot.powered, "system": weapon_system_of(slot).label if weapon_system_of(slot) else "",
+				"power_lost": slot.power_lost, "autofire": slot.autofire})
+	# Rooms as the last fight left them: a save must not put out fires or patch the hull
+	data["rooms"] = []
+	for room in rooms:
+		if room.oxygen < 1.0 or not room.fires.is_empty() or not room.breaches.is_empty() or room.infection > 0.0 or not room.scorch.is_empty():
+			data.rooms.append({"index": room.index, "oxygen": room.oxygen, "infection": room.infection,
+					"fires": room.fires.keys().map(func(cell): return [cell.x, cell.y, room.fires[cell]]),
+					"breaches": room.breaches.keys().map(func(cell): return [cell.x, cell.y, room.breaches[cell]]),
+					"scorch": room.scorch.keys().map(func(cell): return [cell.x, cell.y])})
 	for member in crew:
 		if not member.dead:
 			data.crew.append(member.to_save())
@@ -1189,6 +1519,7 @@ static func from_save(data: Dictionary, ship_side: int) -> Ship:
 		var system := ShipSystem.new()
 		system.def = def
 		system.behaviour = def.behaviour
+		system.make = entry.get("make", ship_design.race)
 		system.label = entry.get("label", "")
 		system.level = int(entry.level)
 		system.damage = int(entry.get("damage", 0))
@@ -1198,6 +1529,11 @@ static func from_save(data: Dictionary, ship_side: int) -> Ship:
 		system.own_power = int(entry.get("own_power", 0))
 		system.power = int(entry.get("power", 0))
 		system.enabled = bool(entry.get("enabled", true))
+		system.power_lost = int(entry.get("power_lost", 0))
+		system.repair_progress = float(entry.get("repair", 0.0))
+		system.ion = int(entry.get("ion", 0))
+		system.ion_ticks = int(entry.get("ion_ticks", 0))
+		system.spored = bool(entry.get("spored", false))
 		ship.systems.append(system)
 	ship._build_layout()
 	for entry in data.get("weapons", []):
@@ -1205,7 +1541,11 @@ static func from_save(data: Dictionary, ship_side: int) -> Ship:
 		if def:
 			var slot := WeaponSlot.create(def, int(entry.mount))
 			slot.powered = bool(entry.get("powered", false))
+			slot.power_lost = bool(entry.get("power_lost", false))
+			slot.autofire = bool(entry.get("autofire", false))
+			slot.system = ship.weapon_system_labelled(String(entry.get("system", "")))
 			ship.weapons.append(slot)
+	ship.group_weapons()
 	ship.suits.assign(data.get("suits", []))
 	ship.assigned.assign(data.get("assigned", []).map(func(id): return int(id)))
 	for key in data.get("contract", {}):
@@ -1214,5 +1554,18 @@ static func from_save(data: Dictionary, ship_side: int) -> Ship:
 		ship.add_crew(CrewMember.from_save(entry))
 	for cell in data.get("broken_conduits", []):
 		ship.broken_conduits[Vector2i(int(cell[0]), int(cell[1]))] = 100.0
+	for entry in data.get("rooms", []):
+		var index := int(entry.get("index", -1))
+		if index < 0 or index >= ship.rooms.size():
+			continue
+		var room: ShipRoom = ship.rooms[index]
+		room.oxygen = float(entry.get("oxygen", 1.0))
+		room.infection = float(entry.get("infection", 0.0))
+		for fire in entry.get("fires", []):
+			room.fires[Vector2i(int(fire[0]), int(fire[1]))] = float(fire[2])
+		for breach in entry.get("breaches", []):
+			room.breaches[Vector2i(int(breach[0]), int(breach[1]))] = float(breach[2])
+		for cell in entry.get("scorch", []):
+			room.scorch[Vector2i(int(cell[0]), int(cell[1]))] = true
 	ship.assign_stations()
 	return ship

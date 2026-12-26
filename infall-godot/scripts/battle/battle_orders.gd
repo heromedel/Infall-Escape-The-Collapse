@@ -8,7 +8,8 @@ extends RefCounted
 ## apply() returns "" when the order was carried out, or why not, for the player who gave it.
 
 const KINDS := ["power", "wpower", "aim", "aim_beam", "aim_suit", "untarget", "autofire", "move", "door", "doors",
-		"stations", "save_posts", "board", "recall", "suit", "cloak", "pause"]
+		"stations", "save_posts", "board", "recall", "suit", "cloak", "pause",
+		"hack", "pulse", "mind", "battery", "eva", "eva_home", "jump_out", "jump_out_all", "abandon", "eva_stay", "tend"]
 
 
 # --- Naming things ------------------------------------------------------------------------------------------
@@ -123,6 +124,12 @@ static func apply(battle: BattleScreen, order: Dictionary) -> String:
 				return "The Doors system isn't working."
 			# Open Doors a second time, with every inner door already open, opens the airlocks too, as in the genre
 			var airlocks := bool(order.airlocks)
+			if bool(order.get("only", false)):
+				# The Doors subsystem's two buttons: the inner doors, or the airlocks, and nothing else
+				for door in ship.doors:
+					if door.to_space == airlocks:
+						door.held_open = bool(order.open)
+				return ""
 			var both: bool = bool(order.open) and not airlocks and ship.doors.all(func(door: ShipDoor): return door.to_space or door.held_open)
 			for door in ship.doors:
 				if both or door.to_space == airlocks or not bool(order.open):
@@ -151,6 +158,68 @@ static func apply(battle: BattleScreen, order: Dictionary) -> String:
 		"cloak":
 			if ship:
 				encounter.cloak(ship)
+		"hack":
+			var target := _ship(encounter, order, "ts")
+			var index := int(order.get("sys", -1))
+			if ship == null or target == null or index < 0 or index >= target.systems.size() or not encounter.attach_hack(ship, target, target.systems[index]):
+				return "The probe can't latch on there."
+		"eva":
+			var target := _ship(encounter, order, "ts")
+			var sent := 0
+			if ship and target:
+				for index in order.get("crew", []):
+					if int(index) >= 0 and int(index) < ship.crew.size() and encounter.order_eva(ship.crew[int(index)], target):
+						sent += 1
+			if sent == 0:
+				return "Nobody could make that crossing."
+		"eva_home":
+			if ship:
+				for member in ship.crew:
+					if member.ship != ship and member.is_active():
+						encounter.order_eva(member, ship)
+		"eva_stay":
+			# Crew of this ship who crossed to a squad-mate's ship stay there and join its crew (heromedel, 2026-11-14)
+			var stayed := 0
+			if ship:
+				for member in ship.crew.duplicate():
+					var aboard: Ship = member.ship
+					if aboard == ship or aboard.side != ship.side or not member.is_active() or member.crossing:
+						continue
+					if ship.living_crew_count() <= 1 or not Refit.can_host(aboard, member.race):
+						continue
+					ship.crew.erase(member)
+					aboard.visitors.erase(member)
+					aboard.add_crew(member)
+					member.station_room = -1
+					member.eva_to = null
+					aboard.assign_stations()
+					stayed += 1
+				ship.assign_stations()
+			if stayed == 0:
+				return "Nobody of this ship's crew is aboard a squad-mate's ship with a free bunk."
+		"tend":
+			if ship == null or not encounter.tend_room(ship, int(order.get("room", -1))):
+				return "The Lymph Gland isn't ready."
+		"battery":
+			if ship == null or not encounter.use_battery(ship):
+				return "The Backup Battery isn't ready."
+		"jump_out":
+			if ship == null or not encounter.jump_out(ship):
+				return "That ship's drive is still charging."
+		"jump_out_all":
+			for each in encounter.living(0):
+				encounter.jump_out(each)
+		"abandon":
+			if not encounter.abandon_the_rest():
+				return "No ship has jumped clear yet."
+		"pulse":
+			if ship == null or not encounter.pulse_hack(ship):
+				return "Hacking isn't ready."
+		"mind":
+			var home := _ship(encounter, order, "home")
+			var index := int(order.get("crew", -1))
+			if ship == null or home == null or index < 0 or index >= home.crew.size() or not encounter.mind_control(ship, home.crew[index]):
+				return "Mind Control can't reach them."
 	return ""
 
 

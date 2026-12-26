@@ -17,6 +17,26 @@ var squad: Array[Ship] = []
 var cargo: Array[String] = []        # weapons carried but not fitted
 var left_commands: Dictionary = {}   # a player who left (id) -> what they commanded, for the Admiral to restore
 									 # (GDD 4F): {"ships": {Ship: assigned}, "crew": {CrewMember: [assigned, own]}}
+var tech: Array[String] = []         # the Tech victory's pieces in the hold, by race (content/tech/tech.xml)
+var alliance_goal: bool = false      # The Colony Ship has proposed the convoy (the ALLIANCE_PROPOSED event)
+var pledge_on_win: String = ""       # the race that pledges if the fight an event just started is won
+var pledges: Array[String] = []      # races pledged to the convoy, besides the squad's own (content/alliance)
+var tech_goal: bool = false          # the search for the seven pieces has begun (the TECH_GOAL_FOUND event)
+var victory: String = ""             # how a won run was won: "escape", "tech", "alliance", "vector" or "fold"
+# The Vector Drive victory (VectorHunt, GV 2H)
+var vector_goal: bool = false        # the squad has heard of the Vector Frame (the VECTOR_FIRST_WORD event)
+var vector_trail: int = 0            # how much of its trail the squad has found
+var vector_parts: int = 0            # parts of it the squad took before it was finished
+var vector_at: int = -1              # the cluster it waits at; -1 until it takes its place near the rim
+var vector_met: int = 0              # fights with it so far
+var vector_escapes: int = 0          # times it folded away
+var vector_hull: float = 1.0         # the share of its hull it has
+var vector_crew: int = -1            # the crew it has left; -1 for all of them
+var vector_drive: String = ""        # "" while it is at large, then "whole", "scarred", "lost" or "fitted"
+var vector_ship: String = ""         # what the drive was fitted to
+var preyed: Dictionary = {}          # race -> its own ships the squad destroyed in fights it chose to start (GDD 9D: a reputation)
+var after_fight_event: String = ""   # the event that plays once the fight an event started is won
+var fight_terms: Dictionary = {}     # how the event that started a fight changes it: first_strike, hold_back, allies, no_escape
 var used_events: Array[String] = []
 var stats := {"ships_destroyed": 0, "crews_killed": 0, "jumps": 0, "mawjig_earned": 0, "events": 0, "ships_lost": 0}
 var over: bool = false
@@ -38,7 +58,7 @@ static func start(seed_number: int, ship_id: String) -> RunState:
 	run.current = run.galaxy.start_index
 	run.galaxy.clusters[run.current].visited = true
 	run.mawjig = Mawjig.amount(START_MAWJIG + (6.03 if run.difficulty == "Easy" else 0.0))
-	var ship := Ship.from_design(Library.ship(ship_id), 0, run.rng, Settings.get_value("terran_conduits", true))
+	var ship := Ship.from_design(Library.ship(ship_id), 0, run.rng, Settings.get_value("terran_conduits", false))
 	run.squad.append(ship)
 	run.log_book = LogBook.open_for_run(seed_number)
 	run.log_book.write("run_started", {"seed": seed_number, "ship": ship_id, "bands": band_count}, "A new run begins with the %s. Seed %d." % [ship.name, seed_number])
@@ -53,6 +73,115 @@ func spend(cents: int) -> bool:
 		return false
 	mawjig -= cents
 	return true
+
+
+# --- The Alliance victory's pledges (GV 2G) --------------------------------------------------------------------
+
+## Whether a race is in the convoy: the squad's own always is, once the convoy is proposed.
+func has_pledge(race: String) -> bool:
+	return alliance_goal and (race == galaxy.home_race or pledges.has(race))
+
+
+func pledge(race: String) -> bool:
+	if has_pledge(race) or not Alliance.races.has(race):
+		return false
+	pledges.append(race)
+	if log_book:
+		log_book.write("pledge", {"race": race, "pledged": pledge_count()}, "The %s pledged to the convoy (%d of %d)." % [Library.race(race).name, pledge_count(), Alliance.needed])
+	return true
+
+
+func pledge_count() -> int:
+	return Alliance.races.filter(func(race): return has_pledge(race)).size()
+
+
+func alliance_ready() -> bool:
+	return alliance_goal and pledge_count() >= Alliance.needed and Settings.get_value("alliance_victory", true)
+
+
+# --- The Tech victory's pieces --------------------------------------------------------------------------------
+
+## Whether the squad has a race's piece anywhere: in the hold, or fitted to one of its ships.
+func has_tech(race: String) -> bool:
+	return tech.has(race) or own_ships().any(func(ship: Ship): return tech_on(ship).has(race))
+
+
+## The races whose piece is fitted to a ship.
+func tech_on(ship: Ship) -> Array[String]:
+	var fitted: Array[String] = []
+	for race in RimTech.order:
+		if ship.systems.any(func(system: ShipSystem): return RimTech.is_piece(system, race)):
+			fitted.append(race)
+	return fitted
+
+
+## Whether a ship carries what one of the crossing's needs asks for (RimTech.groups).
+func group_done_on(ship: Ship, group: Dictionary) -> bool:
+	var fitted := tech_on(ship)
+	if group.races.any(func(race): return fitted.has(race)):
+		return true
+	if int(group.own_crew) > 0:
+		var own := 0
+		for member in ship.crew:
+			if not member.dead and member.race.id == galaxy.home_race:
+				own += 1
+		return own >= int(group.own_crew)
+	return false
+
+
+func tech_score(ship: Ship) -> int:
+	var score := 0
+	for group in RimTech.groups():
+		if group_done_on(ship, group):
+			score += 1
+	return score
+
+
+## The ship that would make the crossing (heromedel, 2026-11-14: the pieces must all be on one ship): the squad's
+## own ship that carries the most of what is needed.
+func crossing_ship() -> Ship:
+	var best: Ship = null
+	for ship in own_ships():
+		if best == null or tech_score(ship) > tech_score(best):
+			best = ship
+	return best
+
+
+func tech_count() -> int:
+	var ship := crossing_ship()
+	return tech_score(ship) if ship else 0
+
+
+func tech_total() -> int:
+	return RimTech.groups().size()
+
+
+## Puts a race's piece in the hold. False when the squad already has it, or there is no such piece.
+func give_tech(race: String, how: String = "") -> bool:
+	if has_tech(race) or not RimTech.pieces.has(race):
+		return false
+	tech.append(race)
+	if log_book:
+		log_book.write("tech", {"race": race, "how": how}, "The squad has the %s in its hold." % RimTech.name_of(race))
+	return true
+
+
+func has_all_tech() -> bool:
+	return tech_total() > 0 and tech_count() >= tech_total()
+
+
+## The races whose piece is still worth finding: those of each need the one ship lacks and the squad has nowhere.
+func missing_tech() -> Array[String]:
+	var missing: Array[String] = []
+	var ship := crossing_ship()
+	for group in RimTech.groups():
+		if ship and group_done_on(ship, group):
+			continue
+		if group.races.any(func(race): return has_tech(race)):
+			continue
+		for race in group.races:
+			missing.append(race)
+	return missing
 
 
 func earn(cents: int) -> void:
@@ -107,6 +236,9 @@ func jump_to(index: int) -> void:
 	jumps += 1
 	stats.jumps += 1
 	galaxy.advance_collapse(jumps)
+	VectorHunt.keep_ahead_of_the_collapse(self)
+	for ship in living_ships():
+		ship.jump_heal()      # a Lymph Gland with a Growth Organ (GDD 8S)
 	_count_contract_jump()
 	var arrived: Dictionary = cluster()
 	arrived.visited = true
@@ -119,6 +251,7 @@ func wait() -> void:
 	earn(Mawjig.WAIT_GAIN)
 	jumps += 1
 	galaxy.advance_collapse(jumps)
+	VectorHunt.keep_ahead_of_the_collapse(self)
 	_count_contract_jump()
 	log_book.write("wait", {"cluster": current, "mawjig": mawjig}, "The squad waited at %s and gathered 0.25 Mawjig." % cluster().name)
 
@@ -246,6 +379,26 @@ func sensor_range() -> int:
 
 # --- Saving ---------------------------------------------------------------------------------------------------
 
+func vector_to_save() -> Dictionary:
+	return {"goal": vector_goal, "trail": vector_trail, "parts": vector_parts, "at": vector_at, "met": vector_met, "escapes": vector_escapes,
+			"hull": vector_hull, "crew": vector_crew, "drive": vector_drive, "ship": vector_ship, "after": after_fight_event, "terms": fight_terms.duplicate()}
+
+
+func vector_from_save(data: Dictionary) -> void:
+	vector_goal = bool(data.get("goal", false))
+	vector_trail = int(data.get("trail", 0))
+	vector_parts = int(data.get("parts", 0))
+	vector_at = int(data.get("at", -1))
+	vector_met = int(data.get("met", 0))
+	vector_escapes = int(data.get("escapes", 0))
+	vector_hull = float(data.get("hull", 1.0))
+	vector_crew = int(data.get("crew", -1))
+	vector_drive = String(data.get("drive", ""))
+	vector_ship = String(data.get("ship", ""))
+	after_fight_event = String(data.get("after", ""))
+	fight_terms = data.get("terms", {})
+
+
 func to_save() -> Dictionary:
 	var ships: Array = []
 	for ship in squad:
@@ -253,8 +406,8 @@ func to_save() -> Dictionary:
 			ships.append(ship.to_save())
 	return {
 		"game": "Infall: Escape The Collapse", "version": 2, "seed": seed_value, "current": current, "jumps": jumps,
-		"mawjig": mawjig, "cargo": cargo.duplicate(), "used_events": used_events.duplicate(), "stats": stats.duplicate(),
-		"difficulty": difficulty, "pending_fight": pending_fight, "next_contract_id": next_contract_id, "squad": ships, "galaxy": galaxy.to_save(), "rng_state": rng.state,
+		"mawjig": mawjig, "cargo": cargo.duplicate(), "tech": tech.duplicate(), "tech_goal": tech_goal, "alliance_goal": alliance_goal, "pledges": pledges.duplicate(), "vector": vector_to_save(), "preyed": preyed.duplicate(), "used_events": used_events.duplicate(), "stats": stats.duplicate(),
+		"difficulty": difficulty, "pending_fight": pending_fight, "next_contract_id": next_contract_id, "squad": ships, "galaxy": galaxy.to_save(), "rng_state": str(rng.state),      # as text: a save's numbers can't hold all 64 bits of it
 	}
 
 
@@ -267,7 +420,7 @@ func save_to_disk() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://saves"))
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file:
-		file.store_string(JSON.stringify(to_save(), "\t"))
+		file.store_string(JSON.stringify(to_save(), "\t", true, true))      # every digit of every number: a loaded run is the saved run exactly
 
 
 static func has_save() -> bool:
@@ -302,11 +455,18 @@ static func from_data(data: Dictionary) -> RunState:
 	var run := RunState.new()
 	run.seed_value = int(data.seed)
 	run.rng.seed = run.seed_value
-	run.rng.state = int(data.get("rng_state", 0))
+	run.rng.state = String(data.get("rng_state", "0")).to_int() if data.get("rng_state", 0) is String else int(data.get("rng_state", 0))
 	run.current = int(data.current)
 	run.jumps = int(data.jumps)
 	run.mawjig = int(data.mawjig)
 	run.cargo.assign(data.get("cargo", []))
+	run.tech.assign(data.get("tech", []))
+	run.tech_goal = bool(data.get("tech_goal", false))
+	run.alliance_goal = bool(data.get("alliance_goal", false))
+	run.pledges.assign(data.get("pledges", []))
+	run.vector_from_save(data.get("vector", {}))
+	for race in data.get("preyed", {}):
+		run.preyed[race] = int(data.preyed[race])
 	run.used_events.assign(data.get("used_events", []))
 	for key in data.get("stats", {}):
 		run.stats[key] = int(data.stats[key])

@@ -16,6 +16,14 @@ var surrender_rolled: bool = false
 var escape_rolled: bool = false
 var boarding_party_out: bool = false
 var gathering: Array[CrewMember] = []   # crew called to the teleporter to board
+var fixed_target: bool = false          # the target is chosen for this captain (a squad focusing its fire)
+var preferred_targets: Array = []       # the systems this captain shoots first, in place of its squad's conduct
+var outlook: String = "even"            # how the fight is going for this captain's side: winning, even, losing, hopeless, stalled
+var pressed: bool = false               # at the rate things are going, its side has under half a minute left
+var _weighed: Array = []                # [tick, our hull points, their hull points] over the last while
+var _outlook_rolled: bool = false
+var _spared_room: int = -1               # a room of the target this captain won't shoot: the one with a drive worth taking
+var careless: bool = false              # fires each weapon as it charges, at any room (a playtester who doesn't try)
 
 
 func _init(controlled: Ship, owner: Encounter) -> void:
@@ -27,12 +35,86 @@ func think() -> void:
 	if ship.destroyed or ship.crew_dead:
 		return
 	_manage_power()
-	_choose_target()
+	_weigh()
+	if not fixed_target or target == null or target.is_gone():
+		_choose_target()
 	_aim_weapons()
 	_order_crew()
 	_order_boarders()
 	_use_specials()
-	_consider_conduct()
+	if ship.side == 1:
+		_consider_conduct()     # surrender and escape are the enemy squad's conduct
+
+
+# --- Weighing the fight (heromedel, 2026-11-14) ----------------------------------------------------------------
+# A good captain doesn't wait for a hull number. It weighs the damage coming in against the damage going out, both
+# as measured over the last while and as the weapons on each side stand now, against the hull each side has left.
+# From that it changes what it shoots at, and decides whether to run or offer surrender, beside its ship's own plan.
+
+const WEIGH_WINDOW_TICKS := 400     # the last 20 s
+
+
+func _weigh() -> void:
+	var ours := encounter.hull_points(ship.side)
+	var theirs := encounter.hull_points(1 - ship.side)
+	_weighed.append([encounter.tick_count, ours, theirs])
+	while _weighed.size() > 1 and encounter.tick_count - int(_weighed[0][0]) > WEIGH_WINDOW_TICKS:
+		_weighed.pop_front()
+	var seconds := maxf(1.0, (encounter.tick_count - int(_weighed[0][0])) / 20.0)
+	var taken := maxf(0.0, float(_weighed[0][1]) - ours) / seconds
+	var dealt := maxf(0.0, float(_weighed[0][2]) - theirs) / seconds
+	# What the weapons could do counts for half, so the quiet before the first volleys doesn't read as a stalemate
+	var incoming := maxf(taken, encounter.potential_damage(1 - ship.side) * 0.5)
+	var outgoing := maxf(dealt, encounter.potential_damage(ship.side) * 0.5)
+	var our_time := ours / maxf(incoming, 0.0001)
+	var their_time := theirs / maxf(outgoing, 0.0001)
+	pressed = incoming > 0.0001 and our_time < 30.0
+	var reading := "even"
+	if incoming <= 0.0001 and outgoing <= 0.0001:
+		reading = "stalled" if seconds >= 19.0 else "even"
+	elif outgoing <= 0.0001:
+		reading = "hopeless"
+	elif our_time < their_time * 0.6:
+		reading = "losing"
+	elif their_time < our_time * 0.6:
+		reading = "winning"
+	_commit(reading)
+
+
+const READING_HOLDS_TICKS := 100    # a new reading must hold 5 s before the captain acts on it
+const COMMIT_TICKS := 300           # and a change of tactics sticks for 15 s, unless the hull is going fast
+
+var _reading: String = "even"
+var _reading_since: int = 0
+var _committed_at: int = -COMMIT_TICKS
+
+
+## A captain reads the fight twice a second but doesn't change its mind that often: the reading has to last, and a
+## change of tactics is kept for a while. Only a hull going down fast lets it change sooner.
+func _commit(reading: String) -> void:
+	var now := encounter.tick_count
+	if reading != _reading:
+		_reading = reading
+		_reading_since = now
+	if reading == outlook or now - _reading_since < READING_HOLDS_TICKS:
+		return
+	if now - _committed_at < COMMIT_TICKS and not pressed:
+		return
+	var tactics_before := _tactics()
+	outlook = reading
+	_committed_at = now
+	if _tactics() != tactics_before:
+		# New tactics reach the guns: every weapon is aimed again (its charge is kept)
+		for slot in ship.weapons:
+			if not slot.is_firing():
+				slot.clear_target()
+
+
+## What the outlook asks of the guns: "shields" when nothing is landing, "weapons" when taking a beating, else the plan.
+func _tactics() -> String:
+	if outlook in ["hopeless", "stalled"]:
+		return "shields"
+	return "weapons" if outlook == "losing" else "plan"
 
 
 # --- Power ----------------------------------------------------------------------------------------------------
@@ -40,7 +122,7 @@ func think() -> void:
 func _manage_power() -> void:
 	match ship.reactor_type:
 		"pool":
-			var wanted := ["shields", "weapons", "engines", "supershield", "cloaking", "teleporter", "evb_dock"]
+			var wanted := ["aaa", "shields", "weapons", "engines", "supershield", "hacking", "mind_control", "cloaking", "teleporter", "evb_dock"]
 			if _air_is_low():
 				wanted.insert(1, "oxygen")
 			else:
@@ -56,7 +138,7 @@ func _manage_power() -> void:
 					ship.add_power(system)
 					guard += 1
 		"core":
-			var order := ["shields", "weapons", "engines", "teleporter", "evb_dock", "supershield", "cloaking", "oxygen", "medbay"]
+			var order := ["aaa", "shields", "weapons", "engines", "hacking", "lymph_gland", "mind_control", "clone_bay", "teleporter", "evb_dock", "supershield", "cloaking", "oxygen", "medbay"]
 			if _air_is_low():
 				order.erase("oxygen")
 				order.insert(1, "oxygen")
@@ -91,10 +173,47 @@ func _anyone_hurt() -> bool:
 
 # --- Weapons --------------------------------------------------------------------------------------------------
 
+# --- A ship worth taking whole (the Vector Frame, GV 2H) ---------------------------------------------------------
+# Its drive is the prize: destroyed while the drive is damaged, the ship takes the drive with it. A captain that
+# wants the drive stops shooting the drive's room once the ship is half beaten, holds its fire on a ship that is
+# nearly gone while the drive is being mended, and hits the drive only to stop the ship folding away.
+
+## The prize ship's drive, when this captain's target is one; else null.
+func _prize_drive(of: Ship) -> ShipSystem:
+	var squad := encounter.squad
+	if ship.side != 0 or careless or squad == null or squad.break_off_needs == "" or of == null or of.design.base_id != squad.break_off_design:
+		return null
+	return of.system_by_id(squad.break_off_needs)
+
+
+## "free": shoot anything. "spare": anything but the drive's room. "hold": cease fire on it. "stop": hit the drive.
+func _prize_policy(of: Ship) -> String:
+	var drive := _prize_drive(of)
+	if drive == null:
+		return "free"
+	var share := float(of.hull) / of.max_hull
+	if drive.is_damaged():
+		return "hold" if share <= 0.2 else "spare"
+	if of.charging_escape and of.jump_charge >= 0.6 and of.hull > 3:
+		return "stop"
+	return "free" if share > 0.5 else "spare"
+
+
 func _choose_target() -> void:
-	var options := encounter.living(0)
+	var options := encounter.living(1 - ship.side)
+	# A prize being left to mend its drive: turn on its escorts meanwhile
+	var others := options.filter(func(other): return _prize_policy(other) != "hold")
+	if not others.is_empty():
+		options = others
+		if target != null and not options.has(target):
+			target = null
 	if options.is_empty():
 		target = null
+		return
+	if outlook in ["hopeless", "stalled"] and options.size() > 1:
+		# Nothing is getting through: turn on the ship with the fewest shield layers
+		options.sort_custom(func(a, b): return a.shield_layers < b.shield_layers)
+		target = options[0]
 		return
 	if target != null and options.has(target) and encounter.rng.randf() > 0.02:
 		return
@@ -118,11 +237,26 @@ func _aim_weapons() -> void:
 			lasers_ready = false
 			if needed - slot.charge > 70.0:
 				lasers_close = false
-	var hold_lasers := laser_count >= 2 and not lasers_ready and lasers_close and target.shield_layers > 0
+	var hold_lasers := laser_count >= 2 and not lasers_ready and lasers_close and target.shield_layers > 0 and not careless
 	var taken_rooms: Array[int] = []
+	var policy := _prize_policy(target)
+	var prize := _prize_drive(target)
+	_spared_room = prize.room if prize and policy in ["spare", "hold"] else -1
+	var stopping := false
 	for slot in ship.weapons:
 		if not slot.powered:
 			continue
+		if policy == "hold":
+			if slot.target_ship == target:
+				slot.clear_target()
+			continue
+		if policy == "stop" and not stopping and not slot.def.defensive and not slot.def.helps_own_side() and slot.def.type != "beam":
+			stopping = true        # one weapon at the drive, to break the fold
+			slot.aim_at(target, prize.cell)
+			slot.autofire = false
+			continue
+		if _spared_room >= 0 and slot.target_ship == target and slot.target_room == _spared_room:
+			slot.clear_target()
 		if slot.def.defensive:
 			# Defend unless the player's shields are already down
 			if target.shield_layers == 0 and target.supershield == 0:
@@ -137,9 +271,46 @@ func _aim_weapons() -> void:
 			_aim(slot, taken_rooms)
 
 
+## A healing bomb goes to the captain's most hurt crew member, wherever they are; a repair bomb to its own most
+## damaged system. With nobody hurt and nothing broken the bomb is held.
+func _aim_help(slot: WeaponSlot) -> void:
+	slot.clear_target()
+	if slot.def.heal > 0:
+		var worst: CrewMember = null
+		for member in ship.crew:
+			if not member.dead and member.is_active() and member.health < member.max_health * 0.6 and (worst == null or member.health < worst.health):
+				worst = member
+		if worst and not worst.ship.is_gone():
+			slot.aim_at(worst.ship, worst.cell)
+			slot.autofire = false
+			return
+	if slot.def.repair > 0:
+		var broken: ShipSystem = null
+		for system in ship.systems:
+			if system.damage > 0 and (broken == null or system.damage > broken.damage):
+				broken = system
+		if broken:
+			slot.aim_at(ship, broken.cell)
+			slot.autofire = false
+
+
 func _aim(slot: WeaponSlot, taken_rooms: Array[int]) -> void:
+	if slot.def.helps_own_side():
+		_aim_help(slot)
+		return
+	# Against a ship with many shield layers (a Senti Shield Projector, or three layers and more), what ignores
+	# shields goes for the shield room: missiles and bombs are the natural counter (GDD 8Q; heromedel, 2026-11-14)
+	var shields := target.system_by("shields")
+	if slot.def.ignores_shields() and shields and not shields.is_broken() and target.shield_layers > 0 and not careless and shields.room != _spared_room \
+			and (shields.def.bars_per_layer == 1 or target.shield_layer_capacity() >= 3) and not (_spares_own_crew() and _own_crew_in(shields.room)):
+		taken_rooms.append(shields.room)
+		slot.aim_at(target, shields.cell)
+		slot.autofire = true
+		return
 	# The plan is rolled once per aim, so the choice sticks until the weapon is aimed again
 	var planned := _plan_pick("target", slot.def)
+	if planned and planned.room == _spared_room:
+		planned = null
 	var room_index := planned.room if planned else _pick_room(slot.def, taken_rooms)
 	if room_index < 0:
 		return
@@ -169,10 +340,19 @@ func _pick_tile(room_index: int) -> Vector2i:
 ## hull-bonus weapons go for empty rooms.
 func _pick_room(weapon: WeaponDef, taken_rooms: Array[int]) -> int:
 	var spare := _spares_own_crew()
-	if encounter.squad:
-		for behaviour in encounter.squad.targets:
+	if careless:
+		return encounter.rng.randi_range(0, target.rooms.size() - 1)
+	var first: Array = preferred_targets if not preferred_targets.is_empty() else (encounter.squad.targets if encounter.squad and ship.side == 1 else [])
+	# A change of tactics by how the fight is going: nothing landing, go for the shields; taking a beating, go for
+	# the weapons that are doing it
+	if outlook in ["hopeless", "stalled"] and target.shield_layers > 0:
+		first = ["shields"] + first
+	elif outlook == "losing":
+		first = ["weapons"] + first
+	if not first.is_empty():
+		for behaviour in first:
 			var system := target.system_by(behaviour)
-			if system and not taken_rooms.has(system.room) and not system.is_broken() and not (spare and _own_crew_in(system.room)):
+			if system and not taken_rooms.has(system.room) and not system.is_broken() and not (spare and _own_crew_in(system.room)) and system.room != _spared_room:
 				return system.room
 	var crew_kill := ship.design.plan != null and ship.design.plan.plan == "crew-kill"
 	var total := 0
@@ -188,7 +368,7 @@ func _pick_room(weapon: WeaponDef, taken_rooms: Array[int]) -> int:
 			weight += 3 * target.crew_in_room(room.index, target.side).size()
 		if taken_rooms.has(room.index):
 			weight = maxi(1, weight / 3)
-		if spare and _own_crew_in(room.index):
+		if (spare and _own_crew_in(room.index)) or room.index == _spared_room:
 			weight = 0
 		weights.append(weight)
 		total += weight
@@ -373,6 +553,37 @@ func _use_specials() -> void:
 	if ship.system_by("evb_dock") and not ship.suit_out:
 		var planned := _plan_pick("suit", null)
 		encounter.launch_suit(ship, target, planned.room if planned else -1)
+	if encounter.can_use_battery(ship) and encounter.in_fight():
+		encounter.use_battery(ship)
+	if encounter.can_tend(ship):
+		# The gland tends the room where the crew are most hurt, or where the worst damage is being repaired
+		var room := -1
+		var worst := 0.6
+		for member in ship.crew:
+			if not member.dead and member.is_active() and member.ship == ship and member.health / member.max_health < worst:
+				worst = member.health / member.max_health
+				room = ship.room_at(member.cell)
+		if room < 0:
+			for system in ship.systems:
+				if system.damage > 0 and not ship.crew_in_room(system.room, ship.side).is_empty():
+					room = system.room
+		if room >= 0:
+			encounter.tend_room(ship, room)
+	if ship.hacker():
+		if ship.hack_system == null:
+			# The probe goes where the plan says, else onto the shields, else the weapons
+			var planned := _plan_pick("hack", null)
+			var held: ShipSystem = planned
+			for behaviour in ["shields", "weapons", "piloting"]:
+				if held == null or held.is_broken():
+					held = target.system_by(behaviour)
+			encounter.attach_hack(ship, target, held)
+		elif encounter.can_hack(ship) and not ship.hack_system.is_broken():
+			encounter.pulse_hack(ship)
+	if encounter.can_mind_control(ship):
+		var victim := _mind_control_pick()
+		if victim:
+			encounter.mind_control(ship, victim)
 	if ship.system_by("cloaking") and ship.cloak_ticks == 0:
 		var incoming := 0
 		for shot in encounter.projectiles:
@@ -380,6 +591,21 @@ func _use_specials() -> void:
 				incoming += 1
 		if incoming >= 2:
 			encounter.cloak(ship)
+
+
+## Who to take over: an intruder aboard this ship first; else someone at a console on the target, else anyone there.
+func _mind_control_pick() -> CrewMember:
+	var aboard := ship.crew_present().filter(func(member: CrewMember): return member.side != ship.side and member.mind_ticks <= 0)
+	if not aboard.is_empty():
+		return aboard[encounter.rng.randi_range(0, aboard.size() - 1)]
+	if target == null or target.supershield > 0:
+		return null
+	var there := target.crew_present().filter(func(member: CrewMember): return member.side != ship.side and member.mind_ticks <= 0)
+	if there.is_empty():
+		return null
+	var manning := there.filter(func(member: CrewMember): return member.task == "manning")
+	var pool: Array = manning if not manning.is_empty() else there
+	return pool[encounter.rng.randi_range(0, pool.size() - 1)]
 
 
 func _boarding_room() -> int:
@@ -407,7 +633,7 @@ func _plan_pick(kind: String, weapon: WeaponDef) -> ShipSystem:
 		var system := target.system_by(line.system)
 		if system == null or system.is_broken():
 			continue
-		if not _holds(line.when, system) or (line.unless != "" and _holds(line.unless, system)):
+		if not _holds(line.when, system, weapon) or (line.unless != "" and _holds(line.unless, system, weapon)):
 			continue
 		if encounter.rng.randf() < CaptainPlan.chance(line.weight, _difficulty()):
 			return system
@@ -415,7 +641,7 @@ func _plan_pick(kind: String, weapon: WeaponDef) -> ShipSystem:
 
 
 ## Whether a plan condition holds now, for a line aimed at `system` on the target.
-func _holds(condition: String, system: ShipSystem) -> bool:
+func _holds(condition: String, system: ShipSystem, weapon: WeaponDef = null) -> bool:
 	match condition:
 		"", "always":
 			return true
@@ -438,7 +664,29 @@ func _holds(condition: String, system: ShipSystem) -> bool:
 			return target.crew.any(func(m): return not m.dead and m.ship == ship)
 		"ownCrewIn":
 			return _own_crew_in(system.room)
+		"enemyHeavyShields":
+			# A Senti Shield Projector, or three layers and more (heromedel, 2026-11-14)
+			var shields := target.system_by("shields")
+			return shields != null and target.shield_layers > 0 and (shields.def.bars_per_layer == 1 or target.shield_layer_capacity() >= 3)
+		"onlyThisGetsThrough":
+			# Of the weapons this ship has powered, only this one would do damage through the shields as they stand
+			if weapon == null or target.shield_layers == 0 or not _gets_through(weapon):
+				return false
+			for slot in ship.weapons:
+				if slot.powered and slot.def != weapon and not slot.def.defensive and _gets_through(slot.def):
+					return false
+			return true
 	return false
+
+
+## Whether a weapon does any damage through the target's shield layers as they stand.
+func _gets_through(weapon: WeaponDef) -> bool:
+	var layers := target.shield_layers
+	if layers == 0 or weapon.ignores_shields():
+		return true
+	if weapon.type == "beam":
+		return weapon.damage > layers
+	return weapon.shots > layers
 
 
 ## A ship without the system counts it as down, as the card game does.
@@ -472,9 +720,24 @@ func _consider_conduct() -> void:
 	var escape_chance := squad.escape_chance if squad else 25
 	var escape_hull := squad.escape_hull if squad else 0.25
 	var hull_fraction := float(ship.hull) / float(ship.max_hull)
+	# Weighed, not only counted: a captain that is losing with under half a minute left thinks of giving up or
+	# running before its hull says so, and one that is winning fights on however low its hull is
+	if outlook in ["losing", "hopeless"] and pressed and not _outlook_rolled and encounter.tick_count > 200:
+		_outlook_rolled = true
+		surrender_hull = 1.0
+		escape_hull = 1.0
+	if ship.charging_escape and ship.jump_ready():
+		ship.escaped = true
+		encounter.note("enemy_escaped", {"ship": ship})
+		return
+	if outlook == "winning":
+		return
 	if not surrender_rolled and hull_fraction <= surrender_hull:
 		surrender_rolled = true
-		if not encounter.surrender_offered and encounter.rng.randi_range(1, 100) <= surrender_chance:
+		# A losing Malphen ship always gives in to a squad that lacks its growth organ (GV 2F: they answer with matter)
+		var rolled := encounter.rng.randi_range(1, 100) <= surrender_chance
+		var gives_its_organ: bool = ship.design.race == "malphen" and encounter.tech_wanted.has("malphen")
+		if not encounter.surrender_offered and (rolled or gives_its_organ):
 			encounter.surrender_offered = true
 			encounter.note("surrender_offer", {"ship": ship})
 	if not escape_rolled and hull_fraction <= escape_hull:
@@ -483,6 +746,3 @@ func _consider_conduct() -> void:
 			ship.charging_escape = true
 			ship.jump_charge = 0.0
 			encounter.note("enemy_charging_escape", {"ship": ship})
-	if ship.charging_escape and ship.jump_ready():
-		ship.escaped = true
-		encounter.note("enemy_escaped", {"ship": ship})

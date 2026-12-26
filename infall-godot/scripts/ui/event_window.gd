@@ -10,6 +10,8 @@ const BLUE := Color("#7cc8ff")
 var runner: EventRunner
 var def: EventDef
 var header := ""
+var _chosen := false      # a choice has been taken: a second press, of this or another choice, does nothing
+var _finished := false
 
 
 func show_event(event_def: EventDef, event_runner: EventRunner, heading: String = "") -> void:
@@ -26,7 +28,7 @@ func _show_opening() -> void:
 		body.add_child(UiKit.label(header, 15, UiColours.TEXT_DIM, true))
 	if not def.title.is_empty():
 		add_title(def.title)
-	add_text(runner.fill_text(def.text), 21)
+	add_text(runner.fill_text(runner.event_text(def)), 21)
 	add_separator()
 	var number := 1
 	for choice in def.choices:
@@ -40,6 +42,9 @@ func _show_opening() -> void:
 
 
 func _choose(choice: Dictionary, crew_name: String) -> void:
+	if _chosen:
+		return      # an event is answered once: its effects must never be applied twice
+	_chosen = true
 	var result := runner.resolve(choice, crew_name)
 	if String(result.text).is_empty() and result.lines.is_empty():
 		_finish(result)
@@ -66,6 +71,9 @@ func _choose(choice: Dictionary, crew_name: String) -> void:
 
 
 func _finish(result: Dictionary) -> void:
+	if _finished:
+		return
+	_finished = true
 	resolved.emit(result)
 	close()
 

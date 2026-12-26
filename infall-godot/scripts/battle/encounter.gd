@@ -42,6 +42,15 @@ var fight_started: bool = false
 var surrender_offered: bool = false
 var no_mawjig_warned: bool = false
 var gap: float = STANDARD_GAP         # this battle's distance between the squads' areas, in pixels
+var tech_wanted: Array[String] = []     # races whose piece of the Tech victory the squad still lacks (GV 2F)
+var preying: bool = false               # the squad chose this fight against ships that meant it no harm (GDD 9D: a reputation)
+var no_escape: bool = false             # the Vector Frame's drive is jammed or spent: it can't fold out of this fight
+var surrender_pays: bool = true         # false when a surrender was settled with a piece of tech in place of Mawjig
+var reinforcements: Array[Ship] = []    # enemy ships waiting to jump in, one for each enemy ship lost (the rival's squad)
+var cleared: Array[Ship] = []           # enemy wrecks a reinforcement has taken the place of; still paid for
+var _replacing: Ship = null
+var _replace_at: int = 0
+const REINFORCE_DELAY_TICKS := 160      # 8 s after a ship is lost, so its end is seen first
 var surrendered_boarders: Array[CrewMember] = []   # enemy boarders left aboard our ships when theirs was destroyed
 
 
@@ -68,6 +77,147 @@ func setup(player_ships: Array, enemy_ships: Array, seed_value: int) -> void:
 	for ship in ships:
 		ship.power_everything()
 		ship.begin_encounter()
+
+
+## A ship with a Jig Drive MC-Flywheel (the rival's lead ship) jumps away the moment its hull falls below a share of
+## its full hull, whatever state its drive is in: it never stays to be destroyed (heromedel, 2026-11-14: "each time
+## it escapes"; "when their hp is below like 25% the ship jumps").
+## An ally that set out late arrives (an event's allies="late").
+func _tick_late_allies() -> void:
+	for ship in ships:
+		if ship.late_ticks > 0:
+			ship.late_ticks -= 1
+			if ship.late_ticks == 0 and outcome.is_empty():
+				ship.escaped = false
+				note("ally_arrived", {"ship": ship})
+
+
+## The side an event gave the first strike starts with its powered weapons charged.
+func give_first_strike(side_index: int) -> void:
+	for ship in ships:
+		if ship.side == side_index and ship.late_ticks == 0:
+			for slot in ship.weapons:
+				if slot.powered:
+					slot.charge = slot.charge_needed(ship.tech)
+
+
+## A contest (an event's hold_back="escorts"): the squad's lead ship fights alone and its escorts watch from outside
+## the fight. The Mecha enjoy a contest and enjoy winning more (race profiles, Mecha 7): once their ship is down to
+## half its hull the escorts stop watching and come in.
+const ESCORTS_JOIN_AT := 0.5
+
+func hold_escorts_back() -> void:
+	var enemies := enemy_ships()
+	for index in range(1, enemies.size()):
+		enemies[index].held_back = true
+		enemies[index].escaped = true
+
+
+func _tick_held_back() -> void:
+	var lead: Ship = null
+	var waiting := false
+	for ship in ships:
+		if ship.side == 1:
+			if ship.held_back:
+				waiting = true
+			elif lead == null:
+				lead = ship
+	if not waiting or lead == null or lead.is_gone() or not outcome.is_empty() or lead.hull >= lead.max_hull * ESCORTS_JOIN_AT:
+		return
+	for ship in ships:
+		if ship.held_back:
+			ship.held_back = false
+			ship.escaped = false
+	note("escorts_join", {"ship": lead})
+
+
+## Allies that are a long way behind: out of the fight until they arrive.
+func hold_allies_back(allies: Array, ticks: int) -> void:
+	for ship in allies:
+		ship.late_ticks = ticks
+		ship.escaped = true
+
+
+func _tick_break_off() -> void:
+	if squad == null or (squad.leave_after <= 0.0 and squad.breaks_off_at <= 0.0) or not outcome.is_empty():
+		return
+	for ship in living(1):
+		if squad.break_off_design != "":
+			if ship.design.base_id == squad.break_off_design:
+				_tick_fold(ship)
+			continue
+		var hurt: bool = squad.breaks_off_at > 0.0 and ship.hull < ship.max_hull * squad.breaks_off_at
+		var seen_enough: bool = squad.leave_after > 0.0 and tick_count >= int(squad.leave_after * TICKS)
+		if hurt or seen_enough:
+			ship.escaped = true
+			note("enemy_escaped", {"ship": ship})
+
+
+## The Vector Frame folds away on its drive (VectorHunt, GV 2H). Beaten down, it charges the fold for a while; the
+## charge is lost, and starts again, whenever the drive is damaged, hacked or ionised, and it can't fold at all with
+## its drive jammed or spent. The squad has that long to finish it, or to stop it by hitting the drive, which risks
+## the drive: a ship destroyed with its drive damaged takes the drive with it.
+const FOLD_TICKS := 240
+
+func _tick_fold(ship: Ship) -> void:
+	var drive := ship.system_by_id(squad.break_off_needs)
+	var able: bool = not no_escape and drive != null and not drive.is_damaged() and drive.hacked_ticks <= 0 and drive.ion <= 0
+	if not able or ship.hull >= ship.max_hull * squad.breaks_off_at:
+		if ship.charging_escape:
+			ship.charging_escape = false
+			note("fold_stopped", {"ship": ship})
+		ship.fold_ticks = 0
+		return
+	if not ship.charging_escape:
+		ship.charging_escape = true
+		ship.fold_ticks = 0
+		note("enemy_charging_escape", {"ship": ship})
+	ship.fold_ticks += 1
+	ship.jump_charge = minf(0.99, float(ship.fold_ticks) / FOLD_TICKS)
+	if ship.fold_ticks >= FOLD_TICKS:
+		ship.escaped = true
+		note("enemy_escaped", {"ship": ship})
+
+
+## Every enemy ship of the fight, with the wrecks that reinforcements have replaced.
+func all_enemy_ships() -> Array[Ship]:
+	var list := enemy_ships()
+	list.append_array(cleared)
+	return list
+
+
+## A lost enemy ship is replaced by the next one waiting, in the same place (heromedel, 2026-11-14: the rival's
+## desperate squad "might even replace some of their losses with more powerful desperate Terrans").
+func _tick_reinforcements() -> void:
+	if reinforcements.is_empty() and _replacing == null:
+		return
+	if _replacing == null:
+		for ship in ships:
+			if ship.side == 1 and ship.destroyed:
+				_replacing = ship
+				_replace_at = tick_count + REINFORCE_DELAY_TICKS
+				break
+		return
+	if tick_count < _replace_at:
+		return
+	var lost := _replacing
+	_replacing = null
+	if reinforcements.is_empty():
+		return
+	var arriving: Ship = reinforcements.pop_front()
+	var centre := lost.world_position - Formation.hull_bounds(lost.design).get_center() if lost.facing_down else lost.world_position + Formation.hull_bounds(lost.design).get_center()
+	arriving.facing_down = lost.facing_down
+	arriving.world_position = centre + Formation.hull_bounds(arriving.design).get_center() if arriving.facing_down else centre - Formation.hull_bounds(arriving.design).get_center()
+	ships.erase(lost)
+	cleared.append(lost)
+	ships.append(arriving)
+	ai[arriving] = ShipAI.new(arriving, self)
+	arriving.event_sink = note
+	arriving.visitors.clear()
+	arriving.begin_encounter()
+	arriving.place_crew_at_stations()
+	arriving.power_everything()
+	note("reinforcement", {"ship": arriving, "replaces": lost})
 
 
 func note(kind: String, data: Dictionary = {}) -> void:
@@ -100,6 +250,44 @@ func living(side_index: int) -> Array[Ship]:
 	return list
 
 
+## The hull points a side has left, over all its ships still in the fight.
+func hull_points(side_index: int) -> float:
+	var points := 0.0
+	for ship in living(side_index):
+		points += maxi(0, ship.hull)
+	return points
+
+
+## The hull damage a second a side's weapons could land as its systems stand now: each powered weapon's volley
+## against the other side's shield layers and evasion, over its charge time. A captain weighs the fight with it.
+func potential_damage(side_index: int) -> float:
+	var foes := living(1 - side_index)
+	if foes.is_empty():
+		return 0.0
+	var layers := 0.0
+	var dodge := 0.0
+	for foe in foes:
+		layers += foe.max_shield_layers() + (1 if foe.supershield > 0 else 0)
+		dodge += foe.evasion() / 100.0
+	layers /= foes.size()
+	dodge /= foes.size()
+	var total := 0.0
+	for ship in living(side_index):
+		for slot in ship.weapons:
+			if not slot.powered or slot.def.defensive or slot.def.type == "suit":
+				continue
+			var def := slot.def
+			var volley := 0.0
+			if def.ignores_shields():
+				volley = def.shots * def.damage
+			elif def.type == "beam":
+				volley = maxf(0.0, def.damage - layers) * 2.0
+			else:
+				volley = maxf(0.0, def.shots - layers) * def.damage
+			total += volley * (1.0 - dodge) / maxf(1.0, def.charge_ticks / 20.0)
+	return total
+
+
 func in_fight() -> bool:
 	return fight_started and outcome.is_empty() and not living(1).is_empty()
 
@@ -119,16 +307,21 @@ func step() -> void:
 	_remove_the_dead()
 	for ship in ships:
 		ship.tick(fighting, rng)
-		if not ship.destroyed:
+		if not ship.destroyed and not ship.escaped:
 			_tick_weapons(ship, fighting)
 	if fighting and tick_count % 10 == 0:
 		for ship in ai:
 			if not ship.is_gone() and not ship.surrendered:
 				ai[ship].think()
+	_tick_reinforcements()
+	_tick_break_off()
+	_tick_late_allies()
+	_tick_held_back()
 	_tick_projectiles()
 	_tick_bombs()
 	_tick_beams()
 	_tick_suits()
+	_tick_eva()
 	_check_crews()
 	_check_outcome()
 
@@ -136,7 +329,15 @@ func step() -> void:
 func _remove_the_dead() -> void:
 	for ship in ships:
 		for member in ship.crew:
-			if not member.dead and member.health <= 0.0:
+			if not member.dead and not member.offline and member.health <= 0.0:
+				if ship.holds_avatar(member):
+					note("avatar_lost", {"ship": member.ship, "crew": member, "position": member.ship.design.cell_centre(member.cell)})
+					ship.take_back_avatar(member)
+					continue
+				if ship.regrows(member):      # the Growth Organ regrows them (GDD 8S)
+					note("avatar_lost", {"ship": member.ship, "crew": member, "position": member.ship.design.cell_centre(member.cell)})
+					ship.take_back_growth(member)
+					continue
 				member.dead = true
 				member.path.clear()
 				note("crew_died", {"ship": member.ship, "crew": member, "position": member.ship.design.cell_centre(member.cell)})
@@ -159,18 +360,28 @@ func _check_crews() -> void:
 func _check_outcome() -> void:
 	if not outcome.is_empty():
 		return
-	if living(0).all(func(ship: Ship): return ship.is_mercenary()):
+	# A fight won the same moment the last ship jumps clear is won
+	var beaten := fight_started and living(1).is_empty() and reinforcements.is_empty() and _replacing == null and enemy_ships().any(func(ship: Ship): return ship.destroyed or ship.crew_dead)
+	if living(0).all(func(ship: Ship): return ship.is_mercenary()) and not (beaten and not jumped_out().is_empty()):
+		# Ships of the squad's own that jumped out of the fight keep the run alive (GV 3N)
+		if fight_started and jumped_out().any(func(ship: Ship): return not ship.is_mercenary()):
+			outcome = "withdrew"
+			leave_behind_away_crew()     # the ships that jumped clear are the squad now; crew still aboard the enemy are lost
+			note("fight_over", {"outcome": outcome})
+			return
 		outcome = "lost"   # mercenaries fly with the squad but don't keep a run alive (GDD 7G)
 		note("squad_lost")
 		return
 	if not fight_started:
 		return
 	var enemies_left := living(1)
+	if enemies_left.is_empty() and (not reinforcements.is_empty() or _replacing != null) and enemy_ships().any(func(ship: Ship): return ship.destroyed):
+		return      # more of them are on their way
 	if enemies_left.is_empty():
 		var any_fled := false
 		var any_beaten := false
 		var any_surrendered := false
-		for ship in enemy_ships():
+		for ship in all_enemy_ships():
 			any_fled = any_fled or ship.escaped
 			any_beaten = any_beaten or ship.destroyed or ship.crew_dead
 			any_surrendered = any_surrendered or ship.surrendered
@@ -181,19 +392,82 @@ func _check_outcome() -> void:
 		else:
 			outcome = "enemy_fled"
 		_bring_boarders_home()
+		bring_back_jumped_out()
+		# A ship whose whole crew died aboard a ship that blew up under them is gone with them (GDD 1F), now and not
+		# at the next fight. If that was the squad's last crew, the fight is lost, whatever became of the enemy.
+		_check_crews()
+		if living(0).all(func(ship: Ship): return ship.is_mercenary()):
+			outcome = "lost"
+			note("squad_lost")
+			return
 		note("fight_over", {"outcome": outcome})
+
+
+# --- Jumping out of a fight (GV 3N; heromedel, 2026-11-14) -----------------------------------------------------
+# A short jump inside the cluster needs only a charged drive: each ship jumps clear of the fight on its own. The long
+# jump to another cluster is the squad's, by the map, and costs the squad a jump's Mawjig.
+
+## Whether a ship of the squad can jump clear of the fight: its own drive charged.
+func can_jump_out(ship: Ship) -> bool:
+	return ship != null and ship.side == 0 and not ship.is_gone() and in_fight() and ship.jump_ready()
+
+
+## The ship jumps clear of the fight. It waits there; its crew aboard other ships stay where they are.
+func jump_out(ship: Ship) -> bool:
+	if not can_jump_out(ship):
+		return false
+	ship.escaped = true
+	ship.jump_charge = 0.0
+	for slot in ship.weapons:
+		slot.clear_target()
+	note("jumped_out", {"ship": ship})
+	return true
+
+
+## The squad's ships that have jumped clear of this fight.
+func jumped_out() -> Array[Ship]:
+	var list: Array[Ship] = []
+	for ship in ships:
+		if ship.side == 0 and ship.escaped and not ship.destroyed and not ship.crew_dead and ship.late_ticks == 0:
+			list.append(ship)
+	return list
+
+
+## The squad leaves with the ships that are clear: every ship still fighting is left behind and lost.
+func abandon_the_rest() -> bool:
+	if not in_fight() or jumped_out().is_empty():
+		return false
+	for ship in living(0):
+		ship.hull = 0
+		ship.destroyed = true
+		note("left_behind", {"ship": ship})
+	return true
+
+
+## The ships that jumped out rejoin the squad: the fight is over, or the squad is leaving.
+func bring_back_jumped_out() -> void:
+	for ship in ships:
+		if ship.side == 0 and ship.escaped:
+			ship.escaped = false
+			ship.late_ticks = 0
 
 
 ## When the squad jumps away, crew aboard other ships or out in battlesuits are left behind and lost, as in the
 ## genre.
 func leave_behind_away_crew() -> void:
+	bring_back_jumped_out()
 	for ship in living(0):
 		for member in ship.crew:
-			if not member.dead and (member.ship != ship or member.in_suit):
+			# Crew aboard a squad-mate's ship jump with the squad; those aboard an enemy or outside in a suit are lost
+			if not member.dead and not member.offline and (member.in_suit or (member.ship != ship and member.ship.side != ship.side)):
 				member.dead = true
 				note("crew_died", {"ship": ship, "crew": member, "position": Vector2.ZERO})
+			elif member.ship != ship and not member.dead:
+				_land(member, ship, member.station_room if member.station_room >= 0 else 0)
 		ship.suit_out = false
+	crossings.clear()
 	suits = suits.filter(func(s): return s.side != 0)
+	_check_crews()      # a ship that left its whole crew behind has nobody to fly it
 
 
 ## When a fight ends, crew still aboard other ships come home, unless the ship blew up under them. Enemy boarders
@@ -221,21 +495,30 @@ func _bring_boarders_home() -> void:
 # --- Weapons --------------------------------------------------------------------------------------------------
 
 func _tick_weapons(ship: Ship, fighting: bool) -> void:
-	var weapons_system := ship.system_by("weapons")
-	var gunner: CrewMember = weapons_system.manned_by if weapons_system else null
-	var rate := 1.0
-	if gunner:
-		rate += [0.1, 0.15, 0.2][gunner.skill_level("weapons")]
 	for slot in ship.weapons:
+		# Each weapon charges with the gunner at its own weapon system's console (GDD 8L)
+		var weapons_system := ship.weapon_system_of(slot)
+		var gunner: CrewMember = weapons_system.manned_by if weapons_system else null
+		var rate := 1.0
+		if gunner:
+			rate += [0.1, 0.15, 0.2][gunner.skill_level("weapons")]
 		slot.slide = move_toward(slot.slide, 1.0 if slot.powered else 0.0, 0.06)
 		if slot.fired_flash > 0:
 			slot.fired_flash -= 1
 		var needed := slot.charge_needed(ship.tech)
 		if slot.powered and not ship.is_cloaked():
 			if fighting or slot.charge > 0.0:
-				slot.charge = minf(needed, slot.charge + rate)
+				slot.charge = minf(needed * slot.def.charges, slot.charge + rate)     # a charge weapon stores several volleys
 		elif not slot.powered:
 			slot.charge = maxf(0.0, slot.charge - 3.0)
+			slot.chain_count = 0
+		# A chain weapon loses its run when it sits charged and silent
+		if slot.def.chain and slot.chain_count > 0 and slot.charge >= needed and not slot.is_firing():
+			slot.idle_ticks += 1
+			if slot.idle_ticks > 60 or not fighting:
+				slot.chain_count = 0
+		else:
+			slot.idle_ticks = 0
 		if slot.is_firing():
 			slot.shot_timer -= 1
 			if slot.shot_timer <= 0:
@@ -253,12 +536,15 @@ func _tick_weapons(ship: Ship, fighting: bool) -> void:
 
 
 func _start_volley(ship: Ship, slot: WeaponSlot, gunner: CrewMember) -> void:
-	if ship.side == 0 and wallet != null and not wallet.spend(slot.def.cost_per_volley):
+	var volleys := maxi(1, slot.stored_volleys(ship.tech))      # a charge weapon fires all it holds
+	if ship.side == 0 and wallet != null and not wallet.spend(slot.def.cost_per_volley * volleys):
 		if not no_mawjig_warned:
 			no_mawjig_warned = true
 			note("no_mawjig", {"ship": ship})
 		return
 	slot.charge = 0.0
+	if slot.def.chain:
+		slot.chain_count = mini(3, slot.chain_count + 1)
 	slot.volley_target_ship = slot.target_ship
 	slot.volley_target_room = slot.target_room
 	slot.volley_target_cell = slot.target_cell if slot.target_ship and slot.target_ship.room_at(slot.target_cell) >= 0 else _any_cell(slot.target_ship, slot.target_room)
@@ -271,10 +557,10 @@ func _start_volley(ship: Ship, slot: WeaponSlot, gunner: CrewMember) -> void:
 		"beam":
 			_start_beam(ship, slot)
 		"flak":
-			for shot in slot.def.shots:
+			for shot in slot.def.shots * volleys:
 				_fire_one_shot(ship, slot)
 		_:
-			slot.shots_left = slot.def.shots
+			slot.shots_left = slot.def.shots * volleys
 			slot.shot_timer = 0
 	if not slot.autofire:
 		slot.clear_target()
@@ -538,8 +824,9 @@ func _hit_tile(target: Ship, cell: Vector2i, weapon: WeaponDef, world_point: Vec
 	var system := _system_on(target, cell)
 	if damage > 0 and system:
 		target.damage_system(system, damage)
-	var crew_hurt := (weapon.crew_damage if weapon else 15) * damage
-	for member in target.crew_on_tile(cell):
+	var crew_hurt := (weapon.crew_damage if weapon else 15) * damage + (weapon.crew_flat if weapon else 0)
+	var caught: Array[CrewMember] = target.crew_in_room(room_index) if weapon and weapon.whole_room else target.crew_on_tile(cell)
+	for member in caught:
 		member.health -= crew_hurt
 		if weapon and weapon.stun_ticks > 0:
 			member.stun_ticks = maxi(member.stun_ticks, weapon.stun_ticks)
@@ -558,6 +845,13 @@ func _hit_tile(target: Ship, cell: Vector2i, weapon: WeaponDef, world_point: Vec
 		if weapon.infection_chance > 0 and rng.randi_range(1, 100) <= weapon.infection_chance:
 			room.infection = maxf(room.infection, 30.0)
 			note("infected", {"ship": target, "room": room_index})
+	if weapon and weapon.lockdown_ticks > 0:
+		for door in target.doors:
+			if target.room_at(door.cell_a) == room_index or (not door.to_space and target.room_at(door.cell_b) == room_index):
+				door.locked_ticks = weapon.lockdown_ticks
+	if weapon and weapon.heal > 0 and source != null:
+		for member in target.crew_in_room(room_index, source.side):      # the owner's boarders in that room
+			member.health = minf(member.max_health, member.health + weapon.heal)
 	note("hit", {"ship": target, "room": room_index, "cell": cell, "damage": hull_damage, "position": world_point, "weapon": weapon, "source": source})
 
 
@@ -567,6 +861,23 @@ func _system_on(ship: Ship, cell: Vector2i) -> ShipSystem:
 		if system.cell == cell:
 			return system
 	return null
+
+
+## A healing or repair bomb lands where its owner's side stands: crew of that side in the room are healed, and the
+## system on the tile is repaired. On an enemy ship only the healing applies (the owner's boarders there).
+func _help_tile(target: Ship, cell: Vector2i, weapon: WeaponDef, world_point: Vector2, source: Ship) -> void:
+	var room_index := target.room_at(cell)
+	if room_index < 0 or weapon == null:
+		return
+	if weapon.heal > 0:
+		for member in target.crew_in_room(room_index, source.side):
+			member.health = minf(member.max_health, member.health + weapon.heal)
+	if weapon.repair > 0 and target.side == source.side:
+		for system in target.rooms[room_index].systems:
+			if system.cell == cell and system.damage > 0:
+				system.damage = maxi(0, system.damage - weapon.repair)
+				target.settle_power()
+	note("helped", {"ship": target, "room": room_index, "cell": cell, "position": world_point, "weapon": weapon, "source": source})
 
 
 func _tick_bombs() -> void:
@@ -580,6 +891,10 @@ func _tick_bombs() -> void:
 		if target.is_gone():
 			continue
 		var point := local_to_world(target, target.design.cell_centre(bomb.cell))
+		var source: Ship = bomb.source
+		if source != null and source.side == target.side:
+			_help_tile(target, bomb.cell, bomb.weapon, point, source)      # a healing or repair bomb on the squad's own ship
+			continue
 		if rng.randi_range(1, 100) <= target.evasion():
 			note("miss", {"ship": target, "position": point})
 			continue
@@ -615,13 +930,18 @@ func _tick_beams() -> void:
 		if target.destroyed:
 			continue
 		var weapon: WeaponDef = beam.weapon
-		var shielded := maxi(0, weapon.damage - target.shield_layers)
+		# Beams vs Shields (GDD 8Q). Penetrate, the genre's: each layer cuts the beam's damage by one. Hit: each
+		# tile the beam crosses takes down one layer instead, and once the layers are gone the tiles after it take
+		# the beam's full damage; a beam of no damage still takes a layer a tile.
+		var hits_shields: bool = Settings.get_value("beams_vs_shields", "Penetrate (Classic)") != "Penetrate (Classic)"
+		var shielded := weapon.damage if hits_shields else maxi(0, weapon.damage - target.shield_layers)
+		var anti_crew: bool = weapon.damage == 0 and weapon.crew_flat > 0      # passes shields, as the genre's anti-crew beam does
 		if target.supershield > 0:
 			if beam.ticks == 1:
 				target.supershield = maxi(0, target.supershield - weapon.damage)
 				note("supershield_hit", {"ship": target, "position": local_to_world(target, beam.start)})
 			beam.blocked = true
-		elif shielded <= 0:
+		elif shielded <= 0 and not hits_shields and not anti_crew:
 			beam.blocked = true
 		var t: float = float(beam.ticks) / beam.total
 		var sweep_point: Vector2 = beam.start.lerp(beam.end, clampf(t, 0.0, 1.0))
@@ -632,6 +952,13 @@ func _tick_beams() -> void:
 			if room_index >= 0 and not beam.tiles_hit.has(cell):
 				# A beam cuts every tile it crosses; the hull takes its damage once per room swept
 				beam.tiles_hit.append(cell)
+				if hits_shields and target.shield_layers > 0:
+					target.shield_layers -= 1
+					target.shield_progress = 0.0
+					note("shield_hit", {"ship": target, "position": local_to_world(target, sweep_point)})
+					if beam.ticks < beam.total + 6:
+						still.append(beam)
+					continue
 				var first_in_room: bool = not beam.rooms_hit.has(room_index)
 				if first_in_room:
 					beam.rooms_hit.append(room_index)
@@ -641,6 +968,7 @@ func _tick_beams() -> void:
 				applied.fire_chance = weapon.fire_chance
 				applied.breach_chance = weapon.breach_chance
 				applied.crew_damage = weapon.crew_damage
+				applied.crew_flat = weapon.crew_flat
 				applied.colour = weapon.colour
 				_hit_tile(target, cell, applied, local_to_world(target, sweep_point), beam.source, first_in_room)
 		if beam.ticks < beam.total + 6:
@@ -803,7 +1131,7 @@ func recall_boarders(ship: Ship) -> bool:
 	var teleporter := ship.system_by("teleporter")
 	var any := false
 	for member in ship.crew:
-		if not member.dead and member.ship != ship and not member.in_suit:
+		if not member.dead and not member.offline and member.ship != ship and not member.in_suit:
 			_land(member, ship, teleporter.room)
 			any = true
 	if any:
@@ -834,6 +1162,226 @@ func cloak(ship: Ship) -> bool:
 		return false
 	ship.cloak_ticks = [100, 100, 200, 300][mini(ship.system_power(system), 3)]
 	note("cloaked", {"ship": ship})
+	return true
+
+
+# --- The EVA Dock (GDD 8R) ------------------------------------------------------------------------------------
+# A crew member of a ship with an EVA Dock walks to an airlock, crosses to another ship in a suit and steps in at
+# one of its airlocks: a squad-mate's, to help there, or an enemy's, to board it. The crossing takes the real
+# distance at a suit's speed, and uses the suit's air; the dock's level only adds air. Out of air, they lose health
+# until they arrive. They come home the same way. Ships don't aim at a crew member in a suit (heromedel, 2026-11-13).
+# How it works in detail is an Ai-Generated-Proposal: any number may be out, suits are kept, and the air refills
+# aboard their own squad's ships.
+
+const EVA_AIR_TICKS := [500, 500, 800, 1100]     # 25, 40 or 55 s by the dock's power
+
+var crossings: Array = []     # {member, to, cell, position, previous_position}: crew out between ships
+
+
+func can_eva(member: CrewMember) -> bool:
+	var dock := member.home.system_by("eva_dock") if member.home else null
+	return dock != null and not member.home.is_gone() and member.home.system_power(dock) > 0 and member.is_active() and member.mind_ticks <= 0
+
+
+## Sends a crew member across to another ship: they walk to an airlock of the ship they are on, then cross.
+func order_eva(member: CrewMember, target: Ship) -> bool:
+	if not can_eva(member) or target == null or target.is_gone() or target == member.ship or target.supershield > 0:
+		return false
+	var gate := _eva_gate(member)
+	if gate == Ship.NO_CELL or _airlock_nearest(target, member.ship.world_position) == Ship.NO_CELL:
+		return false
+	if not CrewBrain.walk_to(member, gate, member.side == 0):
+		return false
+	member.eva_to = target
+	return true
+
+
+## The airlock a crew member leaves by: aboard their own ship, the dock's; aboard another, the nearest.
+func _eva_gate(member: CrewMember) -> Vector2i:
+	var ship := member.ship
+	if ship == member.home:
+		var dock := ship.system_by("eva_dock")
+		for door in ship.doors:
+			if door.to_space and (door.cell_a == dock.cell or ship.room_at(door.cell_a) == dock.room):
+				return door.cell_a
+	return _airlock_nearest(ship, local_to_world(ship, ship.design.cell_centre(member.cell)))
+
+
+func _airlock_nearest(ship: Ship, world_point: Vector2) -> Vector2i:
+	var best := Ship.NO_CELL
+	var best_distance := INF
+	for door in ship.doors:
+		if not door.to_space:
+			continue
+		var distance := world_point.distance_to(local_to_world(ship, ship.design.cell_centre(door.cell_a)))
+		if distance < best_distance:
+			best_distance = distance
+			best = door.cell_a
+	return best
+
+
+func _tick_eva() -> void:
+	# Those who have reached their airlock step out
+	for ship in ships:
+		for member in ship.crew_present():
+			if member.eva_to == null or not member.path.is_empty() or member.teleporting_ticks > 0:
+				continue
+			var target := member.eva_to
+			member.eva_to = null
+			var at_airlock := ship.doors.any(func(door: ShipDoor): return door.to_space and door.cell_a == member.cell)
+			if not at_airlock or target.is_gone() or not can_eva(member):
+				continue
+			if ship.side == member.side:
+				member.eva_air = EVA_AIR_TICKS[clampi(member.home.system_power(member.home.system_by("eva_dock")), 0, 3)]
+			var from := local_to_world(ship, ship.design.cell_centre(member.cell))
+			if ship != member.home:
+				ship.visitors.erase(member)
+			member.in_suit = true
+			member.crossing = true
+			member.melee_with = null
+			member.aim_at = null
+			crossings.append({"member": member, "to": target, "cell": _airlock_nearest(target, from), "position": from, "previous_position": from})
+			note("eva_out", {"ship": ship, "crew": member, "position": from})
+	# Those outside fly on
+	var still: Array = []
+	for crossing in crossings:
+		var member: CrewMember = crossing.member
+		if member.dead:
+			continue
+		var target: Ship = crossing.to
+		if target.is_gone():
+			# Nowhere to go: back to their own ship, if it is still there
+			if member.home.is_gone():
+				member.dead = true
+				note("crew_died", {"ship": member.home, "crew": member, "position": crossing.position})
+				continue
+			crossing.to = member.home
+			crossing.cell = _airlock_nearest(member.home, crossing.position)
+			target = member.home
+		member.eva_air -= 1
+		if member.eva_air <= 0:
+			member.health -= Ship.SUFFOCATION_PER_TICK
+			if member.health <= 0.0:
+				if member.home.holds_avatar(member):
+					member.in_suit = false
+					member.crossing = false
+					member.ship = member.home
+					member.home.take_back_avatar(member)
+				elif member.home.regrows(member):
+					member.in_suit = false
+					member.crossing = false
+					member.ship = member.home
+					member.home.take_back_growth(member)
+				else:
+					member.dead = true
+					note("crew_died", {"ship": member.home, "crew": member, "position": crossing.position})
+				continue
+		var goal := local_to_world(target, target.design.cell_centre(crossing.cell))
+		crossing.previous_position = crossing.position
+		crossing.position = (crossing.position as Vector2).move_toward(goal, SUIT_SPEED)
+		if (crossing.position as Vector2).distance_to(goal) > 1.0:
+			still.append(crossing)
+			continue
+		member.in_suit = false
+		member.crossing = false
+		member.ship = member.home      # _land moves them from where they last stood
+		_land(member, target, target.room_at(crossing.cell))
+		note("eva_in", {"ship": target, "crew": member, "position": goal})
+	crossings = still
+
+
+# --- Hacking and Mind Control ---------------------------------------------------------------------------------
+# The genre's two systems. Timings are the genre's (4, 7, 10 s a pulse; 14, 20, 28 s of control; 20 s to ready
+# again). The Mawjig a use costs is Infall: Eco's (2026-11-14, Ai-Generated-Proposal).
+
+const HACK_PULSE_TICKS := [0, 80, 140, 200]
+const HACK_COOLDOWN_TICKS := 400
+const HACK_COST := 4
+const MIND_TICKS := [0, 280, 400, 560]
+const MIND_COOLDOWN_TICKS := 400
+const MIND_COST := 8
+
+
+func can_use_battery(ship: Ship) -> bool:
+	var battery := ship.system_by("battery")
+	return battery != null and not battery.is_broken() and ship.battery_ticks <= 0 and ship.battery_cooldown <= 0
+
+
+func use_battery(ship: Ship) -> bool:
+	if not can_use_battery(ship):
+		return false
+	ship.battery_ticks = Ship.BATTERY_TICKS
+	note("battery_on", {"ship": ship})
+	return true
+
+
+func can_hack(ship: Ship) -> bool:
+	var hacking := ship.hacker()
+	return hacking != null and ship.system_power(hacking) > 0 and ship.hack_cooldown <= 0
+
+
+## Latches the ship's probe onto one system of an enemy ship. It holds there for the rest of the fight.
+func attach_hack(ship: Ship, target: Ship, system: ShipSystem) -> bool:
+	var hacking := ship.hacker()
+	if hacking == null or ship.system_power(hacking) <= 0 or ship.hack_system != null:
+		return false
+	if target == null or system == null or target.is_gone() or target.side == ship.side or target.supershield > 0 or not target.systems.has(system):
+		return false
+	ship.hack_target = target
+	ship.hack_system = system
+	note("hack_attached", {"ship": ship, "target": target, "system": system})
+	return true
+
+
+## One pulse: the held system is shut down for a few seconds, longer at a higher level.
+func pulse_hack(ship: Ship) -> bool:
+	if not can_hack(ship) or ship.hack_system == null or ship.hack_target == null or ship.hack_target.is_gone():
+		return false
+	if ship.side == 0 and wallet != null and not wallet.spend(HACK_COST):
+		return false
+	var pulse: int = HACK_PULSE_TICKS[clampi(ship.system_power(ship.hacker()), 1, 3)]
+	ship.hack_system.hacked_ticks = pulse
+	ship.hack_cooldown = pulse + HACK_COOLDOWN_TICKS
+	note("hack_pulse", {"ship": ship, "target": ship.hack_target, "system": ship.hack_system})
+	return true
+
+
+## A Lymph Gland tends a room of its own ship (GDD 8S).
+func can_tend(ship: Ship) -> bool:
+	var gland := ship.system_by("lymph_gland")
+	return gland != null and ship.system_power(gland) > 0 and ship.lymph_cooldown <= 0
+
+
+func tend_room(ship: Ship, room_index: int) -> bool:
+	if not can_tend(ship) or room_index < 0 or room_index >= ship.rooms.size():
+		return false
+	if not ship.tend_room(room_index):       # tending its own rooms is free, like a Medbay (Infall: Eco, F19)
+		return false
+	note("room_tended", {"ship": ship, "room": room_index})
+	return true
+
+
+func can_mind_control(ship: Ship) -> bool:
+	var mind := ship.system_by("mind_control")
+	return mind != null and ship.system_power(mind) > 0 and ship.mind_cooldown <= 0
+
+
+## Takes over one crew member of the other side, aboard any ship, until it wears off.
+func mind_control(ship: Ship, member: CrewMember) -> bool:
+	if not can_mind_control(ship) or member == null or member.dead or member.in_suit or member.mind_ticks > 0 or member.side == ship.side:
+		return false
+	if member.ship == null or member.ship.is_gone() or (member.ship != ship and member.ship.supershield > 0):
+		return false
+	if ship.side == 0 and wallet != null and not wallet.spend(MIND_COST):
+		return false
+	var held: int = MIND_TICKS[clampi(ship.system_power(ship.system_by("mind_control")), 1, 3)]
+	member.mind_ticks = held
+	member.side = ship.side
+	member.melee_with = null
+	member.aim_at = null
+	member.path.clear()
+	ship.mind_cooldown = held + MIND_COOLDOWN_TICKS
+	note("mind_controlled", {"ship": ship, "crew": member})
 	return true
 
 

@@ -169,13 +169,17 @@ func _check_ship(ship: Ship) -> void:
 			_overdraw[key] = true
 		else:
 			_overdraw[key] = false
-		var weapons := ship.system_by("weapons")
-		if weapons and ship.powered_weapon_load() > maxi(0, weapons.usable_bars() - weapons.ion) + 0:
-			if _overdraw.get(key + "w", false):
-				_fail("%s powers %d weapon bars on a weapons system with %d usable" % [tag, ship.powered_weapon_load(), weapons.usable_bars() - weapons.ion], "weapons overpowered")
-			_overdraw[key + "w"] = true
-		else:
-			_overdraw[key + "w"] = false
+		# Each weapon system powers its own weapons (GDD 8L): a ship may carry several
+		for weapons in ship.systems:
+			if weapons.behaviour != "weapons":
+				continue
+			var weapons_key := "%s:w%s" % [key, weapons.label]
+			if ship.powered_weapon_load(weapons) > maxi(0, weapons.usable_bars() - weapons.ion):
+				if _overdraw.get(weapons_key, false):
+					_fail("%s powers %d weapon bars on a weapons system %s with %d usable" % [tag, ship.powered_weapon_load(weapons), weapons.label, weapons.usable_bars() - weapons.ion], "weapons overpowered")
+				_overdraw[weapons_key] = true
+			else:
+				_overdraw[weapons_key] = false
 
 
 ## Input is blocked when a window is open or the battle is held; a window open for 20 s while the chaos keeps
@@ -206,7 +210,16 @@ func _track_blocking(delta: float) -> void:
 			_blocked_for = STUCK_SECONDS - 3.0
 			return
 		var tried := " (its '%s' button was pressed and it stayed open)" % way_out.text if way_out else ""
+		# What the window and the session look like, to tell a window nobody may answer from one nobody could reach
+		var front_buttons: Array = _buttons_in(top) if top and is_instance_valid(top) else []
+		tried += " | buttons %s | admiral %d local %s, players %s, catching up %s, page %s" % [str(front_buttons.map(func(b): return "%s%s" % [String(b.text).left(18), " (disabled)" if b.disabled else ""])),
+				main.session.admiral, main.session.admiral_is_local(), str(main.session.players.map(func(p): return "%d:%s" % [int(p.id), String(p.get("name", ""))])), main.session.catching_up, str(top.page) if top is Overlay else "-"]
+		tried += " | session busy %s, queue %d, host %s | window serial %s shared %s visible %s chosen %s, shared windows %s, low Mawjig warnings %d" % [main.session.busy, main.session._queue.size(), main.session.is_host,
+				str(top.serial) if top is Overlay else "-", str(top.shared) if top is Overlay else "-", top.visible, str(top.get("_chosen")),
+				str(main._shared_windows().map(func(w): return "%s#%d" % [w.get_script().get_global_name(), w.serial])),
+				get_tree().root.find_children("*", "", true, false).filter(func(n): return n.get_script() != null and String(n.get_script().get_global_name()).contains("LowMawjig")).size()]
 		_fail("input blocked for %d s: windows %s, hold_pause %s%s (after %s)" % [int(_blocked_for), _names(windows), battle.hold_pause, tried, _action], "input blocked over 20 s")
+		_probe_stuck(top)
 		_blocked_for = 0.0
 		_force_close_windows()
 	_held_without_window_for = _held_without_window_for + delta if battle.hold_pause and windows.is_empty() else 0.0
@@ -486,8 +499,12 @@ func _wheel_spam() -> void:
 	var at := _random_point()
 	var up := rng.randf() < 0.5
 	for count in rng.randi_range(3, 30):
-		await _button_event(at, MOUSE_BUTTON_WHEEL_UP if (up if rng.randf() < 0.8 else not up) else MOUSE_BUTTON_WHEEL_DOWN, true)
-		await _button_event(at, MOUSE_BUTTON_WHEEL_UP if up else MOUSE_BUTTON_WHEEL_DOWN, false)
+		# The release is for the notch that was pressed. (It used to release the other one now and then, which left a
+		# wheel button held for good: the interface then sent every later click to whatever the wheel was over, and
+		# no window could be answered. A real wheel can't be held.)
+		var notch: int = MOUSE_BUTTON_WHEEL_UP if (up if rng.randf() < 0.8 else not up) else MOUSE_BUTTON_WHEEL_DOWN
+		await _button_event(at, notch, true)
+		await _button_event(at, notch, false)
 
 
 func _random_key() -> void:
@@ -879,11 +896,11 @@ func _probe_jump_right_after_win() -> void:
 		return
 	var fight: Encounter = main.encounter
 	main.battle.paused = false
+	var before: int = main.run.mawjig     # before the win: the reward is paid the moment the fight ends
 	main.console._run("win")
 	await _frames(3)
 	if fight.outcome != "won":
 		return
-	var before: int = main.run.mawjig
 	var jumps: int = main.run.jumps
 	if main.run.mawjig < Mawjig.JUMP_COST:
 		main.console._run("mawjig 2")   # the map only offers a jump the squad can pay for
@@ -1329,3 +1346,40 @@ func _restore_user_files() -> void:
 			var file := FileAccess.open(path, FileAccess.WRITE)
 			if file:
 				file.store_buffer(_saved_user_files[path])
+
+
+## What a click on a stuck window's last button meets, found out at once (no waiting, so nothing else the test does
+## gets in between): what is under the mouse there, and whether the press lands.
+func _probe_stuck(window: Control) -> void:
+	if window == null or not is_instance_valid(window):
+		return
+	var buttons: Array = _buttons_in(window)
+	if buttons.is_empty():
+		print("PROBE the window has no buttons")
+		return
+	var button: Button = buttons.back()
+	var label := String(button.text).left(24)
+	var fired := [false]
+	button.pressed.connect(func(): fired[0] = true, CONNECT_ONE_SHOT)
+	var at := _centre(button)
+	var move := InputEventMouseMotion.new()
+	move.position = at
+	move.global_position = at
+	get_viewport().push_input(move)
+	var under: Control = _hovered()
+	var chain := ""
+	var node: Node = under
+	while node != null and chain.length() < 500:
+		chain = "%s(%s) < " % [node.name, node.get_class() if node.get_script() == null else String(node.get_script().get_global_name())] + chain
+		node = node.get_parent()
+	var facts := "button '%s' rect %s disabled %s, window rect %s, viewport %s, clicked at %s, under the mouse: [%s], console visible %s, focus owner %s, mouse buttons held %d" % [
+			label, str(button.get_global_rect()), button.disabled, str(window.get_global_rect()), str(get_viewport().get_visible_rect().size), str(at), chain, main.console.visible,
+			str(get_viewport().gui_get_focus_owner()), Input.get_mouse_button_mask()]
+	for pressed in [true, false]:
+		var click := InputEventMouseButton.new()
+		click.position = at
+		click.global_position = at
+		click.button_index = MOUSE_BUTTON_LEFT
+		click.pressed = pressed
+		get_viewport().push_input(click)
+	print("PROBE %s, pressed fired: %s" % [facts, fired[0]])

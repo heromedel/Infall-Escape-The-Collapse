@@ -183,6 +183,9 @@ func shake(amount: float) -> void:
 
 # --- What happened: effects, sounds, decisions ----------------------------------------------------------------
 
+## Shown when a lost enemy ship is replaced (Infall: Lori).
+const REINFORCEMENT_LINE := "Another darkened hull drops out of a jump to take the fallen ship's place. Its crew aren't waiting for orders anymore."
+
 func _read_notes() -> void:
 	for note in encounter.notes:
 		_show_note(note)
@@ -194,7 +197,24 @@ func _read_notes() -> void:
 func _show_note(note: Dictionary) -> void:
 	var ship: Ship = note.get("ship") if note.get("ship") is Ship else null
 	var quiet := session != null and session.catching_up
+	if ship and not views.has(ship) and note.kind != "reinforcement":
+		return      # about a wreck a reinforcement has since taken the place of
 	match note.kind:
+		"reinforcement":
+			var lost: Ship = note.replaces
+			if views.has(lost):
+				views[lost].queue_free()
+				views.erase(lost)
+			var view := ShipView.new()
+			view.setup(ship, encounter)
+			world.add_child(view)
+			views[ship] = view
+			effects.sparkle(ship.world_position, Color(0.8, 0.9, 1.0))
+			_sound("jump")
+			flash_message(REINFORCEMENT_LINE)
+			for player in player_views:
+				if player.hover_ship == lost:
+					player.hover_ship = null
 		"shot":
 			var weapon: WeaponDef = note.weapon
 			_sound(weapon.shot_sound(), -6.0 if ship and ship.side == 1 else -3.0)
@@ -263,9 +283,31 @@ func _show_note(note: Dictionary) -> void:
 			paused = true
 			paused_by = 0
 			surrender_offered.emit(ship)
-		"enemy_escaped":
+		"enemy_escaped", "jumped_out":
 			effects.sparkle(ship.world_position, Color(0.8, 0.9, 1.0))
 			_sound("jump")
+			if note.kind == "jumped_out":
+				flash_message("The %s jumps clear of the fight." % ship.name)
+		"enemy_charging_escape":
+			if encounter.squad and encounter.squad.break_off_design == ship.design.base_id:
+				flash_message("The Vector Frame is charging its fold. Finish it, or stop the drive.")      # Infall: Lori's lines
+		"fold_stopped":
+			flash_message("The Vector Frame's drive is hit, and its fold falls apart. If it dies now, the drive dies with it.")
+		"escorts_join":      # Infall: Lori's line
+			_sound("jump")
+			flash_message("The Vector Frame is losing its contest. Its escorts decide winning matters more, and come in.")
+		"ally_arrived":
+			effects.sparkle(ship.world_position, Color(0.8, 0.9, 1.0))
+			_sound("jump")
+			flash_message("%s drops out of its jump and joins the fight." % ship.name)
+		"room_tended":
+			_sound("repair")
+		"helped":
+			if not quiet:
+				effects.float_text(note.position + Vector2(0, -20), "+", UiColours.POWER_GREEN, 26)
+			_sound("repair")
+		"left_behind":
+			flash_message("The %s is left behind." % ship.name)
 		"no_mawjig":
 			flash_message("Not enough Mawjig to fire.")
 		"fight_over":
@@ -274,6 +316,14 @@ func _show_note(note: Dictionary) -> void:
 			squad_lost.emit()
 		"cloaked":
 			_sound("cloak")
+		"battery_on":
+			_sound("power_up")
+		"hack_attached":
+			_sound("target")
+		"hack_pulse":
+			_sound("ion")
+		"mind_controlled":
+			_sound("spore", -4.0)
 
 
 ## The squad's Jigawatt Drives fire: the ships stretch toward the rim and every player's screen flashes white.

@@ -24,7 +24,193 @@ anything Claude added tagged Ai-Generated-Proposal.
   becomes something drifting to salvage. The rest of GDD 2R (each state changing who is met and what a store has)
   is not built.
 
+- **E — Built (2026-11-14), GDD 2R; heromedel: "you can work on cluster simulation and how it affects available
+  events":** the galaxy changes a little after every jump.
+  - **People move** (GV 2J, which replaced this point's first rule of one group for each Doomed cluster). A cluster
+    with a Gatillion or more of people passing through from elsewhere is Refugee.
+  - **At War.** A cluster beside one held by another race is At War when either race pushes into its neighbours;
+    it is a Border while that lasts. The war is over when the enemy's cluster is abandoned or swallowed.
+  - **Hemmed in.** A cluster at war with more enemy neighbours than friends is Struggling, however far the
+    collapse is.
+  - **Fronts move.** An inner cluster becomes a Border once a neighbour of its own race is swallowed, abandoned
+    or occupied.
+  - **In play.** At a cluster at war the other side's ships are met too, and the situation weighs toward fights
+    (GV 2I). The Refugee state already changes stores and events.
+  - **Ai-Generated-Proposal:** the Mecha, Lykario and Malphen push into their neighbours.
+
+- **F — Built (2026-11-14), heromedel: "the victory path that should come next is the get one tech from every
+  race":** the Tech victory and its rival. The rule is `docs/ideas.md`, Tech victory (Proposed, heromedel
+  2026-11-14, on Infall: Lori's branch): the pieces are goals, not destinations.
+  - **The pieces.** Each is a race's own version of a real system: the GATOS Armoured ZeroPoint Core, Azurethea
+    Engines, the Tentauri Supershield Generator, the Senti Armoured Avatar Array, the Lykario Autopilot (their
+    Piloting), the Malphen Growth Organ, and the Mecha Hull Reinforcement (a new system: 5 more hull points).
+    Every system records the race that built it: its ship's race, or the race whose store sold it.
+  - **All on one ship (heromedel, 2026-11-14: "all on one ship, not just in the squad"):** a piece counts when it
+    is fitted to the one ship that will make the crossing: the squad's own ship that carries the most of them. A
+    piece that is taken, bought or given goes to the hold. A refit yard (GV 5E) fits it to a ship, and moves or
+    trades a piece between ships. So a squad that starts in the Outrider has the GATOS core fitted from the first
+    jump, and an Azurethea ship's Engines can be traded across to it at a yard.
+  - **Which pieces (`docs/ideas.md`, 2026-10-21, "one from each pair"):** a setting, `Tech Victory Pieces: One of
+    Each Pair > All Seven`. The pairs are Power (the GATOS core or the Malphen Growth Organ), Flight (Azurethea
+    Engines or the Lykario Autopilot), Hull (the Tentauri Supershield or the Mecha Hull Reinforcement) and Record
+    (the Senti Armoured Avatar Array or genetic diversity). **Decided (heromedel, 2026-11-14):** one of each pair is
+    the rule; All Seven stays as the setting's other value.
+  - **The goal starts late.** On the squad's first arrival two bands from the rim, The Colony Ship's message
+    (TECH_GOAL_FOUND) begins the search. From then the map lists how many pieces are aboard and, for each one
+    missing, which way that race's nearest space lies: a pointer to a region, never a marked place.
+  - **Ways to a piece while the search is on.** Any ship of that race: its wreck gives the piece up now and then, a
+    ship left whole with its crew dead more often, and from band 6 one that surrenders can be asked for it in
+    place of its Mawjig. A store in that race's space sells it. That race's own event comes up in its space.
+  - **Exceptions (heromedel):** the Malphen piece is never sold; a losing Malphen ship gives up its organ in place
+    of its usual surrender. The Mecha never hand theirs over in a surrender and sell it only for a good deal.
+  - **Prices (Infall: Eco, findings F16 and F17):** a piece costs what a core system does, 36.31, times the band
+    adjustment; the Mecha's deal 1.5 times that; a favour a quarter; kinship a half. A ship left whole carries its
+    piece 1 time in 3 from band 6.
+  - **The rival (heromedel, 2026-11-14):** Commodore Marlowe's Long Odds (Lori's names; the ship is Infall: Ship
+    Designs' BC-9) meets a squad that is searching and has two or more pieces, once in each of the last two bands.
+    It carries a Jig Drive MC-Flywheel (Mawjig-Charged; heromedel's name) and jumps away the moment its hull falls
+    below 25% (heromedel). With all seven aboard it ambushes the squad at the rim, the flywheel spent, and its
+    first two losses are replaced by ships that jump in where the wrecks were. Winning that fight is the Tech
+    victory.
+  - **Setting:** `Tech Victory: On > Off` (heromedel, 2026-11-14: a setting for every victory). The earlier
+    `Optional > Required` is gone: what the rim holds without the pieces is the Rim Victory's to say (GV 2H).
+  - **Not built:** a Short run has no Tech victory.
+  - **Ai-Generated-Proposal:** genetic diversity stands in as six living crew of the squad's own race aboard the
+    one ship (the docs say "maybe 3 males and 3 females of your core race"; the game has no crew sex); fitting a
+    piece from the hold costs a quarter of that system's price, and a ship that already has that kind of system has
+    it rebuilt as the piece where it stands, keeping its level; a wreck gives up its piece 1 time in 10; the rival wants two pieces aboard before
+    it hunts and comes to those meetings at 70% of its hull; the ambush is the Long Odds and a Checkpoint Cutter,
+    replaced by a Forlorn Hope and a Sellsword; the setting and its default; the pointers are compass directions
+    as the map shows them.
+
+- **G — Built (2026-11-14), heromedel: the Alliance victory** (`docs/ideas.md`, "Alliance victory, first plan", with
+  Infall: Lori's check; all of the plan is Ai-Generated-Proposal until heromedel has read it).
+  - **The convoy is proposed** by The Colony Ship when the squad first reaches another race's space with the
+    collapse known. The squad's own race is in it from then.
+  - **A pledge per race,** won in a talk: on one arrival in three in that race's space or among its refugees, or
+    asked for at its store (ASK THEM). What a race answers depends on the state of the cluster, as Lori's check
+    has it: most are easiest when doomed, the GATOS the other way, the Mecha never for passage alone, the Lykario
+    by a fair hunt, won; the Malphen only let the convoy pass, for matter.
+  - **Blue choices** come from crew of other races aboard a ship that has that race's own system (heromedel's
+    example: a Senti with the Armoured Avatar Array offers to keep a people's records).
+  - **Enough** is all seven (heromedel, 2026-11-14). The map lists who has pledged and which way the others' space
+    lies.
+  - **At the rim** each pledged race's ship joins the squad for the last fight, as far as the squad has room,
+    against a rogue Malphen squad, the Metastasis (heromedel; the name checked by Infall: Lori).
+  - **A pledged race** no longer sends its own ships against the squad, and withdraws its pledge if the squad
+    destroys one of them.
+  - The talks' texts are stand-ins until Infall: Lori's replace them. The playtesters can go for it
+    (`GOAL=alliance`).
+  - **Changed (heromedel, 2026-11-14, later; `docs/ideas.md`):** all seven races are needed. The Mecha answer only
+    when Struggling or Doomed, and for a profit. Doomed Senti hear only a squad that has an Armoured Avatar Array,
+    past a fight with their pickets. The Malphen can't be spoken to without a Lymph Gland or a Pheromone Gland
+    aboard, and then take matter. The last fight is always the rogue Malphen squad, the Malphen Metastasis (Infall:
+    Ship Designs' Tumour and Lesions). A pledge staked on a fight (the Lykario hunt, the Senti pickets) is given
+    when the fight is won.
+  - **Infall: Lori's rewrite is in** (2026-11-14; every text Ai-Generated-Proposal). Each people gives the convoy
+    one thing: GATOS cores and power, Azurethea air, Tentauri shields, Mecha yards (for a price), Senti memory and
+    biological data, the Lykario hunt, and a Malphen growth that follows and turns waste back into matter. A refusal
+    is never final. A blue choice from a race aboard also needs that race pledged, or a cluster state, and works in
+    states where the plain choice doesn't. A race's talk can be split by the cluster's state: the Mecha doing well
+    refuse and offer a contest that pledges nothing; doomed Senti are a fight (the Census), then the archive, which
+    wants an Armoured Avatar Array and everything recorded. The Malphen take Mawjig, or the promise of a convoy
+    already five strong.
+  - **The last fight changes with the choice** (GDD 9E): close ranks (allies from the start), strike first (the
+    squad's weapons start charged, the allies arrive 30 seconds in), or, with a gland, send part of the growth away
+    (one Lesion fewer).
+  - **Setting:** `Alliance Victory: On > Off`.
+  - **Not built:** a doomed Senti store behind a fight, and several fights deep in doomed Senti space; they wait for
+    events from the situation (GDD 9D).
+
+- **H — Built (2026-11-14), heromedel: the Vector Drive victory** (`docs/ideas.md`, "Vector Drive victory" and "A
+  setting for every victory"). It replaces the plain victory, the Last Fleet at the rim.
+  - **Setting:** `Rim Victory: Vector Drive > Last Fleet` (heromedel: shown as the Vector Drive victory by default,
+    with a toggle to the old Last Fleet victory).
+  - **The ship** is the Mecha's Vector Frame (Infall: Ship Designs; named by Infall: Lori after the Mecha's
+    frames). Its Mawjig Vector Drive is its Engines and shares a room with its Shields.
+  - **The goal is mentioned early** (heromedel): the squad's first arrival from band 2 on, the collapse known,
+    plays VECTOR_FIRST_WORD. It is mentioned again where the search for the right techs begins. Trail events come
+    up in bands 6 to 8. All of them are Infall: Lori's.
+  - **Catch 1 (heromedel):** a Vector Frame destroyed while its drive is damaged takes the drive with it. Mended
+    before the ship dies, the drive is recovered, scarred. Killing the crew takes the ship and its drive whole.
+  - **Catch 2 (heromedel):** a refit yard fits the drive to The Colony Ship for 242.01 Mawjig (Infall: Eco, F19),
+    and everyone leaves: the end screen THE FOLD. Fitted to one of the squad's ships, 9.08, that ship leaves alone:
+    THE VECTOR.
+  - **Met more than once (heromedel):** it gets back only some of its hull, and its escorts are not always the
+    same ships.
+  - **Each choice at the meeting changes the fight** (GDD 9E; Lori's choices): open fire (the squad's weapons start
+    charged), their contest (the escorts hold back; the Vector Frame's weapons start charged), or, with Hacking,
+    jam the drive (it can't get away).
+    - **Ai-Generated-Proposal (2026-11-15):** in a contest the escorts watch only until the Vector Frame is down to
+      half its hull, then come in. Before this the contest won the fight four times in five in the playtests and
+      was the only choice worth taking.
+  - **Ai-Generated-Proposal, all of the following:**
+    - *Where it is.* It takes a place on the rim, two to four jumps along it from where the squad arrives, when
+      the squad reaches the rim or finds a trail (changed 2026-12-26: it used to take its place when the squad
+      entered the last band, and a squad that wandered there could reach the rim too far from it). With a trail the map gives its heading; with two, or
+      once it has been met, the cluster's name. A squad that reaches the rim elsewhere finds its wake there.
+    - *How it gets away.* Under a quarter of its hull it charges a fold for 12 seconds and is gone, to a cluster
+      close by. A damaged, hacked or ionised drive loses the charge, so hitting the drive stops it, at the risk of
+      catch 1. It folds away twice at most; after that its drive is spent. It comes back with 30% more of its hull
+      the first time and 15% the second, and with the crew it had left and one more.
+    - *A part taken early* (the first event's cargo) lowers its shields a level.
+    - *The escorts* are one of Ship Designs' three sets, rolled at each meeting: two Assault Frames; a Siege Frame
+      and a Breacher; an Assault Frame and two Light Attack Frames. After each escape it gathers one escort fewer.
+    - *Fitting.* A ship of the squad's can be fitted in the window after the fight or at any store; The Colony
+      Ship only at a refit yard. A scarred drive costs 4.54 more. Fitting ends the run, won.
+    - *The drive lost:* the run goes on if the Tech or the Alliance victory is allowed, and is lost if neither is.
+    - *Cornered* (Infall: Lori): at the third meeting, its drive spent, the Mecha may be offered their frame for
+      the drive: one time in three they hand it over undamaged, and always to a Mecha crew member aboard a ship
+      with a Servicing Core or an EVB Dock.
+  - The playtesters hunt it, spare the drive's room once the ship is half beaten, and fit the drive.
+    `tools/vector_test.tscn` checks the rules.
+
 ## 3. Squad Combat
+
+- **I — Built (2026-11-14), GDD 9D (Proposed, heromedel): events come from the situation.**
+  - **No cluster is flagged in advance.** A store and a hazard are places and stay where the map puts them. At
+    every other cluster, what the squad meets is rolled when it arrives.
+  - **The roll.** The game lists every event that fits the cluster (band, race, states), gives each kind of event
+    (hostile, distress, neutral, items, nothing) a weight from the situation, shares a kind's weight among its
+    events, and rolls one. `content/situations/situations.xml` holds the weights, one line for each thing that
+    counts, so the way to more fights somewhere is a number in that file.
+  - **What counts,** as heromedel listed it: who holds the cluster; the squad's race against theirs; the squad
+    among its own people (calm only while they are Doing Fine); the cluster's states (Doing Fine, Core, Border,
+    Struggling, Doomed, Abandoned, At War, Occupied); people on the road (GV 2J); a reputation; the band.
+  - **heromedel's examples, as built:** Terrans in Malphen space meet a fight on about two arrivals in three,
+    three in four where the Malphen are struggling; a Mecha squad in struggling or doomed Azurethea space meets
+    hard fights (the enemy comes as if a band farther out); anyone is challenged in Mecha space, a Mecha squad a
+    little less; abandoned and doomed clusters draw raiders; GATOS space is calm for a GATOS squad only while it
+    is Doing Fine.
+  - **A reputation.** A race's own ships destroyed in a fight the squad chose to start against ships that meant it
+    no harm (an event's fight marked `preys`) are remembered: each adds to the weight of hostile events in that
+    race's space. A race pledged to the convoy halves it.
+  - **Not shown to the player:** the map's sensors show a store, a hazard and the people of a cluster, never what
+    will happen there. "Ships on sensors" and the distress badge are gone.
+  - **Waiting** where it is dangerous is more dangerous: the chance of being found is half the cluster's chance of a
+    hostile arrival.
+  - **Ai-Generated-Proposal:** every number in the file; the three fights marked `preys` (the Mecha courier's
+    cargo, the Mecha yard's plans, the Senti picket's charts).
+  - **Not built:** a store with a fight in front of it; hazards rolled from the situation.
+
+- **J — Built (2026-11-14), `docs/ideas.md` "Cluster populations and population movement" (Proposed, heromedel
+  2026-10-27): populations.**
+  - **Gatillions.** Every cluster of a race has people, counted in Gatillions (1,000 is 1 Gatzillion): those who
+    live there and those on the road.
+  - **Leaving.** A race's people start to leave when the collapse is within that race's distance: the Lykario
+    within one band, the Tentauri a minor migration from two bands. A large settled population gets a tenth of
+    itself moving at most; a small one more.
+  - **Moving on.** People on the road move easily: half to all of a group goes on each jump while where it is is
+    Struggling, Doomed or too close for that race. They go outward, to their own people first, and settle among
+    their own where things are fine. Those in a cluster that is swallowed with no way out are lost.
+  - **Three effects and no others,** as the note has it: the numbers; the states (Refugee, and Struggling where the
+    people passing through are more than half those who live there); and the events (pressure, the people passing
+    through over those who live there, weighs toward hostile and distress events, and the travellers' own pirates
+    are met there).
+  - **Sensors** show a cluster's people and those on the road, within sensor range.
+  - **Ai-Generated-Proposal:** the sizes for races the note doesn't give (Senti 40, Lykario 40, Malphen 60, Mecha
+    80 in a border cluster), an inner cluster at 2.5 times a border one, the other races' distances, six jumps
+    for a cluster's share to get on the road, and the rule for where a group goes next.
 
 - **A — Decided (heromedel, 2026-10-31):** a hit lands on one tile: the system on that tile and the crew standing
   on it are hit, not the whole room; a beam hits only the tiles it passes through. Fires and breaches already
@@ -83,7 +269,10 @@ anything Claude added tagged Ai-Generated-Proposal.
       them moved. Cloaking is H, the Crew Teleporter G and the Supershield Y, so every system key works both ways.
       Open Doors is Z and Close Doors X, Recall R, Return to Stations Enter, look at the selected ship Q, launch
       a suit B.
-  - Open Doors pressed again, with every inner door open, opens the airlocks too. Vent stays.
+  - Open Doors pressed again, with every inner door open, opens the airlocks too.
+    - **Decided (heromedel, 2026-11-14), built:** no separate VENT button, and no SPECIALS card: as in the genre,
+      a system's own controls are small icon buttons on the system (doors open and close on the Doors subsystem;
+      teleporter send and recall; cloaking, hacking, mind control, the battery and the EVB Dock one each).
   - While the mouse player aims, the arrow is hidden: the reticle is the cursor (reference frame 02).
   - An enemy's empty shield pip shows its recharge as a bar (reference frame 17).
   - A weapon file can name its launch sound; without one it gets its kind's (missile, flak, ion, spore, heavy or
@@ -91,6 +280,25 @@ anything Claude added tagged Ai-Generated-Proposal.
   - **Decided (heromedel, 2026-11-13):** event choices are numbered and a number key picks one, as the genre's
     event screens show. Built for every window of numbered choices; 1 also presses a window's only button.
   - Not settled: the gap between a volley's shots (0.25 s in the game; no figure found).
+
+- **L — Built (2026-11-14), heromedel:** captains weigh the fight. Each captain compares the damage coming in
+  with the damage going out, as measured over the last 20 s and as each side's weapons stand now, against the hull
+  each side has left. From that it changes tactics (nothing landing: go for the shields, or turn on the ship with
+  the fewest layers; taking a beating: go for the weapons doing it), and an enemy captain that is losing with
+  under half a minute left thinks of surrender or escape before its hull says so, while one that is winning
+  fights on however low its hull is. This runs beside the ship's own plan and its squad's conduct.
+  **Ai-Generated-Proposal:** the 20 s window, "losing" as lasting under 0.6 of the other side's time, and the
+  half minute.
+- **M — Built (2026-11-14), heromedel by way of Infall: Eco:** against a Shield Projector, or three layers and
+  more, a captain sends what ignores shields at the shield room; the Senti plans cut the shield room first. Senti
+  picket fights fell from 32 to 54% of hull lost to 0 to 37%, with no stalemates.
+
+- **N — Built (2026-11-14), GDD 6F (Proposed, heromedel):** leaving a fight. Each ship jumps clear on its own
+  charged drive, at no cost (JUMP OUT; the HUD shows the selected ship's own drive under the squad's). JUMP in a
+  fight: with no ship clear it says there is nowhere to plot a course from, unless every drive is charged, when
+  the whole squad jumps clear at once; with some clear and some still fighting it lists the ships that will be
+  lost and asks; once the squad is clear the map opens, and the jump from there costs the 1.21. A fight won with
+  ships clear brings them back. If every ship still fighting is lost, the run goes on with the ones that got out.
 
 ## 4. Multiplayer
 
@@ -164,6 +372,26 @@ anything Claude added tagged Ai-Generated-Proposal.
     Polyp (three cost the Outrider half its hull in bot fights); band 2 keeps two Polyps and a flak Polyp. The
     Pirate Scrapper keeps a place: its own squad, GATOS Scrappers, in bands 1 and 2. "None of these are made as
     hard rules; ships should go where the fun, balance and challenge are."
+
+- **D — Built (2026-11-14):** the Relay Picket is the docs' one (`ship-suggestions.md`, as updated 2026-11-13: a
+  7-bar Senti core, a Shield Projector, the Armoured Avatar Array, a Backup Battery, two beams, two Senti). The
+  Archive Cruiser, its mid-tier loadout, is an **Ai-Generated-Proposal**: three Projector layers, three Senti, the
+  Intrusion Array, two lasers and a beam. Senti pickets are met from band 3, as the docs have it.
+
+- **E — Built (2026-11-14), GDD 5N (Proposed, heromedel):** refit yards. A store with a yard (one with a ship for
+  sale, and half the others) moves a system from one of the squad's ships to another for a quarter of its value at
+  its level, into a room the player picks, under the same placement rules as a purchase. A ship can't take a kind
+  of system it already has: the two ships trade theirs, each taking the other's tile. A weapons system moves only
+  with its weapons off, and a mercenary's ship is not the squad's to refit. A piece of the Tech victory in the
+  hold is fitted to a ship here. Moving a power core, Life Support, Piloting or Engines asks first, in Infall: Lori's words.
+  The yard also buys a ship (Infall: Eco, finding F17: half of what a store asks for the design, less damage);
+  its crew move to the other ships where there is room. Crew already move between ships on the ship screen.
+- **G — Built (2026-11-14), heromedel:** a yard also moves a system to another tile or room of the same ship (GDD
+  5N). A store can sell a further Weapons system: it starts at level 1 with its own row of slots and letter, and
+  costs 1.21 more to install for each weapon system the ship already has (GDD 8M; Infall: Eco, finding F10). The
+  Mecha's piece is the Hull Polarizer (GDD 8T).
+- **F — Built (2026-11-14), GDD 8R (heromedel):** the EVA Dock has a third button: crew of the ship who crossed to
+  a squad-mate stay there and join its crew.
 
 ## 6. Jump Travel
 
@@ -357,6 +585,15 @@ anything Claude added tagged Ai-Generated-Proposal.
   faster. **Placeholder (heromedel, 2026-11-13):** 5% for now, Infall: Eco's figure (half of one repair level);
   it has not been tested.
 
+- **K — Decided (heromedel, 2026-11-14), built:** `Terran Ship Conduits: Off > On`. Conduits stay in the game as a
+  setting, off by default, since a player's grasp of them can't be tested by bots. With it off every ship's power
+  is a pool of bars, the player's and the enemy's alike (an AZC level is five bars).
+- **L — Built (2026-11-14), race profiles Senti 6 and 9:** the Armoured Avatar Array. One Senti per bar of its
+  power (heromedel, 2026-11-13). Damage or ion holds the Senti over the limit in the array until it works again;
+  they don't die from it. A Senti struck down in a fight is broadcast again from the array after 12, 9 or 7 s
+  (the genre's clone bay times). A Senti needs room in an array to join a ship; Senti stores sell the array.
+  **Ai-Generated-Proposal:** the array mends its Senti aboard their own ship, a third as fast as a medbay.
+
 ## 8. Weapons and Systems
 
 - **A — Likely (Infall: Eco, 2026-10-31):** event rewards follow the genre's curve by band; the battlesuit gives
@@ -375,18 +612,67 @@ anything Claude added tagged Ai-Generated-Proposal.
   10.89); mercenary prices rise with the band like wreck rewards, times 1.(band − 1); the sized event rewards are
   7 low, 11 medium and 7 high, the genre's split (which reward moved is an **Ai-Generated-Proposal**); 15 crew
   damage a point of damage stays.
-  - **Decided (heromedel, 2026-11-13), built:** shield levels as layers are a setting that defaults to how the
-    genre works, `Shield Levels: By Bar > By Layer`. By Layer is the shield test (GDD 8H): a level is a whole
-    layer, two power at a press, two damage or two ion to lose, bought at the layer prices of `system-prices.md`
-    (12.11, 24.21, 43.56), and drawn as one block. It is a run rule, so every machine uses the host's. Ship files
-    stay in bars either way. **Ai-Generated-Proposal:** damage and ion are counted apart (one of each loses
-    nothing), and the first layer costs the Shields system's buy price in both modes.
-  - **Superseded (heromedel, 2026-11-13):** By Layer makes shields tougher than the genre's (a layer there falls
-    to the first damage or ion), and a setting over every ship takes too much rebalancing. One power for one
-    layer becomes the Senti Shield Projector, a second shield system (GDD 8Q, Proposed). The By Layer value comes
-    out when that is built.
+  - **Built (2026-11-14), heromedel's go:** shields are the genre's classic ones (GDD 8Q). Shield power moves in
+    pairs, and a layer that loses a bar to damage or ion gives up the other bar too. The `Shield Levels` setting
+    of 2026-11-13 is gone. A shields room is valued at 10% of Shields' level-1 price, 3.03 (Eco); every ship's
+    value matches `economy-findings.md` F13.
 - **E — Fixed (2026-11-13):** no beam weapon had dealt damage since tile targeting was built (a beam was never
   given its list of tiles cut). They work again.
+
+- **F — Built (2026-11-14), GDD 8A:** Hacking and Mind Control, with the genre's timings (a pulse of 4, 7 or 10 s;
+  control for 14, 20 or 28 s; 20 s to ready again). The probe latches onto one enemy system for the fight and a
+  pulse shuts it down; mind control puts one enemy crew member on your side. A use costs 0.04 and 0.08 Mawjig
+  (Infall: Eco, **Ai-Generated-Proposal**). The Senti's make is the Intrusion Array and the Azurethea's the
+  Pheromone Gland (heromedel, Likely, 2026-11-14; names by Infall: Lori). Not built: seeing into a hacked room,
+  and mind control's bonus at higher levels.
+- **G — Built (2026-11-14), GDD 8Q (Proposed):** the Senti Shield Projector. One bar a layer, layers back half as
+  fast, up to eight; each layer priced as a Generator layer (5 to 8: 62.92, 82.28, 101.64, 121.01, Infall: Eco,
+  **Ai-Generated-Proposal**). A ship has it or the Generator. The setting `Beams vs Shields: Penetrate (Classic) >
+  Hit (Damages Shields First)` is built as GDD 8Q describes it: with Hit, each tile a beam crosses takes down one
+  layer, and once the layers are gone the tiles after it take the beam's full damage.
+- **H — Built (2026-11-14):** the genre's Backup Battery: two extra power a level for 30 s, then 20 s to recharge;
+  8.47, level 2 another 12.11.
+- **J — Built (2026-11-14), GDD 8L (Likely) and 8M (Proposed):** a ship may carry several weapon systems. Each
+  weapon is fitted to one and draws on that system's bars only, so damage or ion to one weapon system leaves the
+  other's weapons firing; each has its own gunner. The WEAPONS card has a row for each, the first at the bottom,
+  and the number keys run row by row. A ship file labels them (`label="A"`, `label="B"`) and a weapon names its
+  system. The Pirate Hijacker (Twinshot on A, Sporewing on B; its loadouts as the docs have them) and the Tentauri
+  scout and Pappus (one weapon on each) use it. Not built from 8M: slots set by a system's level, `maxSlots`, and
+  mounts kept for one system.
+- **K — Built (2026-11-14), GDD 8R (Proposed):** the EVA Dock. A crew member of a ship with one walks to an
+  airlock, crosses to another ship in a suit and steps in at one of its airlocks: a squad-mate's, to repair or
+  fight boarders there, or an enemy's, to board it; they come home the same way. The crossing takes the real
+  distance at a suit's speed and uses the suit's air (25, 40 or 55 s by the dock's level); out of air, they lose
+  health until they arrive. Ships don't aim at them. Stores sell the dock (16.34). **Ai-Generated-Proposal:** any
+  number may be out, suits are kept, the air refills aboard their own squad's ships, they enter an enemy by any
+  airlock, and a Supershield keeps them out as it does boarders. No enemy captain uses it yet.
+- **L — Built (2026-11-14):** the three Senti crew killers (`docs/deck-collapse-ships/senti-crew-killers`), as
+  loadouts on the Relay Picket's floor plan, in the squad Senti Census, met where Senti are Doomed or Struggling.
+  Their weapons: fire beams, a breach laser, an anti-crew beam that passes shields and wounds the crew it sweeps,
+  and a bio bomb that wounds everyone in a room. **Ai-Generated-Proposal:** more Projector layers and hull than
+  the docs' files, and the weapons' charge times and prices. They are mild in fights so far; Ship Designs has been
+  asked for their own floor plans.
+- **I — Proposed (Infall: Eco, 2026-11-14; heromedel: "makes sense"), built:** a store asks 75% of a ship's value
+  on Normal, 50% on Easy and 100% on Hard (it was 115%).
+
+- **N — Built (2026-11-14), GDD 8S (Proposed, heromedel):** the Malphen systems. The Growth Organ is a clone bay:
+  a crew member of its ship who dies is regrown and steps out of it later (20, 15 or 10 s by its level), while it
+  has power; it heals nobody. The Lymph Gland hacks an enemy system as Hacking does; aimed at a room of its own
+  ship it makes repairs there twice as fast and heals allied crew in it, to three quarters of their health at
+  most; with a Growth Organ aboard it heals everyone on the ship by a quarter on each jump, up to full health.
+  Malphen stores sell the gland. **Ai-Generated-Proposal:** the regrow times, regrown crew stepping out at half
+  health, how long a room is tended (10, 15 or 20 s), the healing rates, and the quarter on a jump.
+- **M — Built (2026-11-14), heromedel: "missing weapons in general":** fifteen weapons from Infall: Ship Designs
+  (`docs/godot-weapons/README.md` on its branch, Ai-Generated-Proposal), each in its race's naming style: the
+  GATOS Sledge (heavy laser), Scythe and Reaper (beams), Brownout (heavy ion), Capacitor (ion charger), Torch
+  (fire bomb) and Blackout (ion bomb); the Mecha Fire Beam, Hull Missile and Lockdown Bomb; the Lykario Chase
+  (chain laser) and Pack Call (healing bomb); the Tentauri Grasp (ion stunner) and Bud (repair bomb); the Malphen
+  Brood Swarm. Five rules were built for them: a weapon that stores several volleys and fires them together
+  (`charges`), one that charges faster with each volley in a row (`chain`), and bombs that heal the owner's crew
+  in a room, repair the owner's system on a tile, or seal a room's doors for a time (`heal`, `repair`,
+  `lockdown`). A healing or repair bomb can be aimed at the squad's own ships. Eight enemy loadouts carry them
+  (the Sledge, Scythe and Reaper Cutters, the Firebrand, the Chaser, the Tender, the Swarmer and the
+  Hullbreaker), in the squads and bands the README names; stores sell them as they do any weapon.
 
 ## 14. User Interface
 
@@ -437,6 +723,12 @@ anything Claude added tagged Ai-Generated-Proposal.
   - **Decided (heromedel, 2026-11-13), built:** the Specific Color is both a list of every species' power colour
     and a picker: `Specific Power Color: GATOS Green > Pirate Orange > Mecha Purple > Tentauri Pink > Azurethea
     Blue > Senti Yellow-Green > Lykario Silver > Malphen Pink-Orange > Custom`, and Custom opens a colour picker.
+
+- **J — Built (2026-11-14):** How to Play on the title and pause menus, and a hint in a new player's first fights
+  (`Hints in Early Fights: On > Off`), after three blind testers looked at screenshots and none could tell how to
+  attack. From the same reports: titles on the SYSTEMS and SUBSYSTEMS cards, "1 of 10 POWER FREE", BUY and UPGRADE
+  on price buttons, INSTALLED for a system the ship has, the title screen's overlap, the enemy ship clear of the
+  top bar. TO STATIONS and SAVE STATIONS are heromedel's wording.
 
 ## 15. Ranks and Titles
 
@@ -523,6 +815,7 @@ All built in the build of 2026-11-05.
 
 | Date | Decision |
 | --- | --- |
+| 2026-11-14 | Built on heromedel's word: the Vector Drive victory in place of the Last Fleet (GV 2H), a setting for every victory (`Rim Victory`, `Tech Victory`, `Alliance Victory`), and the Alliance victory as all seven with Infall: Lori's rewritten talks and the Metastasis (GV 2G). |
 | 2026-10-31 | The doc started; today's decisions recorded (GV 2A–14D). |
 | 2026-10-31 | The GATOS are cats: the Galactic Alliance of Tabby Occupied Systems (GV 7A, race profiles). |
 | 2026-10-31 | Mercenaries on renewable contracts (GV 7C), for the next build; HalfMechs may be learned through a Mecha crew member (GV 7B). |
@@ -548,6 +841,7 @@ All built in the build of 2026-11-05.
 | 2026-11-13 | A dying crew member plays their sheet's death frames, then fades (GV 7F). |
 | 2026-11-13 | heromedel's answers to the overnight report: keys match the genre's and event choices take number keys (GV 3K); a two-ship first Malphen squad and the GATOS Scrappers (GV 5C); each status card folds on its own (GV 14H); Specific Power Color lists every species and has a picker (GV 14I); `Shield Levels: By Bar > By Layer` (GV 8D); the 5% repair bonus stays as a placeholder (GV 7J). |
 | 2026-11-13 | Two shield systems proposed, the Mawjig Shield Generator and the Senti Shield Projector, and the setting `Beams vs Shields: Penetrate (Classic) > Hit (Damages Shields First)` (GDD 8Q); for Ship Designs to weigh before any is built. |
+| 2026-11-14 | Built: classic shields as the genre has them (power in pairs), the `Shield Levels` setting removed, the shields room at 3.03, and the Hijacker's door 4 taken out as Ship Designs did (GV 8D). |
 | 2026-11-13 | For the next build, on heromedel's go: the classic shield fixed to the genre's (shield power moves in pairs, a damaged or ionised layer frees its other bar, the `Shield Levels` setting removed), and a hull's power-colour stripe following the ship's power colour. The EVA Dock is written up as GDD 8R (Proposed). |
 | 2026-11-13 | An EVA or EVB Dock sits at an airlock: on its tile, or in a room with an airlock that has no system on its tile (GDD 5D, GV 5B). |
 | 2026-11-13 | The overnight plan (`docs/handoffs/overnight-plan-2026-11-13.md`, report beside it): co-op fixes and tests (GV 4K), closer to the genre (GV 3K), Player Power Color (GV 14I), the Medbay rule and the docs' ships (GV 5B, 5C), Abandoned clusters (GV 2D), Animal Senses, the reach and the repair bonus (GV 7H–7J), Eco's prices (GV 8D), ship status cards (GV 14H). |

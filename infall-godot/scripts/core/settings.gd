@@ -9,8 +9,7 @@ const OPTIONS := {
 	"auto_pause": [false, [false, true], "Auto Pause"],
 	"auto_pause_seconds": [5.0, [5.0, 3.0, 8.0, 12.0], "Auto Pause Interval (seconds)"],
 	"event_auto_pause": [true, [true, false], "Events Pause the Game"],
-	"terran_conduits": [true, [true, false], "Terran Ship Conduits"],
-	"shield_levels": ["By Bar", ["By Bar", "By Layer"], "Shield Levels"],     # By Layer is the shield test (GDD 8H)
+	"terran_conduits": [false, [false, true], "Terran Ship Conduits"],     # off: a classic reactor (heromedel, 2026-11-14)
 	"player_power_colour": ["Default (Green)", ["Default (Green)", "Racial", "Specific Color"], "Player Power Color"],
 	"player_power_specific": ["GATOS Green", ["GATOS Green", "Pirate Orange", "Mecha Purple", "Tentauri Pink", "Azurethea Blue",
 			"Senti Yellow-Green", "Lykario Silver", "Malphen Pink-Orange", "Custom"], "Specific Power Color"],
@@ -26,6 +25,12 @@ const OPTIONS := {
 	"collapsed_cards_reopen": [true, [true, false], "Collapsed Cards Reopen on Change"],
 	"reopened_cards_fold_back": [true, [true, false], "Reopened Cards Fold Back"],
 	"low_mawjig_warning": [true, [true, false], "Low Mawjig Warning"],
+	"hints": [true, [true, false], "Hints in Early Fights"],
+	"beams_vs_shields": ["Penetrate (Classic)", ["Penetrate (Classic)", "Hit (Damages Shields First)"], "Beams vs Shields"],     # GDD 8Q
+	"rim_victory": ["Vector Drive", ["Vector Drive", "Last Fleet"], "Rim Victory"],     # GV 2H: a setting for every victory
+	"tech_victory": [true, [true, false], "Tech Victory"],     # GV 2F
+	"alliance_victory": [true, [true, false], "Alliance Victory"],     # GV 2G
+	"tech_pieces": ["One of Each Pair", ["One of Each Pair", "All Seven"], "Tech Victory Pieces"],     # GV 2F
 	"gatos_species": ["Terrans", ["Terrans", "Tabbys"], "GATOS Species"],
 	"mouse_control": ["Left Selects, Right Orders", ["Left Selects, Right Orders", "Left Selects and Orders, Right Deselects"], "Mouse Control"],
 	"local_coop_view": ["Split", ["Split", "Shared"], "Local Co-op View"],
@@ -39,8 +44,8 @@ const OPTIONS := {
 
 ## The settings window's tabs (GV 14G), in order, and the settings on each.
 const TABS := {
-	"Game": ["run_length", "difficulty", "terran_conduits", "shield_levels", "gatos_species", "low_mawjig_warning"],
-	"Battle": ["battlefield", "formation", "auto_pause", "auto_pause_seconds", "event_auto_pause", "screen_shake", "player_power_colour", "player_power_specific", "enemy_terran_colour"],
+	"Game": ["run_length", "difficulty", "rim_victory", "tech_victory", "tech_pieces", "alliance_victory", "terran_conduits", "gatos_species", "low_mawjig_warning", "hints"],
+	"Battle": ["battlefield", "formation", "auto_pause", "auto_pause_seconds", "event_auto_pause", "screen_shake", "beams_vs_shields", "player_power_colour", "player_power_specific", "enemy_terran_colour"],
 	"Controls": ["mouse_control", "map_zoom"],
 	"HUD": ["hud_layout", "hud_card_opacity", "collapsed_cards_reopen", "reopened_cards_fold_back"],
 	"Players": ["local_coop_view"],
@@ -49,7 +54,7 @@ const TABS := {
 
 ## Settings that change what happens in a run, not just how it looks: in a session every machine uses the host's
 ## (GV 4C), so the simulation runs the same everywhere.
-const RULES := ["terran_conduits", "shield_levels", "run_length", "difficulty", "formation", "gatos_species", "auto_pause",
+const RULES := ["terran_conduits", "rim_victory", "tech_victory", "tech_pieces", "alliance_victory", "beams_vs_shields", "run_length", "difficulty", "formation", "gatos_species", "auto_pause",
 		"auto_pause_seconds", "event_auto_pause"]
 
 var _values: Dictionary = {}
@@ -63,7 +68,10 @@ func _ready() -> void:
 	var file := ConfigFile.new()
 	if file.load(PATH) == OK:
 		for id in OPTIONS:
-			_values[id] = file.get_value("settings", id, _values[id])
+			var saved: Variant = file.get_value("settings", id, _values[id])
+			# A value an older build saved that is no longer one of the choices falls back to the default
+			if OPTIONS[id][1].is_empty() or OPTIONS[id][1].has(saved):
+				_values[id] = saved
 	apply_display()
 
 

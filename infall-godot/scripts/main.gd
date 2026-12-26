@@ -13,6 +13,7 @@ extends Node
 const MERCENARIES_LEAVE_CHANCE := 0.75
 ## How long a won fight shows before the victory window covers it.
 const AFTER_FIGHT_SECONDS := 1.6
+const FINAL_SQUADS := ["final-rival", "final-rival-tech", "final-rogue-malphen"]   # beating one of these at the rim wins the run
 
 signal run_changed                    # a refit or an event changed the squad: open windows show it again
 
@@ -297,10 +298,17 @@ func apply_order(order: Dictionary) -> void:
 			wait_here()
 		"hail_open":
 			open_hail()
+		"alliance_talk":
+			var asked := Alliance.race_to_ask(run, run.cluster())
+			if asked != "" and not run.cluster().get("talked", false):
+				run.cluster()["talked"] = true
+				show_event(Library.events[Alliance.talk_event(asked, run.cluster())])
 		"refit":
 			Refit.apply(run, order)
 			_refresh_quiet_cluster(false)
 			run_changed.emit()
+			if run.victory in ["vector", "fold"] and not run.over:
+				_win_run()      # the Mawjig Vector Drive is fitted (GV 2H)
 		"rule":
 			if Settings.session_rules.has(order.id):
 				Settings.session_rules[order.id] = order.value
@@ -437,6 +445,9 @@ func _after_event(result: Dictionary, then: Callable) -> void:
 		start_fight(result.fight)
 		return
 	_refresh_quiet_cluster()
+	if result.get("drive_given", false) and VectorHunt.drive_held(run):
+		_offer_to_fit_the_drive(then)
+		return
 	if result.store:
 		var view := view_of(session.admiral) if session.admiral_is_local() else null
 		if view:
@@ -451,6 +462,7 @@ func start_fight(squad_id: String) -> void:
 	var asked := Time.get_ticks_usec()
 	enemy_squad = runner.pick_squad(squad_id)
 	run.count_mercenary_crew()
+	var allies := runner.add_allies(enemy_squad)       # at the rim, pledged races' ships fight beside the squad (GV 2G)
 	var enemies := runner.build_enemy_ships(enemy_squad)
 	encounter = Encounter.new()
 	encounter.wallet = run
@@ -458,6 +470,9 @@ func start_fight(squad_id: String) -> void:
 	encounter.band = run.band()
 	encounter.hazard = _hazard_here()
 	encounter.setup(run.living_ships(), enemies, int(run.cluster().seed) + run.jumps)
+	encounter.reinforcements = runner.build_reinforcements(enemy_squad)
+	encounter.tech_wanted = runner.tech_wanted()
+	runner.apply_fight_terms(encounter, allies)      # what the event's choice changed about this fight (GDD 9E)
 	run.pending_fight = enemy_squad.id
 	battle.show_encounter(encounter, run, int(run.cluster().seed), run.collapse_nearness(), false)
 	battle.paused = Settings.get_value("event_auto_pause", true)
@@ -475,11 +490,23 @@ func start_fight(squad_id: String) -> void:
 ## last explosion can be seen.
 func _on_fight_over(outcome: String, finished: Encounter) -> void:
 	run.pending_fight = ""
+	run.fight_terms = {}
 	Sfx.play_music("explore")
 	if outcome == "lost":
 		return
+	var vector_lines := runner.vector_after_fight(finished)      # the hunt for the Vector Frame (GV 2H)
+	if outcome == "withdrew":
+		# The squad is clear of the fight: straight to the map, to choose where the long jump goes
+		run.after_fight_event = ""
+		_after_fight(false, true)
+		var admiral := view_of(session.admiral) if session.admiral_is_local() else null
+		if admiral and not session.catching_up:
+			open_map(admiral)
+		return
 	var rewards := runner.fight_rewards(finished) if outcome in ["won", "surrendered"] else {"mawjig": 0, "lines": []}
-	var final_fight: bool = run.cluster().kind == "final" and outcome in ["won", "surrendered"]
+	var final_fight: bool = run.cluster().kind == "final" and outcome in ["won", "surrendered"] and enemy_squad != null and enemy_squad.id in FINAL_SQUADS
+	if outcome not in ["won", "surrendered"]:
+		run.after_fight_event = ""
 	var window := Overlay.new()
 	window.shared = true
 	_open_shared(window, false)
@@ -490,7 +517,7 @@ func _on_fight_over(outcome: String, finished: Encounter) -> void:
 			window.add_text(_after_fight_text(), 20)
 		"surrendered":
 			window.add_title("THEY SURRENDER", UiColours.POWER_GREEN)
-			window.add_text("They power down and pay to be let go.", 20)
+			window.add_text("They power down and pay to be let go." if finished.surrender_pays else "They are gone, and what you demanded is in your hold.", 20)
 		"enemy_fled":
 			window.add_title("THEY GOT AWAY", UiColours.WARNING)
 			window.add_text("The enemy's Jigawatt Drive flares and they're gone. There is nothing left here to salvage.", 20)
@@ -499,6 +526,11 @@ func _on_fight_over(outcome: String, finished: Encounter) -> void:
 			window.add_text("The enemy breaks off and leaves you to go your way.", 20)
 	for line in rewards.lines:
 		window.body.add_child(UiKit.label(line, 18, UiColours.POWER_GREEN, true))
+	for line in vector_lines:
+		window.body.add_child(UiKit.label(line, 18, UiColours.DAMAGED_RED if run.vector_drive == "lost" else Color("#ffd46b"), true))
+	# The drive can be fitted to one of the squad's ships here and now: that ship leaves, alone
+	if VectorHunt.drive_held(run) and not vector_lines.is_empty():
+		_add_fit_buttons(window)
 	var survivors: Array = rewards.get("survivors", [])
 	for index in survivors.size():
 		var survivor: Dictionary = survivors[index]
@@ -510,7 +542,7 @@ func _on_fight_over(outcome: String, finished: Encounter) -> void:
 			holder[0].text = "%s joins the %s." % [survivor.name, ship.name] if ship else "There is no room aboard for %s." % survivor.name
 			holder[0].disabled = true
 			run_changed.emit(), UiColours.POWER_GREEN))
-	window.add_button("Continue...", func():
+	window.add_button("Keep the drive in the hold and go on." if VectorHunt.drive_held(run) and not vector_lines.is_empty() else "Continue...", func():
 		window.close()
 		_after_fight(final_fight))
 	if not session.catching_up:
@@ -527,6 +559,9 @@ func _on_fight_over(outcome: String, finished: Encounter) -> void:
 
 func _after_fight_text() -> String:
 	var race := enemy_squad.race if enemy_squad else "terran"
+	# Ships taken with nobody left alive aboard are not wrecks
+	if encounter and not encounter.all_enemy_ships().any(func(ship: Ship): return ship.destroyed):
+		return "Nobody is left alive aboard. Your crews strip the drifting hulls of everything they can turn into Mawjig."
 	match race:
 		"malphen":
 			return "The living ship comes apart in strands. Your crew convert what doesn't twitch into Mawjig."
@@ -539,17 +574,53 @@ func _after_fight_text() -> String:
 	return "The enemy is beaten. Your crews convert the wreckage into Mawjig."
 
 
-func _after_fight(final_fight: bool) -> void:
+func _after_fight(final_fight: bool, squad_left: bool = false) -> void:
 	run.clear_lost_ships()
+	if run.over:
+		return      # the drive was fitted from the window after the fight
 	if final_fight:
 		_win_run()
 		return
+	# The Vector Drive is gone and no other victory is allowed: there is no way out left (GV 2H)
+	if run.vector_drive == "lost" and VectorHunt.allowed() and not _another_way_out():
+		_on_squad_lost()
+		return
+	var fought := enemy_squad
 	_show_quiet_cluster()
 	run.save_to_disk()
+	var after_rival := runner.after_rival_event(fought) if not squad_left else null
+	if after_rival:
+		show_event(after_rival, _mercenaries_after_fight)
+		return
+	# The event a fight was fought for (an event's <fight then="...">)
+	var then_id := run.after_fight_event
+	run.after_fight_event = ""
+	if not squad_left and then_id != "" and Library.events.has(then_id):
+		show_event(Library.events[then_id], _mercenaries_after_fight)
+		return
 	_mercenaries_after_fight()
 
 
+## A losing Malphen ship and a squad without the Brood Heart: the surrender is settled with the organ, not Mawjig
+## (heromedel by way of Infall: Lori, 2026-11-14: "a negotiated surrender during a fight the squad is winning").
+func _malphen_offers_its_organ() -> void:
+	var window := EventWindow.new()
+	window.shared = true
+	_open_shared(window)
+	window.show_event(Library.events["MALPHEN_SURRENDER_TECH"], runner, "")
+	window.resolved.connect(func(_result: Dictionary):
+		if run.has_tech("malphen"):
+			encounter.surrender_pays = false
+			for enemy in encounter.living(1):
+				enemy.surrendered = true
+		battle.paused = false
+		run_changed.emit())
+
+
 func _on_surrender_offered(ship: Ship) -> void:
+	if ship.design.race == "malphen" and encounter.tech_wanted.has("malphen") and not run.has_tech("malphen") and Library.events.has("MALPHEN_SURRENDER_TECH"):
+		_malphen_offers_its_organ()
+		return
 	var value := 0
 	for enemy in encounter.living(1):
 		value += Mawjig.amount(enemy.design.value * 0.025 * run.band_adjustment() * 0.5 / 100.0)
@@ -581,10 +652,43 @@ func _on_hail_decided(outcome: String, _paid: int) -> void:
 				enemy.escaped = true
 
 
+## The drive, just taken, can be fitted to one of the squad's ships here and now (that ship leaves, alone), or kept
+## for a store or a refit yard.
+func _offer_to_fit_the_drive(then: Callable = Callable()) -> void:
+	var window := Overlay.new()
+	window.shared = true
+	_open_shared(window)
+	window.place_panel(760)
+	window.add_title("THE MAWJIG VECTOR DRIVE", Color("#ffd46b"))
+	_add_fit_buttons(window)
+	window.add_button("Keep it in the hold.", func():
+		window.close()
+		if then.is_valid():
+			then.call())
+
+
+func _add_fit_buttons(window: Overlay) -> void:
+	window.add_text("Fit the Mawjig Vector Drive to one of your ships: that ship makes the jump. Nobody else does. Or carry it to a refit yard: fitted to The Colony Ship (%s Mawjig), everyone makes the jump." % Mawjig.format(VectorHunt.colony_price(run)), 18)
+	for index in run.squad.size():
+		var ship: Ship = run.squad[index]
+		if ship.is_gone() or ship.is_mercenary():
+			continue
+		var fit := window.add_button("Fit it to the %s and leave the galaxy: the run ends, won  ·  %s Mawjig" % [ship.name, Mawjig.format(VectorHunt.scout_price(run))], func():
+			window.close()
+			if VectorHunt.fit(run, ship):
+				_win_run(), Color("#ffd46b"))
+		fit.disabled = not VectorHunt.fit_refusal(run, ship).is_empty()
+
+
+## Whether a run that has lost the Vector Drive can still be won: by the Tech victory or the Alliance victory.
+func _another_way_out() -> bool:
+	return Settings.get_value("tech_victory", true) or Settings.get_value("alliance_victory", true)
+
+
 func _on_squad_lost() -> void:
 	run.over = true
 	run.save_to_disk()
-	run.log_book.write("run_lost", run.stats, "The last scout ship is gone. The run is over.")
+	run.log_book.write("run_lost", run.stats, "The Mawjig Vector Drive is gone, and there is no other way out. The run is over." if run.vector_drive == "lost" and not run.living_ships().is_empty() else "The last scout ship is gone. The run is over.")
 	Sfx.play_music("title")
 	get_tree().create_timer(2.5).timeout.connect(func(): _open(MenuWindows.end_screen(run, false, _after_the_end)))
 
@@ -592,9 +696,16 @@ func _on_squad_lost() -> void:
 func _win_run() -> void:
 	run.over = true
 	run.won = true
+	var beaten: String = enemy_squad.id if enemy_squad else ""
+	if run.victory not in ["vector", "fold"]:
+		run.victory = "alliance" if beaten == "final-rogue-malphen" else ("tech" if beaten == "final-rival-tech" and run.has_all_tech() else "escape")
 	run.save_to_disk()
 	Profile.unlock("win")
-	run.log_book.write("run_won", run.stats, "The squad reached the rim and beat the Last Fleet. The colony ship has its way out.")
+	run.log_book.write("run_won", run.stats, {"escape": "The squad reached the rim and beat the Last Fleet. The colony ship has its way out.",
+			"tech": "The squad fitted one ship for the crossing and beat the Last Fleet's ambush. The Tech victory.",
+			"alliance": "Every people pledged to the convoy, and it beat the Metastasis at the rim. The Alliance victory.",
+			"vector": "The Mawjig Vector Drive was fitted to the %s, and it left the galaxy alone. The Vector Drive victory." % run.vector_ship,
+			"fold": "The Mawjig Vector Drive was fitted to The Colony Ship, and everyone left the galaxy. The Vector Drive victory."}.get(run.victory, "The run was won."))
 	_open(MenuWindows.end_screen(run, true, _after_the_end))
 
 
@@ -608,9 +719,38 @@ func _after_the_end() -> void:
 
 # --- The map: jumping and waiting -----------------------------------------------------------------------------
 
+## Leaving a fight (GV 3N; heromedel, 2026-11-14): each ship jumps clear on its own charged drive, a short jump that
+## costs nothing. The map, and the squad's long jump for a jump's Mawjig, come once the squad is clear: all of it,
+## or the ships that are, with the rest left behind.
+const NO_SHIP_CLEAR := "No ship has jumped clear yet, so there is nowhere to plot the squad's jump from. Jump one ship out first, once its drive is charged."     # Infall: Lori
+
+func _leave_the_fight(view: PlayerView) -> void:
+	var clear := encounter.jumped_out()
+	var fighting := encounter.living(0)
+	if clear.is_empty():
+		if encounter.can_squad_jump():
+			view.jump_out_all()      # every drive is charged: the whole squad jumps clear, and the map follows
+		else:
+			view.hud.flash_message(NO_SHIP_CLEAR)
+		return
+	if not session.is_admiral(view.player_id):
+		return
+	var window := Overlay.new()
+	view.open_window(window)
+	window.place_panel(720)
+	window.add_title("LEAVE THEM BEHIND?", UiColours.WARNING)
+	var clear_names := " and ".join(clear.map(func(ship: Ship): return "The " + ship.name))
+	var fighting_names := " and ".join(fighting.map(func(ship: Ship): return "The " + ship.name))
+	window.add_text("%s %s clear of the fight. %s %s still in it, and will be lost with everyone aboard if you jump now." % [clear_names, "is" if clear.size() == 1 else "are", fighting_names, "is" if fighting.size() == 1 else "are"], 20)     # Infall: Lori
+	window.add_button("1. Leave them and plot the jump.", func():
+		window.close()
+		view.abandon_the_rest(), UiColours.DAMAGED_RED)
+	window.add_button("2. Stay in the fight.", window.close)
+
+
 func open_map(view: PlayerView) -> void:
-	if encounter.in_fight() and not encounter.can_squad_jump():
-		view.hud.flash_message("The Jigawatt Drive is still charging.")
+	if encounter.in_fight():
+		_leave_the_fight(view)
 		return
 	var map := MapScreen.new()
 	view.open_window(map)
@@ -647,7 +787,7 @@ func wait_here() -> void:
 	run.wait()
 	if run.mawjig < Mawjig.JUMP_COST and Library.events.has("STRANDED"):
 		show_event(Library.events["STRANDED"])
-	elif run.rng.randf() < 0.18 and run.cluster().kind != "final":
+	elif run.cluster().kind != "final" and run.rng.randf() < Situations.threat(run, run.cluster()) * 0.5:      # waiting where it is dangerous
 		show_event(runner.pick("hostile"))
 	elif Library.events.has("WAITED"):
 		show_event(runner.before_or_after_collapse("WAITED"))

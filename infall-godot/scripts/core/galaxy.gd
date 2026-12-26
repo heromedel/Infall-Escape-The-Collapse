@@ -34,6 +34,8 @@ var clusters: Array = []             # see _new_cluster
 var regions: Array = []              # {race, centre, size}
 var collapse_radius: float = 0.0     # 0 until the core collapses
 var start_index: int = 0
+var outward_first: Array = []        # every cluster's index, the farthest from the centre first (Populations)
+var people_move_within: float = 2.0  # the most bands from the collapse at which any race's people start to leave
 var _grid := {}                      # grid cell -> cluster indices, for finding neighbours fast
 
 
@@ -49,6 +51,9 @@ static func generate(seed_number: int, band_count: int, home: String = "terran")
 	galaxy._place_regions(rng)
 	galaxy._assign_regions()
 	galaxy._assign_contents(rng)
+	Populations.seed_galaxy(galaxy)
+	galaxy.update_states(0)
+	galaxy._spread_occupation()      # where the Mecha already hold a neighbour's cluster as the run begins
 	galaxy.update_states(0)
 	return galaxy
 
@@ -83,9 +88,11 @@ func _new_cluster(position: Vector2, rng: RandomNumberGenerator) -> Dictionary:
 		stars.append([rng.randf_range(-13, 13), rng.randf_range(-11, 11), rng.randf_range(1.2, 3.2)])
 	return {
 		"position": position, "radius": position.length(), "band": band_at(position.length()),
-		"links": [], "race": "", "region": -1, "rank": "", "states": [], "kind": "nothing", "hazard": "",
+		"links": [], "race": "", "region": -1, "rank": "", "states": [], "kind": "open", "hazard": "",
 		"visited": false, "seen": false, "seed": rng.randi(), "stars": stars, "store": false, "name": "",
 		"occupier": "", "event_done": false, "store_stock": {},
+		"refugees": "", "enemy": "",      # the race with the most people on the road here; who it is at war with
+		"settled": {}, "on_road": {},     # its people, by race, in Gatillions: those who live here and those passing through (Populations)
 	}
 
 
@@ -315,22 +322,17 @@ func _assign_contents(rng: RandomNumberGenerator) -> void:
 		if roll < store_chance:
 			cluster.kind = "store"
 			cluster.store = true
-		elif roll < store_chance + hostile_chance:
-			cluster.kind = "hostile"
-		elif roll < store_chance + hostile_chance + 0.11:
-			cluster.kind = "distress"
-		elif roll < store_chance + hostile_chance + 0.21:
-			cluster.kind = "neutral"
-		elif roll < store_chance + hostile_chance + 0.31:
-			cluster.kind = "items"
-		elif roll < store_chance + hostile_chance + 0.38:
+		elif roll >= store_chance + hostile_chance + 0.31 and roll < store_chance + hostile_chance + 0.38:
 			cluster.kind = "hazard"
 			cluster.hazard = ["asteroids", "sun", "nebula", "ion_storm"][rng.randi_range(0, 3)]
 		else:
-			cluster.kind = "nothing"
+			# No cluster is flagged hostile, or anything else, in advance (GDD 9D): what the squad meets is rolled from
+			# the situation when it arrives (Situations)
+			cluster.kind = "open"
 
 
-## Recomputes every cluster's states from the collapse and the regions (GDD 2R). Called after every jump.
+## Recomputes every cluster's states from the collapse and the regions (GDD 2R). It changes nothing that is saved:
+## calling it again, or after loading, gives the same states.
 func update_states(jumps: int) -> void:
 	for index in clusters.size():
 		var cluster: Dictionary = clusters[index]
@@ -351,21 +353,26 @@ func update_states(jumps: int) -> void:
 				if cluster.rank == "border":
 					states.append("Border")
 				var roll := float(int(cluster.seed) % 1000) / 1000.0
-				if (states.has("Struggling") or states.has("Doomed")) and cluster.race in ["terran", "azurethea", "tentauri"] and roll < 0.22:
-					states.append("Refugee")
 				if states.has("Doomed") and roll > 0.8:
 					states.append("Abandoned")
 				if cluster.occupier != "":
 					states.append("Occupied")
 			else:
 				states.append("Abandoned" if collapse_radius > 0.0 and distance < BAND_DEPTH * 0.5 else "Unclaimed")
+			if cluster.refugees != "":
+				states.append("Refugee")
+				# More people passing through than the place can carry (the populations note: a small population
+				# "can't support this many refugees")
+				if states.has("Doing Fine") and Populations.pressure(cluster) > Populations.TOO_MANY:
+					states.erase("Doing Fine")
+					states.append("Struggling")
 		cluster.states = states
 		# An Abandoned cluster is left empty (GDD 2R): no store, and wreckage to salvage where one stood
 		if states.has("Abandoned") and cluster.store:
 			cluster.store = false
 			if cluster.kind == "store":
-				cluster.kind = "items"
-	_spread_occupation()
+				cluster.kind = "open"
+	_wars_and_fronts()
 
 
 ## The Mecha flow into the weakest neighbouring clusters (race profiles, Mecha 8): a struggling border cluster
@@ -391,7 +398,61 @@ func advance_collapse(jumps: int) -> void:
 		collapse_radius = FIRST_COLLAPSE
 	else:
 		collapse_radius += COLLAPSE_STEP
+	# The states are worked out from what is saved (the collapse, who occupies what, where people are), so a loaded
+	# run sees the galaxy exactly as it was. What moves the galaxy on happens here, once a jump, and nowhere else.
 	update_states(jumps)
+	Populations.step(self, jumps)      # people leave ahead of the collapse, and those on the road move on
+	_spread_occupation()               # the Mecha take one more step into their weakest neighbours
+	update_states(jumps)
+
+
+# --- What the galaxy does between jumps (GDD 2R; heromedel, 2026-11-14) ----------------------------------------
+# Small rules run after every jump, so the map changes as the collapse grows: people leave ahead of it and move on
+# outward (Populations), borders are at war, a cluster hemmed in by enemies struggles, and a war ends when the enemy's cluster is
+# abandoned or swallowed. Which races push into their neighbours is an Ai-Generated-Proposal from the race
+# profiles.
+
+const AGGRESSIVE_RACES := ["mecha", "lykario", "malphen"]                # they push into their neighbours
+
+
+## The race that holds a cluster now: its occupier, or its own; "" for empty, abandoned or swallowed space.
+func _holder(cluster: Dictionary) -> String:
+	if cluster.states.has("Swallowed") or cluster.states.has("Abandoned"):
+		return ""
+	return cluster.occupier if cluster.occupier != "" else cluster.race
+
+
+## At War: a cluster beside a cluster held by another race, where either of the two pushes into its neighbours. It
+## is a front line (Border) while that lasts, and Struggling when the enemy has it hemmed in. The war is over when
+## the enemy's cluster is abandoned or swallowed. An inner cluster becomes a front once a neighbour falls.
+func _wars_and_fronts() -> void:
+	for cluster in clusters:
+		var holder := _holder(cluster)
+		cluster.enemy = ""
+		if holder == "":
+			continue
+		var enemies := 0
+		var friends := 0
+		var fallen := false
+		for link in cluster.links:
+			var there: Dictionary = clusters[link]
+			var other := _holder(there)
+			if other == holder:
+				friends += 1
+			elif other != "" and (holder in AGGRESSIVE_RACES or other in AGGRESSIVE_RACES):
+				enemies += 1
+				if cluster.enemy == "":
+					cluster.enemy = other
+			if there.race == cluster.race and (there.states.has("Swallowed") or there.states.has("Abandoned") or there.occupier != ""):
+				fallen = true
+		var states: Array = cluster.states
+		if enemies > 0:
+			states.append("At War")
+		if (enemies > 0 or fallen) and not states.has("Border"):
+			states.append("Border")
+		if enemies > 0 and enemies > friends and states.has("Doing Fine"):
+			states.erase("Doing Fine")
+			states.append("Struggling")
 
 
 func is_swallowed(index: int) -> bool:
@@ -439,8 +500,15 @@ func to_save() -> Dictionary:
 	var changed := {}
 	for index in clusters.size():
 		var cluster: Dictionary = clusters[index]
-		if cluster.visited or cluster.seen or cluster.event_done or cluster.occupier != "" or not cluster.store_stock.is_empty() or (cluster.store and cluster.kind != "store"):
-			changed[str(index)] = {"visited": cluster.visited, "seen": cluster.seen, "event_done": cluster.event_done, "occupier": cluster.occupier, "store": cluster.store, "store_stock": cluster.store_stock}
+		# A swallowed cluster's people are gone, which loading works out for itself
+		var moved: bool = not cluster.states.has("Swallowed") and (not cluster.on_road.is_empty() or (cluster.race != "" and absf(float(cluster.settled.get(cluster.race, 0.0)) - Populations.home(cluster)) > 0.05))
+		if cluster.visited or cluster.seen or cluster.event_done or cluster.occupier != "" or cluster.refugees != "" or moved or not cluster.store_stock.is_empty() or (cluster.store and cluster.kind != "store") or cluster.get("talked", false):
+			changed[str(index)] = {"visited": cluster.visited, "seen": cluster.seen, "event_done": cluster.event_done, "occupier": cluster.occupier, "store": cluster.store, "store_stock": cluster.store_stock, "refugees": cluster.refugees}
+			if moved:
+				changed[str(index)]["settled"] = cluster.settled.duplicate()
+				changed[str(index)]["on_road"] = cluster.on_road.duplicate()
+			if cluster.get("talked", false):
+				changed[str(index)]["talked"] = true
 	return {"version": 2, "seed": seed_value, "bands": bands, "home_race": home_race, "collapse_radius": collapse_radius, "changed": changed}
 
 
@@ -452,4 +520,13 @@ static func from_save(data: Dictionary) -> Galaxy:
 		for field in data.changed[key]:
 			cluster[field] = data.changed[key][field]
 	galaxy.update_states(0)
+	for cluster in galaxy.clusters:
+		if cluster.states.has("Swallowed"):
+			cluster.settled = {}
+			cluster.on_road = {}
+		# A save writes these counts in fewer digits than the game holds them in. Snapped again they are the same
+		# numbers to the last bit, so a loaded run's people move exactly as the saved run's would have.
+		for people in [cluster.settled, cluster.on_road]:
+			for race in people:
+				people[race] = snappedf(float(people[race]), 0.1)
 	return galaxy

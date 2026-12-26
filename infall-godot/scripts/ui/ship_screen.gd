@@ -85,7 +85,7 @@ func _systems_column() -> VBoxContainer:
 	var systems := ship.systems.filter(func(s): return s.behaviour != "power_core")
 	systems.sort_custom(func(a, b): return a.def.order < b.def.order)
 	for system in systems:
-		column.add_child(_upgrade_row(system.display_name(), system.shown_level(), system.def.max_level / system.bars_per_level(), ShipOutfitter.system_upgrade_price(system), func():
+		column.add_child(_upgrade_row(system.display_name(), system.level, system.def.max_level, ShipOutfitter.system_upgrade_price(system), func():
 			_order({"op": "upgrade_system", "sys": ship.systems.find(system)})
 			Sfx.play("upgrade"), system.def.level_note(system.level)))
 	return column
@@ -112,7 +112,7 @@ func _upgrade_row(label: String, level: int, max_level: int, price: int, on_upgr
 		text.add_child(UiKit.label(note, 13, UiColours.TEXT_DIM))
 	row.add_child(text)
 	# The price of the next level, shown as the store shows prices: a cost, not a gain
-	var button := UiKit.button("MAX" if price < 0 else Mawjig.format(price), func(): LowMawjigWarning.confirm(self, run, price, on_upgrade), 100)
+	var button := UiKit.button("MAX" if price < 0 else "UPGRADE  " + Mawjig.format(price), func(): LowMawjigWarning.confirm(self, run, price, on_upgrade, "an upgrade to %s for %s Mawjig" % [label, Mawjig.format(price)]), 150)
 	button.disabled = price < 0 or run.mawjig < price
 	button.tooltip_text = "" if price < 0 else "Upgrade one level for %s Mawjig." % Mawjig.format(price)
 	button.add_theme_color_override("font_color", Color("#ffd46b"))
@@ -129,7 +129,9 @@ func _weapons_column() -> VBoxContainer:
 		if slot.def.type == "suit":
 			continue
 		var row := HBoxContainer.new()
-		var name_label := UiKit.label("Mount %d: %s" % [slot.mount_id, slot.def.display_name()], 16)
+		var on_system := ship.weapon_system_of(slot)
+		var where := "Weapons %s" % on_system.label if on_system and not on_system.label.is_empty() else "Weapon %d" % (ship.weapons.find(slot) + 1)
+		var name_label := UiKit.label("%s: %s" % [where, slot.def.display_name()], 16)
 		name_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		name_label.tooltip_text = slot.def.description + "\n" + slot.def.stat_line()
 		name_label.mouse_filter = Control.MOUSE_FILTER_PASS
@@ -140,6 +142,8 @@ func _weapons_column() -> VBoxContainer:
 	if not ship.suits.is_empty():
 		column.add_child(UiKit.label("EVB suits: %s" % Library.weapon(ship.suits[0]).name, 16))
 	column.add_child(UiKit.label("THE HOLD", 16, UiColours.ACCENT, true))
+	for race in run.tech:
+		column.add_child(UiKit.label("One of the seven pieces: %s" % RimTech.name_of(race), 15, Color("#ffd46b")))
 	if run.cargo.is_empty():
 		column.add_child(UiKit.label("Empty.", 15, UiColours.TEXT_DIM))
 	for index in run.cargo.size():
