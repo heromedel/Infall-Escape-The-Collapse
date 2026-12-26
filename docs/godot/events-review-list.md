@@ -34,8 +34,10 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
 16. `events-war.xml`: 21 At War events, three for each race (and 6 follow-ups), from the side that holds the
     cluster. The enemy is never named and its fights name no squad, so the game sends the other side's ships.
     Six pay Mawjig, two give crew, one gives a weapon.
+17. `events-states-15.xml`: 12 more Malphen events, for Struggling (hungry), Border (growing into the
+    neighbours) and Refugee (other people passing through), and 4 follow-ups. Three pay Mawjig, one gives crew.
 
-That makes 424 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 439 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you

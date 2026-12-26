@@ -1,0 +1,194 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: more Malphen events for Struggling, Border and Refugee, the
+     Malphen's thinnest states after Doing Fine and Core (Infall: Production's gap list). Every text and every
+     design choice is Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Malphen 1, 3, 5 and 8): the Malphen never speak. Struggling, they are hungry:
+     they hunt ships to absorb them, and accept surrender only as matter. They grow into their neighbours, and they
+     never become refugees; in Refugee clusters it is other people on the road who pass through Malphen space.
+     The Azurethea and the Tentauri fear them most.
+     Rewards follow Infall: Eco's F36: of these twelve events, three pay Mawjig, one gives crew and none gives a
+     weapon. -->
+<events>
+	<!-- Struggling: hungry -->
+	<event id="MALPHEN_STRUGGLING_ITS_HUNTING" title="It's Hunting" kind="neutral" races="malphen" states="Struggling" weight="1.2">
+		<text>The Malphen mass here isn't drifting. It's moving, fast for a growth, straight toward your squad. It is hungry, and you are the nearest thing to eat.</text>
+		<choice text="Outrun it.">
+			<outcome weight="2"><text>Your engines run hot the whole way to the jump point, but the mass falls behind. Your engineers learn a great deal about running hot.</text><xp skill="engines" amount="25"/></outcome>
+			<outcome weight="1"><text>It's faster than it looks.</text><fight squad="malphen-growth"/></outcome>
+		</choice>
+		<choice text="Feed it matter, and hope it stops." requires="mawjig:2.42">
+			<outcome><text>You jettison the crates. The mass stops to fold around them. By the time it moves again, you're gone.</text><mawjig amount="-2.42"/></outcome>
+		</choice>
+		<choice text="Cloak and let it pass." requires="system:cloaking">
+			<outcome><text>The mass slows where you were, searching. Then it goes on, still hungry, toward something else.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_STRUGGLING_THE_HUSK" title="The Husk" kind="items" races="malphen" states="Struggling" weight="1">
+		<text>A freighter's distress beacon is still calling from inside a Malphen growth. The growth has eaten the freighter almost to the hull. The beacon doesn't know that.</text>
+		<choice text="Go in for what's left of its hold.">
+			<outcome weight="2"><text>The growth has eaten everything but the hold. You take what's in it, quickly.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The beacon was the last thing calling. The growth was listening too.</text><fight squad="malphen-growth"/></outcome>
+		</choice>
+		<choice text="Scan it before you go near." requires="system:sensors">
+			<outcome><text>Your sensors show the growth is wrapped around the beacon, waiting. You stay out of reach, and note where it lies.</text><reveal/></outcome>
+		</choice>
+		<choice text="Switch the beacon off, and leave.">
+			<outcome><text>You shut the beacon down from a distance. Nobody else will be drawn in by it.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_STRUGGLING_FEEDING" title="Feeding Time" kind="distress" races="malphen" states="Struggling" weight="1">
+		<text>A Malphen growth has wrapped itself around a GATOS freighter and is slowly drawing it in. Its crew are still aboard, hailing anyone in range. "It's in the cargo bay. It'll be in the bridge soon."</text>
+		<choice text="Cut the freighter free.">
+			<outcome><text>You open fire on the growth. It lets the freighter go to deal with you.</text><fight squad="malphen-growth" then="MALPHEN_STRUGGLING_CUT_FREE"/></outcome>
+		</choice>
+		<choice text="Teleport the crew out." requires="system:crew-teleporter">
+			<outcome><text>You pull the crew out one by one as the growth reaches the bridge. The freighter is gone. Its pilot asks to stay with you.</text><crew race="terran"/></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<event id="MALPHEN_STRUGGLING_CUT_FREE" title="Cut Free" kind="message">
+		<text>The growth falls away from the freighter and from you. The freighter's crew limp alongside. One of them, a gunner, crosses over to your ship. "Our ship won't last. I'd rather fight with you than wait."</text>
+		<choice text="Continue...">
+			<outcome><crew race="terran"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_STRUGGLING_PALE" title="Pale" kind="neutral" races="malphen" states="Struggling" weight="1">
+		<text>The Malphen growths in this cluster are pale and thin. They've run out of wrecks to absorb. A GATOS salvage crew is cutting chunks off the weakest of them for the matter inside, and they want help.</text>
+		<choice text="Help them cut.">
+			<outcome weight="2"><text>The growth is too weak to fight back. You cut until your holds are full, and the salvage crew splits it fairly.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>Not all of it is too weak.</text><fight squad="malphen-lone-polyp"/></outcome>
+		</choice>
+		<choice text="Warn them it's a bad idea.">
+			<outcome><text>"Probably." They keep cutting. You leave them to it.</text></outcome>
+		</choice>
+		<choice text="Let {crew} find the weakest one." requires="crew:lykario">
+			<outcome><text>{crew}'s Animal Senses find the growth whose Life Signs are faintest. The salvage crew cuts that one, and nothing stirs.</text><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_STRUGGLING_BAIT" title="Bait" kind="neutral" races="malphen" states="Struggling" weight="1">
+		<text>A Lykario pack has left a wreck out as bait, and is waiting in the rocks for a hungry Malphen growth to come for it. Their packleader hails you, grinning. "Want in? It's a good hunt."</text>
+		<choice text="Join the hunt.">
+			<outcome><text>The growth comes for the bait, and the pack comes for the growth.</text><fight squad="malphen-lone-polyp" then="MALPHEN_STRUGGLING_GOOD_HUNT"/></outcome>
+		</choice>
+		<choice text="Let {crew} lead the pack." requires="crew:lykario">
+			<outcome><text>{crew} leads the pack in at exactly the right moment. The growth never has a chance. Your crews learn a lot from watching.</text><xp skill="combat" amount="25"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Prey!" The pack goes back to waiting.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_STRUGGLING_GOOD_HUNT" title="A Good Hunt" kind="message">
+		<text>The growth is dead, for whatever that means for a growth. The pack howls on every channel and strips the bait and the growth together. They split it down the middle.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="high"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Border: growing into the neighbours -->
+	<event id="MALPHEN_BORDER_CREEPING_IN" title="Creeping In" kind="distress" races="malphen" states="Border" weight="1">
+		<text>The Malphen growth has reached a station in the next cluster. Its crew are evacuating as fast as they can, but the growth is in the docking ring, and their last shuttle can't get out.</text>
+		<choice text="Burn the growth off the ring.">
+			<outcome><text>The growth turns toward you instead.</text><fight squad="malphen-overgrowth"/></outcome>
+		</choice>
+		<choice text="Take the last of them aboard." requires="system:crew-teleporter">
+			<outcome><text>You pull them off the station just before the growth closes over it. They send you every chart the station had.</text><reveal/></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<event id="MALPHEN_BORDER_WARNING_LIGHTS" title="Warning Lights" kind="neutral" races="malphen" states="Border" weight="1">
+		<text>The neighbours have set a line of warning beacons along the edge of the Malphen growth. The growth has crept past them. The beacons now sit inside it, still blinking, warning nobody.</text>
+		<choice text="Move the beacons back out.">
+			<outcome weight="2"><text>Your pilots fly in close, again and again, and drag each beacon out to the new edge. It's the best flying they've done in a while.</text><xp skill="piloting" amount="25"/></outcome>
+			<outcome weight="1"><text>One beacon is further in than it looked. You get it out, but the growth gets a piece of your hull.</text><hull amount="-3"/></outcome>
+		</choice>
+		<choice text="Chart the new edge." requires="system:sensors">
+			<outcome><text>Your sensors chart exactly where the growth has reached. You send the chart to the neighbours, and keep a copy.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave it."/>
+	</event>
+
+	<event id="MALPHEN_BORDER_SHIELD_LINE" title="The Shield Line" kind="neutral" races="malphen" states="Border" weight="1">
+		<text>Two Tentauri are holding a shield across the lane where the Malphen growth is pushing in. They hail you, in step, and they are frightened.
+
+"We are not enough to hold it. Please hold it with us."</text>
+		<choice text="Hold the line with them.">
+			<outcome weight="2"><text>The growth presses against the shield and finds it holds. In the end it turns aside. Your crews come away knowing more about shields than ever.</text><xp skill="shields" amount="25"/></outcome>
+			<outcome weight="1"><text>The growth finds the place where your shield meets theirs.</text><fight squad="malphen-overgrowth"/></outcome>
+		</choice>
+		<choice text="Let {crew} carry a Supershield to the gap." requires="crew_with:tentauri:supershield">
+			<outcome><text>{crew}'s Supershield closes the gap, and the line holds. The pair tune your shields the way they tune their own.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Tell them to fall back.">
+			<outcome><text>"Yes. We think so too." They fall back, and the growth fills the lane behind them.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_BORDER_HALF_AND_HALF" title="Half and Half" kind="neutral" races="malphen" states="Border" weight="1">
+		<text>A mining outpost sits on a rock that is half overgrown by the Malphen. The miners won't leave the other half. "It's taken half our rock. It's not getting the rest."</text>
+		<choice text="Help them burn it back.">
+			<outcome><text>The miners cheer as you open fire. The growth doesn't.</text><fight squad="malphen-overgrowth" then="MALPHEN_BORDER_THE_OTHER_HALF"/></outcome>
+		</choice>
+		<choice text="Talk them into leaving.">
+			<outcome weight="1"><text>It takes a long time. In the end they pack up, grumbling, and give you their charts of the cluster.</text><reveal/></outcome>
+			<outcome weight="1"><text>"No." That's the end of it.</text></outcome>
+		</choice>
+		<choice text="Leave them to it."/>
+	</event>
+
+	<event id="MALPHEN_BORDER_THE_OTHER_HALF" title="The Other Half" kind="message">
+		<text>The growth has pulled back off the miners' half of the rock, for now. The miners thank you the only way they know how: their engineers go over one of your systems until it runs better than new.</text>
+		<choice text="Continue...">
+			<outcome><upgrade/></outcome>
+		</choice>
+	</event>
+
+	<!-- Refugee: other people on the road, passing through Malphen space -->
+	<event id="MALPHEN_REFUGEE_ONLY_WAY" title="The Only Way" kind="neutral" races="malphen" states="Refugee" weight="1">
+		<text>A {refugees} convoy has come to the edge of Malphen space. The only way on goes through it. Their leader hails you. "We can't go back. Will you take us through?"</text>
+		<choice text="Lead them through.">
+			<outcome><text>The growth notices a convoy. It always does.</text><fight squad="malphen-convoy-follower"/></outcome>
+		</choice>
+		<choice text="Lead them round the long way.">
+			<outcome><text>The long way runs through rocks, and it takes days. Everyone gets through, scraped and tired. The convoy sends you their charts.</text><hull amount="-3"/><reveal/></outcome>
+		</choice>
+		<choice text="Tell them you can't.">
+			<outcome><text>They go on without you. You don't hear what happens to them.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MALPHEN_REFUGEE_STRAGGLER" title="Straggler" kind="distress" races="malphen" states="Refugee" weight="1">
+		<text>A {refugees} ship has fallen behind its convoy in Malphen space. Something is following it. Its pilot keeps hailing the convoy, which has already jumped.</text>
+		<choice text="Get between them.">
+			<outcome><text>The thing following the straggler turns its attention to you.</text><fight squad="malphen-convoy-follower"/></outcome>
+		</choice>
+		<choice text="Tow the straggler to the jump point.">
+			<outcome weight="2"><text>You tow it all the way, and the growth never catches up. The pilot sends you their charts before they jump after their convoy.</text><reveal/></outcome>
+			<outcome weight="1"><text>The growth catches up.</text><fight squad="malphen-convoy-follower"/></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<event id="MALPHEN_REFUGEE_THE_TOLL" title="Paying for Everyone" kind="neutral" races="malphen" states="Refugee" weight="1">
+		<text>A ring of Malphen growth has closed around the jump point. A {refugees} convoy is stuck in front of it. Everyone knows the ring opens for matter. The convoy has none left.</text>
+		<choice text="Pay for the whole convoy." requires="mawjig:3.63">
+			<outcome><text>You throw in crate after crate. The ring opens. The whole convoy goes through ahead of you, and their leader sends you every chart they carry.</text><mawjig amount="-3.63"/><reveal/><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Force the ring open.">
+			<outcome><text>The ring closes on you instead.</text><fight squad="malphen-overgrowth"/></outcome>
+		</choice>
+		<choice text="Pay for yourself, and go." requires="mawjig:1.21">
+			<outcome><text>The ring opens for you alone, and closes again behind you. You don't look back.</text><mawjig amount="-1.21"/></outcome>
+		</choice>
+		<choice text="Wait it out with them.">
+			<outcome weight="1"><text>After a long time, the ring drifts open on its own. Everyone gets through.</text></outcome>
+			<outcome weight="1"><text>The ring doesn't open. Something else comes out of it instead.</text><fight squad="malphen-convoy-follower"/></outcome>
+		</choice>
+	</event>
+</events>
