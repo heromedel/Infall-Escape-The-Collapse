@@ -398,11 +398,11 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 
 | | Before tonight | Now |
 |---|---|---|
-| Events | 159 | 556 |
+| Events | 159 | 729 |
 | Squads | 16 | 110 |
 | Weapons | 57 | 64 |
 | Hulls | 22 | 25 |
-| Loadouts | 29 | 81 |
+| Loadouts | 29 | 82 |
 
 - **Infall: Lori:** events for every race in every state (Struggling, Doomed, Border, Refugee, Occupied,
   Abandoned, four a state), hazards and linked chains, the shared pool, the convoy events, guarded stores, and
@@ -465,11 +465,8 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 - Buying and moving mounts (GDD 8M). A Solo Run and Classic Weapon Balance (GDD 1K's examples).
 - The Collection victory by refitting The Colony Ship.
 - Alliance and Vector Drive tuning: no number of either was changed.
-- Waiting on the helpers' branches, not merged (the usage limit came first): Infall: Lori's later batches on
-  `Cloud-C-Lori` (21 At War events and `events-states-15` to `22`), and Infall: Eco's F39 trim on
-  `Cloud-C-ShipDesign` (see the playtests below).
-- No cluster is ever given the Collapsing state (found by Infall: Lori): events and squads tagged with it are only
-  met through their other states.
+- Merged since, after heromedel's answers (see the end of this section): Infall: Lori's later batches, and
+  Infall: Eco's F39 list as the Easy squad cut.
 
 ## What the playtests show
 
@@ -533,7 +530,7 @@ Vector, crew fight (all rules hold), fight (20 of 20) and save-and-load lockstep
 sampling one instant and failed once the larger content made a rejoin slower; it now waits for the role). No chaos
 run was made on the final code. The Windows build exports; the mod folder beside the exe is untested on Windows.
 
-## Questions
+## Questions (answered 2026-12-26: Q1 Normal and Hard stay as they are; Q2 Easy gets the cut; Q3 the revised starts; Q4 it is Doomed)
 
 - **Q1.** Difficulty. An expert wins about a fifth to a quarter of games (7 of 32 in the Outrider tonight); you
   called a third right. A watcher wins about 1 in 100. Leave it, apply Eco's F39 trim, or something else?
@@ -542,4 +539,61 @@ run was made on the final code. The Windows build exports; the mod folder beside
   fixes proposed by Eco. Until they land, hide those starts, or leave them as hard starts?
 - **Q4.** The Collapsing state is in the content's vocabulary and nothing sets it. Should clusters the collapse is
   about to swallow get it?
+- Carried over, still open: the Alliance victory's hardness, and the Colony Ship's fitting price.
+
+## After heromedel's answers (2026-12-26, later)
+
+| Answer | Built |
+|---|---|
+| Q1: Normal and Hard keep the squads as they are | Nothing changed for them. The squad files are the full ones again, as before Eco's trim. |
+| Q2: Easy gets the squad cut | On Easy the 31 second ships of Eco's F39 list, and the Mecha Light Attack's second frame at band 3, stay home (GV 2L, Proposed). A squad file marks them `easy="0"`. |
+| Q3: the revised starts | The Survey Picket and the Mayfly as revised by Infall: Ship Designs, and the Lykario Prowler in the start list in place of the plain Packrunner, which stays as an enemy. |
+| Q4: no Collapsing state | Content that names it is read as Doomed (GV 2M); the content check refuses it as a state. |
+| Lori's waiting files | Merged with her later ones: At War events, `states-15` to `24`, 12 hire events, and Eco's reward trims (fewer free payments; upgrades given by 26 events, not 56). 729 events. |
+
+**A bug the re-runs found, fixed (Ai-Generated-Proposal for the rule):** an event could name a squad that is not
+out until later bands, and the game fielded that squad's earliest tier: a Lykario den's band 4 pair as a first
+fight. 49 events could do it. It ended 3 of 12 Prowler games on the first jump. The fight is now with that people's
+own squad of the band.
+
+**The three starts again**, 12 games each on the same seeds (won; then where the runs ended, band 1 to 8). The
+games now also have the fix above and Lori's trims, so this is not the ships alone:
+
+| Start | Expert before | Expert now | Watcher before | Watcher now |
+|---|---|---|---|---|
+| Lykario Prowler (was Packrunner) | 0 (6 1 3 1 0 0 0 1) | 0 (0 2 6 3 1 0 0 0) | 0 (3 7 1 0 1 0 0 0) | 1 (0 3 6 1 1 0 0 1) |
+| Survey Picket | 0 (6 2 0 4 0 0 0 0) | 0 (0 0 4 5 0 1 0 2) | 0 (4 4 2 1 1 0 0 0) | 0 (0 2 4 2 1 2 0 1) |
+| Mayfly | 0 (3 1 3 1 1 1 0 2) | 0 (1 3 2 2 1 0 2 1) | 0 (3 3 3 1 2 0 0 0) | 0 (0 3 6 1 0 1 0 1) |
+
+They no longer die at the start: 1 of 36 expert games ended in band 1, against 15 of 36. They still do not win:
+most games end in bands 3 to 4. The Prowler and the Mayfly lose their crews to Lykario boarders and pirates (11 of
+their 24 expert games ended with the crew dead); the Survey Picket is shot apart by pirates and Lykario packs.
+
+**Easy against Normal** (Outrider, 12 games each, the same seeds):
+
+| | Easy | Normal |
+|---|---|---|
+| Expert won | 2 | 1 |
+| Expert, fights lost in bands 3 to 6 | 3 of 200 | 5 of 145 |
+| Expert, games reaching band 8 | 6 | 5 |
+| Watcher won | 0 | 1 |
+| Watcher, fights lost in bands 3 to 6 | 2 of 126 | 7 of 123 |
+| Watcher, games reaching band 8 | 7 | 1 |
+
+The cut does what it was meant to in the middle bands: the watcher gets to band 8 in 7 games of 12, against 1. It
+then loses there, 4 of those games to the Vector Frame, which is the same on Easy but for a fifth less hull. So
+Easy is easier to cross and no easier to win.
+
+**Checks on the final code:** compile clean. Content check: 729 events, 110 squads, 1,823 choices, no problems.
+Galaxy, mercenary, ship value, Vector, crew fight, fight (20 of 20) and save lockstep tests pass. Input 27 of 27,
+co-op 22 of 22, quit mid-jump 3 of 3. LAN run, LAN vote and LAN transfer pass. Chaos: two seeds
+of 150 s with a display, no failures and no engine errors (they made one jump between them, so this is a light
+check). The Windows build exports; the mod folder beside the exe is untested on Windows.
+
+**Questions**
+
+- **Q1.** Easy: the last fight is as hard as on Normal. Should Easy ease the Vector Frame too (fewer escorts, or
+  they join later), or is a hard ending right on every difficulty?
+- **Q2.** The three revised starts still do not win with either player. Leave them as hard starts, or ask Ship
+  Designs for another round? What kills them is in the paragraph above.
 - Carried over, still open: the Alliance victory's hardness, and the Colony Ship's fitting price.
