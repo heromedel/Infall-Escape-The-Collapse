@@ -947,3 +947,31 @@ lengths together give:
 - On a 6.05 quote a Tentauri Warden hired in band 7 costs about 4.36 (0.45 × 6.05 × 1.6) for five jumps, less than
   four jumps of fuel. A little more keeps joint operations
   cheap without making them nearly free.
+
+## F36. How often an event should pay, give crew or give a weapon (2026-12-26, for heromedel's review)
+
+Infall: Godot Version measured tonight's merged content (expert bots, Outrider, seeds 4000–4019): a full run now
+wins 9 of 18 (50%, from 6 of 20) and ends with 74.7 Mawjig in hand (from 41.8); a Short run wins 6 of 24 (25%).
+The new squads didn't make fights harder; tonight's events give far more. Counted here the same way for the genre
+(FTL's own event files, `ftl.dat`) and for Infall (`content/events` on `Cloud-C-Godot-Version`): the share of
+non-fight, non-store events in which some choice gives each thing. All Ai-Generated-Proposal.
+
+| Events that can give… | Genre (865) | Infall before tonight (71) | Tonight's (132) | All Infall now (245) |
+|---|:-:|:-:|:-:|:-:|
+| Mawjig (sized) | 29% | 34% | 48% | 38% |
+| A crew member | 9% | 8% | 36% | 22% |
+| A weapon | 5% | 7% | 15% | 10% |
+| A drone or augment | 5% | — | — | — |
+
+(The genre's count includes text variants and sub-events, so its shares are a little low; the gap is still clear.)
+
+- **Target:** about 30% of events pay Mawjig, about 9% give a crew member, about 5% give a weapon (5–10% with
+  Infall's own tech pieces and systems standing in for drones and augments). The events built before tonight
+  already matched this; tonight's give crew four times as often and weapons three times as often.
+- **For Lori's pass over tonight's 132:** Mawjig rewards in about 40 (now 64), crew in about 12 (now 47), weapons in
+  about 7 (now 20). A gift that goes doesn't need to vanish: it can become a recruit for a price, a trade, or a
+  choice that costs hull or a risk first. Fewer rewards pay for F32's bigger ones (more highs): rarer and larger, as
+  in the genre.
+- **Content, not code:** a cap on crew gifts a band would be a special case the content then has to work around.
+  Better that the events give what the genre's do; Godot re-measures after Lori's pass. Expected: expert wins back
+  near a third, and less Mawjig left at the end.
