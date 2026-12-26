@@ -123,7 +123,7 @@
 			<outcome weight="1"><text>The growth finds the place where your shield meets theirs.</text><fight squad="malphen-overgrowth"/></outcome>
 		</choice>
 		<choice text="Let {crew} carry a Supershield to the gap." requires="crew_with:tentauri:supershield">
-			<outcome><text>{crew}'s Supershield closes the gap, and the line holds. The pair tune your shields the way they tune their own.</text><upgrade/></outcome>
+			<outcome><text>{crew}'s Supershield closes the gap, and the line holds. Your crews learn a great deal from holding it.</text><xp skill="shields" amount="25"/></outcome>
 		</choice>
 		<choice text="Tell them to fall back.">
 			<outcome><text>"Yes. We think so too." They fall back, and the growth fills the lane behind them.</text></outcome>

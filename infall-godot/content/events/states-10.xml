@@ -117,7 +117,7 @@ You didn't see it.</text>
 	<event id="LYKARIO_CORE_THE_FEAST" title="The Feast" kind="neutral" races="lykario" states="Core" weight="1">
 		<text>A Lykario den is holding a feast after the biggest hunt of the year. They hail everyone in range. "Come one, come all! Bring a story or bring something to eat. Bring both if you're clever."</text>
 		<choice text="Bring something to share." requires="mawjig:1.81">
-			<outcome><text>The den eats everything you brought and tells you the best stories you've ever heard. Before you leave, their engineers fit one of your systems with something they stole and improved.</text><mawjig amount="-1.81"/><upgrade/></outcome>
+			<outcome><text>The den eats everything you brought and tells you the best stories you've ever heard. Before you leave, their engineers patch your hulls with plating they stole from someone else.</text><mawjig amount="-1.81"/><repair amount="4"/></outcome>
 		</choice>
 		<choice text="Let {crew} tell the story of your last hunt." requires="crew:lykario">
 			<outcome><text>{crew} tells it with every claw and jaw in the right place, and a few that weren't there. The den howls. They send you away with their charts of every hunting ground nearby.</text><reveal/></outcome>

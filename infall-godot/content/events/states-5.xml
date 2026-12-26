@@ -64,7 +64,7 @@
 			<outcome><text>It still has enough left to fight.</text><fight squad="malphen-hunger" then="MALPHEN_STRONGEST_FALLEN"/></outcome>
 		</choice>
 		<choice text="Collect what it sheds.">
-			<outcome><text>The pieces it sheds convert into Mawjig. Nobody aboard wants to know what they were.</text><mawjig size="low"/></outcome>
+			<outcome><text>Your crews study the pieces it sheds. Nobody aboard wants to know what they were, but your gunners learn where these ships are soft.</text><xp skill="weapons" amount="25"/></outcome>
 		</choice>
 		<choice text="Leave it to die."/>
 	</event>
@@ -244,8 +244,8 @@
 			<outcome weight="1"><text>The cache is real, and it's bigger than they said.</text><mawjig amount="-1.81"/><mawjig size="high"/></outcome>
 			<outcome weight="1"><text>There is no cache. You're fairly sure there is no pack, either.</text><mawjig amount="-1.81"/></outcome>
 		</choice>
-		<choice text="Let {crew} tell if they're lying." requires="crew:lykario" also="mawjig:1.81">
-			<outcome><text>{crew} sniffs the air on the comm and says the trader believes it. The cache is real.</text><mawjig amount="-1.81"/><mawjig size="high"/></outcome>
+		<choice text="Let {crew} check where the pack should be." requires="crew:lykario">
+			<outcome><text>{crew}'s Animal Senses find no Life Signs anywhere near where the pack is meant to be. "No pack. No cache either, probably." You keep your Mawjig.</text></outcome>
 		</choice>
 		<choice text="Laugh and move on."/>
 	</event>
@@ -300,7 +300,7 @@
 	<event id="LYKARIO_BORDER_PAYBACK" title="Payback" kind="neutral" races="lykario" states="Border" weight="1.2">
 		<text>A patrol from across the border is hunting a Lykario pack that raided them last week. Its captain hails you. "Which way did they go? We'll pay for an answer."</text>
 		<choice text="Tell them.">
-			<outcome><text>The patrol pays you and goes hunting.</text><mawjig size="low"/></outcome>
+			<outcome><text>The patrol sends you their charts and goes hunting.</text><reveal/></outcome>
 		</choice>
 		<choice text="Send them the wrong way.">
 			<outcome><text>The patrol goes the wrong way. A little later the pack finds you, grinning. "Heard what you did." They send you their charts of the border.</text><reveal/></outcome>

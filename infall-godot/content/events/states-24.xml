@@ -60,7 +60,7 @@
 	<event id="TENTAURI_REFUGEE_STRETCHED_SHIELD" title="Stretched" kind="neutral" races="tentauri" states="Refugee" weight="1">
 		<text>The Tentauri have stretched their region's shield out over a {refugees} convoy passing through. It is thin and flickering at the edges. Two envoys hail you, in step. "It needs more power than we have. Can you help?"</text>
 		<choice text="Lend them your Backup Battery." requires="system:backup-battery">
-			<outcome><text>Your battery feeds the shield until the convoy is through. The envoys tune your battery in thanks, the way they tune their own systems.</text><upgrade/></outcome>
+			<outcome><text>Your battery feeds the shield until the convoy is through. The convoy sends you their charts.</text><reveal/></outcome>
 		</choice>
 		<choice text="Give them matter for the shield." requires="mawjig:1.81">
 			<outcome><text>The shield thickens over the convoy. The convoy passes safely, and sends you their charts.</text><mawjig amount="-1.81"/><reveal/></outcome>
@@ -151,7 +151,7 @@
 	<event id="TENTAURI_UNCLAIMED_TOO_FAR" title="Further Than Anyone" kind="neutral" races="tentauri,any" states="Unclaimed" weight="1">
 		<text>A Tentauri pair is flying out to start a new region much further away than any Tentauri has gone before. Their seedpod isn't built for it. They hail you, in step. "We have run short of fuel. We have not run short of reasons."</text>
 		<choice text="Give them fuel." requires="mawjig:1.21">
-			<outcome><text>They take it with thanks, and tune your shields before they go, the way they tune their own.</text><mawjig amount="-1.21"/><upgrade/></outcome>
+			<outcome><text>They take it with thanks, and show your crews how they hold their shields before they go.</text><mawjig amount="-1.21"/><xp skill="shields" amount="25"/></outcome>
 		</choice>
 		<choice text="Tell them to turn back.">
 			<outcome><text>"No." They drift on, slowly, toward nowhere in particular.</text></outcome>

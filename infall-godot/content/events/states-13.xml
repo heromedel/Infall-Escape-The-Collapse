@@ -47,7 +47,7 @@
 			<outcome weight="1"><text>Without the relays guiding you, you fly straight into the edge of a broadcast field. One of your systems doesn't like it.</text><system_damage amount="1"/></outcome>
 		</choice>
 		<choice text="Let {crew} answer for you." requires="crew:senti">
-			<outcome><text>{crew} answers all of them at once, in the way only a Senti can. The relays tune your sensors to their own before you leave.</text><upgrade/></outcome>
+			<outcome><text>{crew} answers all of them at once, in the way only a Senti can. The relays pass your squad from one to the next, and send their charts.</text><reveal/></outcome>
 		</choice>
 	</event>
 
@@ -75,7 +75,7 @@
 			<outcome><text>Your squad sits between the storm and the relay until it passes. It costs you, but the relay holds. The avatars send their charts in thanks.</text><system_damage amount="1"/><reveal/></outcome>
 		</choice>
 		<choice text="Copy their records before they're lost." requires="system:sensors">
-			<outcome><text>You record everything the relay sends out before the storm reaches it. When it passes, you send it all back. The relay tunes your sensors to its own in thanks.</text><upgrade/></outcome>
+			<outcome><text>You record everything the relay sends out before the storm reaches it. When it passes, you send it all back. The relay sends you its charts in thanks.</text><reveal/></outcome>
 		</choice>
 		<choice text="You can't help them."/>
 	</event>
@@ -102,7 +102,7 @@
 			<outcome weight="1"><text>The test goes further than they meant it to. One of your systems doesn't come back right. The Senti pay, and apologise precisely.</text><system_damage amount="1"/><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Test it against your own Hacking system." requires="system:hacking">
-			<outcome><text>Their array and yours fight each other for an hour. The Senti are fascinated by the result, and tune your system before you go.</text><upgrade/></outcome>
+			<outcome><text>Their array and yours fight each other for an hour. The Senti are fascinated by the result. Your crews come away knowing far more about keeping intruders out.</text><xp skill="repair" amount="25"/></outcome>
 		</choice>
 		<choice text="Refuse.">
 			<outcome><text>"Logical. We would refuse as well." They wait for the next ship.</text></outcome>
@@ -164,7 +164,7 @@
 	<event id="SENTI_FINE_FRAGMENT" title="A Fragment" kind="neutral" races="senti" states="Doing Fine,Core" weight="1">
 		<text>A broken Senti avatar is drifting in the open, just a scrap of light, repeating half a sentence. It must have been lost from a ship's array long ago. Somewhere nearby, a relay is still calling for it.</text>
 		<choice text="Carry it to the relay." requires="system:aaa">
-			<outcome><text>Your array catches the fragment and carries it to the relay. The relay thanks you, and tunes your array to its own.</text><upgrade/></outcome>
+			<outcome><text>Your array catches the fragment and carries it to the relay. The relay thanks you, and sends its charts.</text><reveal/></outcome>
 		</choice>
 		<choice text="Record what it's saying.">
 			<outcome><text>It's coordinates, over and over. They lead to a cluster you didn't know was there.</text><reveal/></outcome>

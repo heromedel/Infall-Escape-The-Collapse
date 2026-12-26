@@ -20,7 +20,7 @@
 			<outcome weight="1"><text>"You are not only passing through." They don't say how they know. They see you out of the region, firmly, and one of your hulls scrapes the shield on the way.</text><hull amount="-2"/></outcome>
 		</choice>
 		<choice text="Let {crew} answer for you." requires="crew:tentauri">
-			<outcome><text>{crew} speaks with the envoys in step, the way only Tentauri can. The envoys tune your shields before you leave, the way they tune their own.</text><upgrade/></outcome>
+			<outcome><text>{crew} speaks with the envoys in step, the way only Tentauri can. The envoys show your crews how they hold their own shields before you leave.</text><xp skill="shields" amount="25"/></outcome>
 		</choice>
 	</event>
 
@@ -91,7 +91,7 @@
 			<outcome weight="1"><text>The shield doesn't hold, but nobody is hurt. "Useful," the engineers say, in step. They pay you anyway.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Test it against your Shield Projector." requires="system:shield-projector">
-			<outcome><text>Your layers and their shield grind against each other for an hour. Both sides learn a great deal, and the engineers tune your projector before you leave.</text><upgrade/></outcome>
+			<outcome><text>Your layers and their shield grind against each other for an hour. Both sides learn a great deal. Your crews come away holding their shields better than ever.</text><xp skill="shields" amount="25"/></outcome>
 		</choice>
 		<choice text="Decline.">
 			<outcome><text>"Understandable. Shooting at people is rude." They wait for the next ship.</text></outcome>

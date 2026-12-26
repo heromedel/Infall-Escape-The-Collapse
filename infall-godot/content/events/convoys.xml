@@ -84,7 +84,7 @@
 			<outcome><text>The exchange takes an instant. Their charts are better than yours.</text><reveal/></outcome>
 		</choice>
 		<choice text="Open your AAA to them." requires="system:aaa">
-			<outcome><text>Through your Armoured Avatar Array the exchange goes both ways at once. They share their charts, and tune your systems while they are in there.</text><reveal/><upgrade/></outcome>
+			<outcome><text>Through your Armoured Avatar Array the exchange goes both ways at once. They share their charts while they are in there.</text><reveal/></outcome>
 		</choice>
 		<choice text="Attack them.">
 			<outcome><text>"We, The Senti-, record this." The arks scatter.</text><fight squad="senti-ark" preys="yes"/></outcome>

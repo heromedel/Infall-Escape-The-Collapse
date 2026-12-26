@@ -24,7 +24,7 @@
 			<outcome><text>Charts for logs. Both sides think they got the better deal.</text><reveal/></outcome>
 		</choice>
 		<choice text="Let {crew} share their own travels too." requires="crew:azurethea">
-			<outcome><text>{crew} and the explorers talk for hours. In the end the explorers send their charts and tune one of your systems. They won't hear of taking anything else.</text><reveal/><upgrade/></outcome>
+			<outcome><text>{crew} and the explorers talk for hours. In the end the explorers send their charts. They won't hear of taking anything in return.</text><reveal/></outcome>
 		</choice>
 		<choice text="Keep your logs."/>
 	</event>
@@ -161,7 +161,7 @@
 			<outcome><text>You strip it and convert it. It stops breathing.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Let {crew} show it your systems." requires="crew:azurethea">
-			<outcome><text>{crew} leads the outpost's tenders to your systems. One of them comes out better than it went in.</text><upgrade/></outcome>
+			<outcome><text>{crew} leads the outpost's tenders to your hulls. They come out better than they went in.</text><repair amount="4"/></outcome>
 		</choice>
 	</event>
 
@@ -174,7 +174,7 @@
 			<outcome><text>You take the cargo from the nearest ship, and leave the others as they were.</text><mawjig size="low"/></outcome>
 		</choice>
 		<choice text="Let {crew} choose what may be taken." requires="crew:azurethea">
-			<outcome><text>{crew} walks among the old ships for a long time. Then they show you what their makers would have wanted used, and grow it into one of your systems.</text><upgrade/><mawjig size="low"/></outcome>
+			<outcome><text>{crew} walks among the old ships for a long time. Then they show you what their makers would have wanted used, and grow it into one of your systems.</text><upgrade/></outcome>
 		</choice>
 		<choice text="Leave them in peace."/>
 	</event>
@@ -350,7 +350,7 @@
 			<outcome><text>The calm ends when the generators come out. They convert well.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Let {crew} study the generators." requires="crew:tentauri">
-			<outcome><text>{crew} works out how the generators were tuned, and tunes your shields the same way.</text><upgrade/></outcome>
+			<outcome><text>{crew} works out how the generators were tuned, and teaches your crews to hold their shields the same way.</text><xp skill="shields" amount="25"/></outcome>
 		</choice>
 	</event>
 </events>

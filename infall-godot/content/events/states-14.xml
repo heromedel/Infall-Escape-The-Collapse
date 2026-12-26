@@ -73,7 +73,7 @@
 			<outcome><text>Your gunners argue about it for an hour, then fire it at a rock to decide. They settle on a name nobody can say in polite company. The gunsmith loves it, and your gunners come away knowing it inside out.</text><xp skill="weapons" amount="25"/></outcome>
 		</choice>
 		<choice text="Let {crew} give it a Lykario name." requires="crew:lykario">
-			<outcome><text>"Bite," {crew} says at once. The gunsmith thinks it's perfect, and tunes one of your weapons in thanks.</text><upgrade/></outcome>
+			<outcome><text>"Bite," {crew} says at once. The gunsmith thinks it's perfect, and shows your gunners how to get the most out of a gun.</text><xp skill="weapons" amount="25"/></outcome>
 		</choice>
 		<choice text="Tell them you're no good with names.">
 			<outcome><text>"Nobody is. That's the problem." The gunsmith waves you off.</text></outcome>

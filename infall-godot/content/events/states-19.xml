@@ -71,7 +71,7 @@
 			<outcome weight="1"><text>The records fill more than a corner. One of your systems stops working while it's full. The relay pays the rent, and apologises precisely.</text><system_damage amount="1"/><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Store them in your array." requires="system:aaa">
-			<outcome><text>Your array holds the records easily. When the relay takes them back, it tunes your array in thanks.</text><upgrade/></outcome>
+			<outcome><text>Your array holds the records easily. When the relay takes them back, it leaves a copy of its charts behind in thanks.</text><reveal/></outcome>
 		</choice>
 		<choice text="Decline."/>
 	</event>
@@ -96,7 +96,7 @@
 			<outcome><text>"Recorded. An unusual choice." The keeper sends you a copy of the records it lets go. Most of them are charts of hunting grounds.</text><reveal/></outcome>
 		</choice>
 		<choice text="Let {crew} decide." requires="crew:senti">
-			<outcome><text>{crew} finds a way to compress both. The keeper is astonished. "Logical. We had not thought of that." They tune your array to match.</text><upgrade/></outcome>
+			<outcome><text>{crew} finds a way to compress both. The keeper is astonished. "Logical. We had not thought of that." They send you their charts.</text><reveal/></outcome>
 		</choice>
 		<choice text="Refuse to choose.">
 			<outcome><text>"Then we will flip a coin. Metaphorically." The keeper goes back to deciding.</text></outcome>
@@ -153,7 +153,7 @@
 			<outcome><text>You upload your logs and the record completes itself. "Complete," it says, to nobody. Your crews feel oddly better for it.</text><xp skill="repair" amount="25"/></outcome>
 		</choice>
 		<choice text="Let {crew} finish it." requires="crew:senti">
-			<outcome><text>{crew} finishes the record perfectly, then reads it all the way through. They tune your array before you leave, as if it were the most natural thing to do.</text><upgrade/></outcome>
+			<outcome><text>{crew} finishes the record perfectly, then reads it all the way through. They copy the archive's charts before you leave, as if it were the most natural thing to do.</text><reveal/></outcome>
 		</choice>
 		<choice text="Leave it unfinished."/>
 	</event>

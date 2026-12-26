@@ -132,7 +132,7 @@
 	<event id="WAR_SENTI_ARCHIVE_FIRST" title="The Archive First" kind="neutral" races="senti" states="At War" weight="1">
 		<text>The war has reached a Senti archive station. Its keepers aren't trying to save the station. They are trying to save its records, and they need somewhere to put them.</text>
 		<choice text="Carry the records out." requires="system:aaa">
-			<outcome><text>Your array takes as much as it can hold. You carry it out of the war to the nearest relay. The keepers tune your array to theirs in thanks.</text><upgrade/></outcome>
+			<outcome><text>Your array takes as much as it can hold. You carry it out of the war to the nearest relay. The keepers send you their charts in thanks.</text><reveal/></outcome>
 		</choice>
 		<choice text="Hold off the enemy while they copy.">
 			<outcome><text>You hold the line while the keepers copy.</text><fight/></outcome>
@@ -178,7 +178,7 @@
 			<outcome><text>Your crews work all day. They come back exhausted and much better at patching each other up.</text><xp skill="repair" amount="25"/></outcome>
 		</choice>
 		<choice text="Lend them your Medbay." requires="system:medbay">
-			<outcome><text>You take the worst of the wounded into your Medbay and save every one. The doctor watches your medics work, then tunes your Medbay to work faster.</text><upgrade/></outcome>
+			<outcome><text>You take the worst of the wounded into your Medbay and save every one. Your medics come away from it much better at patching people up.</text><xp skill="repair" amount="25"/></outcome>
 		</choice>
 		<choice text="You can't spare anyone."/>
 	</event>

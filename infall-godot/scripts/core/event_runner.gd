@@ -316,7 +316,7 @@ func fill_text(text: String, crew_name: String = "") -> String:
 	result = result.replace("{ship}", run.living_ships()[0].name if not run.living_ships().is_empty() else "your ship")
 	if not hire_offer.is_empty():
 		result = result.replace("{hire}", Library.ship(hire_offer.design).name).replace("{hire_race}", Library.race(hire_offer.race).name)
-		result = result.replace("{hire_jumps}", str(hire_offer.contract))
+		result = result.replace("{hire_jumps}", "%d %s" % [int(hire_offer.contract), "jump" if int(hire_offer.contract) == 1 else "jumps"])
 	if mercenary:
 		result = result.replace("{merc}", mercenary.name).replace("{price}", Mawjig.format(run.renewal_price(mercenary)))
 		var jumps := int(mercenary.contract.get("jumps", 0))

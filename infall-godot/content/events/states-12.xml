@@ -49,11 +49,11 @@
 			<outcome><text>"Forgive us." They say it again, kindly, and nothing else.</text></outcome>
 		</choice>
 		<choice text="Offer your own designs in exchange.">
-			<outcome weight="1"><text>The grower thinks about it for a long time. Then they tune one of your systems, a little, without saying how.</text><upgrade/></outcome>
+			<outcome weight="1"><text>The grower thinks about it for a long time. Then they show your engineers one small thing, without saying why it works.</text><xp skill="repair" amount="25"/></outcome>
 			<outcome weight="1"><text>"Your designs are very interesting. No." They send you their charts as an apology.</text><reveal/></outcome>
 		</choice>
 		<choice text="Let {crew} ask, one of their own." requires="crew:azurethea">
-			<outcome><text>{crew} and the grower talk softly for a long time. Afterwards the grower tunes one of your systems the way only the Azurethea can.</text><upgrade/></outcome>
+			<outcome><text>{crew} and the grower talk softly for a long time. Afterwards the grower lets your engineers watch them work, which they have never allowed an outsider.</text><xp skill="repair" amount="25"/></outcome>
 		</choice>
 		<choice text="Leave them to their work."/>
 	</event>

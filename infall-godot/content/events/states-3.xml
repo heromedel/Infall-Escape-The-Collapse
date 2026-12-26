@@ -14,10 +14,10 @@
 			<outcome><text>They copy every log your squad keeps and pay without haggling.</text><mawjig size="low"/></outcome>
 		</choice>
 		<choice text="Trade your logs for defence work.">
-			<outcome><text>Their technicians spend a day on your ships in exchange for the logs. One of your systems comes out stronger.</text><upgrade/></outcome>
+			<outcome><text>Their technicians spend a day on your ships in exchange for the logs, patching everything they find.</text><repair amount="4"/></outcome>
 		</choice>
 		<choice text="Let them copy everything through your AAA." requires="system:aaa">
-			<outcome><text>Through your Armoured Avatar Array they take far more than logs, faster than any cable could. In exchange, they do the defence work while they are in there.</text><upgrade/></outcome>
+			<outcome><text>Through your Armoured Avatar Array they take far more than logs, faster than any cable could. In exchange, they patch your ships while they are in there.</text><repair amount="4"/></outcome>
 		</choice>
 		<choice text="Keep your records."/>
 	</event>
@@ -69,7 +69,7 @@
 			<outcome><text>The records come across, and one avatar with them. The others go dark a moment later.</text><crew race="senti"/></outcome>
 		</choice>
 		<choice text="Power their array from your Backup Battery." requires="system:backup-battery">
-			<outcome><text>Your battery holds their array up a little longer. It is long enough to send everything: their records, their charts and the tuning of their best systems.</text><upgrade/><reveal/></outcome>
+			<outcome><text>Your battery holds their array up a little longer. It is long enough to send everything: their records and their charts.</text><reveal/></outcome>
 		</choice>
 		<choice text="Leave them."/>
 	</event>

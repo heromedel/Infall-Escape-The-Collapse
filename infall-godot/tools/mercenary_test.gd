@@ -17,6 +17,16 @@ func _ready() -> void:
 		early += 1 if stand_in.faction == "lykario" and stand_in.has_band(1) else 0
 	_check(early == 20, "a den's pack named in band 1 is a Lykario squad of band 1 (%d of 20)" % early)
 	_check(runner.pick_squad("lykario-lone-whelp").id == "lykario-lone-whelp", "a named squad that sails this early is itself")
+	# Every hire event's own text fills its placeholders, a follow-up message's and a region's included
+	var unfilled: Array = []
+	for def in Library.events.values():
+		if def.hire != "":
+			var shown := runner.fill_text(runner.event_text(def))
+			if shown.contains("{hire") or runner.hire_offer.is_empty():
+				unfilled.append(def.id)
+	_check(unfilled.is_empty(), "every hire event names its ship and its jumps: %s" % str(unfilled))
+	print("      ", runner.fill_text(runner.event_text(Library.events["HIRE_LYKARIO_PROVEN"])))
+	print("      ", runner.fill_text(runner.event_text(Library.events["HIRE_THE_HIRING_BOARD"])))
 	# The hire hook (GDD 7G): the race's ship for the band, its length of contract, the event's pay times its rate
 	var offer_event: EventDef = Library.events["NEUTRAL_MERCENARY"]
 	var hire: Dictionary = offer_event.choices[0]
@@ -33,7 +43,7 @@ func _ready() -> void:
 	var merc: Ship = run.squad[1]
 	_check(merc.design.id == "lykario-whelp", "the ship hired is the one offered")
 	_check(merc.is_mercenary() and int(merc.contract.jumps_left) == 2, "the Lykario contract runs 2 jumps")
-	_check(runner.fill_text("The {hire} of the {hire_race}, {hire_jumps} jumps") == "The %s of the Lykario, 2 jumps" % merc.design.name, "{hire} names the ship: %s" % runner.fill_text("The {hire} of the {hire_race}, {hire_jumps} jumps"))
+	_check(runner.fill_text("The {hire} of the {hire_race}, {hire_jumps}") == "The %s of the Lykario, 2 jumps" % merc.design.name, "{hire} names the ship: %s" % runner.fill_text("The {hire} of the {hire_race}, {hire_jumps} jumps"))
 	_check(Library.hire_offer("lykario", 5, ["Border"]).get("design", "") == "packrunner.huntmaster", "in band 5 they offer a Huntmaster")
 	_check(Library.hire_offer("lykario", 5, ["Occupied"]).is_empty(), "the Lykario don't hire out in an occupied cluster")
 	_check(Library.hire_offer("azurethea", 5, ["Border"]).is_empty() and Library.hire_offer("malphen", 5, ["Border"], true).is_empty(), "the Azurethea and the Malphen never hire out")
