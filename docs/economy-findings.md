@@ -650,3 +650,49 @@ Attack Frame) 12 of 24. For 3–4 player ships a band 5 budget is about 1,300–
 **Suggested target:** about a third won by an Expert, as Production's goal for a whole Expert run, so the Short run
 is a shorter game rather than an easier one: one step harder than the 12-of-24 setup, e.g. the full frame with a
 Light Attack Frame and one more light escort. Ship Designs owns the squad file and sets it.
+
+## F22. Prices for Ship Designs' overnight batch (2026-12-26, for heromedel's review)
+
+Ship Designs' B1–B5 on `Cloud-C-ShipDesign` (`docs/godot-ships/morning-review-2026-12-26.md`), valued by Godot's own
+rule (`ship_value.gd`, the F13 method) with each loadout patched over its ship. All Ai-Generated-Proposal.
+
+**Starting ships** (all hull 30, per F20 C1). A store selling one asks 0.75 × value (F14).
+
+| Start | Value | Store price | Note |
+|---|:-:|:-:|---|
+| Tentauri Thistledown | 431.74 | 323.81 | |
+| Mecha Scout Frame | 428.65 | 321.49 | |
+| GATOS Outrider | 420.11 | 315.08 | the reference start |
+| GATOS Patrol Cutter (hull 30) | 409.53 | 307.15 | |
+| Senti Survey Picket | 377.48 | 283.11 | |
+| Malphen Nodule | 370.70 | 278.03 | |
+| Azurethea Mayfly | 334.52 | 250.89 | the weakest: the Vein Moth's guns (13.36 of weapons) |
+
+- The spread (335–432) is fine for a choice of starts. Watch the Mayfly: like the old Tentauri start it may lose its
+  first fights. If it does, give it a better gun, not more Mawjig (the 12.11 start stays the same for all, GDD 8K).
+- **Suggested:** a store selling a race's ship (`refit.gd`) sells that race's start version (hull 30), not the enemy
+  design (the Burr has hull 8).
+
+**The 10 squads and 3 transports** are on the same scale as the squads already in the game (bands 7–8: new
+891–1,203, existing 811–1,125). Three tiers stand out:
+1. **Convoys pay for gunless ships.** A transport counts its full value (GATOS 340.50, Azurethea 255.82, Senti ark
+   299.72), so the band 1–2 GATOS convoy (761) pays about 19 a fight against a usual 7–8, for little danger.
+   **Suggested:** a destroyed refugee transport pays nothing (its people had already used everything aboard); the
+   escorts pay as usual. Breaking the pledge (Alliance victory) is the cost, not a reward.
+2. **Malphen Hunger, band 1:** three Polyps (521) are 1.6× any other band 1 squad (240–350). Suggested: two, as the
+   Malphen Growth's band 1 (350).
+3. **Tentauri Last Passage, bands 2–3:** two Pappus (611) are about twice a band 2 squad. Suggested: one in band 2,
+   two from band 3.
+
+**Short-run Vector Frame** (`final-vector-short.xml`): the Unfinished Vector Frame is 534.23 (the full frame 739.63),
+and its bands 1–4 tier with one Light Attack Frame (872) is the setup Godot measured at 20 of 24 won. Godot keeps
+the 12-of-24 setups (about 1,080 and 1,340), and F20 suggests one step harder still.
+
+**Senti crew killers (B5):** the Census Picket goes from 371.51 to 405.02 (Weapons 3 → 5 and two reactor bars to run
+the 3-power anti-bio beam); the base Quiet Ledger from 524.46 to 580.13 (the bio bomb 10.89, Weapons 4 → 6, two
+bars); the Final Archive is unchanged at 680.57. A band 5 Census Picket then pays about 1.17 more. No price changes.
+
+**Open for heromedel: F13's late budgets are not the game's.** The built game's band 7–8 squads are worth about
+900–1,100, against F13's 1,864–1,928 (worked out for four player ships). An Expert wins about a third of runs at
+this scale, and late Mawjig went unspent (F15), so the squads are right and F13's late budgets should come down,
+not the squads go up. Late fights then pay about half F13's table (band 8: about 42 against 81.94).
