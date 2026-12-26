@@ -80,6 +80,26 @@ func _ready() -> void:
 	CrewBrain._hit(second, pilot, encounter)
 	check("hit by another foe while their own is shooting at them, they stay on their own", pilot.aim_at == boarder)
 
+	# A whole crew aboard an enemy ship that blows up under them: their own ship is gone with them (GDD 1F)
+	for squad_size in [2, 1]:
+		var rng2 := RandomNumberGenerator.new()
+		rng2.seed = 5
+		var ours: Array = []
+		for index in squad_size:
+			ours.append(Ship.from_design(Library.ship("outrider"), 0, rng2))
+		var theirs := Ship.from_design(Library.ship("pirate-hijacker.cutpurse"), 1, rng2)
+		var fight := Encounter.new()
+		fight.wallet = RunState.new()
+		fight.setup(ours, [theirs], 5)
+		var away: Ship = ours.back()
+		for member in away.crew:
+			fight._land(member, theirs, 0)
+		theirs.damage_hull(999)
+		fight.step()
+		if squad_size == 2:
+			check("a ship whose whole crew died aboard an exploding enemy is lost with them", away.crew_dead and fight.outcome == "won")
+		else:
+			check("and if they were the squad's last crew, the fight is lost", away.crew_dead and fight.outcome == "lost")
 	print("crew fight rules: %s" % ("all hold" if failed == 0 else "%d FAILED" % failed))
 	get_tree().quit(failed)
 

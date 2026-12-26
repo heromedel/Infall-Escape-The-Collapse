@@ -315,8 +315,9 @@ func _check_state(run: RunState, runner: EventRunner, after_event: String) -> vo
 			if member.ship != ship and not run.squad.has(member.ship):
 				_bug(run, "crew left aboard a ship that is not in the squad", "%s of %s is on %s" % [member.name, who, member.ship.name if member.ship else "nothing"])
 			# (Mind control still counting down is ended when the next encounter begins.)
-			if member.crossing or member.in_suit or member.regrowing:
-				_bug(run, "a fight's flag left on a crew member", "%s of %s: crossing=%s in_suit=%s regrowing=%s" % [member.name, who, member.crossing, member.in_suit, member.regrowing])
+			# and a crew member still regrowing in a Growth Organ steps out of it in the cluster.)
+			if member.crossing or member.in_suit:
+				_bug(run, "a fight's flag left on a crew member", "%s of %s: crossing=%s in_suit=%s" % [member.name, who, member.crossing, member.in_suit])
 	for cluster in run.galaxy.clusters:
 		for people in [cluster.settled, cluster.on_road]:
 			for race in people:

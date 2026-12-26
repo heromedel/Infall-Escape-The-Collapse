@@ -393,6 +393,13 @@ func _check_outcome() -> void:
 			outcome = "enemy_fled"
 		_bring_boarders_home()
 		bring_back_jumped_out()
+		# A ship whose whole crew died aboard a ship that blew up under them is gone with them (GDD 1F), now and not
+		# at the next fight. If that was the squad's last crew, the fight is lost, whatever became of the enemy.
+		_check_crews()
+		if living(0).all(func(ship: Ship): return ship.is_mercenary()):
+			outcome = "lost"
+			note("squad_lost")
+			return
 		note("fight_over", {"outcome": outcome})
 
 
@@ -460,6 +467,7 @@ func leave_behind_away_crew() -> void:
 		ship.suit_out = false
 	crossings.clear()
 	suits = suits.filter(func(s): return s.side != 0)
+	_check_crews()      # a ship that left its whole crew behind has nobody to fly it
 
 
 ## When a fight ends, crew still aboard other ships come home, unless the ship blew up under them. Enemy boarders
