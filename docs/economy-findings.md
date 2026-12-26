@@ -767,3 +767,17 @@ Ship Designs' S5 on `Cloud-C-ShipDesign`, checked as in F24. All Ai-Generated-Pr
   own escorts (305, 694, 464, 1,032) fit, so it depends on F22's rule that a refugee transport pays nothing.
 - The Lone Seed at bands 7–8 (one Thicket, 549) is light against a late pair but is about the dearest single
   Tentauri ship, which suits a lone squad.
+
+## F27. Azurethea loadouts and squads (S6) (2026-12-26, for heromedel's review)
+
+Ship Designs' S6 on `Cloud-C-ShipDesign`, checked as in F24. All Ai-Generated-Proposal.
+
+- **Loadouts fit:** Moth Skiff Dragonfly 341.12; Hawkmoth Emperor 553.62; Sporecarrier Hive 536.65 (the base ships
+  289.01, 455.53 and 435.47).
+- **Squads (4):** Vengeance and Resistance are at the game's scale late and 1.3–1.6× in the middle bands, as in
+  S3–S5.
+- **Traders:** their transports carry cargo, not refugees. Counting only the escorts they fit (286, 289, 341, 797).
+  **Suggested:** F22's rule covers every gunless transport, refugee or trader, so attacking civilians is never a
+  Mawjig farm. The GATOS trade convoy (F24) was already priced that way.
+- **Lone Moth is light** from band 4: one Dragonfly (341) in bands 4–6 and one Hawkmoth (456) in bands 7–8.
+  Suggested: the Hawkmoth in bands 4–6 and the Emperor (554) in bands 7–8, as for the other lone squads.
