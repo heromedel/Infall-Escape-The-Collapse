@@ -3,7 +3,7 @@
      review. The ship a "For Hire" event offers, so the hired ship grows with the run instead of always being the same
      one (the game's events now offer packrunner, light-attack-frame and tentauri-scout.pappus in every band). 7G's race
      table decides who hires out and when; not the Azurethea or the Malphen. Pay and contract length stay the events'
-     (by_band); `pay` here is a multiplier on the event's pay, for Infall: Eco to tune.
+     (by_band); `pay` here is a multiplier on the event's pay (Infall: Eco, F35: per jump of contract, Mecha dearest, Tentauri not cheaper than their fuel).
      Enemy squads hire them too (7G): see the *-mercenaries squads (gatos, lykario, tentauri, senti, mecha). -->
 <mercenaries>
 	<race id="terran" states="Doomed,Struggling,Border,At War" note="doomed Terrans: survivalist mercenaries, often the same crews as pirates">
@@ -12,19 +12,19 @@
 		<hire bands="7-8" design="mercenary-gunship.veteran" pay="1.1" contract="3"/>
 	</race>
 	<race id="mecha" states="Border,Doing Fine,Occupied,Struggling,At War" note="whenever it pays and gives them an advantage: the dearest, and a deal is haggled">
-		<hire bands="1-3" design="light-attack-frame" pay="1.25" contract="4"/>
-		<hire bands="4-6" design="light-attack-frame.breacher" pay="1.25" contract="4"/>
-		<hire bands="7-8" design="assault-frame" pay="1.3" contract="4"/>
+		<hire bands="1-3" design="light-attack-frame" pay="1.25" contract="3"/>
+		<hire bands="4-6" design="light-attack-frame.breacher" pay="1.25" contract="3"/>
+		<hire bands="7-8" design="assault-frame" pay="1.3" contract="3"/>
 	</race>
 	<race id="tentauri" states="Struggling,Doomed" note="joint operations, joining a fleet rather than being sold: cheap, long contracts">
-		<hire bands="1-2" design="tentauri-scout.pappus" pay="0.4" contract="5"/>
-		<hire bands="3-5" design="tentauri-scout.bramble" pay="0.4" contract="5"/>
-		<hire bands="6-8" design="tentauri-warden" pay="0.45" contract="5"/>
+		<hire bands="1-2" design="tentauri-scout.pappus" pay="0.6" contract="5"/>
+		<hire bands="3-5" design="tentauri-scout.bramble" pay="0.6" contract="5"/>
+		<hire bands="6-8" design="tentauri-warden" pay="0.65" contract="5"/>
 	</race>
 	<race id="lykario" states="Border,Doing Fine,Struggling,Unclaimed" note="a joint hunt; they don't stay long: short contracts">
-		<hire bands="1-3" design="lykario-whelp" pay="0.9" contract="2"/>
-		<hire bands="4-6" design="packrunner.huntmaster" pay="1.0" contract="2"/>
-		<hire bands="7-8" design="lykario-den" pay="1.1" contract="2"/>
+		<hire bands="1-3" design="lykario-whelp" pay="0.7" contract="2"/>
+		<hire bands="4-6" design="packrunner.huntmaster" pay="0.75" contract="2"/>
+		<hire bands="7-8" design="lykario-den" pay="0.85" contract="2"/>
 	</race>
 	<race id="senti" states="Struggling" note="paid in records and archives as much as Mawjig: half the Mawjig, and they ask for the squad's log">
 		<hire bands="2-3" design="relay-picket.watch" pay="0.5" contract="4"/>

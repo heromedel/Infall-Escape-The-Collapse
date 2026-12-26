@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Ship Designs, Ai-Generated-Proposal (2026-12-26): alpha weapon set (Manager: Production's goal of 64), for a
+     role the Mecha lacked, in the Mecha naming style (race profile). Shape after the genre's heaviest short beam (the baseline in docs/reference); race profile 10, high tech: heavy beams. Cooldown 7 + 2 rooms × 3 × 2 + beam 5 = 24.0; price 1.41 + 16.36 + damage rate 2.9 + beam 0.24 = 20.91; cost 2 rooms × 0.06 = 0.12. Charge time and price built from
+     parts (GDD 8E, docs/reference/weapon-budget-table.md); cost per volley from docs/reference/mawjig-cost-table.md.
+     Bands: 6-8. -->
+<weapon id="hb-dr-heavy-beam" name="HB-DR Heavy Beam" race="mecha" tech="mechanical" type="beam" power="4" shots="1" damage="3" charge="24.0" cost="0.12" price="20.91" colour="#a63dff" bands="6-8" beam_length="80">
+	<description>Heavy Beam - Double Room. Three damage through two rooms: the Mecha's answer to a shield that holds.</description>
+</weapon>

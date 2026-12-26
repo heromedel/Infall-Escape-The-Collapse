@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Ship Designs, Ai-Generated-Proposal (2026-12-26): alpha weapon set (Manager: Production's goal of 64), for a
+     role the Malphen lacked, in the Malphen naming style (race profile). The Malphen's heavy fleshy missile (race profile 10: fleshy missiles; mid tech infection); named by those who face it, grim and descriptive. Shape after the genre's heavy missile. Cooldown 7 + 3 × 2 + infection 0.3 × 3 = 13.9; price 1.41 + 12.27 + damage rate 2.5 + infection rate 0.25 = 16.43; cost 0.05 + 2 × 0.025 + 0.3 × 0.05, rounded 0.12. Charge time and price built from
+     parts (GDD 8E, docs/reference/weapon-budget-table.md); cost per volley from docs/reference/mawjig-cost-table.md.
+     Bands: 6-8. -->
+<weapon id="marrow-lance" name="Marrow Lance" race="malphen" tech="biomechanical" type="missile" power="3" shots="1" damage="3" charge="13.9" cost="0.12" price="16.43" colour="#c9b48a" bands="6-8" infection="30">
+	<description>A spear of bone grown hollow and packed with marrow. It goes through shields and leaves something growing in the wound.</description>
+</weapon>

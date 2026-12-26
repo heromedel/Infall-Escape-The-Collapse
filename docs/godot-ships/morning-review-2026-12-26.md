@@ -78,3 +78,8 @@ Scout Frame, Survey Picket descriptive); a bomb on the Quiet Ledger (Senti "occa
     **Not changed, for your call:** Terran conduit damage on GATOS lasers (in band 1 throughout the game, so read as
     vanilla Terran tech); the final fights' bands 1–8 tiers (met only at the end); Godot Version's own band 2 suit-dock
     tiers (mecha-raiders).
+13. **Alpha weapons: 7 new, 64 in all** (`godot-weapons/alpha-weapons-2026-12-26.md`): Ink and Lash (Tentauri),
+    HB-DR Heavy Beam and Beam Battlesuit (Mecha), Marrow Lance (Malphen), Antenna (Azurethea), Pounce (Lykario), each
+    for a role its race profile names but had no weapon for, priced from parts, each given to one loadout and shield-checked.
+    Also Eco's F35 squad trims and mercenary pay applied (single ships in bands 1–2, optional second ships in the
+    heaviest pairs, Mecha 3-jump contracts, Lykario and Tentauri pay).

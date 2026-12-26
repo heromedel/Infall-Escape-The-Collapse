@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Ship Designs, Ai-Generated-Proposal (2026-12-26): alpha weapon set (Manager: Production's goal of 64), for a
+     role the Lykario lacked, in the Lykario naming style (race profile). One of the few weapons the Lykario build themselves, so it gets a hunting word (race profile: most of their guns are stolen); quick attacks (race profile 9). Shape after the genre's light missile. Cooldown 7 + 2 + breach 0.3 = 9.3; price 1.41 + 4.09 + damage rate 1.25 + breach rate 0.37 = 7.12; cost 0.05 + 0.3 × 0.03, rounded 0.06. Charge time and price built from
+     parts (GDD 8E, docs/reference/weapon-budget-table.md); cost per volley from docs/reference/mawjig-cost-table.md.
+     Bands: 1-8. -->
+<weapon id="pounce" name="Pounce" race="lykario" tech="mechanical" type="missile" power="1" shots="1" damage="1" charge="9.3" cost="0.06" price="7.12" colour="#e8e2d0" breach="30">
+	<description>A light missile built by Lykario hands, quick to load and quick to land. Now and then it tears the hull open.</description>
+</weapon>

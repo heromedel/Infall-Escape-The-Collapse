@@ -7,15 +7,15 @@
 <squads>
 	<squad id="tentauri-patrol" name="Tentauri Patrol" race="tentauri" faction="tentauri" where_races="tentauri" where_states="Core,Doing Fine">
 		<tier bands="1-2"><ship design="tentauri-scout.pappus" count="1"/></tier>
-		<tier bands="3"><ship design="tentauri-scout" count="1"/><ship design="tentauri-scout.pappus" count="1"/></tier>
-		<tier bands="4-6"><ship design="tentauri-warden.thorn" count="1"/><ship design="tentauri-scout.bramble" count="1"/></tier>
+		<tier bands="3"><ship design="tentauri-scout" count="1"/></tier>
+		<tier bands="4-6"><ship design="tentauri-warden.thorn" count="1"/><ship design="tentauri-scout.bramble" count="0-1"/></tier>
 		<tier bands="7-8"><ship design="tentauri-warden.seedcase" count="1"/><ship design="tentauri-warden" count="1"/></tier>
 		<conduct surrender_chance="60" surrender_hull="0.4" escape_chance="70" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
 		<description>Tentauri watching their own lanes, polite and unhurried.</description>
 	</squad>
 	<squad id="tentauri-joint-operation" name="Tentauri Joint Operation" race="tentauri" faction="tentauri" where_races="any" where_states="Struggling">
 		<tier bands="1-2"><ship design="tentauri-scout.pappus" count="1"/></tier>
-		<tier bands="3"><ship design="tentauri-scout.husk" count="1"/><ship design="tentauri-scout.pappus" count="1"/></tier>
+		<tier bands="3"><ship design="tentauri-scout.husk" count="1"/></tier>
 		<tier bands="4-6"><ship design="tentauri-warden" count="1"/><ship design="spear-grass.seedling" count="1"/></tier>
 		<tier bands="7-8"><ship design="tentauri-warden.vanguard" count="1"/><ship design="spear-grass" count="1"/></tier>
 		<conduct surrender_chance="65" surrender_hull="0.4" escape_chance="65" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
@@ -47,7 +47,7 @@
 	</squad>
 	<squad id="tentauri-resistance" name="Tentauri Rooted" race="tentauri" faction="tentauri" where_races="tentauri" where_states="Occupied">
 		<tier bands="1-2"><ship design="tentauri-scout.pappus" count="1"/></tier>
-		<tier bands="3"><ship design="tentauri-scout.husk" count="1"/><ship design="tentauri-scout.pappus" count="1"/></tier>
+		<tier bands="3"><ship design="tentauri-scout.husk" count="1"/></tier>
 		<tier bands="4-6"><ship design="spear-grass" count="1"/><ship design="tentauri-scout.husk" count="1"/></tier>
 		<tier bands="7-8"><ship design="spear-grass.thicket" count="1"/><ship design="tentauri-warden.thorn" count="1"/></tier>
 		<conduct surrender_chance="60" surrender_hull="0.4" escape_chance="70" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
@@ -57,7 +57,7 @@
 		<tier bands="1-2"><ship design="tentauri-scout.pappus" count="1"/></tier>
 		<tier bands="3"><ship design="tentauri-scout" count="1"/></tier>
 		<tier bands="4-6"><ship design="tentauri-warden" count="1"/></tier>
-		<tier bands="7-8"><ship design="tentauri-warden.vanguard" count="1"/></tier>
+		<tier bands="7-8"><ship design="tentauri-warden.seedcase" count="1"/></tier>
 		<conduct surrender_chance="65" surrender_hull="0.4" escape_chance="65" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
 		<description>Tentauri flying with another fleet for a while (GDD 7G: joining a fleet rather than being sold).</description>
 	</squad>

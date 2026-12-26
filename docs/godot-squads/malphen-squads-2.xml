@@ -32,7 +32,7 @@
 		<description>A Malphen mass at war: it doesn't hate you, but it is hungry.</description>
 	</squad>
 	<squad id="malphen-occupying-growth" name="Malphen Rooted Growth" race="malphen" faction="malphen" where_races="any" where_states="Occupied">
-		<tier bands="1-2"><ship design="polyp.hardened" count="1"/></tier>
+		<tier bands="1-2"><ship design="polyp.hardened" count="1"/><ship design="polyp" count="0-1"/></tier>
 		<tier bands="3-4"><ship design="spawnling" count="1"/><ship design="polyp" count="1"/></tier>
 		<tier bands="5-6"><ship design="spawnling.swollen" count="1"/><ship design="polyp.hardened" count="1"/></tier>
 		<tier bands="7-8"><ship design="spawnling.broodmass" count="1"/><ship design="spawnling.abscess" count="1"/></tier>
@@ -42,7 +42,7 @@
 	<squad id="malphen-reclaimers" name="Malphen Reclaimers" race="malphen" faction="malphen" where_races="any" where_states="Abandoned,Unclaimed">
 		<tier bands="1-2"><ship design="polyp.flak" count="1"/><ship design="polyp" count="1"/></tier>
 		<tier bands="3-4"><ship design="polyp.hardened" count="1"/><ship design="polyp.flak" count="1"/></tier>
-		<tier bands="5-6"><ship design="spawnling.abscess" count="1"/></tier>
+		<tier bands="5-6"><ship design="spawnling.abscess" count="1"/><ship design="polyp.hardened" count="1"/></tier>
 		<tier bands="7-8"><ship design="spawnling.broodmass" count="1"/><ship design="polyp.hardened" count="1"/></tier>
 		<conduct surrender_chance="40" surrender_hull="0.35" escape_chance="30" escape_hull="0.25" targets="shields,engines" hail="malphen"/>
 		<description>Malphen absorbing an abandoned cluster's wrecks, and anything else left lying about.</description>

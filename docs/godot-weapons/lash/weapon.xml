@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Ship Designs, Ai-Generated-Proposal (2026-12-26): alpha weapon set (Manager: Production's goal of 64), for a
+     role the Tentauri lacked, in the Tentauri naming style (race profile). The Tentauri's high-tech beam (race profile 10: three shield layers, few rooms): two damage across three rooms. Cooldown 7 + 3 rooms × 2 × 2 + beam 5 = 24.0; price 1.41 + 12.27 + damage rate 2.9 + beam 0.24 = 16.82; cost 3 rooms × 0.05 = 0.15. Charge time and price built from
+     parts (GDD 8E, docs/reference/weapon-budget-table.md); cost per volley from docs/reference/mawjig-cost-table.md.
+     Bands: 6-8. -->
+<weapon id="lash" name="Lash" race="tentauri" tech="biomechanical" type="beam" power="3" shots="1" damage="2" charge="24.0" cost="0.15" price="16.82" colour="#ff6fd0" bands="6-8" beam_length="120">
+	<description>A heavy tentacle of light that lashes across three rooms.</description>
+</weapon>

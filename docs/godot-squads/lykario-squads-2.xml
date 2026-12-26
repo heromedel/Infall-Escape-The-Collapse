@@ -62,7 +62,7 @@
 		<description>Lykario insisting everything is fine. The hunt goes on; you're the hunt.</description>
 	</squad>
 	<squad id="lykario-ravagers" name="Lykario Ravagers" race="lykario" faction="lykario" where_races="lykario,any" where_states="Doomed,Collapsing">
-		<tier bands="2"><ship design="lykario-whelp" count="2"/></tier>
+		<tier bands="2"><ship design="lykario-whelp" count="1"/></tier>
 		<tier bands="3"><ship design="lykario-whelp.biter" count="1"/><ship design="lykario-whelp" count="1"/></tier>
 		<tier bands="4-5"><ship design="packrunner.raider" count="1"/><ship design="lykario-whelp.biter" count="1"/></tier>
 		<tier bands="6"><ship design="lykario-den.ravager" count="1"/></tier>

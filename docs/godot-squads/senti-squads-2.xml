@@ -16,7 +16,7 @@
 	<squad id="senti-fire-wardens" name="Senti Burning Archive" race="senti" faction="senti" where_races="senti" where_states="Doomed,Collapsing">
 		<tier bands="3"><ship design="relay-picket.ember" count="1"/></tier>
 		<tier bands="4-5"><ship design="relay-picket.ember" count="1"/><ship design="relay-picket.watch" count="1"/></tier>
-		<tier bands="6"><ship design="relay-picket.ember" count="1"/><ship design="quiet-ledger" count="1"/></tier>
+		<tier bands="6"><ship design="quiet-ledger" count="1"/><ship design="relay-picket.ember" count="0-1"/></tier>
 		<tier bands="7-8"><ship design="quiet-ledger.final-archive" count="1"/><ship design="relay-picket.ember" count="1"/></tier>
 		<conduct surrender_chance="0" surrender_hull="0.0" escape_chance="20" escape_hull="0.2" targets="sensors,shields,weapons" hail="senti"/>
 		<description>Doomed Senti setting the living alight. Their own crew don't burn.</description>
@@ -63,7 +63,7 @@
 	<squad id="senti-war-index" name="Senti War Index" race="senti" faction="senti" where_races="senti" where_states="At War">
 		<tier bands="2-3"><ship design="relay-picket" count="1"/></tier>
 		<tier bands="4-5"><ship design="relay-picket.lance" count="1"/><ship design="relay-picket.watch" count="1"/></tier>
-		<tier bands="6"><ship design="senti-index" count="1"/><ship design="relay-picket.lance" count="1"/></tier>
+		<tier bands="6"><ship design="senti-index" count="1"/><ship design="relay-picket.lance" count="0-1"/></tier>
 		<tier bands="7-8"><ship design="senti-index.lexicon" count="1"/><ship design="relay-picket.curator" count="1"/></tier>
 		<conduct surrender_chance="45" surrender_hull="0.35" escape_chance="30" escape_hull="0.3" targets="sensors,shields,weapons" hail="senti"/>
 		<description>Senti at war: logical, thorough, and slow to stop.</description>
