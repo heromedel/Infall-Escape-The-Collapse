@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S5, Tentauri loadouts by band range (GDD 5J), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. Ship names are seeds (race profile, Proposed). -->
+<!-- "Bramble", bands 4-6: the Burr grown up. Weapons A at level 2 carries a Tendril Beam in place of a Defense Laser; the
+     Coil on B gets a layer down for it. Hull and shields for the middle bands. -->
+<loadout id="bramble" ship="tentauri-scout" name="Tentauri Bramble" class="Bramble" inherit="patch" hull="12">
+	<reactor type="pool" level="12"/>
+	<description>A Burr that has grown thorns: a tendril beam that drags across a room, and a Coil to open the way.</description>
+	<system id="weapons" label="A" tile="-2,-1" level="2" wall="west"/>
+	<system id="shields" tile="1,-2" level="4" wall="north"/>
+	<weapons>
+		<weapon id="tendril-beam" mount="3" system="A"/>
+		<weapon id="coil" mount="4" system="B"/>
+	</weapons>
+	<crew>
+		<member race="tentauri" station="piloting"/>
+		<member race="tentauri" station="shields"/>
+		<member race="tentauri" station="weapons"/>
+	</crew>
+	<ai plan="destroy">
+		<target system="shields" weapon="Coil" weight="0.85"/>
+		<target system="weapons" weapon="Tendril Beam" when="enemyShieldsDown" weight="0.85"/>
+		<target system="engines" weapon="Tendril Beam" when="enemyWeaponsDown" weight="0.7"/>
+	</ai>
+</loadout>

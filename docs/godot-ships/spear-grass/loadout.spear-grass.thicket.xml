@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S5, Tentauri loadouts by band range (GDD 5J), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. Ship names are seeds (race profile, Proposed). -->
+<!-- "Thicket", bands 7-8: Spear Grass at full growth. Shields 6, Supershield 4, Weapons A at 3 with a
+     Tendril Beam and a Siphon to knock a layer out, Weapons B with Grasp to hold the enemy's crew in place. -->
+<loadout id="thicket" ship="spear-grass" name="Tentauri Thicket" class="Thicket" inherit="patch" hull="16" missiles="8">
+	<reactor type="pool" level="20"/>
+	<description>Spear Grass at its full height: three shield layers, a Supershield, and a beam that drags across your rooms.</description>
+	<system id="shields" tile="-2,-1" level="6" wall="west"/>
+	<system id="supershield" tile="1,1" level="4" wall="east"/>
+	<system id="weapons" label="A" tile="1,-3" level="3" wall="north"/>
+	<weapons>
+		<weapon id="tendril-beam" mount="1" system="A"/>
+		<weapon id="siphon" mount="2" system="A"/>
+		<weapon id="grasp" mount="3" system="B"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Siphon" weight="0.9"/>
+		<target system="weapons" weapon="Tendril Beam" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="Grasp" weight="0.75"/>
+	</ai>
+</loadout>
