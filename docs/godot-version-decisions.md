@@ -445,8 +445,14 @@ anything Claude added tagged Ai-Generated-Proposal.
   every race. The title offers the Outrider, the Patrol Cutter, the Azurethea Mayfly, the Tentauri Thistledown (in
   place of the Burr, which never passed band 3 as a start), the Mecha Scout Frame, the Lykario Packrunner, the Senti
   Survey Picket and the Malphen Nodule. A starting ship has a player's hull, 30 at least, whatever the enemy design
-  it is taken from carries. The unlocks are stand-ins (reaching band 3, band 5, or a win) until the events in
-  Ship Designs' `start-unlocks.md` exist.
+  it is taken from carries. The unlocks are the fallbacks in Ship Designs' `start-unlocks.md` (reaching band 3, 4 or 5, or a win)
+  until the events it names exist.
+
+- **I — Built (2026-12-26), GDD 11A and 11B (Proposed):** mods. A mod is a folder in `mods/` beside the game (or
+  under `mods` in the user folder), laid out like the game's content: ships, weapons, systems, races, squads and
+  events. An id the game already has is replaced. A folder starting with `_` is not loaded; `mods/_sample-ship` is a
+  working example and `mods/README.md` explains it. The title names the mods loaded. In a LAN game every machine
+  needs the same mods. Not built: zipped folders, and a save keeping its own copy of the ships in play (GDD 11C).
 
 ## 6. Jump Travel
 
@@ -867,7 +873,7 @@ All built in the build of 2026-11-05.
 
 - Player profiles (GV 4G), instant saves with their ship folders
   (GDD 11C, 11D), a Classic settings group (GDD 1K), buying and moving mounts (GDD 8M), the Collection victory by
-  refitting The Colony Ship, and the mod folder with a sample ship.
+  refitting The Colony Ship.
 
 ## Decision log
 

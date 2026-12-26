@@ -165,11 +165,11 @@ static func ship_select(on_pick: Callable, on_back: Callable) -> Overlay:
 	var starts := [
 		["outrider", "Always available. A GATOS scout cruiser with good sensors, a three-shot laser and a light missile. Its power runs through a conduit wheel around an armoured core.", ""],
 		["patrol-cutter", "A tidy GATOS patrol cutter: four crew, twin lasers, a missile and a medbay.", "reach_band_3"],
-		["vein-moth.mayfly", "A winged Azurethea explorer, partly grown: a Stinger that gets through shields every volley, and a Lantern for once a layer is down.", "reach_band_3"],
+		["vein-moth.mayfly", "A winged Azurethea explorer, partly grown: a Stinger that gets through shields every volley, and a Lantern for once a layer is down.", "reach_band_4"],
 		["tentauri-scout.thistledown", "Three Tentauri, two rooms and a Supershield. Its Siphon knocks a shield layer out so the Coil can land.", "reach_band_5"],
 		["light-attack-frame.scout-frame", "A Mecha battle-cross fitted out to range ahead: a Hull Laser that guts ships, and a battlesuit to pop their shields first.", "reach_band_5"],
 		["packrunner", "A Lykario raider with a teleporter and four hunters who would rather board than shoot.", "win"],
-		["relay-picket.survey", "A Senti picket sent out to record the collapse. Its crew don't breathe, and its array brings them back.", "win"],
+		["relay-picket.survey", "A Senti picket sent out to record the collapse. Its crew don't breathe, and its array brings them back.", "reach_band_5"],
 		["spawnling.nodule", "A small Malphen growth that broke away from the mass: a Flesh Mortar, Bone Flak, and glands that mend its crew on every jump.", "win"],
 	]
 	var unlocked := Profile.unlocked()
@@ -178,7 +178,7 @@ static func ship_select(on_pick: Callable, on_back: Callable) -> Overlay:
 		if design == null:
 			continue
 		var open: bool = start[2] == "" or unlocked.has(start[2])
-		var hint: String = {"reach_band_3": "Reach band 3 in any run to unlock.", "reach_band_5": "Reach band 5 in any run to unlock.", "win": "Reach the rim and win to unlock."}.get(start[2], "")
+		var hint: String = {"reach_band_3": "Reach band 3 in any run to unlock.", "reach_band_4": "Reach band 4 in any run to unlock.", "reach_band_5": "Reach band 5 in any run to unlock.", "win": "Reach the rim and win to unlock."}.get(start[2], "")
 		var text := "%s  ·  %s\n%s" % [design.name, design.race.capitalize() if design.race != "terran" else "GATOS", start[1] if open else hint]
 		var button := window.add_button(text, func(): on_pick.call(start[0]); window.close())
 		button.disabled = not open

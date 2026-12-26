@@ -388,6 +388,7 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 | Captains | They store a charge weapon's volleys against shields, aim at the most crowded room or the medbay when a plan says so, and board from an EVA Dock |
 | A hacked room is seen | The room a hacking probe holds shows its crew, fires and breaches |
 | A dock with two kinds of battlesuit | It sends them out in turn |
+| Mods (GDD 11A, 11B) | A folder dropped into `mods/` beside the game adds or replaces ships, weapons, squads and events; a sample ship comes with it |
 | Debug console | `event <ID>` opens any event |
 
 ## Content from the helpers
@@ -422,8 +423,8 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 3. **Store stock by state:** Eco's table (F21). The smallest count of any state the cluster is in applies.
 4. **Civilians pay nothing:** a ship with no weapons gives no Mawjig when destroyed, so convoys are never a way to
    earn (Infall: Manager approved this for the night).
-5. **The eight starts and their unlocks:** the Thistledown in place of the Burr; unlocks are stand-ins (reaching
-   band 3, band 5, or a win) until the events in Ship Designs' `start-unlocks.md` exist.
+5. **The eight starts and their unlocks:** the Thistledown in place of the Burr; the unlocks are the fallbacks in
+   Ship Designs' `start-unlocks.md` (reaching band 3, 4 or 5, or a win) until the events it names exist.
 6. **The Admiral's larger vote counts one and a half,** and each machine has one voice in a vote.
 7. **When the host's machine goes** (Admiral transfer on), a fight in progress starts over on the new host, as on
    Continue.
@@ -447,7 +448,7 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 
 - Player profiles (GV 4G).
 - Instant saves with their ship folders (GDD 11C, 11D): left for heromedel, as Infall: Manager asked.
-- A Classic settings group (GDD 1K), buying and moving mounts (GDD 8M), the mod folder with a sample ship.
+- A Classic settings group (GDD 1K), buying and moving mounts (GDD 8M).
 - The Collection victory by refitting The Colony Ship.
 - Ship Designs' `final-vector-variants.xml` (escorts replaced from a pool at a second and third meeting) and
   `mercenaries.xml` (the hired ship by race and band): both files are on `Cloud-C-ShipDesign`. The second needs

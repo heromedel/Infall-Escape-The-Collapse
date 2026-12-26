@@ -932,6 +932,8 @@ func open_menu(view: PlayerView) -> void:
 func _check_unlocks() -> void:
 	if run.band() >= 3 and Profile.unlock("reach_band_3"):
 		run.log_book.write("unlocked", {"ship": "patrol-cutter"}, "Unlocked the GATOS Patrol Cutter as a starting ship.")
+	if run.band() >= 4:
+		Profile.unlock("reach_band_4")
 	if run.band() >= 5:
 		Profile.unlock("reach_band_5")
 
