@@ -1012,3 +1012,6 @@ All still fit their bands; the Scavenger is still light for bands 4–5 (F34).
   about 18 low, 28 medium and 17 high; crew in about 19; weapons in about 11. Within about a quarter either way is
   fine, so a story that earns a gift can keep it. Lori's 13 risk-tied lifts (F32) are already in and count towards
   the highs and mediums.
+- **Revised (2026-12-26):** the Antenna is now its own weapon (2 power, 2 shots of 1 ion and a 2 s stun, 16 s,
+  11.78, 0.12 a volley), beside Brownout (2 ion, one shot) 10.49 and Capacitor 10.71: fits. The Sphinx, its
+  Weapons raised to 4 to carry it, is now 462.02 and still fits bands 4–6. The Pounce has its bands.
