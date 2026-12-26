@@ -70,7 +70,7 @@ func execute(line: String) -> void:
 		return
 	match words[0]:
 		"help":
-			_say("mawjig <amount>, win, heal, reveal, fight [squad], band <n>, ship <design>, crew <race>")
+			_say("mawjig <amount>, win, heal, reveal, fight [squad], event <ID>, band <n>, ship <design>, crew <race>")
 		"mawjig":
 			run.earn(Mawjig.amount(float(words[1]) if words.size() > 1 else 10.0))
 			_say("Mawjig now %s" % Mawjig.format(run.mawjig))
@@ -92,6 +92,12 @@ func execute(line: String) -> void:
 		"fight":
 			main.start_fight(words[1] if words.size() > 1 else "")
 			_say("Fight started.")
+		"event":
+			if words.size() > 1 and Library.events.has(words[1]):
+				main.show_event(Library.events[words[1]])
+				_say("Event %s." % words[1])
+			else:
+				_say("No such event.")
 		"band":
 			var wanted := int(words[1]) if words.size() > 1 else run.band() + 1
 			for index in run.galaxy.clusters.size():

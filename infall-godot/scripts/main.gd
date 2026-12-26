@@ -59,6 +59,13 @@ func _ready() -> void:
 	Overlay.press_shared = func(window: Overlay, page: int, index: int):
 		session.submit(_answering_player(), {"k": "shared", "w": window.serial, "pg": page, "i": index})
 	Overlay.may_answer = func(): return session.admiral_is_local()
+	Overlay.press_vote = func(window: Overlay, page: int, index: int):
+		session.submit(_answering_player(), {"k": "vote", "w": window.serial, "pg": page, "i": index})
+	Overlay.vote_decides = func(): return _vote_decides()
+	Overlay.vote_words = func(window: Overlay): return _vote_words(window)
+	session.players_changed.connect(func():
+		for window in _shared_windows():
+			window.show_votes())
 	LowMawjigWarning.current_run = func(): return run
 	session.add_local_player("keys")
 	show_title()
@@ -70,6 +77,9 @@ func _ready() -> void:
 func _exit_tree() -> void:
 	Overlay.press_shared = Callable()
 	Overlay.may_answer = Callable()
+	Overlay.press_vote = Callable()
+	Overlay.vote_decides = Callable()
+	Overlay.vote_words = Callable()
 	LowMawjigWarning.current_run = Callable()
 	Settings.rule_changed = Callable()
 
@@ -244,6 +254,69 @@ func _answering_player() -> int:
 	return session.admiral if session.admiral_is_local() else session.first_local_id()
 
 
+# --- Votes on an event's choices (GDD 4M) -----------------------------------------------------------------------
+
+## Whether the players' vote picks an event's choice: the setting says so and more than one machine plays.
+func _vote_decides() -> bool:
+	return String(Settings.get_value("event_choices", "Admiral Makes Final Decision")) != "Admiral Makes Final Decision" and session.voters().size() > 1
+
+
+## How much a player's vote counts: the Admiral's for one and a half under Admiral Has Larger Vote, so it settles
+## an even split and two Commodores together still outvote it (Ai-Generated-Proposal for the weight).
+func _vote_weight(player: int) -> float:
+	return 1.5 if player == session.admiral and String(Settings.get_value("event_choices", "")) == "Admiral Has Larger Vote" else 1.0
+
+
+## The choice a window's votes pick: the most votes; an even split goes the Admiral's way, else to the first choice.
+func _vote_winner(window: Overlay) -> int:
+	var totals := {}
+	for player in window.votes:
+		if session.voters().has(int(player)):
+			totals[window.votes[player]] = float(totals.get(window.votes[player], 0.0)) + _vote_weight(int(player))
+	var best := -1
+	var most := 0.0
+	var keys: Array = totals.keys()
+	keys.sort()
+	for index in keys:
+		var admirals: bool = window.votes.get(session.admiral, -1) == index
+		if totals[index] > most + 0.001 or (absf(totals[index] - most) <= 0.001 and admirals):
+			most = totals[index]
+			best = int(index)
+	return best
+
+
+## The host turns a finished vote into the choice, on the stream so every machine takes it at the same moment.
+func count_event_votes(force: bool = false) -> void:
+	if not session.is_host or not _vote_decides():
+		return
+	for window in _shared_windows():
+		if not window.voting or window.vote_sent or window.votes.is_empty():
+			continue
+		var waiting := session.voters().filter(func(id): return not window.votes.has(id))
+		if waiting.is_empty() or force:
+			var winner := _vote_winner(window)
+			if winner >= 0:
+				window.vote_sent = true
+				session.submit(session.admiral, {"k": "shared", "w": window.serial, "pg": window.page, "i": winner})
+
+
+## The line under an event's choices: who has voted for what, and who is still to vote (GDD 4L).
+func _vote_words(window: Overlay) -> String:
+	var voters := session.voters()
+	if voters.size() <= 1:
+		return ""
+	var parts := PackedStringArray()
+	for id in voters:
+		if window.votes.has(id):
+			parts.append("%s: %d" % [session.titled_name(id), int(window.votes[id]) + 1])
+		elif _vote_decides() or id != session.admiral:
+			parts.append("%s: ..." % session.titled_name(id))
+	if _vote_decides():
+		var rule := "The vote decides" if String(Settings.get_value("event_choices", "")) == "Vote Determines Choice" else "The vote decides, and the Admiral's counts for more"
+		return "%s.  %s.  The Admiral can press their choice again to end the vote." % [rule, "  ·  ".join(parts)]
+	return "Votes  ·  %s.  The Admiral decides." % "  ·  ".join(parts)
+
+
 func open_players(view: PlayerView = null) -> void:
 	var window := PlayersWindow.new()
 	window.open(session, self)
@@ -292,6 +365,16 @@ func apply_order(order: Dictionary) -> void:
 			for window in _shared_windows():
 				if window.serial == int(order.w):
 					window.press(int(order.pg), int(order.i))
+		"vote":
+			for window in _shared_windows():
+				if window.serial == int(order.w):
+					var again: bool = window.vote(int(order.pg), int(order.i), int(order.get("p", 0)))
+					# The Admiral pressing their choice a second time ends a stalled vote (GDD 4J)
+					count_event_votes(again and int(order.get("p", 0)) == session.admiral)
+		"pause_vote":
+			if battle:
+				battle.pause_votes = order.ids
+				battle.pause_votes_needed = int(order.need)
 		"jump":
 			await jump_to(int(order.to))
 		"wait":

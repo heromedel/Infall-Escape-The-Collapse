@@ -637,7 +637,7 @@ func _give(order: Dictionary) -> void:
 
 
 func toggle_pause() -> void:
-	if not is_admiral():
+	if not is_admiral() and (String(Settings.get_value("pause_control", "Admiral")) == "Admiral" or session.here_count() <= 1):
 		hud.flash_message("Only the Admiral pauses (%s)." % session.titled_name(session.admiral))
 		return
 	_give({"k": "pause", "on": not battle.paused})

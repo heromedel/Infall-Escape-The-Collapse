@@ -16,6 +16,13 @@ var shared := false
 var serial := 0                       # which shared window this is, counted the same way on every machine
 var page := 0                         # how many times its buttons were replaced, so a late press can't hit new ones
 var _actions: Array[Callable] = []
+var voting := false                   # this page's buttons are choices the players vote on (GDD 4M)
+var votes := {}                       # player id -> the button they voted for, on this page
+var vote_sent := false                # the host has turned this page's vote into a choice
+var _vote_label: Label = null
+static var press_vote: Callable       # Main: (window, page, index) -> sends this machine's vote
+static var vote_decides: Callable     # Main: () -> whether the players' vote picks the choice (the Admiral votes too)
+static var vote_words: Callable       # Main: (window) -> the line that says who has voted for what
 static var press_shared: Callable     # Main: (window, page, index) -> sends the press
 static var may_answer: Callable       # Main: () -> whether a player here is the Admiral
 
@@ -64,6 +71,9 @@ func clear(box: Container) -> void:
 	if shared:
 		page += 1
 		_actions.clear()
+		votes.clear()
+		vote_sent = false
+		_vote_label = null
 	for child in box.get_children():
 		box.remove_child(child)
 		child.queue_free()
@@ -114,8 +124,11 @@ func add_button(text: String, on_press: Callable, colour: Color = UiColours.TEXT
 		_actions.append(on_press)
 		button.pressed.connect(func(): _ask(my_page, index, confirm_cost))
 		if may_answer.is_valid() and not may_answer.call():
-			button.disabled = true
-			button.tooltip_text = "The Admiral chooses."
+			if voting:
+				button.tooltip_text = "Your vote. Everyone sees it."      # GDD 4M: players may vote and the Admiral sees their votes
+			else:
+				button.disabled = true
+				button.tooltip_text = "The Admiral chooses."
 	button.alignment = HORIZONTAL_ALIGNMENT_LEFT
 	button.add_theme_color_override("font_color", colour)
 	button.add_theme_color_override("font_hover_color", colour.lightened(0.3))
@@ -150,8 +163,37 @@ func _unhandled_key_input(event: InputEvent) -> void:
 
 ## A press of a shared window's button, asked for here: it goes to the stream (after the low Mawjig warning).
 func _ask(my_page: int, index: int, cost: int) -> void:
-	if press_shared.is_valid():
+	# On a page the players vote on, a press is a vote unless it is the Admiral's and the Admiral decides
+	var as_vote: bool = voting and press_vote.is_valid() and ((may_answer.is_valid() and not may_answer.call()) or (vote_decides.is_valid() and vote_decides.call()))
+	if as_vote:
+		LowMawjigWarning.confirm_cost(self, cost, func(): press_vote.call(self, my_page, index))
+	elif press_shared.is_valid():
 		LowMawjigWarning.confirm_cost(self, cost, func(): press_shared.call(self, my_page, index))
+
+
+## A player's vote, as it comes back from the stream on every machine. Returns whether it was their second press of
+## the same choice.
+func vote(at_page: int, index: int, player: int) -> bool:
+	if at_page != page or not voting or index < 0 or index >= _actions.size():
+		return false
+	var again: bool = votes.get(player, -1) == index
+	votes[player] = index
+	show_votes()
+	return again
+
+
+## The line under the choices that says who has voted for what (GDD 4L).
+func add_vote_line() -> void:
+	_vote_label = UiKit.label("", 15, UiColours.TEXT_DIM, true)
+	_vote_label.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	body.add_child(_vote_label)
+	show_votes()
+
+
+func show_votes() -> void:
+	if _vote_label and is_instance_valid(_vote_label) and vote_words.is_valid():
+		_vote_label.text = vote_words.call(self)
+		_vote_label.visible = not _vote_label.text.is_empty()
 
 
 ## The press, as it comes back from the stream on every machine.

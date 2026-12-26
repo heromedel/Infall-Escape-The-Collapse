@@ -14,6 +14,8 @@ const TICK_SECONDS := 0.05
 var encounter: Encounter
 var run: RunState
 var paused: bool = false
+var pause_votes: Array = []          # who has voted to pause or resume so far (GDD 4H, 4L)
+var pause_votes_needed: int = 0
 var paused_by: int = 0               # the player who paused, for the indicator (GDD 4L)
 var hold_pause: bool = false         # a shared window is open (an event): nobody plays the battle meanwhile
 var store_here: bool = false

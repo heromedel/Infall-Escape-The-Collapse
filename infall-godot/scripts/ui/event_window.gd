@@ -30,6 +30,7 @@ func _show_opening() -> void:
 		add_title(def.title)
 	add_text(runner.fill_text(runner.event_text(def)), 21)
 	add_separator()
+	voting = def.choices.filter(func(choice): return runner.can_take(choice)).size() >= 2      # an event's choices are what players vote on (GDD 4M)
 	var number := 1
 	for choice in def.choices:
 		if not runner.can_take(choice):
@@ -39,12 +40,14 @@ func _show_opening() -> void:
 		var label := "%d. %s%s" % [number, (runner.requirement_label(choice) + " ") if blue or String(choice.requires).begins_with("mawjig") or choice.requires == "renewal" else "", runner.fill_text(choice.text, crew_name)]
 		add_button(label, func(): _choose(choice, crew_name), BLUE if blue else UiColours.TEXT, runner.most_given_away(choice))
 		number += 1
+	add_vote_line()
 
 
 func _choose(choice: Dictionary, crew_name: String) -> void:
 	if _chosen:
 		return      # an event is answered once: its effects must never be applied twice
 	_chosen = true
+	voting = false
 	var result := runner.resolve(choice, crew_name)
 	if String(result.text).is_empty() and result.lines.is_empty():
 		_finish(result)

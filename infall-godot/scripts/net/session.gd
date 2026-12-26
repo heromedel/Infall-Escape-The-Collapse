@@ -32,6 +32,7 @@ var main: Node                        # plays the stream: apply_item(), can_tick
 var busy := false                     # playing an item that waits (the jump's flash), so no ticks are sent meanwhile
 var catching_up := false              # playing a long backlog: no animations or sounds
 var remote_hold := false              # the Admiral, on another machine, has a window open
+var pause_votes: Array = []           # the host's count of who has voted to pause or resume (GDD 4H: All, Majority)
 var tick_progress := 0.0              # 0 to 1 between ticks, for smooth drawing
 
 var _queue: Array = []
@@ -137,6 +138,20 @@ func here_count() -> int:
 	return players.filter(func(p): return p.here).size()
 
 
+## Who votes on an event's choices (GDD 4M): one voice for each machine, since a machine shows one window; the
+## Admiral where they sit, else the first player there.
+func voters() -> Array[int]:
+	var by_machine := {}
+	for player in players:
+		if player.here and (not by_machine.has(player.peer) or player.id == admiral):
+			by_machine[player.peer] = int(player.id)
+	var list: Array[int] = []
+	for id in by_machine.values():
+		list.append(id)
+	list.sort()
+	return list
+
+
 ## The Admiral's own windows hold the battle. On the host that is read when the clock ticks; another machine tells
 ## the host.
 func local_hold_changed() -> void:
@@ -218,6 +233,11 @@ func _players_changed() -> void:
 	if is_host and _peer:
 		_players_list.rpc(players, admiral)
 	players_changed.emit()
+	# Someone who has gone drops out of the counts (GDD 4J): a vote that was waiting for them may now be complete
+	if is_host and main and main.run:
+		if not pause_votes.is_empty():
+			_count_pause_votes(0, false)
+		main.count_event_votes()
 
 
 # --- Orders and the stream ------------------------------------------------------------------------------------
@@ -232,6 +252,9 @@ func submit(player_id: int, order: Dictionary) -> void:
 
 
 func _sequence(order: Dictionary) -> void:
+	if String(order.k) == "pause" and int(order.get("p", 0)) != 0:
+		_pause_asked(int(order.p))
+		return
 	if String(order.k) in ADMIRAL_ORDERS and int(order.get("p", 0)) != admiral and not (order.k == "rule" and int(order.get("p", 0)) == first_local_id()):
 		return
 	var why: String = main.refusal(order) if main else ""
@@ -239,6 +262,41 @@ func _sequence(order: Dictionary) -> void:
 		_refuse(int(order.get("p", 0)), why)   # a ship or crew member assigned to someone else (GV 4I)
 		return
 	_emit(order)
+
+
+## A player pressed pause (GDD 4H). Admiral: only the Admiral's press counts. Any: anyone's. All and Majority: a
+## press is a vote for the change, and a second press takes it back; the change happens when every player, or more
+## than half, has voted. The Admiral pressing a second time ends a stalled vote (GDD 4J).
+func _pause_asked(from: int) -> void:
+	var mode := String(Settings.get_value("pause_control", "Admiral"))
+	if mode == "Admiral" or here_count() <= 1:
+		if from == admiral or here_count() <= 1:
+			_emit({"k": "pause", "on": not _paused_now(), "p": from})
+		return
+	if mode == "Any":
+		_emit({"k": "pause", "on": not _paused_now(), "p": from})
+		return
+	var force := from == admiral and pause_votes.has(from)
+	if pause_votes.has(from) and not force:
+		pause_votes.erase(from)
+	elif not pause_votes.has(from):
+		pause_votes.append(from)
+	_count_pause_votes(from, force)
+
+
+func _paused_now() -> bool:
+	return main != null and main.battle != null and main.battle.paused
+
+
+func _count_pause_votes(from: int, force: bool) -> void:
+	var here: Array = players.filter(func(p): return p.here).map(func(p): return int(p.id))
+	pause_votes = pause_votes.filter(func(id): return here.has(id))
+	var needed: int = here.size() if String(Settings.get_value("pause_control", "Admiral")) == "All" else here.size() / 2 + 1
+	if force or pause_votes.size() >= needed:
+		var by: int = from if from != 0 else (int(pause_votes.back()) if not pause_votes.is_empty() else admiral)
+		pause_votes.clear()
+		_emit({"k": "pause", "on": not _paused_now(), "p": by})
+	_emit({"k": "pause_vote", "ids": pause_votes.duplicate(), "need": needed, "p": 0})
 
 
 ## Tells a player their order was refused, on whichever machine they play.
@@ -357,6 +415,7 @@ func _pass_on(item: Dictionary) -> void:
 ## by quitting to the title) used to leave the player of the queue busy for good: nothing was played after it, in
 ## that run or any later one, so no window could be answered.
 func _forget_what_was_playing() -> void:
+	pause_votes.clear()
 	_generation += 1
 	_queue.clear()
 	busy = false
