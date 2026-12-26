@@ -860,7 +860,7 @@ Ai-Generated-Proposal.
   crew risks. Safe, free choices stay low.
 - **The 48 fixed costs** (1.21 to 7.26, i.e. 5 to 30 scrap) are genre-sized and fine, as long as each event keeps a
   choice that doesn't pay.
-- The built events would reach the target with about 4 lows up to medium and 7 mediums up to high.
+- The built events would reach the target with about 9 lows up to medium and 7 mediums up to high.
 
 ## F33. Bands 7–8 rewards, the difficulty levels, and per-start balance (2026-12-26, for heromedel's review)
 
