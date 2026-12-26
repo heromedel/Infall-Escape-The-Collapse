@@ -32,6 +32,9 @@
 		<choice text="Offer one of them a place in your AAA." requires="system:aaa">
 			<outcome><text>One avatar asks to be broadcast across. It arrives on your ship a moment later, already at work.</text><crew race="senti"/></outcome>
 		</choice>
+		<choice text="Run a conduit from your AZC to the relay." requires="system:azc">
+			<outcome><text>Your ZeroPoint Core carries the relay while its avatars sort out what they can save. Every one of them stays lit. In thanks, the relay sends its charts and one of its weapons.</text><reveal/><weapon tier="low" race="senti"/></outcome>
+		</choice>
 		<choice text="Strip its battery for yourself.">
 			<outcome><text>You take the battery. Behind you, the relay goes dark, and its avatars with it.</text><mawjig size="medium"/></outcome>
 		</choice>
@@ -64,6 +67,9 @@
 		</choice>
 		<choice text="Offer to carry one of them too." requires="system:aaa">
 			<outcome><text>The records come across, and one avatar with them. The others go dark a moment later.</text><crew race="senti"/><weapon tier="low" race="senti"/></outcome>
+		</choice>
+		<choice text="Power their array from your Backup Battery." requires="system:backup-battery">
+			<outcome><text>Your battery holds their array up a little longer. It is long enough to send everything: their records, their charts and their best weapon.</text><weapon tier="mid" race="senti"/><reveal/></outcome>
 		</choice>
 		<choice text="Leave them."/>
 	</event>
@@ -123,6 +129,9 @@
 		<choice text="Let {crew} ask for the records." requires="crew:senti">
 			<outcome><text>{crew} asks, Senti to Senti. The records come free. One of the cured refugees joins your crew.</text><crew race="refugees"/></outcome>
 		</choice>
+		<choice text="Treat the sick in your Medbay." requires="system:medbay">
+			<outcome><text>You bring the sickest aboard in shifts. Your Medbay doesn't know the sickness, but it keeps them alive until they beat it. One of them stays on as crew.</text><crew race="refugees"/></outcome>
+		</choice>
 		<choice text="Leave."/>
 	</event>
 
@@ -135,7 +144,7 @@
 			<outcome><text>The array's guards come out to stop you.</text><fight squad="mecha-light-attack" preys="yes" then="SENTI_OCCUPIED_ARRAY_LIT"/></outcome>
 		</choice>
 		<choice text="Restart it remotely." requires="system:hacking">
-			<outcome><text>Your probe slips into the array and switches it back on. Avatars light up all over the cluster. The Senti send charts and a weapon before the Mecha work out what happened.</text><reveal/><weapon tier="low" race="senti"/></outcome>
+			<outcome><text>You reach into the array and switch it back on. Avatars light up all over the cluster. The Senti send charts and a weapon before the Mecha work out what happened.</text><reveal/><weapon tier="low" race="senti"/></outcome>
 		</choice>
 		<choice text="Leave."/>
 	</event>
@@ -249,6 +258,9 @@
 		</choice>
 		<choice text="Let {crew} race their packleader for it." requires="crew:lykario">
 			<outcome><text>{crew} challenges the packleader to a race through the wrecks and wins by a whisker. The pack lets you go, cheering, and the packleader asks to come with you.</text><crew race="lykario"/></outcome>
+		</choice>
+		<choice text="Show them your Weapon Pod." requires="system:weapon-pod">
+			<outcome><text>The pack takes one look at the pod and howls with delight. "Now that's a hunter!" They want a race, not a fight, and you win it. The packleader sends a share of the last thing they caught.</text><mawjig size="low"/></outcome>
 		</choice>
 		<choice text="Cloak and slip away." requires="system:cloaking">
 			<outcome><text>You vanish. The pack sniffs around for a while, then goes looking for other prey.</text></outcome>
@@ -382,6 +394,9 @@
 		</choice>
 		<choice text="Let {crew} go in first." requires="crew:lykario">
 			<outcome><text>{crew} walks straight past every trap without being told where they are. You take what you want.</text><weapon tier="mid"/><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Send in someone your Growth Organ can grow back." requires="system:growth-organ">
+			<outcome><text>Your volunteer walks into every trap in the den, and your ship grows them back afterwards, a little stranger than before. You take everything.</text><weapon tier="mid"/><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Leave it."/>
 	</event>

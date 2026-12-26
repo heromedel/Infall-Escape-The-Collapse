@@ -24,6 +24,9 @@
 		<choice text="Give some of yours to the ships at the back." requires="mawjig:2.42">
 			<outcome><text>The dock master reads your transfer out on every channel. Before you leave, a pilot from the back of the line asks to fly with you instead.</text><mawjig amount="-2.42"/><crew race="terran"/></outcome>
 		</choice>
+		<choice text="Power the hub's converter from your AZC." requires="system:azc">
+			<outcome><text>You run a conduit across to the hub. Your ZeroPoint Core carries its converter until the engineers have it patched, and the line starts moving again. The dock master gives your squad a double share.</text><mawjig size="medium"/></outcome>
+		</choice>
 		<choice text="Push to the front.">
 			<outcome weight="1"><text>Nobody stops you. Nobody forgets it either. You take your share and go.</text><mawjig size="low"/></outcome>
 			<outcome weight="1"><text>The ships in the line close ranks around the beacon. "Not here," the dock master says. "Not today."</text><fight squad="gatos-checkpoint"/></outcome>
@@ -153,6 +156,10 @@
 		</choice>
 		<choice text="Let {crew} haggle in Mecha code." requires="crew_with:mecha:servicing-core,evb-dock">
 			<outcome><text>{crew} and the yard boss trade clipped bursts of code until the price is half what it was. One prisoner comes out, and joins your crew.</text><mawjig amount="-3.63"/><crew race="terran"/></outcome>
+		</choice>
+		<choice text="Send suited crew in through the yard's airlocks." requires="system:eva-dock,evb-dock">
+			<outcome weight="2"><text>Your crew cross in suits, open one cell from the inside and bring the prisoner back the same way. Nobody in the yard notices until you've gone.</text><crew race="terran"/></outcome>
+			<outcome weight="1"><text>Your crew get the prisoner out, but a guard sees the suits on the way back.</text><crew race="terran"/><fight squad="mecha-light-attack"/></outcome>
 		</choice>
 		<choice text="Leave."/>
 	</event>

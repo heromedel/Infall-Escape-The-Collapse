@@ -266,6 +266,9 @@
 		<choice text="Add your Supershield to the wall." requires="crew_with:tentauri:supershield">
 			<outcome><text>{crew} joins your Supershield to theirs. The wall grows too strong for the raiders, and they leave. The Tentauri send you a weapon of their own as thanks.</text><weapon tier="mid" race="tentauri"/></outcome>
 		</choice>
+		<choice text="Add your Shield Projector's layers to the wall." requires="system:shield-projector">
+			<outcome><text>Your layers fill the gap the raiders were looking for, and the raiders leave. The Tentauri say nothing, but they send a little Mawjig across.</text><mawjig size="low"/></outcome>
+		</choice>
 		<choice text="Shelter inside the wall.">
 			<outcome><text>You wait inside while the wall takes the raiders' fire. It holds, barely. The Tentauri say nothing about it.</text></outcome>
 		</choice>
@@ -310,6 +313,9 @@
 		</choice>
 		<choice text="Let {crew} help them fly it." requires="crew:tentauri">
 			<outcome><text>{crew} talks them through flying on one engine, working four stations over the comm. In return, they teach {crew} a trick with shields.</text><xp skill="shields" amount="25"/><reveal/></outcome>
+		</choice>
+		<choice text="Jump-start its engine with your Backup Battery." requires="system:backup-battery">
+			<outcome><text>One burst from your battery and the dark engine lights. The two Tentauri send you their charts, from every territory they have passed through.</text><reveal/></outcome>
 		</choice>
 		<choice text="Leave them."/>
 	</event>

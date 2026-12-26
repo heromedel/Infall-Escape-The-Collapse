@@ -23,6 +23,9 @@
 		<choice text="Let {crew} fly the rescue." requires="crew:lykario">
 			<outcome><text>{crew} threads your ship between the rocks with no room to spare and tows the rig out without a scratch. The miners can't stop talking about it.</text><xp skill="piloting" amount="25"/><mawjig size="medium"/></outcome>
 		</choice>
+		<choice text="Layer your Shield Projector over the rig while you push." requires="system:shield-projector">
+			<outcome><text>Your layers take the grinding rock instead of your hulls. The rig comes free. One of the miners asks to come with you, and the rest send you their ore.</text><crew race="region"/><mawjig size="low"/></outcome>
+		</choice>
 		<choice text="Leave them."/>
 	</event>
 
@@ -34,6 +37,12 @@
 		</choice>
 		<choice text="Scan it before you cut." requires="system:sensors">
 			<outcome><text>Your scan finds the trap. You cut around it and take everything.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
+		</choice>
+		<choice text="Cut it open behind your polarized hull." requires="system:hull-polarizer">
+			<outcome><text>The trap goes off against your Hull Polarizer and does nothing at all. You take everything in the cache.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
+		</choice>
+		<choice text="Send in someone your Growth Organ can grow back." requires="system:growth-organ">
+			<outcome><text>Your volunteer opens the hatch and sets off the trap. Your ship grows them back. The cache is yours.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
 		</choice>
 		<choice text="Leave it sealed."/>
 	</event>
@@ -47,6 +56,9 @@
 		<choice text="Let {crew} shield the dive." requires="crew_with:tentauri:supershield">
 			<outcome><text>{crew} holds a Supershield between your ships and the star all the way in and all the way out. Not a mark on you.</text><mawjig size="medium"/></outcome>
 		</choice>
+		<choice text="Layer your Shield Projector against the flares." requires="system:shield-projector">
+			<outcome><text>Your projector stacks layer on layer between you and the star. The flares burn through a few of them, but your hulls barely feel it.</text><hull amount="-1"/><mawjig size="medium"/></outcome>
+		</choice>
 		<choice text="Stay well back."/>
 	</event>
 
@@ -57,6 +69,12 @@
 		</choice>
 		<choice text="Teleport its crew off." requires="system:crew-teleporter">
 			<outcome><text>You pull the crew off one by one. The last of them comes across as their ship goes into the light. They give you everything they managed to carry.</text><crew race="region"/><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Give its engines a burst from your Backup Battery." requires="system:backup-battery">
+			<outcome><text>You get a line on it and dump your battery's charge into its engines. They light just long enough to climb out of the glare. Its pilot joins your crew.</text><crew race="region"/></outcome>
+		</choice>
+		<choice text="Send a suited crew member across to restart its engines." requires="system:eva-dock,evb-dock">
+			<outcome><text>Your crew member crosses in the glare and gets one engine lit. The ship climbs out on its own. Your crew member comes back burned, but the ship's pilot comes with them, to join you.</text><crew_hurt amount="25"/><crew race="region"/></outcome>
 		</choice>
 		<choice text="You can't reach it in time."/>
 	</event>
@@ -110,8 +128,14 @@
 		<choice text="Drive off the scavengers.">
 			<outcome><text>The scavengers are as weak in the storm as you are, and they don't like it either.</text><fight squad="terran-scrappers" then="HAZARD_ION_CONVOY_PAID"/></outcome>
 		</choice>
+		<choice text="Restart the convoy from your AZC." requires="system:azc">
+			<outcome><text>You run conduits to the nearest ships. Your ZeroPoint Core brings them back to life. The convoy's guns come on and the scavengers leave. Its captains pay you, and one of their crew asks to fly with you.</text><mawjig size="low"/><crew race="region"/></outcome>
+		</choice>
 		<choice text="Join the scavengers.">
 			<outcome><text>You take your share of the nearest ship. Its crew watch you do it through their windows.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Send suited crew across to wake the convoy's guns." requires="system:eva-dock,evb-dock">
+			<outcome><text>Your crew cross to the nearest ships and get their guns working by hand. The scavengers find the convoy fighting back, and leave. Its captains pay you.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Move on."/>
 	</event>
@@ -132,6 +156,9 @@
 		<choice text="Let {crew} shield you both." requires="crew_with:tentauri:supershield">
 			<outcome><text>{crew} wraps both ships in a Supershield, and the shear slides off it. The ship you saved falls in beside your squad.</text><ship design="pirate-scrapper" hull="6"/></outcome>
 		</choice>
+		<choice text="Pull it free with your polarized hull." requires="system:hull-polarizer">
+			<outcome><text>The shear tears at your hull and finds nothing to tear. Your Hull Polarizer holds while you drag the other ship loose. Its captain joins your crew.</text><crew race="region"/></outcome>
+		</choice>
 		<choice text="Keep your distance.">
 			<outcome><text>You watch until the last plate goes, and then you jump.</text></outcome>
 		</choice>
@@ -146,6 +173,9 @@
 		</choice>
 		<choice text="Let {crew} copy their records." requires="crew:senti">
 			<outcome><text>{crew} copies everything in an instant, so the survey ship can leave now. "Kept," {crew} says. "Now go."</text><reveal/></outcome>
+		</choice>
+		<choice text="Shelter them behind your polarized hull." requires="system:hull-polarizer">
+			<outcome><text>You hold your ship between them and the edge. The shear can't get a grip on a polarized hull. They finish their pass and send you everything they recorded.</text><reveal/></outcome>
 		</choice>
 		<choice text="Leave them to it."/>
 	</event>

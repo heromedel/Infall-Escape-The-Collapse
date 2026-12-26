@@ -34,6 +34,9 @@
 		<choice text="Refuse.">
 			<outcome><text>"Then we'll take the win the hard way."</text><fight squad="mecha-raiders"/></outcome>
 		</choice>
+		<choice text="Point your Weapon Pod at them." requires="system:weapon-pod">
+			<outcome><text>They know a Mecha pod when they see one, and they know what it does to frames. "Fine. Nobody wins today." They leave.</text></outcome>
+		</choice>
 		<choice text="Show them you're stronger." also="squad:3">
 			<outcome weight="1"><text>They count your ships, and decide a win isn't worth it today.</text></outcome>
 			<outcome weight="1"><text>They count your ships, and decide the challenge is worth it.</text><fight squad="mecha-raiders"/></outcome>
@@ -63,7 +66,7 @@
 			<outcome><text>They don't hold back. They've got nothing left to save it for.</text><fight squad="mecha-raiders"/></outcome>
 		</choice>
 		<choice text="Choke their suits' air." requires="system:hacking">
-			<outcome><text>Your probe finds their life support. One by one, the raiders have to disengage to fix it, and the pack breaks off.</text></outcome>
+			<outcome><text>You reach into their suits' life support. One by one, the raiders have to disengage to fix it, and the pack breaks off.</text></outcome>
 		</choice>
 		<choice text="Throw them a prize to chase." requires="mawjig:2.42">
 			<outcome><text>You jettison a crate of Mawjig. Half the pack goes after it, and the other half has to go after them.</text><mawjig amount="-2.42"/></outcome>
@@ -162,6 +165,9 @@
 		<choice text="Submit to the inspection.">
 			<outcome><text>They take their share and wave you on.</text><mawjig amount="-2.42"/></outcome>
 		</choice>
+		<choice text="Let them scan your Weapon Pod." requires="system:weapon-pod">
+			<outcome><text>The garrison frame sees a Mecha pod on your ship and decides you must be someone who matters. "Carry on." They take nothing.</text></outcome>
+		</choice>
 		<choice text="Refuse.">
 			<outcome><text>"Even better. A challenge."</text><fight squad="mecha-light-attack"/></outcome>
 		</choice>
@@ -240,6 +246,9 @@
 		</choice>
 		<choice text="Let {crew} find which part is still alive." requires="crew:lykario">
 			<outcome><text>{crew}'s Animal Senses find the survivor's Life Signs at once. They find the growth's too, and which way it is moving. You cut in where it isn't.</text><crew race="region"/></outcome>
+		</choice>
+		<choice text="Cut them out and rush them to your Medbay." requires="system:medbay">
+			<outcome><text>You cut fast and don't stop to be careful. The growth has its teeth in the survivor, but your Medbay gets them through it. A second survivor was hiding behind them.</text><crew race="region"/><crew race="region"/></outcome>
 		</choice>
 		<choice text="You can't help them."/>
 	</event>
@@ -384,6 +393,9 @@
 		</choice>
 		<choice text="Cut it out and convert it.">
 			<outcome><text>It converts into far more Mawjig than its size should allow.</text><mawjig size="high"/></outcome>
+		</choice>
+		<choice text="Graft it into your Growth Organ." requires="system:growth-organ">
+			<outcome><text>Your ship takes the organ in like something it lost. Your Growth Organ is stronger for it, and nobody aboard wants to talk about why.</text><upgrade/></outcome>
 		</choice>
 		<choice text="Let it finish.">
 			<outcome><text>It finishes. What climbs out is small, fast and hungry.</text><fight squad="malphen-growth"/></outcome>
