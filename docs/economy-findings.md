@@ -1152,3 +1152,9 @@ hull, never with more starting Mawjig). All Ai-Generated-Proposal:
    As Normal`.
 6. **The two squad scales** (being measured for the F13 bridge note): so far tonight's squads cost about twice the
    hull and crew a fight of the older ones in bands 1–6. Godot's ruling follows the full run.
+- **Revised starts, priced (2026-12-26):** Ship Designs applied point 4 with guns, crew and systems, no extra Mawjig.
+  Survey Picket 401.47 (was 378.41) and the new Packrunner Prowler 417.78 (was about 379) are in the 400–430
+  target. The Mayfly is 375.66 (was 349.04), still under it, but its added fifth crew member isn't counted in a
+  ship's value, and its fix (crew, medbay, doors) answers its weakness, boarders. Leave it until E4 is re-run; if it
+  still loses early, add hull or a shield level. Points 2 and 3 (the Thistledown's guns, the Nodule's third mount)
+  wait for heromedel.
