@@ -1040,3 +1040,36 @@ counted with the event that leads to them) gives crew 9% and weapons 5%. Sizes 2
 **Packrunner Leaper (2026-12-26):** 333.95 (the base Packrunner 328.38: the teleporter out, an EVA Dock at level 2,
 one more reactor bar and hull point). Fits bands 3–4, where it replaces the base Packrunner in the Lykario Pirates
 and Raid Party; a little light for band 5, like the Packrunner it replaces. Ai-Generated-Proposal.
+
+## F39. The re-measure after Lori's pass: ease the middle bands (2026-12-26, for heromedel's review)
+
+Godot Version, expert bots, Outrider, Normal, seeds 4000–4019, after Lori's reward pass and Ship Designs' 110 squads:
+
+| | Before tonight | First merge | Now |
+|---|:-:|:-:|:-:|
+| Won | 6 of 20 | 9 of 18 | 5 of 20 |
+| Mawjig in hand at the end | 41.8 | 74.7 | 59.0 |
+| Reached band 8 | 18 of 20 | 13 of 18 | 9 of 20 |
+| Waits for want of Mawjig (20 games) | 24 | — | 34 |
+
+From events, a game: ship offers 0.9–2.5 (taken 0.9–2.4), crew 1.7–3.9, weapons 1.0–1.2, system upgrades 0.6. These
+fit F14 and F36; the gifts are now right.
+
+**Read:** the events are fixed; the squads now decide. 11 of 20 runs die in bands 3–7 to ordinary squads, as F24
+expected of the mid-band pairs, and Waits rose because fights there cost more hull. Dying in the middle is more like
+the genre than always losing at the end, but a quarter won is below the third Production aims for. The 59.0 left is
+from runs that died mid-run with Mawjig unspent, so the Abandoned weights stay.
+
+**Suggested (Ai-Generated-Proposal):** in bands 3–6, every fighting tier over about 1.6× the game's scale (transports
+not counted) makes its cheaper second ship optional (count 0–1). That keeps the pairs but meets half of them as a
+lone ship, about 1.3× on average:
+- Terran: Terran Raiders bands 5–6 (its second Junker), GATOS Patrol 3 and 5–6, Occupiers 4 and 5–6, Holdouts 6,
+  Resistance 5–6, Mercenaries 5–6.
+- Mecha: Territory 3–4 and 5–6, Last Stand 4 and 5–6, Expansion 5–6, Desperate Raiders 3–4 and 5–6, Light Attack 3.
+- Lykario: Pirates 5–6, Ravagers 3, Den Guard 3–4, Joint Hunt 3, Stalkers 5–6.
+- Tentauri: Last Passage 3, 4–5 and 6, Joint Operation 4–6, Border Watch 4–6, Resistance 4–6, At War 4–5,
+  Trespassers 6.
+- Azurethea: Vengeance 5–6. Senti: Surveyors 5–6, Relay Guard 5–6.
+
+Bands 7–8 and the finals stay as they are: of the 9 runs reaching band 8, 5 won. Re-measure after; if wins pass about
+40%, put back the second ships in bands 5–6 first.
