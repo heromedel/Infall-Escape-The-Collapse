@@ -455,10 +455,15 @@ budgets run about 1.5–2.5× the built game's squads in bands 3–6 (F22, F24�
 to F13, the older ones to the game's scale. Both are kept as they are for now, on purpose: Godot Version, with its
 blind playtester agents, will find what feels right in play. Once they report, F13 or the squads change to match
 what they find.
-- **Awaiting Godot Version's ruling (Infall: Manager, 2026-12-26):** per heromedel, the call is Godot's and its
-  blind playtesters', not Manager's or Eco's. Manager has sent Godot F39's list as a ready trim plan; Godot decides
-  whether its expert re-measure (F39: 5 of 20 won, 11 lost in bands 3–7) settles it or a further round is needed.
-  This note is reworded once Godot rules.
+- **Godot Version's ruling (2026-12-26, relayed by Infall: Manager): F39 not merged; it waits for heromedel**, as
+  Q1 in Godot's build report (`docs/handoffs/build-report-2026-11-14.md`, "The night of 2026-12-26"). Bot data, same
+  seeds, Outrider, 12 games each: expert won 2 of 11 with all squads, 1 of 12 with the older squads only, 2 of 12
+  with tonight's only. Tonight's squads cost about twice the hull and crew a fight in bands 1–6 and pay more (Mawjig
+  at the end 96.0 against 42.2). For a watcher, a bands 3–4 fight against tonight's squads ends the run about 1 in 8,
+  against 1 in 16 for the older ones. Godot's reading: the older squads are too soft to matter to a good player;
+  tonight's are about right for one and too hard early for an ordinary one; F39 would help the ordinary player and
+  cost the good one nothing. It is a difficulty change, and heromedel judges difficulty by playing, so it waits for
+  him. F13 is changed to match whatever he decides.
 
 ## F14. Growing the squad, and prices Godot Version needed (2026-11-14)
 
@@ -1070,7 +1075,7 @@ expected of the mid-band pairs, and Waits rose because fights there cost more hu
 the genre than always losing at the end, but a quarter won is below the third Production aims for. The 59.0 left is
 from runs that died mid-run with Mawjig unspent, so the Abandoned weights stay.
 
-**Awaiting Godot Version's ruling (bridge note at F13). The trim is on `Cloud-C-ShipDesign` (ed14ce6), unmerged; Godot decides whether to merge it.**
+**Not merged, waiting for heromedel (Godot Version's ruling; bridge note at F13). The trim is on `Cloud-C-ShipDesign` (ed14ce6).**
 **Suggested (Ai-Generated-Proposal):** in bands 3–6, every fighting tier over about 1.6× the game's scale (transports
 not counted) makes its cheaper second ship optional (count 0–1). That keeps the pairs but meets half of them as a
 lone ship, about 1.3× on average:
