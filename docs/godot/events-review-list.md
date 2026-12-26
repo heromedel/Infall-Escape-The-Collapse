@@ -63,11 +63,11 @@ something (GDD 9E), and most have a choice for a race's crew or a system.
       ship was removed.
     - **Weapons** now come in 11 events (was 46): six after a won fight, two salvage finds and three real trades,
       now priced at 7.26. Cut-price weapon sales became system upgrades or plating, or were removed.
-    - **Mawjig** without a fight now comes in 78 of 178 events (was 104). Thank-you payments went. Betrayals, trades,
+    - **Mawjig** now comes in 80 of 211 events (was 111). Thank-you payments went. Betrayals, trades,
       jobs with risk and salvage in abandoned clusters still pay. Sizes now match the genre's split: risky outcomes
       pay high, safe free ones (most betrayals among them) pay low.
-    - **Still above the target:** Eco's target is about 30% of events paying Mawjig, and this is 43%. The rest is
-      mostly salvage in abandoned clusters, which is what that state is for, so I left it for Eco and you to judge.
+    - **Eco's target** is about 63 events with Mawjig, with a quarter either way allowed. 80 is at the top of that
+      range. Most of what is left is salvage in abandoned clusters, which is what that state is for.
 12. **New squads.** 84 fights now name the new squads where the text fits, such as the Malphen Overgrowth at
     borders and in abandoned clusters, or the Lykario Stalkers that follow refugee convoys.
 

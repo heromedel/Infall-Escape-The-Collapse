@@ -45,7 +45,7 @@
 			<outcome><text>Their workshop ship patches your hulls while you fly together.</text><mawjig amount="-1.81"/><repair/></outcome>
 		</choice>
 		<choice text="Escort them to the next cluster.">
-			<outcome weight="1"><text>The raiders sniff around, see your squad, and leave. The convoy pays you anyway.</text><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>The raiders sniff around, see your squad, and leave. The convoy's boss sends you their charts anyway.</text><reveal/></outcome>
 			<outcome weight="1"><text>The raiders don't leave.</text><fight squad="terran-raiders" then="CONVOY_GATOS_ESCORT_PAID"/></outcome>
 		</choice>
 		<choice text="Attack them.">

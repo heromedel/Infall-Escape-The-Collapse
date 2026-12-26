@@ -35,7 +35,7 @@
 			<outcome><text>The pickets turn their beams on you. "Your records will also be kept."</text><fight squad="senti-pickets" then="SENTI_LINER_SAVED"/></outcome>
 		</choice>
 		<choice text="Give them your own records in exchange for the liner." requires="system:aaa">
-			<outcome><text>You open your Armoured Avatar Array to them. They copy everything, then lose interest in the liner. Its captain sends you everything they can spare.</text><mawjig size="low"/><reveal/></outcome>
+			<outcome><text>You open your Armoured Avatar Array to them. They copy everything, then lose interest in the liner. The liner's captain hails you, too shaken to say much.</text><reveal/></outcome>
 		</choice>
 		<choice text="Leave."/>
 	</event>

@@ -38,7 +38,7 @@
 
 "If you are with them, leave. If you are not, prove it."</text>
 		<choice text="Hold fire and hail them.">
-			<outcome weight="2"><text>The wardens take a long look at your squad, then fold their wings. "Then go in peace." They share what little they have.</text><mawjig size="low"/></outcome>
+			<outcome weight="2"><text>The wardens take a long look at your squad, then fold their wings. "Then go in peace." They share their charts of the lanes out.</text><reveal/></outcome>
 			<outcome weight="1"><text>They have been lied to once today already. The wardens open fire.</text><fight squad="azurethea-vengeance"/></outcome>
 		</choice>
 		<choice text="Hunt down the raiders who are still here.">
@@ -199,7 +199,7 @@
 			<outcome><text>You strip it and convert it. The charts go with the walls.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Let {crew} read the walls." requires="crew:azurethea">
-			<outcome><text>{crew} reads the walls the way their makers meant them to be read, then shows you which parts can be taken without losing anything.</text><reveal/><mawjig size="low"/></outcome>
+			<outcome><text>{crew} reads the walls the way their makers meant them to be read, and copies every chart on them for you.</text><reveal/></outcome>
 		</choice>
 	</event>
 
@@ -261,7 +261,7 @@
 			<outcome><text>{crew} joins your Supershield to theirs. The wall grows too strong for the raiders, and they leave. The Tentauri send you their charts as thanks.</text><reveal/></outcome>
 		</choice>
 		<choice text="Add your Shield Projector's layers to the wall." requires="system:shield-projector">
-			<outcome><text>Your layers fill the gap the raiders were looking for, and the raiders leave. The Tentauri say nothing, but they send a little Mawjig across.</text><mawjig size="low"/></outcome>
+			<outcome><text>Your layers fill the gap the raiders were looking for, and the raiders leave. The Tentauri say nothing, but two voices thank you, in step.</text></outcome>
 		</choice>
 		<choice text="Shelter inside the wall.">
 			<outcome><text>You wait inside while the wall takes the raiders' fire. It holds, barely. The Tentauri say nothing about it.</text></outcome>

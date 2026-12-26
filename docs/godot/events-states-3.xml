@@ -17,7 +17,7 @@
 			<outcome><text>Their technicians spend a day on your ships in exchange for the logs. One of your systems comes out stronger.</text><upgrade/></outcome>
 		</choice>
 		<choice text="Let them copy everything through your AAA." requires="system:aaa">
-			<outcome><text>Through your Armoured Avatar Array they take far more than logs, faster than any cable could. They pay for all of it, and do the defence work as well.</text><mawjig size="low"/><upgrade/></outcome>
+			<outcome><text>Through your Armoured Avatar Array they take far more than logs, faster than any cable could. In exchange, they do the defence work while they are in there.</text><upgrade/></outcome>
 		</choice>
 		<choice text="Keep your records."/>
 	</event>
@@ -257,7 +257,7 @@
 			<outcome><text>{crew} challenges the packleader to a race through the wrecks and wins by a whisker. The pack lets you go, cheering.</text><xp skill="piloting" amount="25"/></outcome>
 		</choice>
 		<choice text="Show them your Weapon Pod." requires="system:weapon-pod">
-			<outcome><text>The pack takes one look at the pod and howls with delight. "Now that's a hunter!" They want a race, not a fight, and you win it. The packleader sends a share of the last thing they caught.</text><mawjig size="low"/></outcome>
+			<outcome><text>The pack takes one look at the pod and howls with delight. "Now that's a hunter!" They want a race, not a fight, and you win it.</text><xp skill="piloting" amount="25"/></outcome>
 		</choice>
 		<choice text="Cloak and slip away." requires="system:cloaking">
 			<outcome><text>You vanish. The pack sniffs around for a while, then goes looking for other prey.</text></outcome>
@@ -296,7 +296,7 @@
 			<outcome weight="1"><text>Both packs decide you'd be easier prey than each other.</text><fight squad="lykario-border-pack"/></outcome>
 		</choice>
 		<choice text="Let {crew} stop them both." requires="crew:lykario">
-			<outcome><text>{crew} howls something across both packs that you don't understand. They stop, embarrassed, and each sends you a share to forget it happened.</text><mawjig size="low"/><reveal/></outcome>
+			<outcome><text>{crew} howls something across both packs that you don't understand. They stop, embarrassed, and each sends you its charts to forget it happened.</text><reveal/></outcome>
 		</choice>
 	</event>
 

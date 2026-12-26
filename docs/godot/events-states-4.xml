@@ -297,7 +297,7 @@
 			<outcome><text>The logs track the edge for years. From them you can see where it will go next, and where it won't.</text><reveal/></outcome>
 		</choice>
 		<choice text="Strip a beacon for parts.">
-			<outcome><text>It converts into a little Mawjig. The line has a gap in it now.</text><mawjig size="tiny"/></outcome>
+			<outcome><text>Its plating patches a hull. The line has a gap in it now.</text><hull amount="2"/></outcome>
 		</choice>
 		<choice text="Leave a beacon of your own.">
 			<outcome><text>You add today's date. Nobody will read it in time to matter.</text></outcome>

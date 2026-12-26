@@ -23,7 +23,7 @@
 	<event id="ITEMS_TWO_WRECKS" title="Two Wrecks" kind="items" weight="1">
 		<text>Two ships destroyed each other here, not long ago. Neither crew lived to salvage the other.</text>
 		<choice text="Salvage both.">
-			<outcome><text>It takes a while, but between them the wrecks hold plenty to convert.</text><mawjig size="low"/></outcome>
+			<outcome><text>It takes a while, but between them the wrecks hold enough sound plating to patch your hulls.</text><repair amount="4"/></outcome>
 		</choice>
 		<choice text="Read their logs first.">
 			<outcome><text>Their logs show what they were fighting over: a lane neither of them lived to use. You can use it now.</text><reveal/></outcome>
@@ -58,11 +58,11 @@
 	<event id="ITEMS_LOST_CARGO" title="Lost Cargo" kind="items" weight="1">
 		<text>A cargo pod drifts alone, its beacon still calling for the ship that lost it. Nobody is coming.</text>
 		<choice text="Open it.">
-			<outcome weight="2"><text>Supplies. You convert what you can't use.</text><mawjig size="low"/><hull amount="3"/></outcome>
+			<outcome weight="2"><text>Supplies, and spare plating.</text><hull amount="4"/></outcome>
 			<outcome weight="1"><text>Someone else heard the beacon too.</text><mawjig size="low"/><fight/></outcome>
 		</choice>
 		<choice text="Scan the area before you go in." requires="system:sensors">
-			<outcome><text>Your sensors find a raider waiting near the pod, engines cold. You wait it out, then take the pod.</text><mawjig size="low"/><hull amount="3"/></outcome>
+			<outcome><text>Your sensors find a raider waiting near the pod, engines cold. You wait it out, then take the pod: supplies, and spare plating.</text><hull amount="4"/></outcome>
 		</choice>
 	</event>
 
