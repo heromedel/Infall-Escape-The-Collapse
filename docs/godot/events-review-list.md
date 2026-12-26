@@ -52,8 +52,11 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
     Mawjig, one gives crew.
 24. `events-states-22.xml`: a third round of 12 Malphen events, for Doomed, Unclaimed, Abandoned, Border and
     Core, and 2 follow-ups. Infected debris shows its risk to the player. Three pay Mawjig, one gives crew.
+25. `events-states-23.xml`: a third round of Lykario events, 11 for Unclaimed, Border, Core and Doing Fine, and 3
+    follow-ups. Three pay Mawjig, one gives crew, one gives a weapon. In `events-states-16.xml` an abandoned den that
+    was too close to an older one became a den still cloaked.
 
-That makes 532 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 546 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you

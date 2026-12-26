@@ -158,16 +158,16 @@
 	</event>
 
 	<!-- Abandoned: what the Lykario left -->
-	<event id="LYKARIO_ABANDONED_TROPHY_DEN" title="Empty Den" kind="items" races="lykario" states="Abandoned" weight="1">
-		<text>An abandoned Lykario den sits empty in the rocks. Its walls are still covered in trophies from every hunt the den ever made, mostly bits of other people's ships.</text>
-		<choice text="Search it.">
-			<outcome weight="2"><text>Most of the trophies are junk. Some of them are worth something.</text><mawjig size="low"/></outcome>
-			<outcome weight="1"><text>Somebody still lives here.</text><fight squad="lykario-lone-whelp"/></outcome>
+	<event id="LYKARIO_ABANDONED_CLOAKED_DEN" title="Still Cloaked" kind="items" races="lykario" states="Abandoned" weight="1">
+		<text>Your lead ship stops dead against something that isn't there. It's a Lykario den, still cloaked long after its pack left. Nobody turned the cloak off on the way out.</text>
+		<choice text="Feel your way in.">
+			<outcome weight="2"><text>You scrape along the invisible hull until you find the airlock. Inside, the pack left more behind than they meant to.</text><hull amount="-1"/><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>The den's guns are cloaked too, and still on.</text><fight squad="lykario-lone-whelp"/></outcome>
 		</choice>
-		<choice text="Let {crew} look for what's really worth having." requires="crew:lykario">
-			<outcome><text>{crew} goes straight past the trophies to a hidden cache in the floor. Every den has one.</text><mawjig size="low"/></outcome>
+		<choice text="Switch the cloak off." requires="system:hacking">
+			<outcome><text>The den flickers into view, patched together from many stolen hulls. You walk straight in and take what the pack left.</text><mawjig size="low"/></outcome>
 		</choice>
-		<choice text="Leave it."/>
+		<choice text="Leave it hidden."/>
 	</event>
 
 	<event id="LYKARIO_ABANDONED_STILL_HUNTING" title="Still Hunting" kind="neutral" races="lykario" states="Abandoned" weight="1">
