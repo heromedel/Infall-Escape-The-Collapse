@@ -15,8 +15,10 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
    table (F21): Core full, Doomed nearly empty with crew wanting out, Refugee with crew to hire, At War weapons first.
 7. `events-shared.xml`: 24 events for the shared pool (items, unclaimed and abandoned clusters, distress) and four
    mercenary encounters in Azurethea and Malphen space.
+8. `events-states-5.xml` to `events-states-8.xml`: a second round of state events, two more per race and state,
+   lowest-count races first (Malphen and Lykario, then Azurethea and Tentauri, then Senti and GATOS, then Mecha).
 
-That makes 196 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 309 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you
@@ -67,6 +69,12 @@ These are extrapolations. None is in `lore-facts.md`, and I would not add them w
 8. The Azurethea hiring a Lykario pack to guard their lanes, because they won't fight for others themselves.
 9. A small Malphen growth that follows a squad and feeds on the wrecks it leaves. A mercenary says some crews think
    it fights for whoever feeds it.
+10. A field of Mecha battlesuits still being worn, because a suit vanishes when it is taken off. One pilot inside is
+    still alive.
+11. The Mecha make Lykario prisoners fly as hounds, keep Senti workers in line with an ion field, and separate
+    Tentauri pairs to make one of them work.
+12. Senti pilots asking to be taught, because the Senti learn very poorly on their own.
+13. A GATOS school ship full of children, using Godot's GATOS Species placeholder so it reads "kittens" with Tabbys.
 
 ## Questions still open from earlier
 
