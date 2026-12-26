@@ -32,6 +32,7 @@ var main: Node                        # plays the stream: apply_item(), can_tick
 var busy := false                     # playing an item that waits (the jump's flash), so no ticks are sent meanwhile
 var catching_up := false              # playing a long backlog: no animations or sounds
 var remote_hold := false              # the Admiral, on another machine, has a window open
+var returning_admiral: int = 0        # the Admiral who dropped out while the role passed on: theirs again when they return (GDD 4O)
 var pause_votes: Array = []           # the host's count of who has voted to pause or resume (GDD 4H: All, Majority)
 var tick_progress := 0.0              # 0 to 1 between ticks, for smooth drawing
 
@@ -50,7 +51,7 @@ func _ready() -> void:
 	multiplayer.peer_disconnected.connect(_on_peer_disconnected)
 	multiplayer.connected_to_server.connect(_on_connected)
 	multiplayer.connection_failed.connect(func(): _leave("Couldn't reach that address."))
-	multiplayer.server_disconnected.connect(func(): _leave("The host left the game."))
+	multiplayer.server_disconnected.connect(_on_host_gone)
 	Settings.rule_changed = func(id: String, value: Variant): submit(first_local_id(), {"k": "rule", "id": id, "value": value})
 
 
@@ -205,9 +206,52 @@ func _player_changed(id: int, new_name: String, device: String, pad: int) -> voi
 func make_admiral(id: int) -> void:
 	if is_host:
 		admiral = id
+		returning_admiral = 0      # handed on by choice: it stays where it was put
 		_players_changed()
 	else:
 		_ask_admiral.rpc_id(1, id)
+
+
+## The Admiral names the player who takes the role if the Admiral drops out (GDD 4O); naming them again takes it back.
+func make_commander(id: int) -> void:
+	if not is_host:
+		_ask_commander.rpc_id(1, id)
+		return
+	for player in players:
+		player["commander"] = player.id == id and not player.get("commander", false)
+	_players_changed()
+
+
+func commander() -> int:
+	for player in players:
+		if player.get("commander", false):
+			return int(player.id)
+	return 0
+
+
+## Who takes the Admiral's role when `leaver` drops out: the named Commander, else the longest-connected player
+## (GDD 4O). `not_on` leaves out a machine that has gone (the host's). 0 when nobody is left.
+func heir_of(leaver: int, not_on: int = -1) -> int:
+	var here: Array = players.filter(func(p): return p.here and int(p.id) != leaver and int(p.peer) != not_on)
+	for player in here:
+		if player.get("commander", false):
+			return int(player.id)
+	return int(here[0].id) if not here.is_empty() else 0
+
+
+## The Admiral has gone. With Allow Admiral Transfer on Disconnect the role passes on (GDD 4N); it returns whether
+## it did. Otherwise the game pauses and saves until they are back.
+func _pass_the_role(leaver: int) -> bool:
+	if not is_host or not Settings.get_value("admiral_transfer", false):
+		return false
+	var heir := heir_of(leaver)
+	if heir == 0:
+		return false
+	returning_admiral = leaver
+	admiral = heir
+	note.emit("%s has gone. %s is the Admiral now." % [name_of(leaver), name_of(heir)])
+	_players_changed()
+	return true
 
 
 func _register(player: Dictionary) -> void:
@@ -541,16 +585,81 @@ func _on_peer_disconnected(peer_id: int) -> void:
 			player.here = false
 			admiral_left = admiral_left or player.id == admiral
 			_hand_over(player.id)
+	var was_admiral := admiral
 	_players_changed()
-	if admiral_left and main and main.has_method("admiral_gone"):
+	if admiral_left and not _pass_the_role(was_admiral) and main and main.has_method("admiral_gone"):
 		main.admiral_gone()   # the game pauses and saves until the Admiral returns (GDD 4N, off)
 
 
 ## The Admiral leaving by their own choice is the same as their machine dropping out (GV 4E): the game pauses and
 ## saves until they return or the role is handed on.
 func _admiral_may_have_left(player_id: int) -> void:
-	if player_id == admiral and main and main.has_method("admiral_gone"):
+	if player_id == admiral and not _pass_the_role(player_id) and main and main.has_method("admiral_gone"):
 		main.admiral_gone()
+
+
+# --- The host's machine has gone (GDD 4N, 4O) -------------------------------------------------------------------
+
+## With Allow Admiral Transfer on Disconnect, the game goes on from another machine: the heir's opens to LAN and
+## starts the run again from where every machine stood, and the others join it. The Admiral who left gets the role
+## back by joining again.
+func _on_host_gone() -> void:
+	var heir := player_by_id(heir_of(admiral if not player_by_id(admiral).is_empty() and int(player_by_id(admiral).peer) == 1 else 0, 1))
+	if heir.is_empty() or not Settings.get_value("admiral_transfer", false) or main == null or main.run == null or main.run.over:
+		_leave("The host left the game.")
+		return
+	if int(heir.peer) == my_peer:
+		_take_over(int(heir.id))
+	else:
+		_follow(heir)
+
+
+func _take_over(heir: int) -> void:
+	var save: Dictionary = main.run.to_save()
+	var rules: Dictionary = Settings.session_rules.duplicate()
+	var everyone: Array = players.duplicate(true)
+	var old_peer := my_peer
+	var old_admiral := admiral
+	if _peer:
+		_peer.close()
+	_peer = null
+	multiplayer.multiplayer_peer = null
+	is_host = true
+	my_peer = 1
+	RunState.saves_here = true
+	var highest := 0
+	for player in everyone:
+		highest = maxi(highest, int(player.id))
+		if int(player.peer) == old_peer:
+			player.peer = 1
+		else:
+			player.here = false      # they come back by joining this machine, and get their place again by name
+			player.peer = -1
+	players.assign(everyone)
+	_next_player_id = highest + 1
+	admiral = heir
+	returning_admiral = old_admiral if old_admiral != heir else 0
+	var problem := host_lan()
+	note.emit("The host left. %s is the Admiral now, and this machine hosts the game%s." % [name_of(heir), "" if problem.is_empty() else " (" + problem + ")"])
+	players_changed.emit()
+	start_run({"kind": "load", "save": save, "rules": rules})
+
+
+func _follow(heir: Dictionary) -> void:
+	var address := String(heir.get("address", ""))
+	var as_name := _join_name
+	if address.is_empty():
+		_leave("The host left the game.")
+		return
+	note.emit("The host left. Joining %s, who hosts the game now..." % String(heir.name))
+	if _peer:
+		_peer.close()
+	_peer = null
+	multiplayer.multiplayer_peer = null
+	await get_tree().create_timer(2.0).timeout      # the heir's machine needs a moment to open
+	var problem := join_lan(address, as_name)
+	if not problem.is_empty():
+		_leave(problem)
 
 
 func _rejoin() -> void:
@@ -573,6 +682,11 @@ func _hello(player_name: String) -> void:
 	else:
 		player.peer = peer_id   # a player coming back gets their old place (GDD 4F)
 		player.here = true
+		if int(player.id) == returning_admiral:      # and the Admiral who dropped out, the role (GDD 4O)
+			admiral = int(player.id)
+			returning_admiral = 0
+	if _peer and _peer.get_peer(peer_id):
+		player["address"] = _peer.get_peer(peer_id).get_remote_address()      # for the others, should this machine go
 	_send_outgoing()   # what was played this frame goes out first: it is in the record the newcomer is about to get
 	_welcome.rpc_id(peer_id, players, admiral, origin, stream)
 	_players_changed()
@@ -660,8 +774,16 @@ func _player_left(id: int) -> void:
 
 
 @rpc("any_peer", "reliable")
+func _ask_commander(id: int) -> void:
+	var asker := multiplayer.get_remote_sender_id()
+	if is_host and not player_by_id(admiral).is_empty() and player_by_id(admiral).peer == asker:
+		make_commander(id)
+
+
+@rpc("any_peer", "reliable")
 func _ask_admiral(id: int) -> void:
 	var asker := multiplayer.get_remote_sender_id()
 	if is_host and not player_by_id(admiral).is_empty() and player_by_id(admiral).peer == asker:
 		admiral = id
+		returning_admiral = 0
 		_players_changed()

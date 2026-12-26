@@ -99,6 +99,12 @@ func _player_row(player: Dictionary) -> Control:
 	var can_hand_on: bool = session.admiral_is_local() or (session.is_host and not session.player_by_id(session.admiral).get("here", false))
 	if not session.is_admiral(id) and player.here and can_hand_on:
 		row.add_child(UiKit.button("MAKE ADMIRAL", func(): session.make_admiral(id), 170))
+	# The Admiral names who takes the role if they drop out (GDD 4O), where the setting lets it pass on
+	if not session.is_admiral(id) and player.here and session.admiral_is_local() and Settings.get_value("admiral_transfer", false):
+		var named: bool = player.get("commander", false)
+		var name_button := UiKit.button("TAKES OVER" if named else "NAME HEIR", func(): session.make_commander(id), 150)
+		name_button.tooltip_text = "If the Admiral drops out, this player becomes the Admiral. With nobody named, the longest-connected player does."
+		row.add_child(name_button)
 	return row
 
 
