@@ -22,7 +22,10 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
 10. `events-states-9.xml`: 12 Malphen events for Doing Fine and Core (and their 2 follow-ups), the states they
     had almost none in. The Malphen stay wordless and patient. Three pay Mawjig, one gives a crew member.
 
-That makes 331 events, counting the short follow-up messages. Each state event has at least one choice that changes
+11. `events-states-10.xml`: 12 Lykario events for Doing Fine and Core (and their 2 follow-ups): raids for fun,
+    dens hunting each other, ships left on autopilot. Three pay Mawjig, one gives a crew member.
+
+That makes 345 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you
