@@ -149,7 +149,7 @@
 
 	<!-- Mecha, Occupied: the Mecha are the only occupier; the original race lives on as resistance, prisoners or
 	     refugees; stores nearly barren (GDD 2R). -->
-	<event id="MECHA_OCCUPIED_GARRISON" title="The Garrison" kind="hostile" races="mecha" states="Occupied" weight="1.2">
+	<event id="MECHA_OCCUPIED_GARRISON" title="The Garrison" kind="hostile" races="mecha" owners="terran,tentauri,azurethea,senti,lykario" states="Occupied" weight="1.2">
 		<text>The Mecha garrison here is busy keeping the {race} in line. A garrison frame hails you, bored.
 
 "Inspection. Everything you've got, out where we can see it. We take a share."</text>
@@ -167,7 +167,7 @@
 		</choice>
 	</event>
 
-	<event id="MECHA_OCCUPIED_RESISTANCE" title="The Resistance" kind="neutral" races="mecha" states="Occupied" weight="1">
+	<event id="MECHA_OCCUPIED_RESISTANCE" title="The Resistance" kind="neutral" races="mecha" owners="terran,tentauri,azurethea,senti,lykario" states="Occupied" weight="1">
 		<text>A {race} resistance cell hails you on a hidden channel. They have a plan to hit the Mecha garrison's supply depot, and one ship short.</text>
 		<choice text="Join the raid.">
 			<outcome><text>You hit the depot together.</text><fight squad="mecha-expansion" preys="yes" then="MECHA_OCCUPIED_DEPOT"/></outcome>
@@ -232,14 +232,14 @@
 	<event id="MALPHEN_STRUGGLING_HALF_EATEN" title="Half Eaten" kind="distress" races="malphen" states="Struggling" weight="1">
 		<text>A freighter drifts here, half swallowed by Malphen growth. Its life support is still running. Someone aboard is still alive.</text>
 		<choice text="Cut them out.">
-			<outcome weight="2"><text>You cut through the growth and pull a survivor out. They don't stop shaking for a day, but they ask to stay.</text><crew race="region"/></outcome>
-			<outcome weight="1"><text>The growth notices you cutting it.</text><crew race="region"/><fight squad="malphen-growth"/></outcome>
+			<outcome weight="2"><text>You cut through the growth and pull a survivor out. They don't stop shaking for a day, but they ask to stay.</text><crew race="terran"/></outcome>
+			<outcome weight="1"><text>The growth notices you cutting it.</text><crew race="terran"/><fight squad="malphen-growth"/></outcome>
 		</choice>
 		<choice text="Let {crew} find which part is still alive." requires="crew:lykario">
-			<outcome><text>{crew}'s Animal Senses find the survivor's Life Signs at once. They find the growth's too, and which way it is moving. You cut in where it isn't.</text><crew race="region"/></outcome>
+			<outcome><text>{crew}'s Animal Senses find the survivor's Life Signs at once. They find the growth's too, and which way it is moving. You cut in where it isn't.</text><crew race="terran"/></outcome>
 		</choice>
 		<choice text="Cut them out and rush them to your Medbay." requires="system:medbay">
-			<outcome><text>You cut fast and don't stop to be careful. The growth has its teeth in the survivor, but your Medbay gets them through it. A second survivor was hiding behind them.</text><crew race="region"/><crew race="region"/></outcome>
+			<outcome><text>You cut fast and don't stop to be careful. The growth has its teeth in the survivor, but your Medbay gets them through it. A second survivor was hiding behind them.</text><crew race="terran"/><crew race="terran"/></outcome>
 		</choice>
 		<choice text="You can't help them."/>
 	</event>

@@ -136,7 +136,7 @@
 
 	<!-- Mecha, Occupied: the occupied race lives on as resistance, prisoners or refugees; stores nearly barren (GDD
 	     2R). -->
-	<event id="MECHA_OCCUPIED_CURFEW" title="Curfew" kind="neutral" races="mecha" states="Occupied" weight="1.2">
+	<event id="MECHA_OCCUPIED_CURFEW" title="Curfew" kind="neutral" races="mecha" owners="terran,tentauri,azurethea,senti,lykario" states="Occupied" weight="1.2">
 		<text>The Mecha have a curfew here. A {race} trader was caught out after it, and a Mecha patrol is deciding what to do about it. The trader sees you and hails, very quietly. "Please."</text>
 		<choice text="Pay the trader's fine." requires="mawjig:1.81">
 			<outcome><text>The patrol takes the Mawjig. "Business is business." The trader is free, and gives you their charts.</text><mawjig amount="-1.81"/><reveal/></outcome>
@@ -154,7 +154,7 @@
 		</choice>
 	</event>
 
-	<event id="MECHA_OCCUPIED_SPOILS" title="The Spoils" kind="neutral" races="mecha" states="Occupied" weight="1">
+	<event id="MECHA_OCCUPIED_SPOILS" title="The Spoils" kind="neutral" races="mecha" owners="terran,tentauri,azurethea,senti,lykario" states="Occupied" weight="1">
 		<text>The Mecha garrison is auctioning off everything it took from the {race}. A Mecha auctioneer hails every ship in range. "Everything must go. Bid high. Bid often. Buy back what you like."</text>
 		<choice text="Buy back what belongs to the {race}." requires="mawjig:2.42">
 			<outcome><text>You buy a crate of the {race}'s own records and give it back to them. A {race} pilot finds you afterwards and sends you their charts.</text><mawjig amount="-2.42"/><reveal/></outcome>

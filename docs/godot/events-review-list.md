@@ -18,6 +18,8 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
 8. `events-states-5.xml` to `events-states-8.xml`: a second round of state events, two more per race and state,
    lowest-count races first (Malphen and Lykario, then Azurethea and Tentauri, then Senti and GATOS, then Mecha).
 
+10. `events-states-9.xml`: 12 Malphen events for Doing Fine and Core (and their 2 follow-ups), the states they
+    had almost none in. The Malphen stay wordless and patient. Three pay Mawjig, one gives a crew member.
 9. `events-convoys.xml`: 8 convoy events for the new unarmed convoy squads. Attacking a convoy pays nothing.
 
 That makes 317 events, counting the short follow-up messages. Each state event has at least one choice that changes
@@ -68,6 +70,10 @@ something (GDD 9E), and most have a choice for a race's crew or a system.
       pay high, safe free ones (most betrayals among them) pay low.
     - **Eco's target** is about 63 events with Mawjig, with a quarter either way allowed. 80 is at the top of that
       range. Most of what is left is salvage in abandoned clusters, which is what that state is for.
+13. **Malphen crew, a fix.** Godot's `<crew race="region"/>` gives a member of the cluster's race, so in Malphen
+    space it could give a Malphen crew member, and the Malphen never join. I gave my Malphen rescue an explicit
+    race and asked Godot to make "region" skip the Malphen everywhere. Four Mecha occupation events also used the
+    occupied race's name, which could have read "a Malphen trader". They now exclude Malphen clusters.
 12. **New squads.** 84 fights now name the new squads where the text fits, such as the Malphen Overgrowth at
     borders and in abandoned clusters, or the Lykario Stalkers that follow refugee convoys.
 
