@@ -597,6 +597,8 @@ func _apply(tag: String, attrs: Dictionary, result: Dictionary) -> void:
 				if paid:
 					result.lines.append("Mawjig -%s" % Mawjig.format(price))
 				result.lines.append("+1 ship: the %s signs on for %d jumps" % [hired_ship.name, hired_ship.contract.jumps])
+				if hire_offer.race == "mecha":
+					Profile.unlock("deal_mecha")
 				return
 			var design := Library.ship(attrs.get("design", "outrider"))
 			if design:
@@ -611,6 +613,9 @@ func _apply(tag: String, attrs: Dictionary, result: Dictionary) -> void:
 					result.lines.append("+1 ship: the %s signs on for %s jumps" % [ship.name, attrs.contract])
 				else:
 					result.lines.append("+1 ship: the %s joins the squad" % ship.name)
+		"unlock":       # <unlock id="spare_azurethea"/>: a deed that earns a starting ship (Profile.DEEDS)
+			if Profile.DEEDS.has(attrs.get("id", "")):
+				Profile.unlock(attrs.id)
 		"renew_contract":
 			if mercenary:
 				var price := run.renewal_price(mercenary)

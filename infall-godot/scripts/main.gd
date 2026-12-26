@@ -587,6 +587,14 @@ func _on_fight_over(outcome: String, finished: Encounter) -> void:
 			open_map(admiral)
 		return
 	var rewards := runner.fight_rewards(finished) if outcome in ["won", "surrendered"] else {"mawjig": 0, "lines": []}
+	# A start earned among its own people: mercy to the Azurethea, a deal with the Mecha, a Malphen growth fed
+	if enemy_squad:
+		if outcome == "surrendered" and enemy_squad.race == "azurethea":
+			_earn_start("spare_azurethea", "vein-moth.mayfly")
+		elif outcome == "surrendered" and enemy_squad.race == "mecha":
+			_earn_start("deal_mecha", "light-attack-frame.scout-frame")
+		elif outcome == "paid" and enemy_squad.race == "malphen":
+			_earn_start("feed_malphen", "spawnling.nodule")
 	var final_fight: bool = run.cluster().kind == "final" and outcome in ["won", "surrendered"] and enemy_squad != null and enemy_squad.id in FINAL_SQUADS
 	if outcome not in ["won", "surrendered"]:
 		run.after_fight_event = ""
@@ -784,6 +792,8 @@ func _win_run() -> void:
 		run.victory = "alliance" if beaten == "final-rogue-malphen" else ("tech" if beaten == "final-rival-tech" and run.has_all_tech() else "escape")
 	run.save_to_disk()
 	Profile.unlock("win")
+	if run.victory == "alliance":
+		Profile.unlock("feed_malphen")
 	run.log_book.write("run_won", run.stats, {"escape": "The squad reached the rim and beat the Last Fleet. The colony ship has its way out.",
 			"tech": "The squad fitted one ship for the crossing and beat the Last Fleet's ambush. The Tech victory.",
 			"alliance": "Every people pledged to the convoy, and it beat the Metastasis at the rim. The Alliance victory.",
@@ -928,6 +938,13 @@ func open_menu(view: PlayerView) -> void:
 
 
 # --- Bookkeeping ----------------------------------------------------------------------------------------------
+
+## A starting ship earned by a deed (Profile.DEEDS): noted in the log the first time.
+func _earn_start(deed: String, ship_id: String) -> void:
+	var design := Library.ship(ship_id)
+	if Profile.unlock(deed) and design:
+		run.log_book.write("unlocked", {"ship": ship_id}, "Unlocked the %s as a starting ship." % design.name)
+
 
 func _check_unlocks() -> void:
 	if run.band() >= 3 and Profile.unlock("reach_band_3"):

@@ -10,6 +10,13 @@ const RACE_OWN := {"senti": {"hacking": "intrusion-array", "shields": "shield-pr
 
 static func apply(run: RunState, order: Dictionary) -> void:
 	var ship: Ship = run.squad[int(order.sq)] if order.has("sq") and int(order.sq) >= 0 and int(order.sq) < run.squad.size() else null
+	# Buying at a store the Mecha or the Senti hold is a deal with them (start unlocks, Profile.DEEDS)
+	if String(order.op).begins_with("buy_"):
+		var cluster := run.cluster()
+		var keeper: String = cluster.race if String(cluster.get("occupier", "")) == "" else cluster.occupier
+		var deed: String = {"mecha": "deal_mecha", "senti": "record_senti"}.get(keeper, "")
+		if deed != "":
+			Profile.unlock(deed)
 	match String(order.op):
 		"repair":
 			var per_point := repair_price(run)

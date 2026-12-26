@@ -458,8 +458,10 @@ anything Claude added tagged Ai-Generated-Proposal.
   every race. The title offers the Outrider, the Patrol Cutter, the Azurethea Mayfly, the Tentauri Thistledown (in
   place of the Burr, which never passed band 3 as a start), the Mecha Scout Frame, the Lykario Packrunner, the Senti
   Survey Picket and the Malphen Nodule. A starting ship has a player's hull, 30 at least, whatever the enemy design
-  it is taken from carries. The unlocks are the fallbacks in Ship Designs' `start-unlocks.md` (reaching band 3, 4 or 5, or a win)
-  until the events it names exist.
+  it is taken from carries. The unlocks are Ship Designs' `start-unlocks.md`: each of the four newest starts opens by a deed
+  among its own people (accepting an Azurethea surrender; a surrender deal, a hire or a store purchase with the
+  Mecha; buying at a Senti store; paying a Malphen squad to pass, or the Alliance victory), or by its fallback
+  (reaching band 4 or 5, or a win). An event can grant one with `<unlock id="spare_azurethea"/>`.
 
 - **I — Built (2026-12-26), GDD 11A and 11B (Proposed):** mods. A mod is a folder in `mods/` beside the game (or
   under `mods` in the user folder), laid out like the game's content: ships, weapons, systems, races, squads and

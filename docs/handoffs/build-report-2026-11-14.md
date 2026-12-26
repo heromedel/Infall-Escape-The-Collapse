@@ -426,8 +426,9 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 3. **Store stock by state:** Eco's table (F21). The smallest count of any state the cluster is in applies.
 4. **Civilians pay nothing:** a ship with no weapons gives no Mawjig when destroyed, so convoys are never a way to
    earn (Infall: Manager approved this for the night).
-5. **The eight starts and their unlocks:** the Thistledown in place of the Burr; the unlocks are the fallbacks in
-   Ship Designs' `start-unlocks.md` (reaching band 3, 4 or 5, or a win) until the events it names exist.
+5. **The eight starts and their unlocks:** the Thistledown in place of the Burr; the unlocks are Ship
+   Designs' `start-unlocks.md`: a deed among the start's own people (mercy to the Azurethea, a deal with the Mecha,
+   a purchase from the Senti, a Malphen growth paid off) or a fallback (reaching band 3, 4 or 5, or a win).
 6. **The Admiral's larger vote counts one and a half,** and each machine has one voice in a vote.
 7. **When the host's machine goes** (Admiral transfer on), a fight in progress starts over on the new host, as on
    Continue.

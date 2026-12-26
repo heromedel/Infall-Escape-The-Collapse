@@ -21,7 +21,7 @@ func _ready() -> void:
 ## met, and a fight with a squad that isn't there picks a random one.
 const REQUIREMENTS := ["crew", "system", "mawjig", "hire", "weapon", "squad", "collapse", "renewal", "tech", "no_tech", "pledged", "not_pledged",
 		"pledges", "state", "not_state", "crew_with", "afford_tech"]
-const EFFECTS := ["mawjig", "hull", "repair", "crew", "crew_hurt", "crew_lose", "weapon", "system_damage", "upgrade", "ship", "renew_contract",
+const EFFECTS := ["mawjig", "hull", "repair", "crew", "crew_hurt", "crew_lose", "weapon", "system_damage", "upgrade", "ship", "unlock", "renew_contract",
 		"end_contract", "tech", "alliance_goal", "pledge", "tech_goal", "fight", "store", "event", "reveal", "xp", "vector_goal", "vector_trail", "vector_part", "vector_drive"]
 const KINDS := ["store", "store_guard", "hostile", "distress", "neutral", "nothing", "hazard", "items", "opening", "final", "message", "revisit", "wait", "contract", "surrender", "rival", "alliance"]
 const STATES := ["Doing Fine", "Struggling", "Doomed", "Refugee", "Core", "Border", "Occupied", "At War", "Abandoned", "Unclaimed", "Collapsing"]
@@ -73,6 +73,8 @@ func _check_events() -> void:
 							print("PROBLEM: event %s: fight pledges unknown race %s" % [id, attrs.pledge])
 					if effect.tag == "event" and not Library.events.has(attrs.get("id", "")):
 						print("PROBLEM: event %s: leads to unknown event %s" % [id, attrs.get("id", "")])
+					if effect.tag == "unlock" and not Profile.DEEDS.has(attrs.get("id", "")):
+						print("PROBLEM: event %s: unlocks unknown deed %s" % [id, attrs.get("id", "")])
 					if effect.tag == "ship" and attrs.has("hire"):
 						if attrs.hire != "region" and not Library.mercenaries.has(attrs.hire):
 							print("PROBLEM: event %s: hires from %s, who don't hire out" % [id, attrs.hire])
