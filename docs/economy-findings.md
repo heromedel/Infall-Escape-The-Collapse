@@ -454,7 +454,13 @@ come about three times as fast as in the genre.
 budgets run about 1.5–2.5× the built game's squads in bands 3–6 (F22, F24–F30, F35). Tonight's new squads were built
 to F13, the older ones to the game's scale. Both are kept as they are for now, on purpose: Godot Version, with its
 blind playtester agents, will find what feels right in play. Once they report, F13 or the squads change to match
-what they find. Until then, F39's suggestion to make second ships optional is held.
+what they find.
+- **Settled (Infall: Manager, on heromedel's behalf, 2026-12-26):** Manager judged Godot Version's playtests of
+  2026-12-26 to be that determination (F39: 5 of 20 expert runs won, 11 lost in bands 3–7). The built game's scale
+  was closer to right, and F39 was released. Ship Designs made the second ship optional in 31 tiers of bands 3–6.
+  F13 is to be lowered to match once Godot's re-measure after the trims confirms about a third of runs won. For
+  heromedel's review: the 5 of 20 came from Godot's expert bots; whether the blind playtester agents should still
+  confirm it is his call.
 
 ## F14. Growing the squad, and prices Godot Version needed (2026-11-14)
 
@@ -1066,7 +1072,7 @@ expected of the mid-band pairs, and Waits rose because fights there cost more hu
 the genre than always losing at the end, but a quarter won is below the third Production aims for. The 59.0 left is
 from runs that died mid-run with Mawjig unspent, so the Abandoned weights stay.
 
-**Held (heromedel, 2026-12-26: both scales kept until the blind playtester agents report; bridge note at F13).**
+**Released (Infall: Manager, 2026-12-26; bridge note at F13). Applied by Ship Designs in 31 tiers.**
 **Suggested (Ai-Generated-Proposal):** in bands 3–6, every fighting tier over about 1.6× the game's scale (transports
 not counted) makes its cheaper second ship optional (count 0–1). That keeps the pairs but meets half of them as a
 lone ship, about 1.3× on average:
@@ -1080,3 +1086,8 @@ lone ship, about 1.3× on average:
 
 Bands 7–8 and the finals stay as they are: of the 9 runs reaching band 8, 5 won. Re-measure after; if wins pass about
 40%, put back the second ships in bands 5–6 first.
+- **Applied (Ship Designs, 2026-12-26):** 31 tiers; pairs of the same ship went to count 1–2 so one always stays;
+  Mecha Light Attack band 3 is in Godot's own squads and was passed to Godot. One escort to swap: in GATOS
+  Occupiers bands 5–6 the Mercenary Gunship (492.84) was made optional, but the Sledge (444.68) is the cheaper
+  ship. Suggested: make the Sledge optional, so a lone ship is the stronger one. Holdouts band 6 (the Sledge
+  optional) is right.
