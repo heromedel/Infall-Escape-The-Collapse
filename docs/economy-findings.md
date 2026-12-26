@@ -739,3 +739,17 @@ ship), bands 7–8 about 935 (two ships). All Ai-Generated-Proposal.
   now, make each pair's second ship optional (count 0–1), which brings them to about 1.3× the game's scale.
 - **The real question for heromedel** is the one in F22: which scale is right, F13's (enemy squads grow with the
   player's) or the built game's. S3 follows F13; the rest of the game doesn't yet.
+
+## F25. Mecha loadouts and squads (S4) (2026-12-26, for heromedel's review)
+
+Ship Designs' S4 on `Cloud-C-ShipDesign`, checked as in F24. All Ai-Generated-Proposal.
+
+- **Loadouts fit:** Light Attack Frame Wingman 414.54 (the frames run 334–432); Assault Frame Lancer 531.78 (between
+  the Assault Frame 470.19 and the Siege 598.14).
+- **Squads (6):** the same pattern as S3. Within F13's budgets everywhere; against the game's current squads the
+  bands 3–6 pairs are 1.4–1.9×, and the three-ship late tiers (Mecha Territory 1,427, Desperate Raiders 1,317) about
+  1.5×. The Salvage Deal and the other late pairs fit (0.9–1.1×).
+- **Low:** the Lone Frame at bands 7–8 (one Assault Frame, 470) is half a late tier; the Siege (598) or the Lancer
+  (532) suits a lone late ship better, as the Veteran for the GATOS Lone Scout (F24).
+- **Suggested:** as F24, measure before resizing; if bands 3–6 come out harder, the second ship of each pair becomes
+  optional (count 0–1).
