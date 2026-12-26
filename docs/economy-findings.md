@@ -1036,3 +1036,7 @@ counted with the event that leads to them) gives crew 9% and weapons 5%. Sizes 2
 5. **Ships from events:** the Lykario's stolen Pirate Hijacker for 7.26 (4.84 haggled; a store asks about 355) is in
    effect a free ship, with a fight as the risk. F14 plans about one free ship offer every two bands; asked of
    Godot's re-measure: ships gained from events per run (aim: about four offers in a full run, about two taken).
+
+**Packrunner Leaper (2026-12-26):** 333.95 (the base Packrunner 328.38: the teleporter out, an EVA Dock at level 2,
+one more reactor bar and hull point). Fits bands 3–4, where it replaces the base Packrunner in the Lykario Pirates
+and Raid Party; a little light for band 5, like the Packrunner it replaces. Ai-Generated-Proposal.
