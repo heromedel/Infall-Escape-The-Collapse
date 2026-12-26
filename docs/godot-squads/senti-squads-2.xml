@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha squad set (Manager, 2026-12-26: Production's goal of about 105 squads, 15 a race by state, plus convoys and
+     finals), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. Races with the fewest
+     squads first. Conduct numbers come from conduct-by-state.xml for the squad's first state. Sizes follow the game's
+     existing scale where possible (Infall: Eco F22-F30: one ship in bands 1-2, a pair from band 3), not the larger
+     mid-band pairs of tonight's first batches. -->
+<squads>
+	<squad id="senti-patrol" name="Senti Index Patrol" race="senti" faction="senti" where_races="senti" where_states="Core,Doing Fine">
+		<tier bands="1-2"><ship design="relay-picket.sounding" count="1"/></tier>
+		<tier bands="3-4"><ship design="relay-picket.watch" count="1"/><ship design="relay-picket.sounding" count="1"/></tier>
+		<tier bands="5-6"><ship design="senti-index" count="1"/></tier>
+		<tier bands="7-8"><ship design="senti-index.lexicon" count="1"/><ship design="relay-picket.lance" count="1"/></tier>
+		<conduct surrender_chance="45" surrender_hull="0.35" escape_chance="30" escape_hull="0.3" targets="sensors,shields,weapons" hail="senti"/>
+		<description>Senti cataloguing traffic in their own space. You are now in the catalogue.</description>
+	</squad>
+	<squad id="senti-fire-wardens" name="Senti Burning Archive" race="senti" faction="senti" where_races="senti" where_states="Doomed,Collapsing">
+		<tier bands="3"><ship design="relay-picket.ember" count="1"/></tier>
+		<tier bands="4-5"><ship design="relay-picket.ember" count="1"/><ship design="relay-picket.watch" count="1"/></tier>
+		<tier bands="6"><ship design="relay-picket.ember" count="1"/><ship design="quiet-ledger" count="1"/></tier>
+		<tier bands="7-8"><ship design="quiet-ledger.final-archive" count="1"/><ship design="relay-picket.ember" count="1"/></tier>
+		<conduct surrender_chance="0" surrender_hull="0.0" escape_chance="20" escape_hull="0.2" targets="sensors,shields,weapons" hail="senti"/>
+		<description>Doomed Senti setting the living alight. Their own crew don't burn.</description>
+	</squad>
+	<squad id="senti-border-index" name="Senti Border Index" race="senti" faction="senti" where_races="senti" where_states="Border">
+		<tier bands="1-2"><ship design="relay-picket.watch" count="1"/></tier>
+		<tier bands="3-4"><ship design="relay-picket.lance" count="1"/></tier>
+		<tier bands="5-6"><ship design="senti-index" count="1"/><ship design="relay-picket.watch" count="1"/></tier>
+		<tier bands="7-8"><ship design="senti-index.lexicon" count="1"/><ship design="relay-picket.archive" count="1"/></tier>
+		<conduct surrender_chance="40" surrender_hull="0.3" escape_chance="30" escape_hull="0.25" targets="sensors,shields,weapons" hail="senti"/>
+		<description>Senti logging every ship that crosses their border, and stopping some.</description>
+	</squad>
+	<squad id="senti-occupiers" name="Senti Station Holders" race="senti" faction="senti" where_races="any" where_states="Occupied">
+		<tier bands="2-3"><ship design="relay-picket.watch" count="1"/></tier>
+		<tier bands="4-5"><ship design="relay-picket.lance" count="1"/><ship design="relay-picket.sounding" count="1"/></tier>
+		<tier bands="6"><ship design="senti-index" count="1"/></tier>
+		<tier bands="7-8"><ship design="senti-index.lexicon" count="1"/><ship design="relay-picket.lance" count="1"/></tier>
+		<conduct surrender_chance="30" surrender_hull="0.3" escape_chance="30" escape_hull="0.25" targets="sensors,shields,weapons" hail="senti"/>
+		<description>Senti holding a relay station in someone else's space. They consider it theirs by record.</description>
+	</squad>
+	<squad id="senti-salvage-archivists" name="Senti Wreck Readers" race="senti" faction="senti" where_races="any" where_states="Abandoned,Unclaimed">
+		<tier bands="1-2"><ship design="relay-picket.sounding" count="1"/></tier>
+		<tier bands="3-4"><ship design="relay-picket" count="1"/></tier>
+		<tier bands="5-6"><ship design="relay-picket.archive" count="1"/></tier>
+		<tier bands="7-8"><ship design="senti-index" count="1"/><ship design="relay-picket.archive" count="1"/></tier>
+		<conduct surrender_chance="45" surrender_hull="0.35" escape_chance="30" escape_hull="0.3" targets="sensors,shields,weapons" hail="senti"/>
+		<description>Senti reading the logs of an abandoned cluster's wrecks. They want yours too.</description>
+	</squad>
+	<squad id="senti-mercenaries" name="Senti for Records" race="senti" faction="senti" where_races="any" where_states="Struggling,Border">
+		<tier bands="2-3"><ship design="relay-picket.watch" count="1"/></tier>
+		<tier bands="4-5"><ship design="relay-picket.lance" count="1"/></tier>
+		<tier bands="6"><ship design="senti-index" count="1"/></tier>
+		<tier bands="7-8"><ship design="senti-index.lexicon" count="1"/></tier>
+		<conduct surrender_chance="50" surrender_hull="0.35" escape_chance="35" escape_hull="0.3" targets="sensors,shields,weapons" hail="senti"/>
+		<description>Senti hired against you, paid in records and archives (GDD 7G).</description>
+	</squad>
+	<squad id="senti-evacuation" name="Senti Last Upload" race="senti" faction="senti" where_races="senti,any" where_states="Collapsing">
+		<tier bands="3-4"><ship design="relay-picket.ark" count="1"/><ship design="relay-picket.watch" count="1"/></tier>
+		<tier bands="5-6"><ship design="relay-picket.ark" count="2"/><ship design="relay-picket.lance" count="1"/></tier>
+		<tier bands="7-8"><ship design="relay-picket.ark" count="2"/><ship design="senti-index" count="1"/></tier>
+		<conduct surrender_chance="45" surrender_hull="0.35" escape_chance="30" escape_hull="0.3" targets="sensors,shields,weapons" hail="senti"/>
+		<description>Senti racing the collapse to carry out their stored minds.</description>
+	</squad>
+	<squad id="senti-war-index" name="Senti War Index" race="senti" faction="senti" where_races="senti" where_states="At War">
+		<tier bands="2-3"><ship design="relay-picket" count="1"/></tier>
+		<tier bands="4-5"><ship design="relay-picket.lance" count="1"/><ship design="relay-picket.watch" count="1"/></tier>
+		<tier bands="6"><ship design="senti-index" count="1"/><ship design="relay-picket.lance" count="1"/></tier>
+		<tier bands="7-8"><ship design="senti-index.lexicon" count="1"/><ship design="relay-picket.curator" count="1"/></tier>
+		<conduct surrender_chance="45" surrender_hull="0.35" escape_chance="30" escape_hull="0.3" targets="sensors,shields,weapons" hail="senti"/>
+		<description>Senti at war: logical, thorough, and slow to stop.</description>
+	</squad>
+</squads>

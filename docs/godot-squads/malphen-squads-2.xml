@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha squad set (Manager, 2026-12-26: Production's goal of about 105 squads, 15 a race by state, plus convoys and
+     finals), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. Races with the fewest
+     squads first. Conduct numbers come from conduct-by-state.xml for the squad's first state. Sizes follow the game's
+     existing scale where possible (Infall: Eco F22-F30: one ship in bands 1-2, a pair from band 3), not the larger
+     mid-band pairs of tonight's first batches. -->
+<squads>
+	<squad id="malphen-blight" name="Malphen Blight" race="malphen" faction="malphen" where_races="malphen" where_states="Core,Doing Fine">
+		<tier bands="1-2"><ship design="polyp" count="2"/></tier>
+		<tier bands="3-4"><ship design="spawnling" count="1"/><ship design="polyp.hardened" count="1"/></tier>
+		<tier bands="5-6"><ship design="spawnling.bloom" count="1"/></tier>
+		<tier bands="7-8"><ship design="spawnling.bloom" count="1"/><ship design="spawnling.broodmass" count="1"/></tier>
+		<conduct surrender_chance="40" surrender_hull="0.35" escape_chance="30" escape_hull="0.25" targets="shields,engines" hail="malphen"/>
+		<description>The heart of a Malphen mass: old growths, thick with brood.</description>
+	</squad>
+	<squad id="malphen-border-tendrils" name="Malphen Tendrils" race="malphen" faction="malphen" where_races="malphen,any" where_states="Border">
+		<tier bands="1-2"><ship design="polyp" count="1"/><ship design="polyp.mortar" count="1"/></tier>
+		<tier bands="3-4"><ship design="polyp.hardened" count="2"/></tier>
+		<tier bands="5-6"><ship design="spawnling.abscess" count="1"/><ship design="polyp.hardened" count="1"/></tier>
+		<tier bands="7-8"><ship design="spawnling.bloom" count="1"/><ship design="spawnling.abscess" count="1"/></tier>
+		<conduct surrender_chance="30" surrender_hull="0.3" escape_chance="25" escape_hull="0.2" targets="shields,engines" hail="malphen"/>
+		<description>The mass reaching into the next cluster, one growth at a time.</description>
+	</squad>
+	<squad id="malphen-war-mass" name="Malphen War Mass" race="malphen" faction="malphen" where_races="malphen,any" where_states="At War">
+		<tier bands="2-3"><ship design="polyp.mortar" count="2"/></tier>
+		<tier bands="4-5"><ship design="spawnling.swollen" count="1"/><ship design="polyp.mortar" count="1"/></tier>
+		<tier bands="6"><ship design="spawnling.swarm" count="1"/><ship design="spawnling.abscess" count="1"/></tier>
+		<tier bands="7-8"><ship design="spawnling.bloom" count="1"/><ship design="spawnling.swarm" count="1"/></tier>
+		<conduct surrender_chance="40" surrender_hull="0.35" escape_chance="30" escape_hull="0.25" targets="shields,engines" hail="malphen"/>
+		<description>A Malphen mass at war: it doesn't hate you, but it is hungry.</description>
+	</squad>
+	<squad id="malphen-occupying-growth" name="Malphen Rooted Growth" race="malphen" faction="malphen" where_races="any" where_states="Occupied">
+		<tier bands="1-2"><ship design="polyp.hardened" count="1"/></tier>
+		<tier bands="3-4"><ship design="spawnling" count="1"/><ship design="polyp" count="1"/></tier>
+		<tier bands="5-6"><ship design="spawnling.swollen" count="1"/><ship design="polyp.hardened" count="1"/></tier>
+		<tier bands="7-8"><ship design="spawnling.broodmass" count="1"/><ship design="spawnling.abscess" count="1"/></tier>
+		<conduct surrender_chance="25" surrender_hull="0.3" escape_chance="25" escape_hull="0.2" targets="shields,engines" hail="malphen"/>
+		<description>Growth that has taken root in someone else's cluster and is not leaving.</description>
+	</squad>
+	<squad id="malphen-reclaimers" name="Malphen Reclaimers" race="malphen" faction="malphen" where_races="any" where_states="Abandoned,Unclaimed">
+		<tier bands="1-2"><ship design="polyp.flak" count="1"/><ship design="polyp" count="1"/></tier>
+		<tier bands="3-4"><ship design="polyp.hardened" count="1"/><ship design="polyp.flak" count="1"/></tier>
+		<tier bands="5-6"><ship design="spawnling.abscess" count="1"/></tier>
+		<tier bands="7-8"><ship design="spawnling.broodmass" count="1"/><ship design="polyp.hardened" count="1"/></tier>
+		<conduct surrender_chance="40" surrender_hull="0.35" escape_chance="30" escape_hull="0.25" targets="shields,engines" hail="malphen"/>
+		<description>Malphen absorbing an abandoned cluster's wrecks, and anything else left lying about.</description>
+	</squad>
+	<squad id="malphen-polyp-swarm" name="Malphen Polyp Swarm" race="malphen" faction="malphen" where_races="malphen,any" where_states="Struggling,Doing Fine">
+		<tier bands="1"><ship design="polyp" count="2"/></tier>
+		<tier bands="2-3"><ship design="polyp" count="2"/><ship design="polyp.flak" count="1"/></tier>
+		<tier bands="4-5"><ship design="polyp.hardened" count="2"/><ship design="polyp.mortar" count="1"/></tier>
+		<tier bands="6-8"><ship design="polyp.hardened" count="3"/></tier>
+		<conduct surrender_chance="30" surrender_hull="0.3" escape_chance="25" escape_hull="0.2" targets="shields,engines" hail="malphen"/>
+		<description>A cloud of small growths: none of them clever, all of them hungry.</description>
+	</squad>
+	<squad id="malphen-brood" name="Malphen Brood" race="malphen" faction="malphen" where_races="malphen" where_states="Struggling">
+		<tier bands="3"><ship design="spawnling" count="1"/></tier>
+		<tier bands="4-5"><ship design="spawnling.abscess" count="1"/><ship design="polyp" count="1"/></tier>
+		<tier bands="6"><ship design="spawnling.swarm" count="1"/></tier>
+		<tier bands="7-8"><ship design="spawnling.swarm" count="1"/><ship design="spawnling.abscess" count="1"/></tier>
+		<conduct surrender_chance="30" surrender_hull="0.3" escape_chance="25" escape_hull="0.2" targets="shields,engines" hail="malphen"/>
+		<description>A hungry mass spending its brood to bring in matter.</description>
+	</squad>
+	<squad id="malphen-absorbers" name="Malphen Absorbers" race="malphen" faction="malphen" where_races="any" where_states="Collapsing,Doomed">
+		<tier bands="1-2"><ship design="polyp.mortar" count="1"/><ship design="polyp" count="1"/></tier>
+		<tier bands="3-4"><ship design="spawnling.abscess" count="1"/></tier>
+		<tier bands="5-6"><ship design="spawnling.swollen" count="1"/><ship design="spawnling.abscess" count="1"/></tier>
+		<tier bands="7-8"><ship design="spawnling.bloom" count="1"/><ship design="spawnling.swollen" count="1"/></tier>
+		<conduct surrender_chance="40" surrender_hull="0.35" escape_chance="30" escape_hull="0.25" targets="shields,engines" hail="malphen"/>
+		<description>Growth feeding on what the collapse leaves behind, you included.</description>
+	</squad>
+	<squad id="malphen-matter-traders" name="Malphen Matter Offering" race="malphen" faction="malphen" where_races="malphen" where_states="Doing Fine,Core,Unclaimed">
+		<tier bands="1-2"><ship design="polyp" count="1"/><ship design="polyp.flak" count="1"/></tier>
+		<tier bands="3-4"><ship design="spawnling" count="1"/></tier>
+		<tier bands="5-6"><ship design="spawnling.swollen" count="1"/></tier>
+		<tier bands="7-8"><ship design="spawnling.broodmass" count="1"/></tier>
+		<conduct surrender_chance="40" surrender_hull="0.35" escape_chance="30" escape_hull="0.25" targets="shields,engines" hail="malphen"/>
+		<description>A patient growth that will let you pass, if you feed it matter.</description>
+	</squad>
+</squads>

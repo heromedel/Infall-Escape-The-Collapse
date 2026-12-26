@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha squad set (Manager, 2026-12-26: Production's goal of about 105 squads, 15 a race by state, plus convoys and
+     finals), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. Races with the fewest
+     squads first. Conduct numbers come from conduct-by-state.xml for the squad's first state. Sizes follow the game's
+     existing scale where possible (Infall: Eco F22-F30: one ship in bands 1-2, a pair from band 3), not the larger
+     mid-band pairs of tonight's first batches. -->
+<squads>
+	<squad id="lykario-pirates" name="Lykario Pirates" race="lykario" faction="pirate" where_races="any" where_states="Border,Abandoned,Unclaimed,Refugee,Occupied">
+		<tier bands="1-2"><ship design="outrider.scrap-hound" count="1"/></tier>
+		<tier bands="3-4"><ship design="packrunner.raider" count="1"/><ship design="lykario-whelp.biter" count="0-1"/></tier>
+		<tier bands="5-6"><ship design="pirate-hijacker.howler" count="1"/><ship design="packrunner.raider" count="1"/></tier>
+		<tier bands="7-8"><ship design="lykario-den.ravager" count="1"/><ship design="pirate-hijacker.howler" count="1"/></tier>
+		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="35" escape_hull="0.25" targets="weapons,oxygen" hail="pirate"/>
+		<description>Lykario who left the packs to raid for themselves, in stolen hulls under fresh claw marks.</description>
+	</squad>
+	<squad id="lykario-raid-party" name="Lykario Raid Party" race="lykario" faction="lykario" where_races="lykario,any" where_states="Doing Fine,Border">
+		<tier bands="1-2"><ship design="packrunner.pup" count="1"/></tier>
+		<tier bands="3-4"><ship design="packrunner" count="1"/><ship design="lykario-whelp" count="1"/></tier>
+		<tier bands="5-6"><ship design="packrunner.raider" count="1"/><ship design="lykario-whelp.scavenger" count="1"/></tier>
+		<tier bands="7-8"><ship design="lykario-den" count="1"/><ship design="packrunner.raider" count="1"/></tier>
+		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="35" escape_hull="0.25" targets="weapons,oxygen" hail="lykario"/>
+		<description>A pack out raiding for the fun of it. They'll still be laughing when they board you.</description>
+	</squad>
+	<squad id="lykario-mercenaries" name="Lykario Hunters for Hire" race="lykario" faction="lykario" where_races="any" where_states="Struggling,Border,At War,Occupied">
+		<tier bands="2-3"><ship design="packrunner" count="1"/></tier>
+		<tier bands="4-5"><ship design="packrunner.huntmaster" count="1"/></tier>
+		<tier bands="6"><ship design="packrunner.huntmaster" count="1"/><ship design="lykario-whelp.biter" count="1"/></tier>
+		<tier bands="7-8"><ship design="lykario-den.alpha" count="1"/></tier>
+		<conduct surrender_chance="30" surrender_hull="0.3" escape_chance="35" escape_hull="0.25" targets="weapons,oxygen" hail="lykario"/>
+		<description>A pack someone paid to hunt you (GDD 7G: a joint hunt; they don't stay long).</description>
+	</squad>
+	<squad id="lykario-scavengers" name="Lykario Scavengers" race="lykario" faction="lykario" where_races="any" where_states="Abandoned,Unclaimed">
+		<tier bands="1-2"><ship design="lykario-whelp" count="1"/></tier>
+		<tier bands="3-4"><ship design="lykario-whelp.scavenger" count="1"/></tier>
+		<tier bands="5-6"><ship design="lykario-whelp.scavenger" count="1"/><ship design="packrunner" count="1"/></tier>
+		<tier bands="7-8"><ship design="lykario-den" count="1"/><ship design="lykario-whelp.scavenger" count="1"/></tier>
+		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="35" escape_hull="0.25" targets="weapons,oxygen" hail="lykario"/>
+		<description>A pack picking over an abandoned cluster, and growling at anyone else who tries.</description>
+	</squad>
+	<squad id="lykario-occupiers" name="Lykario Hunting Grounds" race="lykario" faction="lykario" where_races="any" where_states="Occupied">
+		<tier bands="2-3"><ship design="packrunner" count="1"/></tier>
+		<tier bands="4-5"><ship design="packrunner.huntmaster" count="1"/><ship design="lykario-whelp" count="1"/></tier>
+		<tier bands="6"><ship design="lykario-den" count="1"/></tier>
+		<tier bands="7-8"><ship design="lykario-den.alpha" count="1"/><ship design="packrunner.chaser" count="1"/></tier>
+		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="40" escape_hull="0.3" targets="weapons,oxygen" hail="lykario"/>
+		<description>Lykario treating someone else's cluster as their hunting ground.</description>
+	</squad>
+	<squad id="lykario-resistance" name="Lykario Holdouts" race="lykario" faction="lykario" where_races="lykario" where_states="Occupied">
+		<tier bands="1-2"><ship design="lykario-whelp.biter" count="1"/></tier>
+		<tier bands="3-4"><ship design="lykario-whelp.biter" count="2"/></tier>
+		<tier bands="5-6"><ship design="packrunner.chaser" count="1"/><ship design="lykario-whelp.biter" count="1"/></tier>
+		<tier bands="7-8"><ship design="lykario-den.ravager" count="1"/><ship design="packrunner.chaser" count="1"/></tier>
+		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="40" escape_hull="0.3" targets="weapons,oxygen" hail="lykario"/>
+		<description>Lykario whose space was taken, hunting the occupiers one ship at a time.</description>
+	</squad>
+	<squad id="lykario-denial-hunt" name="Lykario Hunt Goes On" race="lykario" faction="lykario" where_races="lykario" where_states="Struggling">
+		<tier bands="1-2"><ship design="packrunner.pup" count="1"/></tier>
+		<tier bands="3-4"><ship design="packrunner.chaser" count="1"/></tier>
+		<tier bands="5-6"><ship design="packrunner.huntmaster" count="1"/><ship design="packrunner.pup" count="1"/></tier>
+		<tier bands="7-8"><ship design="lykario-den" count="1"/><ship design="packrunner.chaser" count="1"/></tier>
+		<conduct surrender_chance="30" surrender_hull="0.3" escape_chance="35" escape_hull="0.25" targets="weapons,oxygen" hail="lykario"/>
+		<description>Lykario insisting everything is fine. The hunt goes on; you're the hunt.</description>
+	</squad>
+	<squad id="lykario-ravagers" name="Lykario Ravagers" race="lykario" faction="lykario" where_races="lykario,any" where_states="Doomed,Collapsing">
+		<tier bands="2-3"><ship design="lykario-whelp.biter" count="1"/><ship design="lykario-whelp" count="1"/></tier>
+		<tier bands="4-5"><ship design="packrunner.raider" count="1"/><ship design="lykario-whelp.biter" count="1"/></tier>
+		<tier bands="6"><ship design="lykario-den.ravager" count="1"/></tier>
+		<tier bands="7-8"><ship design="lykario-den.ravager" count="1"/><ship design="packrunner.raider" count="1"/></tier>
+		<conduct surrender_chance="15" surrender_hull="0.2" escape_chance="25" escape_hull="0.2" targets="weapons,oxygen" hail="lykario"/>
+		<description>A doomed pack, oddly vicious and oddly cheerful. They hunt as if there's a tomorrow.</description>
+	</squad>
+	<squad id="lykario-den-guard" name="Lykario Den Guard" race="lykario" faction="lykario" where_races="lykario" where_states="Core,Doing Fine">
+		<tier bands="3-4"><ship design="lykario-whelp.scavenger" count="1"/><ship design="lykario-whelp" count="1"/></tier>
+		<tier bands="5-6"><ship design="lykario-den" count="1"/></tier>
+		<tier bands="7-8"><ship design="lykario-den.alpha" count="1"/><ship design="lykario-den" count="1"/></tier>
+		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="35" escape_hull="0.25" targets="weapons,oxygen" hail="lykario"/>
+		<description>The hunters who stay home, guarding the dens.</description>
+	</squad>
+</squads>

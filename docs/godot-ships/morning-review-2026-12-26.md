@@ -62,3 +62,9 @@ Scout Frame, Survey Picket descriptive); a bomb on the Quiet Ledger (Senti "occa
     (bands 5–8, no art yet). Final-fight variety: `godot-squads/final-vector-variants.xml`, escort replacement pools by
     meeting and run length (the game already mends only part of the Vector Frame's hull). Three earlier files were over
     power and are fixed (Wingman, Scout Frame, Nodule).
+11. **Alpha squad set: 110 squads** (Production's goal about 105). 47 more (`godot-squads/<race>-squads-2.xml`),
+    races with the fewest first (Lykario and Malphen 9, Tentauri, Azurethea and Senti 8, Mecha 5), using the new
+    loadouts; one ship in bands 1–2 and pairs later, nearer the game's existing scale. Pirates: Lykario Pirates added;
+    with the Terran and Mecha pirates, every race whose profile turns to crime now has them. **Mercenary ships**
+    (`godot-squads/mercenaries.xml`): the ship each race hires out by band, per GDD 7G (none for Azurethea or Malphen),
+    and a mercenaries squad for each hiring race.
