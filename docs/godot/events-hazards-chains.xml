@@ -1,0 +1,280 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version (the Manager's batches A3, A4 and A5). Every text and every
+     design choice is Ai-Generated-Proposal (2026-12-26), checked against docs/lore-facts.md and docs/race-profiles.md,
+     for heromedel's review.
+     A3: two hazard events for each hazard. collapse_edge events fit wherever the game's _hazards_here() names the
+     edge (a Doomed cluster, as built by Godot), on top of its HULL SHEAR battle hazard.
+     A4: three chains, each a few events linked by <event id> or a fight's then=, all in one visit.
+     A5: the collapse by distance (GDD 2B), as short nothing events. The cluster states already follow the distance
+     (galaxy.gd update_states: Doomed near the horizon, Struggling further out, Doing Fine far away), so no new hook is
+     needed. Near the horizon is shock and scrambling; far from it, disbelief. They join NOTHING_DOOMED,
+     NOTHING_STRUGGLING and NOTHING_DISBELIEF. -->
+<events>
+	<!-- A3: asteroids -->
+	<event id="HAZARD_ASTEROID_MINERS" title="The Miners' Rig" kind="hazard" hazard="asteroids" weight="1">
+		<text>A mining rig is pinned between two drifting asteroids, its crew trapped inside. Every time the rocks shift, its hull groans a little louder.</text>
+		<choice text="Push the rocks apart with your hulls.">
+			<outcome><text>It costs your hulls, but the rig comes free. One of the miners asks to come with you, and the rest send you their ore.</text><hull amount="-4"/><crew race="region"/><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Shoot the smaller rock apart.">
+			<outcome weight="2"><text>The rock shatters, and the rig drifts clear. The miners send you their ore as thanks.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The rock shatters, and so does part of the rig. The miners still thank you, quietly.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Let {crew} fly the rescue." requires="crew:lykario">
+			<outcome><text>{crew} threads your ship between the rocks with no room to spare and tows the rig out without a scratch. The miners can't stop talking about it.</text><xp skill="piloting" amount="25"/><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Leave them."/>
+	</event>
+
+	<event id="HAZARD_ASTEROID_HOLLOW" title="The Hollow Rock" kind="hazard" hazard="asteroids" weight="1">
+		<text>One asteroid here is hollow. Someone has cut a hatch into it, and sealed it again.</text>
+		<choice text="Cut the hatch open.">
+			<outcome weight="2"><text>It's a smuggler's cache, and the smugglers aren't coming back for it.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
+			<outcome weight="1"><text>It's a smuggler's cache, and it's trapped. The blast scars your hull.</text><hull amount="-5"/><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Scan it before you cut." requires="system:sensors">
+			<outcome><text>Your scan finds the trap. You cut around it and take everything.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
+		</choice>
+		<choice text="Leave it sealed."/>
+	</event>
+
+	<!-- A3: sun -->
+	<event id="HAZARD_SUN_SKIMMING" title="Skimming the Star" kind="hazard" hazard="sun" weight="1">
+		<text>Your converters could pull a great deal from the star's corona, if you dived in close. Its flares are already licking at your ships out here.</text>
+		<choice text="Dive in close.">
+			<outcome><text>The heat scorches your hulls, but your converters drink their fill.</text><hull amount="-4"/><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Let {crew} shield the dive." requires="crew_with:tentauri:supershield">
+			<outcome><text>{crew} holds a Supershield between your ships and the star all the way in and all the way out. Not a mark on you.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Stay well back."/>
+	</event>
+
+	<event id="HAZARD_SUN_FALLING" title="Falling In" kind="hazard" hazard="sun" weight="1">
+		<text>A ship with dead engines is falling toward the star. Its crew hail you in turns, as if one of them might say something the others haven't.</text>
+		<choice text="Tow it out.">
+			<outcome><text>You get a line on it and pull, deep in the glare. The heat costs you, but the ship comes out. Its pilot joins your crew.</text><hull amount="-5"/><crew race="region"/></outcome>
+		</choice>
+		<choice text="Teleport its crew off." requires="system:crew-teleporter">
+			<outcome><text>You pull the crew off one by one. The last of them comes across as their ship goes into the light. They give you everything they managed to carry.</text><crew race="region"/><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="You can't reach it in time."/>
+	</event>
+
+	<!-- A3: nebula -->
+	<event id="HAZARD_NEBULA_CALL" title="A Call in the Murk" kind="hazard" hazard="nebula" weight="1">
+		<text>A distress call comes through the nebula, broken and faint. Your sensors can't tell you who sent it, or how many of them are waiting.</text>
+		<choice text="Answer it.">
+			<outcome weight="1"><text>It's real: a lone survivor in a dead lifepod. They join your crew.</text><crew race="region"/></outcome>
+			<outcome weight="1"><text>It isn't. The ships that sent it close in from every side.</text><fight/></outcome>
+		</choice>
+		<choice text="Let {crew} tell you who's out there." requires="crew:lykario">
+			<outcome><text>{crew}'s Animal Senses find one weak Life Sign, alone. You bring them in.</text><crew race="region"/></outcome>
+		</choice>
+		<choice text="Ignore it."/>
+	</event>
+
+	<event id="HAZARD_NEBULA_HIDING" title="Hiding Together" kind="hazard" hazard="nebula" weight="1">
+		<text>A freighter is hiding deep in the nebula, engines cold. Its captain whispers across to you. "Raiders, outside. They can't see in here. Neither can we."</text>
+		<choice text="Draw the raiders away from them.">
+			<outcome><text>You leave the nebula with your engines hot. The raiders take the bait.</text><fight squad="terran-pirates" then="HAZARD_NEBULA_FREIGHTER_PAID"/></outcome>
+		</choice>
+		<choice text="Hide with them, and trade while you wait.">
+			<outcome><text>Hours pass in the dark. The freighter's captain sells you a weapon cheap, for the company.</text><mawjig amount="-2.42"/><weapon tier="low"/></outcome>
+		</choice>
+		<choice text="Leave them hiding."/>
+	</event>
+
+	<event id="HAZARD_NEBULA_FREIGHTER_PAID" title="All Clear" kind="message">
+		<text>The freighter comes out of the nebula once the raiders are gone. "I'd have been in there for days," its captain says, and pays you well.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<!-- A3: ion storm (half power in battle) -->
+	<event id="HAZARD_ION_LIGHTNING" title="Catching Lightning" kind="hazard" hazard="ion_storm" weight="1">
+		<text>The storm is carrying more energy than your converters have seen in a long time. If you could catch some of it, you'd be paid for the trouble of flying through.</text>
+		<choice text="Open your cores to the storm.">
+			<outcome weight="2"><text>Your cores fill. It's the best charge you've had in days.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>Your cores fill, and then something burns out.</text><mawjig size="medium"/><system_damage amount="1"/></outcome>
+		</choice>
+		<choice text="Catch it in your Backup Battery." requires="system:backup-battery">
+			<outcome><text>The battery takes the surge, and your cores take it from the battery, slowly and safely.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Keep your cores closed."/>
+	</event>
+
+	<event id="HAZARD_ION_DARK_SHIPS" title="Dark Ships" kind="hazard" hazard="ion_storm" weight="1">
+		<text>The storm has knocked a whole convoy dark. Its ships drift with their crews inside, waiting for power. Scavengers are already moving in on the nearest.</text>
+		<choice text="Drive off the scavengers.">
+			<outcome><text>The scavengers are as weak in the storm as you are, and they don't like it either.</text><fight squad="terran-scrappers" then="HAZARD_ION_CONVOY_PAID"/></outcome>
+		</choice>
+		<choice text="Join the scavengers.">
+			<outcome><text>You take your share of the nearest ship. Its crew watch you do it through their windows.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Move on."/>
+	</event>
+
+	<event id="HAZARD_ION_CONVOY_PAID" title="Lights On" kind="message">
+		<text>When the storm passes, the convoy's lights come back on one by one. Its captains pay you, and one of their crew asks to fly with someone who stays to fight.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="low"/><crew race="region"/></outcome>
+		</choice>
+	</event>
+
+	<!-- A3: the collapse's edge (HULL SHEAR in battle) -->
+	<event id="HAZARD_EDGE_CAUGHT" title="Caught in the Shear" kind="hazard" hazard="collapse_edge" weight="1">
+		<text>The edge of the collapse is close enough here to pull at your hulls. Ahead of you, a ship that came too close is caught in it. Its hull is peeling away, a plate at a time.</text>
+		<choice text="Pull it free.">
+			<outcome><text>The shear tears at your hull too, but the ship comes loose. Its captain joins your crew, and leaves their ship behind without a look.</text><hull amount="-5"/><crew race="region"/></outcome>
+		</choice>
+		<choice text="Let {crew} shield you both." requires="crew_with:tentauri:supershield">
+			<outcome><text>{crew} wraps both ships in a Supershield, and the shear slides off it. The ship you saved falls in beside your squad.</text><ship design="pirate-scrapper" hull="6"/></outcome>
+		</choice>
+		<choice text="Keep your distance.">
+			<outcome><text>You watch until the last plate goes, and then you jump.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="HAZARD_EDGE_RECORDING" title="Recording the Edge" kind="hazard" hazard="collapse_edge" weight="1">
+		<text>A small survey ship is holding position at the very edge of the collapse, recording it. Its hull is shearing, and it isn't leaving.
+
+"Somebody has to know what this looks like up close. Cover us for one more pass?"</text>
+		<choice text="Cover them.">
+			<outcome><text>You hold beside them while the shear works at your hulls. When they are done, they send you everything they recorded: every lane the collapse hasn't reached yet.</text><hull amount="-4"/><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} copy their records." requires="crew:senti">
+			<outcome><text>{crew} copies everything in an instant, so the survey ship can leave now. "Kept," {crew} says. "Now go."</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave them to it."/>
+	</event>
+
+	<!-- A4, chain 1: the sleeper. A derelict, a survivor in cryo, and the cache they were guarding. -->
+	<event id="CHAIN_SLEEPER" title="The Sleeper" kind="items" weight="0.8" unique="yes">
+		<text>A derelict freighter drifts here, its power almost gone. One cryo pod aboard is still running, on the last of it.</text>
+		<choice text="Wake the sleeper.">
+			<outcome><text>The pod hisses open.</text><event id="CHAIN_SLEEPER_AWAKE"/></outcome>
+		</choice>
+		<choice text="Strip the freighter.">
+			<outcome><text>You strip the freighter. The pod's light goes out while you work.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Leave it."/>
+	</event>
+
+	<event id="CHAIN_SLEEPER_AWAKE" title="Awake" kind="message">
+		<text>The sleeper takes a while to remember who they are. When they do, they grab your arm.
+
+"How long was I under? Never mind. My crew left a cache in the next system before we ran. If anyone's alive, they'll be there. If no one is, it's yours."</text>
+		<choice text="Take them to the cache.">
+			<outcome><text>You find it where they said. Someone else found it first.</text><fight squad="terran-scrappers" then="CHAIN_SLEEPER_CACHE"/></outcome>
+		</choice>
+		<choice text="Take them aboard, and forget the cache.">
+			<outcome><text>"Fair enough. I'd rather be alive than rich." They join your crew.</text><crew race="region"/></outcome>
+		</choice>
+	</event>
+
+	<event id="CHAIN_SLEEPER_CACHE" title="The Cache" kind="message">
+		<text>The cache is still sealed. Nobody from the sleeper's crew is waiting there. They stand looking at it for a long time, and then they open it.
+
+"It's yours. I'm with you now."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="high"/><crew race="region"/></outcome>
+		</choice>
+	</event>
+
+	<!-- A4, chain 2: the bounty. A pirate captain hunted by a GATOS hub, who turns out to be worth more alive. -->
+	<event id="CHAIN_BOUNTY" title="Wanted" kind="neutral" races="terran" weight="0.8" unique="yes">
+		<text>A GATOS hub is broadcasting a bounty on a pirate captain who raided its docks. The last place anyone saw them is one jump away.</text>
+		<choice text="Take the bounty.">
+			<outcome><text>You find the captain's ship hiding in a debris field.</text><event id="CHAIN_BOUNTY_FOUND"/></outcome>
+		</choice>
+		<choice text="Let someone else take it."/>
+	</event>
+
+	<event id="CHAIN_BOUNTY_FOUND" title="Found" kind="message">
+		<text>The pirate captain hails you before you can open fire.
+
+"Wait. The hub's paying you to bring me in? I'll pay you more to let me join you. I know every hiding place between here and the rim."</text>
+		<choice text="Bring them in.">
+			<outcome><text>"Then come and get me."</text><fight squad="terran-pirates" then="CHAIN_BOUNTY_PAID"/></outcome>
+		</choice>
+		<choice text="Take their offer.">
+			<outcome><text>The captain comes aboard with a chart of every hiding place they promised, and the hub never sees its bounty paid.</text><crew race="terran"/><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} read whether they're lying." requires="crew:lykario">
+			<outcome><text>{crew} watches the captain for a while and says they're telling the truth, this time. The captain comes aboard with their charts.</text><crew race="terran"/><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="CHAIN_BOUNTY_PAID" title="The Bounty" kind="message">
+		<text>The hub pays the bounty in full, and the dock master shakes your hand. "Come back any time. We'll find you more work."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="high"/></outcome>
+		</choice>
+	</event>
+
+	<!-- A4, chain 3: the quarantine. A sick ship, a cure, and whoever wanted the ship to stay sick. -->
+	<event id="CHAIN_QUARANTINE" title="Quarantine" kind="distress" weight="0.8" unique="yes">
+		<text>A passenger ship is flying a quarantine beacon. Its medic hails you, exhausted. "We need medicine we don't have. Please. Even just come close enough to send it."</text>
+		<choice text="Send your medics across." requires="system:medbay">
+			<outcome><text>Your medics go across in sealed suits.</text><event id="CHAIN_QUARANTINE_CURE"/></outcome>
+		</choice>
+		<choice text="Let {crew} find the cure in their records." requires="crew:senti">
+			<outcome><text>{crew} finds the sickness in their records in an instant, and the cure with it.</text><event id="CHAIN_QUARANTINE_CURE"/></outcome>
+		</choice>
+		<choice text="Keep your distance."/>
+	</event>
+
+	<event id="CHAIN_QUARANTINE_CURE" title="The Cure" kind="message">
+		<text>The cure works. The medic hails you again, steadier now, and lowers their voice.
+
+"This wasn't an accident. Someone put it in our air. And they're still out there, waiting for us to die."</text>
+		<choice text="Find them.">
+			<outcome><text>The ship that did it is waiting a jump away, exactly where the medic said. It isn't expecting you.</text><fight first_strike="squad" then="CHAIN_QUARANTINE_DONE"/></outcome>
+		</choice>
+		<choice text="Escort the passengers somewhere safe instead.">
+			<outcome><text>You see them to a safer lane. The medic joins your crew there.</text><crew race="region"/></outcome>
+		</choice>
+	</event>
+
+	<event id="CHAIN_QUARANTINE_DONE" title="Clear Air" kind="message">
+		<text>The poisoners are gone. The passengers pay what they can, and their medic asks to stay with you. "You'll need someone who knows what to look for."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/><crew race="region"/></outcome>
+		</choice>
+	</event>
+
+	<!-- A5: near the horizon (Doomed): shock, and people scrambling to leave. -->
+	<event id="NOTHING_NEAR_WRONG_SKY" kind="nothing" states="Doomed" weight="1.5" after_collapse="yes">
+		<text>The stars behind you are wrong. Near the core they have started to bend toward something you can't see, and every jump you make, more of them are bending.</text>
+	</event>
+	<event id="NOTHING_NEAR_EVERY_SHIP" kind="nothing" races="terran" states="Doomed" weight="1.5" after_collapse="yes">
+		<text>Every ship on this GATOS world that can fly is lifting off at once: ore haulers, yachts, a hospital ship with its lights still flashing. None of them are waiting for clearance. There is no one left in the tower to give it.</text>
+	</event>
+	<event id="NOTHING_NEAR_ARCHIVES" kind="nothing" races="senti" states="Doomed" weight="1.5" after_collapse="yes">
+		<text>Every Senti relay in the cluster is broadcasting at once, sending its archives outward as fast as the arrays can push them. Nobody is trying to save the relays themselves.</text>
+	</event>
+	<event id="NOTHING_NEAR_RACE" kind="nothing" races="lykario" states="Doomed" weight="1.5" after_collapse="yes">
+		<text>A Lykario pack is broadcasting a race to the rim on every channel, with prizes for whoever gets there first. Dozens of ships have signed up. They sound like they're having the time of their lives.</text>
+	</event>
+
+	<!-- A5: further out (Struggling). -->
+	<event id="NOTHING_MID_PRICES" kind="nothing" states="Struggling" weight="1.2" after_collapse="yes">
+		<text>Mawjig prices here change by the hour. Every trader you hail asks the same question before they name a price: "How close is it now?"</text>
+	</event>
+
+	<!-- A5: far from the horizon (Doing Fine): disbelief. -->
+	<event id="NOTHING_FAR_RUMOUR" kind="nothing" states="Doing Fine" weight="1.2" after_collapse="yes">
+		<text>A trader hails you to ask if the rumours from the core are true. When you tell them, they laugh, thank you for the joke, and close the channel.</text>
+	</event>
+	<event id="NOTHING_FAR_BETS" kind="nothing" races="mecha" states="Doing Fine" weight="1.5" after_collapse="yes">
+		<text>The Mecha yards here are taking bets on how far the collapse will spread before it stops. Nobody has bet that it won't stop.</text>
+	</event>
+	<event id="NOTHING_FAR_SHIELDS" kind="nothing" races="tentauri" states="Doing Fine" weight="1.5" after_collapse="yes">
+		<text>The Tentauri here have heard the news. They haven't said anything about it. They have quietly made their shields stronger, as if a shield could help.</text>
+	</event>
+	<event id="NOTHING_FAR_WHEN_THE_TIME_COMES" kind="nothing" races="azurethea" states="Doing Fine" weight="1.5" after_collapse="yes">
+		<text>The Azurethea here believe the news. They have already chosen which of their ships will carry their gardens when the time comes. They talk about the journey as if it were an adventure.</text>
+	</event>
+</events>

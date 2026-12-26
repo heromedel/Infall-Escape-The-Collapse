@@ -207,11 +207,12 @@
 		<choice text="Leave them to the quiet."/>
 	</event>
 
-	<!-- A2: stores behind a fight. Each opens the store only past the fight or the price (GV 2I, "not built: a store
-	     with a fight in front of it"). -->
+	<!-- A2: stores behind a fight, as kind store_guard (built by Infall: Godot Version): a store a guard fits stays
+	     shut until an outcome opens it with <store/>, so each guard fits one state only. SENTI_DOOMED_STORE and
+	     SENTI_DOOMED_STORE_OPEN replace Godot's stand-ins of the same ids. Leaving keeps the store shut. -->
 	<!-- Senti, Doomed: they mean to keep the squad's records and have no use for its crew (Senti 4; heromedel
 	     2026-11-14: a store, with a fight to get to it). -->
-	<event id="SENTI_DOOMED_STORE" title="The Last Archive Market" kind="store" races="senti" states="Doomed">
+	<event id="SENTI_DOOMED_STORE" title="The Last Archive Market" kind="store_guard" races="senti" states="Doomed" after_collapse="yes">
 		<text>A Senti archive station is still trading, but its pickets turn toward your squad as you arrive. They don't hail. They want your records first, and they have no use for your crew.</text>
 		<choice text="Fight through to the station.">
 			<outcome><text>The pickets close in, beams warming.</text><fight squad="senti-census" then="SENTI_DOOMED_STORE_OPEN"/></outcome>
@@ -234,7 +235,7 @@
 	</event>
 
 	<!-- Mecha: they enjoy a contest, and winning more (Mecha 7, Character); anyone can be challenged in Mecha space. -->
-	<event id="MECHA_CONTEST_STORE" title="Winners Only" kind="store" races="mecha" states="Doing Fine,Core,Border">
+	<event id="MECHA_CONTEST_STORE" title="Winners Only" kind="store_guard" races="mecha" states="Border">
 		<text>A Mecha yard boss blocks the dock with a grin you can hear.
 
 "We sell to winners. Beat my frames and the yard's open. Lose, and you can pay the loser's fee like everyone else."</text>
@@ -258,7 +259,7 @@
 	</event>
 
 	<!-- Lykario: they take in anyone who proves useful on a hunt, and the rest are prey (Lykario 5). -->
-	<event id="LYKARIO_TOLL_STORE" title="The Pack's Market" kind="store" races="lykario">
+	<event id="LYKARIO_TOLL_STORE" title="The Pack's Market" kind="store_guard" races="lykario" states="Doomed">
 		<text>The pack holds a market of stolen goods here, and every ship that comes to trade pays the pack first. Their packleader circles your squad, grinning.
 
 "Toll, or a hunt. Your choice. We like hunts better."</text>
@@ -283,7 +284,7 @@
 
 	<!-- Azurethea, Doomed: optimistic but aggressively defensive; they cooperate with peaceful races and turn
 	     vengeful against violent ones (Azurethea 4). Here the way in is peace, and forcing it costs the store. -->
-	<event id="AZURETHEA_GUARDED_STORE" title="The Guarded Market" kind="store" races="azurethea" states="Doomed">
+	<event id="AZURETHEA_GUARDED_STORE" title="The Guarded Market" kind="store_guard" races="azurethea" states="Doomed">
 		<text>The last Azurethea market in this cluster is ringed by wardens. Their lead ship hails you, wings spread wide.
 
 "Nobody armed comes near our people now. Not after what armed ships have done here."</text>
