@@ -17,7 +17,7 @@
 		<tier bands="1-2"><ship design="tentauri-scout.pappus" count="1"/></tier>
 		<tier bands="3"><ship design="tentauri-scout" count="1"/></tier>
 		<tier bands="4-5"><ship design="tentauri-scout.bramble" count="1"/><ship design="spear-grass.seedling" count="1"/></tier>
-		<tier bands="6"><ship design="spear-grass" count="1"/><ship design="tentauri-scout.bramble" count="1"/></tier>
+		<tier bands="6"><ship design="spear-grass" count="1"/><ship design="tentauri-scout.bramble" count="0-1"/></tier>
 		<tier bands="7-8"><ship design="spear-grass.thicket" count="1"/><ship design="tentauri-warden.tender" count="1"/></tier>
 		<conduct surrender_chance="55" surrender_hull="0.4" escape_chance="75" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
 		<description>Tentauri crossing someone else's space without asking. They will push past you, not through you.</description>
