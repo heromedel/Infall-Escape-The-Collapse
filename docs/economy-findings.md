@@ -1070,7 +1070,7 @@ expected of the mid-band pairs, and Waits rose because fights there cost more hu
 the genre than always losing at the end, but a quarter won is below the third Production aims for. The 59.0 left is
 from runs that died mid-run with Mawjig unspent, so the Abandoned weights stay.
 
-**Awaiting Godot Version's ruling (bridge note at F13). The trim is ready on `Cloud-C-ShipDesign`, reverted until then.**
+**Awaiting Godot Version's ruling (bridge note at F13). The trim is on `Cloud-C-ShipDesign` (ed14ce6), unmerged; Godot decides whether to merge it.**
 **Suggested (Ai-Generated-Proposal):** in bands 3–6, every fighting tier over about 1.6× the game's scale (transports
 not counted) makes its cheaper second ship optional (count 0–1). That keeps the pairs but meets half of them as a
 lone ship, about 1.3× on average:
@@ -1084,7 +1084,7 @@ lone ship, about 1.3× on average:
 
 Bands 7–8 and the finals stay as they are: of the 9 runs reaching band 8, 5 won. Re-measure after; if wins pass about
 40%, put back the second ships in bands 5–6 first.
-- **Ready, not applied (Ship Designs, 2026-12-26; pushed as 2bf0a3f, reverted as a8d7f22):** 31 tiers; pairs of the same ship went to count 1–2 so one always stays;
+- **On `Cloud-C-ShipDesign`, unmerged (Ship Designs, 2026-12-26; ed14ce6, with the Occupiers swap below):** 31 tiers; pairs of the same ship went to count 1–2 so one always stays;
   Mecha Light Attack band 3 is in Godot's own squads and was passed to Godot. One escort to swap: in GATOS
   Occupiers bands 5–6 the Mercenary Gunship (492.84) was made optional, but the Sledge (444.68) is the cheaper
   ship. Suggested: make the Sledge optional, so a lone ship is the stronger one. Holdouts band 6 (the Sledge
