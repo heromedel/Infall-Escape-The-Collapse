@@ -311,6 +311,7 @@ save side by side, fights included, and fails if they ever differ.
 
 | Bug | What a player would have seen |
 |---|---|
+| Ending a run while a jump's flash played froze the game | Quitting to the title, or starting or continuing a run, in that second left every event window unanswerable, in that run and every later one, until the game was restarted. Found by the chaos test |
 | Loading a save moved the galaxy on | The Mecha's occupation of their neighbours took a step on every load (and two a jump, where one was meant), so a Continue could show a different galaxy from the one saved |
 | The Vector Frame took its place when the squad entered the last band | A squad that wandered that band could reach the rim too far from it to get there before the collapse. It now takes its place when the squad reaches the rim, two to four jumps along, or when a trail is found |
 | A crew member's console was not saved | After a Continue, the next crew member to join was posted to a console somebody already had |
@@ -318,6 +319,7 @@ save side by side, fights included, and fails if they ever differ.
 | A save dropped what a fight left half done | Fires, breaches, low air, infection, a repair under way, power that damage took and is owed back, ion and spores, and each weapon's autofire were gone after a Continue |
 | The dice were saved with too few digits | A loaded run rolled differently from the run that was saved |
 | People on the road could differ by a tenth of a Gatillion after loading | Nothing visible; it made a loaded run drift from the saved one |
+| An event could be answered twice | Not reachable by a player as far as found; a second press of a choice, or of Continue, now does nothing |
 
 ## What the playtests show (seeds 4000 on; nothing here was changed)
 
@@ -345,8 +347,12 @@ save side by side, fights included, and fails if they ever differ.
 
 ## Checks
 
-Compile, content, galaxy, mercenary, ship value, crew fight (15 checks now), fight, Vector Drive and the new save
-lockstep test pass. Input 27 of 27, co-op 22 of 22, the LAN run test passes.
+Compile, content, galaxy, mercenary, ship value, crew fight (15 checks now), fight, Vector Drive, the new save
+lockstep test and the new quit-mid-jump test pass. Input 27 of 27, co-op 22 of 22, the LAN run test passes.
+
+The chaos test was run on eight new seeds. It found the freeze above. Its other report was its own mistake: it
+counted a ship's whole weapon load against its first weapon system, where a ship may carry several (GDD 8L). That
+check is corrected.
 
 ## Not fixed
 
