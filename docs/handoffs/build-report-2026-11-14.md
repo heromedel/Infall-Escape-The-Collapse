@@ -299,3 +299,57 @@ the escorts, fitting, the drive lost), GV 2I (every weight in `content/situation
   hard the peaceful victory should be?
 - **Q3.** Nobody could pay the 242.01 Mawjig to fit the drive to The Colony Ship, so every Vector Drive win was one
   ship leaving alone. Is the ending where everyone leaves meant to be that rare?
+
+# Bug hunt, 2026-12-26
+
+heromedel: "run some more play tests and look for bugs." No difficulty number was changed. The playtester now
+checks the run's state after every cluster for things that should never be true, and every tenth jump saves, loads
+and saves again and compares. A new test, `tools/save_lockstep_test.tscn`, plays a run and a copy loaded from its
+save side by side, fights included, and fails if they ever differ.
+
+## Bugs found and fixed
+
+| Bug | What a player would have seen |
+|---|---|
+| Loading a save moved the galaxy on | The Mecha's occupation of their neighbours took a step on every load (and two a jump, where one was meant), so a Continue could show a different galaxy from the one saved |
+| The Vector Frame took its place when the squad entered the last band | A squad that wandered that band could reach the rim too far from it to get there before the collapse. It now takes its place when the squad reaches the rim, two to four jumps along, or when a trail is found |
+| A crew member's console was not saved | After a Continue, the next crew member to join was posted to a console somebody already had |
+| A ship whose whole crew died aboard an exploding enemy stayed in the squad | A crewless hull until the next fight. It is lost at once now, and if it was the squad's last crew the fight is lost |
+| A save dropped what a fight left half done | Fires, breaches, low air, infection, a repair under way, power that damage took and is owed back, ion and spores, and each weapon's autofire were gone after a Continue |
+| The dice were saved with too few digits | A loaded run rolled differently from the run that was saved |
+| People on the road could differ by a tenth of a Gatillion after loading | Nothing visible; it made a loaded run drift from the saved one |
+
+## What the playtests show (seeds 4000 on; nothing here was changed)
+
+| Set | Games | Won |
+|---|---|---|
+| Careless, Outrider | 20 | 0 |
+| Watcher, Outrider | 32 | 6 |
+| Expert, Outrider | 20 | 6 |
+| Expert, `Rim Victory: Last Fleet` | 15 | 7 |
+| Expert, Hard | 12 | 2 |
+| Expert going for the Tech victory | 12 | 2 (both Tech victories) |
+| Watcher, Patrol Cutter start | 12 | 0 |
+| Watcher, Tentauri Scout start | 12 | 0 |
+| Expert, Packrunner start | 12 | 0 |
+| Expert, Short run | 16 | 0 |
+| Expert, Short run, Last Fleet | 16 | 3 |
+
+1. **A Short run was not won.** 14 of the 16 reached the Vector Frame and lost to it: it is the same ship and
+   escorts as at the end of a full run, met by a squad with half the jumps behind it. With the Last Fleet the
+   Short run was won 3 times in 16.
+2. **The other starting ships did badly.** No Tentauri Scout got past band 3, and most lost their first or second
+   fight. The Patrol Cutter waited for want of Mawjig about nine times a game, three times as often as the
+   Outrider. Half the Packrunners were lost to Malphen growths.
+3. **The drive was destroyed once** in these games (a watcher), and that run ended there, as the rule says.
+
+## Checks
+
+Compile, content, galaxy, mercenary, ship value, crew fight (15 checks now), fight, Vector Drive and the new save
+lockstep test pass. Input 27 of 27, co-op 22 of 22, the LAN run test passes.
+
+## Not fixed
+
+- A crew member still regrowing in a Growth Organ when the run is saved is whole again after a Continue.
+- A decimal read back from a save's text can differ in its sixteenth digit. No player could see it, and machines
+  in a LAN game all start from the same loaded numbers.
