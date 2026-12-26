@@ -615,3 +615,29 @@ full run's, met by a squad half as built.
 Lori's "store behind a fight" events:** priced as they arrive, by the existing rules: ship values from
 `system-prices.md` and F13; starting ships with 30 hull (C1); a store behind a fight sells at the usual store
 prices, and the fight pays its wrecks as usual (GDD 8I).
+
+## F21. Store stock by race and cluster state (2026-12-26, for heromedel's review)
+
+For Infall: Production's gap list (E1, `docs/production-gap-list-2026-12-26.md` on `Cloud-C-Production-Flow`) and
+Godot's stores (`refit.gd`, `ensure_stock`). All Ai-Generated-Proposal. **Prices never change by state:** a store
+sells at the table prices everywhere, and what a state changes is how much it stocks, whose goods, and whether it
+sells a ship (GDD 2R: "stores short of stock", "fewer stores", "nearly barren").
+
+| State (GDD 2R) | Weapons | Systems | Crew | Whose goods (weight 3 to 1) | Ship for sale | Notes |
+|---|:-:|:-:|:-:|---|---|---|
+| Doing Fine | 3 | 3 | 2 | owning race | as now | the race's usual store |
+| Core | 4 | 3 | 2 | owning race, weight 4 | chance × 1.5 | best stocked; the race's Tech piece is sold here (F16) |
+| Struggling | 2 | 2 | 1 | owning race | half the chance | thin stock |
+| Doomed | 1 | 1 | 2 | owning race | none | nearly empty; crew want out (recruits) |
+| Border | 3 | 2 | 1 | owning race | half the chance | stores at half the usual frequency |
+| At War | 3 | 1 | 1 | owning race; the enemy race weight 1 | none | weapons first |
+| Refugee | 2 | 1 | 3 | the fleeing race | 50%, the fleeing race's ships (as now) | stores short; recruitable crew (GDD 2R) |
+| Occupied, occupier's store | 2 | 2 | 1 | the occupier | none | low on stock |
+| Occupied, original race's | 1 item in all | — | — | the original race | none | nearly barren; may offer trades instead (GDD 2R) |
+| Abandoned | — | — | — | — | — | no store (built) |
+
+- **Several states at once** (GDD 2R, Likely): take the smallest count of each column among the cluster's states,
+  and whose goods from the state that names a race (Refugee: the fleeing race; Occupied: the occupier). So a
+  Doomed Refugee cluster sells 1 weapon, 1 system and 3 crew of the fleeing race.
+- **Higher bands** (F15: late Mawjig went unspent): from band 4, one more weapon or system in Doing Fine and Core
+  stores, and the price cap rises with the band as now.
