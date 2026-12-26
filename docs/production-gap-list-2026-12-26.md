@@ -128,3 +128,54 @@ Everything below runs today on the GDD 5K and 8J fallbacks or on existing art; n
 Rows 1.1, 1.2, 2.1, 2.3, 3.1 and 6.2, then the Terran batch of 4 (loadouts by band range for the six Terran
 hulls, with Eco's prices) if Ship Designs is awake. Those are the pieces that make the game right and open the
 pipeline for the long tail; everything else is content that can arrive in any order.
+
+## Batches for the helpers (added 2026-12-26, for the Manager to route)
+
+Godot Version's own list agrees with section 4 above: the biggest gap is content. These are the batches, sized so
+each helper has one open at a time (about 12 events, one race's loadouts, one table). Order within a helper is the
+order to send them. Each batch lands as files in the Godot content format, since that is now the form a coder
+builds from; Eco prices every Ship Designs batch before it goes in.
+
+### Lori: events and quest text (per-race set: Doing Fine 45, other states 48 per race; shared pool 120)
+
+| Batch | What | Count |
+|---|---|---|
+| L1 | Terran Doing Fine: hostile, neutral, distress, items, with GATOS blue options; fills the base set the build's 16 Terran events started | 12 |
+| L2 | Terran Struggling and Doomed: raiders, fleeing bands, what a doomed GATOS cluster offers and asks | 12 |
+| L3 | Terran Refugee, Occupied (as occupied by the Mecha) and Abandoned | 12 |
+| L4 | Mecha Doing Fine and Border, with Mecha blue options (integration, suits) | 12 |
+| L5 | Mecha Occupied (as occupier), Struggling, Doomed | 12 |
+| L6–L15 | Tentauri, Azurethea, Senti-GPH, Lykario, Malphen: two batches each, Doing Fine then the other states | 12 each |
+| L16 | Shared pool: hazards to 2 per hazard (6 more), the 8 collapse distance texts (2B), nothing texts to 6 | 12 |
+| L17 | Shared pool: generic distress and items to the section 3 counts | 12 |
+| L18 | Shared pool: neutral and unclaimed clusters, generic abandoned, Azurethea and Malphen mercenaries | 12 |
+| L19 | Quest chains: 6 generic chains (section 3) and 3 per race, once heromedel says what a quest chain is in Infall (not in the GDD yet; Godot Version's list names them) | 6 chains first |
+| L20 | Store texts: 4 per race per state where the stock changes (with Eco's E1) | as E1 needs |
+
+### Ship Designs: squads, loadouts, starting ships
+
+| Batch | What |
+|---|---|
+| S1 | Squad conduct per cluster state (GDD 2R): one table, who surrenders, flees, fights to the death, hails how, by state; Godot reads it for every squad |
+| S2 | Terran loadouts by band range (5J): the six Terran hulls, each with bands 1–3, 4–6, 6–8 or a reason it stays in one range; alternates where pirates have them |
+| S3 | Terran squads per state (15 per the per-race set): patrol, convoy with escort, lone ship, raiders, hijackers, fleeing band, border group, refugee convoys, occupier patrol and resistance, scavengers; filled to Eco's F6 budgets |
+| S4 | Mecha loadouts and squads per state, same shape |
+| S5–S9 | Tentauri, Azurethea, Senti-GPH, Lykario (plus 2 more hulls), Malphen: loadouts and squads per state, one race a batch |
+| S10 | Starting ships for the other four races (7C): one starting ship each for the Tentauri, Azurethea, Senti-GPH and Lykario (Mecha and Malphen as heromedel decides), with its unlock condition; each goes to heromedel for approval, as the Patrol Cutter did |
+| S11 | Neutral convoys (2) and the open second-opinion items: two weapon systems on the Hijacker and Burr, the Polyp's growth organ |
+
+### Eco: store stock and prices
+
+| Batch | What |
+|---|---|
+| E1 | Store stock by race and cluster state (2R, per-race set Store row): a weight table per state, what sells doing fine, struggling, as occupier, when refugees; Abandoned has no store (built) |
+| E2 | Price each Ship Designs batch as it lands (S2 onward); the growth organ's table price; mercenary prices; 15 crew damage a hull point |
+| E3 | The event reward mix against the genre's lean to medium and high, applied to Lori's batches as they land |
+| E4 | Whole-run balance per starting race once S10 exists; difficulty levels written up; bands 7–8 rewards (F4) |
+
+### Needs heromedel before a batch can start
+
+1. What a quest chain is in Infall (L19).
+2. Which races get starting ships at alpha, and whether the Mecha and Malphen do (S10).
+3. The Alliance and Vector Drive intent (section 5) before Eco tunes them.
+4. GDD 11C and 11D saves (section 2.6).
