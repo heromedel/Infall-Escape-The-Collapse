@@ -805,3 +805,22 @@ Ship Designs' S8 on `Cloud-C-ShipDesign`, checked as in F24. All Ai-Generated-Pr
   in band 6 is 1.36×, since it's a band 7–8 ship. The Den Pack's three ships at bands 7–8 (1,414) are 1.5×, like
   the other three-ship late tiers.
 - **Lone Whelp** is a little light in bands 4–6 (one Chaser, 384). Suggested: the Huntmaster (440).
+
+## F30. Malphen loadout and squads (S9), and the race-by-race set as a whole (2026-12-26, for heromedel's review)
+
+Ship Designs' S9 on `Cloud-C-ShipDesign`, checked as in F24. All Ai-Generated-Proposal.
+
+- **Loadout fits:** Polyp Hardened 223.27 (the Polyp 173.56, the Spawnling 267.43).
+- **Squads (4):** Patient Mass and Convoy Follower sit at the game's scale (0.9–1.1×) from band 3. Overgrowth's band
+  4–5 tier (714) is 1.5×, as in the other races; its band 7–8 pair (724) is a little light.
+- **Light, and they pay little for a dangerous fight:** a single Polyp in bands 1–2 (Patient Mass, Convoy Follower,
+  Lone Polyp; 174–177) is about half a band 1 tier, and the Lone Polyp stays at about half all run. Malphen fights
+  are harder than their value (half the Packrunner starts were lost to Malphen growths), and a wreck pays by value,
+  so these fights cost more than they pay. Suggested: two Polyps in bands 1–2, as the Malphen Growth already has;
+  the Lone Polyp with the Swollen Spawnling (335) in bands 3–5 and the Swarm (389) in band 6.
+
+**The race-by-race set (S3–S9), in one line:** no tier is over F13's budgets (F6 rebased); against the squads already
+in the game, the bands 3–6 pairs are 1.3–1.9× and the three-ship late tiers about 1.5×, while the lone squads run
+light from band 4. Suggested order: Godot measures the set as it is; if bands 3–6 come out harder than now, make the
+pairs' second ship optional (count 0–1); the lone-squad swaps above (F24–F30) can go in now, since they only bring
+light tiers up to the game's scale.
