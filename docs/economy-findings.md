@@ -914,3 +914,35 @@ about 440–500, bands 6–8 about 545–680; Malphen ships run cheaper througho
 - **Final-fight escort pools** (`final-vector-variants.xml`), the average replacement escort by meeting: Standard
   470, then 280 (2 draws in 11 send nothing); Short 344, then 191. Each later meeting pays less (a band 8 Standard
   meeting about 20, then 12, in wreck pay), so meeting the Vector Frame again is never a farm. Good as is.
+
+## F35. 47 more squads, and mercenary pay by race (2026-12-26, for heromedel's review)
+
+Ship Designs' `docs/godot-squads/*-squads-2.xml` and `mercenaries.xml` on `Cloud-C-ShipDesign`, checked as in F24
+(gunless transports counted as paying nothing, F27). All Ai-Generated-Proposal.
+
+**Squads (47, 183 tiers):** 124 tiers sit at the game's scale (0.7–1.35×). The 53 above it are nearly all the
+mid-band pairs, which is the open scale question (F22), and wait for Godot's measurements as before. Beyond that:
+- **Pairs in bands 1–3,** against the "one ship in bands 1–2" plan: Azurethea Mothswarm and Border Swarm (two Gnats,
+  553, in band 1), Lykario Ravagers (637, bands 2–3), and the Tentauri Patrol, Joint Operation and Resistance (about
+  690, band 3). Suggested: one ship until band 2 (band 3 for the Tentauri), the pair after.
+- **The heaviest pairs, about 1.9×:** Senti Fire Wardens and War Index in band 6 (a Quiet Ledger or an Index with a
+  picket, about 930) and the Tentauri Patrol in bands 4–6 (907). If Godot's measurements say trim, trim these first.
+- **Light:** Malphen Matter Traders (one ship all run, 0.5–0.7×; traders, so perhaps fine), Malphen Reclaimers in
+  bands 5–6 and Occupying Growth in bands 1–2 (about 0.65×), Tentauri Mercenaries in bands 7–8 (one Vanguard, 562).
+
+**Mercenary pay.** What matters to the player is the price per jump of contract, and the multipliers and contract
+lengths together give:
+
+| Race | Pay × | Jumps | Per jump | Suggested | Per jump |
+|---|:-:|:-:|:-:|---|:-:|
+| Lykario | 0.9–1.1 | 2 | 0.45–0.55 | 0.7–0.85, 2 jumps | 0.35–0.43 |
+| Mecha | 1.25–1.3 | 4 | 0.31–0.33 | 1.25–1.3, 3 jumps | 0.42–0.43 |
+| Terran | 1.0–1.1 | 3 | 0.33–0.37 | as is | 0.33–0.37 |
+| Senti | 0.5–0.55 | 4 | 0.13–0.14 | as is (they also take the log) | 0.13–0.14 |
+| Tentauri | 0.4–0.45 | 5 | 0.08–0.09 | 0.6–0.65, 5 jumps | 0.12–0.13 |
+
+- As written, the Mecha, "the dearest", are no dearer per jump than Terrans, because their contract is longer, and
+  the Lykario are the dearest. Shorter Mecha contracts make them the dearest; cheaper Lykario keep "short contracts"
+  without being the dearest.
+- At 0.4 for five jumps a Tentauri Warden costs less than four jumps of fuel. A little more keeps joint operations
+  cheap without making them nearly free.
