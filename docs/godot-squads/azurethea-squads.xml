@@ -32,8 +32,8 @@
 	<squad id="azurethea-lone-moth" name="Azurethea Lone Moth" race="azurethea" faction="azurethea" where_races="azurethea,any" where_states="Doing Fine,Struggling,Border,Unclaimed,Abandoned">
 		<tier bands="1-2"><ship design="vein-moth" count="1"/></tier>
 		<tier bands="3"><ship design="moth-skiff" count="1"/></tier>
-		<tier bands="4-6"><ship design="moth-skiff.dragonfly" count="1"/></tier>
-		<tier bands="7-8"><ship design="hawkmoth" count="1"/></tier>
+		<tier bands="4-6"><ship design="hawkmoth" count="1"/></tier>
+		<tier bands="7-8"><ship design="hawkmoth.emperor" count="1"/></tier>
 		<conduct surrender_chance="85" surrender_hull="0.6" escape_chance="60" escape_hull="0.45" targets="weapons" hail="azurethea"/>
 		<description>A single Azurethea ship, curious and polite. It would rather share a vein than fight over one.</description>
 	</squad>

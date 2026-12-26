@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- S2, Terran loadouts by band range (GDD 5J), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. -->
-<!-- Pirate "Junker", bands 4-6: the Scrapper bolted up with more core and a heavy laser and a flak gun. Bands 6-8:
+<!-- Pirate "Junker", bands 2-3 (and the second ship of a pair above; Infall: Eco, F23): the Scrapper bolted up with more core and a heavy laser and a flak gun. Bands 6-8:
      none, the Scrapper is too small a hull; the Hijacker's Marauder covers the high bands. -->
 <loadout id="junker" ship="pirate-scrapper" name="Pirate Junker" class="Junker" inherit="patch" hull="13">
 	<reactor type="core" level="2"/>

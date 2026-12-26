@@ -42,7 +42,7 @@
 	<squad id="mecha-lone-frame" name="Mecha Lone Frame" race="mecha" faction="mecha" where_races="mecha,any" where_states="Doing Fine,Struggling,Border,Unclaimed">
 		<tier bands="1-3"><ship design="light-attack-frame.openstern" count="1"/></tier>
 		<tier bands="4-6"><ship design="light-attack-frame.breacher" count="1"/></tier>
-		<tier bands="7-8"><ship design="assault-frame" count="1"/></tier>
+		<tier bands="7-8"><ship design="assault-frame.lancer" count="1"/></tier>
 		<conduct surrender_chance="30" surrender_hull="0.3" escape_chance="50" escape_hull="0.4" targets="weapons" hail="mecha"/>
 		<description>One frame on its own business. It will fight if it thinks it wins, and talk if it doesn't.</description>
 	</squad>

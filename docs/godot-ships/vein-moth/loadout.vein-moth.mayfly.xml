@@ -2,12 +2,16 @@
 <!-- A player starting ship (B3), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's morning review.
      A patch of an enemy design, given a player's hull (30, as the Outrider and every genre starting ship) and three crew. -->
 <!-- Azurethea "Mayfly": the Vein Moth as an explorer's start (ship names are flying insects, race profile, Likely):
-     the Stinger gets through shields every volley, the Lantern lands once a layer is down. -->
+     the Stinger gets through shields every volley, the Lantern lands once a layer is down.
+     Revised (2026-12-26) after Godot Version's playtests (five of six lost in band 1 to Lykario boarders, crew killed):
+     a fourth crew member, so two can fight intruders while two keep the ship flying, and Doors 1 to slow boarders. -->
 <loadout id="mayfly" ship="vein-moth" name="Azurethea Mayfly" class="Explorer" inherit="patch" hull="30" missiles="8">
 	<description>A winged Azurethea explorer, partly grown. It picks one system and keeps hitting it.</description>
+	<system id="doors" tile="0,-2" level="1" wall="north"/>
 	<crew>
 		<member race="azurethea" station="piloting"/>
 		<member race="azurethea" station="weapons"/>
 		<member race="azurethea" station="shields"/>
+		<member race="azurethea" station="engines"/>
 	</crew>
 </loadout>

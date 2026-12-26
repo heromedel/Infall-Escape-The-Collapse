@@ -32,7 +32,7 @@
 	</squad>
 	<squad id="lykario-lone-whelp" name="Lykario Lone Hunter" race="lykario" faction="lykario" where_races="lykario,any" where_states="Doing Fine,Struggling,Doomed,Border,Unclaimed,Abandoned">
 		<tier bands="1-3"><ship design="lykario-whelp" count="1"/></tier>
-		<tier bands="4-6"><ship design="packrunner.chaser" count="1"/></tier>
+		<tier bands="4-6"><ship design="packrunner.huntmaster" count="1"/></tier>
 		<tier bands="7-8"><ship design="lykario-den" count="1"/></tier>
 		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="40" escape_hull="0.3" targets="weapons" hail="lykario"/>
 		<description>A Lykario hunting alone, sure it's fine. It is not, entirely.</description>

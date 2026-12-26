@@ -51,7 +51,8 @@
 		<description>Mecha who left their region to raid for themselves: still organised, still sure they'll come out ahead.</description>
 	</squad>
 	<squad id="tentauri-doomed" name="Tentauri Last Passage" race="tentauri" faction="tentauri" where_races="tentauri" where_states="Doomed">
-		<tier bands="2-3"><ship design="tentauri-scout.pappus" count="2"/></tier>
+		<tier bands="2"><ship design="tentauri-scout.pappus" count="1"/></tier>
+		<tier bands="3"><ship design="tentauri-scout.pappus" count="2"/></tier>
 		<tier bands="4-5"><ship design="spear-grass" count="1"/><ship design="tentauri-scout" count="1"/></tier>
 		<tier bands="6"><ship design="tentauri-warden.tender" count="1"/><ship design="spear-grass" count="1"/></tier>
 		<tier bands="7-8"><ship design="tentauri-warden.vanguard" count="1"/><ship design="spear-grass" count="1"/></tier>
@@ -91,7 +92,7 @@
 		<description>A doomed pack following a refugee convoy, sure they'll be fine as long as they keep hunting.</description>
 	</squad>
 	<squad id="malphen-hunger" name="Malphen Hunger" race="malphen" faction="malphen" where_races="malphen,any" where_states="Doomed,Collapsing">
-		<tier bands="1"><ship design="polyp" count="3"/></tier>
+		<tier bands="1"><ship design="polyp" count="2"/></tier>
 		<tier bands="2-3"><ship design="polyp" count="2"/><ship design="polyp.flak" count="2"/></tier>
 		<tier bands="4-5"><ship design="spawnling.swollen" count="1"/><ship design="polyp.flak" count="2"/></tier>
 		<tier bands="6"><ship design="spawnling.swarm" count="1"/><ship design="spawnling" count="1"/></tier>
