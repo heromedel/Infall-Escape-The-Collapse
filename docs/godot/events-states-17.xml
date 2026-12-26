@@ -28,7 +28,7 @@
 	<event id="TENTAURI_STRUGGLING_ADAPTED" title="Adapted" kind="neutral" races="tentauri" states="Struggling" weight="1">
 		<text>A Tentauri pair hails you, in step, very politely. "We need better weapons, and we don't mind adapting. May we study yours? We will give back more than we take."</text>
 		<choice text="Let them study your weapons.">
-			<outcome><text>They spend an hour inside your weapons systems, talking in step the whole time. When they are done, one of your weapons works better than it did.</text><upgrade/></outcome>
+			<outcome><text>They spend an hour inside your weapons systems, talking in step the whole time. When they are done, they thank you in step and send you their charts.</text><reveal/></outcome>
 		</choice>
 		<choice text="Let them watch your gunners instead.">
 			<outcome><text>They watch your gunners for an hour, then show them how a Tentauri would have done it. Your gunners learn more than they expected.</text><xp skill="weapons" amount="25"/></outcome>
@@ -76,7 +76,7 @@
 			<outcome><text>They teach your crews for hours, patiently, in step. Your crews come away holding their shields better than ever.</text><xp skill="shields" amount="25"/></outcome>
 		</choice>
 		<choice text="Let {crew} learn it for you." requires="crew:tentauri">
-			<outcome><text>{crew} works four stations beside the pair until they have it. Then they bring it back and tune your shields the same way.</text><upgrade/></outcome>
+			<outcome><text>{crew} works four stations beside the pair until they have it. Then they bring it back and teach it to your crews.</text><xp skill="shields" amount="25"/></outcome>
 		</choice>
 		<choice text="Fly on.">
 			<outcome><text>"Of course. Somebody else will listen."</text></outcome>

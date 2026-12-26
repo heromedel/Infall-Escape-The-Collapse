@@ -11,7 +11,7 @@
 	<event id="SENTI_STRUGGLING_TEACH_US" title="Teach Us" kind="neutral" races="senti" states="Struggling" weight="1.2">
 		<text>A Senti relay hails you with an unusual request. "We, The Senti-, learn very poorly on our own. Our pilots are failing. Your crews could teach them. We will pay for every lesson."</text>
 		<choice text="Teach them.">
-			<outcome><text>Your crews spend a day teaching. The Senti record every word, and pay for every lesson.</text><mawjig size="low"/></outcome>
+			<outcome><text>Your crews spend a day teaching. The Senti record every word. Explaining it all so carefully leaves your own pilots sharper than before.</text><xp skill="piloting" amount="25"/></outcome>
 		</choice>
 		<choice text="Decline."/>
 	</event>
@@ -260,7 +260,7 @@
 			<outcome><text>The cutter falls in with your squad. Not long after, their old gang comes looking.</text><ship design="patrol-cutter"/><fight squad="gatos-checkpoint"/></outcome>
 		</choice>
 		<choice text="Hand them back.">
-			<outcome><text>The gang pays for its cutter. The deserters don't say anything at all.</text><mawjig size="low"/></outcome>
+			<outcome><text>The gang takes its cutter back, and sends you its charts as if that makes it better. The deserters don't say anything at all.</text><reveal/></outcome>
 		</choice>
 		<choice text="Let {crew} talk to their gang." requires="crew:terran">
 			<outcome><text>{crew} talks to the gang's boss, GATOS to GATOS. The boss lets the cutter go, with some very rude words.</text><ship design="patrol-cutter"/></outcome>
@@ -302,7 +302,7 @@
 	<event id="GATOS_OCCUPIED_COLLABORATOR" title="The Collaborator" kind="neutral" races="mecha" owners="terran" states="Occupied" weight="1">
 		<text>A GATOS hub boss works for the Mecha now, and does very well out of it. They offer you a deal. "There's a resistance cell in the next system. Tell the Mecha where. Nobody has to know it was you."</text>
 		<choice text="Take the deal.">
-			<outcome><text>The Mecha pay, and so does the boss. You don't hear what happens to the cell.</text><mawjig size="high"/></outcome>
+			<outcome><text>The Mecha pay, and so does the boss. You don't hear what happens to the cell.</text><mawjig size="low"/></outcome>
 		</choice>
 		<choice text="Warn the cell instead.">
 			<outcome><text>The cell gets away. The boss works out who warned them, and sends the Mecha after you instead.</text><fight squad="mecha-expansion" then="GATOS_CELL_WARNED"/></outcome>

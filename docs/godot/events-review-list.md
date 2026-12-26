@@ -57,6 +57,10 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
     was too close to an older one became a den still cloaked.
 26. `events-states-24.xml`: a third round of Tentauri events, 11 for Border, Refugee, Core, Doing Fine and
     Unclaimed, and a follow-up. Three pay Mawjig, one gives crew.
+27. **Rewards, Eco's later counts (F38, F40).** Seven no-risk payments in `events-states-4`, `5` and `7` became
+    charts, experience, plating or nothing, and one safe betrayal was lowered. Upgrades were cut from 56 events to 26
+    (6%): free and blue-choice upgrades became experience, charts or repairs; those bought for Mawjig or won in a
+    fight stay. A Lykario line that explained Animal Senses ("sniffs the air") was rewritten.
 
 That makes 558 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.

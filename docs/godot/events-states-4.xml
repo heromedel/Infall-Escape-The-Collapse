@@ -19,7 +19,7 @@
 			<outcome><text>Their crews strip the plating off your hulls, and the yard boss pays more than it's worth. "Struggling," they mutter. "Not for long."</text><hull amount="-4"/><mawjig size="high"/></outcome>
 		</choice>
 		<choice text="Let {crew} negotiate in Mecha code." requires="crew_with:mecha:servicing-core,evb-dock">
-			<outcome><text>{crew} and the yard boss trade bursts of code until both of them are grinning. The yard boss throws in an upgrade to seal it.</text><upgrade/></outcome>
+			<outcome><text>{crew} and the yard boss trade bursts of code until both of them are grinning. The yard boss throws in a free patch job to seal it.</text><repair/></outcome>
 		</choice>
 		<choice text="Move on."/>
 	</event>
@@ -77,7 +77,7 @@
 
 "Don't make trouble here. Please."</text>
 		<choice text="Report them to the Mecha.">
-			<outcome><text>The Mecha suddenly have a reason. They pay you a finder's fee and go to work.</text><mawjig size="low"/></outcome>
+			<outcome><text>The Mecha suddenly have a reason. They go to work, and send you their charts of the lanes so you will stay out of the way.</text><reveal/></outcome>
 		</choice>
 		<choice text="Take their hideout for yourself.">
 			<outcome><text>The pirates fight. The noise brings the Mecha too, and the Mecha see an advantage.</text><fight squad="terran-pirates" then="MECHA_BORDER_HIDEOUT_TAKEN"/></outcome>
@@ -252,7 +252,7 @@
 			<outcome><text>The larger growth lets go of its meal and turns on you.</text><fight squad="malphen-hunger" first_strike="squad"/></outcome>
 		</choice>
 		<choice text="Take what drifts loose.">
-			<outcome><text>Pieces of the smaller growth drift free. They convert into Mawjig, though nobody aboard wants to touch them.</text><mawjig size="low"/></outcome>
+			<outcome><text>Pieces of the ships it absorbed drift free, plating mostly. Your crews bolt it on without looking too closely.</text><hull amount="2"/></outcome>
 		</choice>
 		<choice text="Leave them to it."/>
 	</event>
@@ -321,7 +321,7 @@
 	<event id="MALPHEN_REFUGEE_ABSORBED" title="Too Late" kind="items" races="malphen" states="Refugee" weight="1">
 		<text>You find what's left of a refugee ship that fled into Malphen space. The growth has already been here. Most of the ship is part of the growth now.</text>
 		<choice text="Search the part that isn't.">
-			<outcome weight="2"><text>The ship's cargo hold is still clear. You take what's in it.</text><mawjig size="medium"/></outcome>
+			<outcome weight="2"><text>The ship's cargo hold is empty, but its navigation computer is still clear of the growth. Its charts are good.</text><reveal/></outcome>
 			<outcome weight="1"><text>The growth is still digesting, and it doesn't like being interrupted.</text><mawjig size="high"/><fight squad="malphen-growth"/></outcome>
 		</choice>
 		<choice text="Take their logs.">

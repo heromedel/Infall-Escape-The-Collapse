@@ -37,7 +37,7 @@
 			<outcome weight="1"><text>Under the junk is a crate of spare plating, still sealed.</text><hull amount="6"/></outcome>
 		</choice>
 		<choice text="Let {crew} pick out the good parts." requires="crew:mecha">
-			<outcome><text>{crew} knows exactly what everything is and what it's worth. The good parts are worth an upgrade.</text><upgrade/></outcome>
+			<outcome><text>{crew} knows exactly what everything is. The good parts are plating, and your crews bolt it on.</text><hull amount="3"/></outcome>
 		</choice>
 		<choice text="Fly on."/>
 	</event>

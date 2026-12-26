@@ -15,7 +15,7 @@
 			<outcome><text>Their tenders work over your hulls faster than any yard you've seen.</text><mawjig amount="-1.81"/><hull amount="8"/></outcome>
 		</choice>
 		<choice text="Let {crew} ask to see their work up close." requires="crew:azurethea">
-			<outcome><text>For one of their own, the outpost opens its workshops. {crew} comes back with a tender who spends a day improving one of your systems, and asks nothing for it.</text><upgrade/></outcome>
+			<outcome><text>For one of their own, the outpost opens its workshops. {crew} comes back with a tender who spends a day patching your hulls, and asks nothing for it.</text><repair amount="4"/></outcome>
 		</choice>
 		<choice text="Move on."/>
 	</event>
@@ -26,7 +26,7 @@
 			<outcome><text>Your crews don't know the work, but they learn it. The keepers thank you.</text><xp skill="repair" amount="25"/></outcome>
 		</choice>
 		<choice text="Let {crew} lead the healing." requires="crew:azurethea">
-			<outcome><text>{crew} works beside the keepers until the grey is gone. They send you on with a system tuned the way only they can tune it.</text><upgrade/></outcome>
+			<outcome><text>{crew} works beside the keepers until the grey is gone. They send you on with their charts and their thanks.</text><reveal/></outcome>
 		</choice>
 		<choice text="Leave them to it."/>
 	</event>
@@ -386,7 +386,7 @@
 			<outcome weight="1"><text>The shield falls when the generators come out, and the thing that was waiting outside it comes in.</text><mawjig size="high"/><fight squad="malphen-overgrowth"/></outcome>
 		</choice>
 		<choice text="Let {crew} wake the shield's controls." requires="crew:tentauri">
-			<outcome><text>{crew} finds the controls and teaches your ships to answer the shell. One of your systems comes away the better for it.</text><upgrade/></outcome>
+			<outcome><text>{crew} finds the controls and teaches your crews to answer the shell. They hold their own shields better for it.</text><xp skill="shields" amount="25"/></outcome>
 		</choice>
 	</event>
 
