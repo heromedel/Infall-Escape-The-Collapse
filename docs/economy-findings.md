@@ -449,3 +449,139 @@ come about three times as fast as in the genre.
   suggested lever is a lower start to the band adjustment (e.g. × 0.5 in band 1 rising evenly to × 1.7 in band 8,
   so a band 1 fight pays about 3.85). The other options were leaving core systems out of the wreck (a special case)
   or accepting it.
+
+## F14. Growing the squad, and prices Godot Version needed (2026-11-14)
+
+Asked by Infall: Godot Version while finishing the game with playtester bots. About 9 runs in 10 lost is the genre's
+creator's reported target, not heromedel's (heromedel, 2026-11-14). heromedel agreed ("makes sense", 2026-11-14), so these are Proposed.
+
+- **Buying a ship:** a store sells it at 0.75 × its value (Federation Home Planet's Normal rate; Easy 0.5, Hard 1.0),
+  not 1.15. From F13: Polyp 130.17, Pirate Scrapper 178.91, Patrol Cutter 276.31, Outrider 315.08, Hijacker 356.03.
+- **What a player saves** after shots and repairs (F13 budgets, 7 fights a band): about 98 Mawjig over bands 1–2,
+  272 over 3–4, 529 over 5–6, 807 over 7–8; with half to upgrades, about 49, 136, 265 and 403 for ships.
+- **Where ships come from**, for GDD 3K's 3–4 very strong or 6 good ships: about half free (events, rescues, a
+  surrendering crew's ship, races that give one; GDD 1I), about one free offer every two bands from band 1; about
+  half bought, 1–2 a run from band 4. Mercenaries are temporary and don't count. Offers that need a good run to
+  reach, not guarantees.
+- **Prices filled in:** AAA level 3 +10.89 (in the table), and if it goes higher, level 4 +14.52 and level 5 +19.36
+  (Ai-Generated-Proposal); Backup Battery level 2 +12.11 (in the table); Senti Shield Projector layers 5–8: 62.92,
+  82.28, 101.64, 121.01 (`system-prices.md`); Hacking 0.04 and Mind Control 0.08 per activation
+  (`drone-prices.md`, `mawjig-cost-table.md`; Ai-Generated-Proposal, free in the genre).
+- **Rule of thumb for the bots:** shots under about 15% of a fight's pay, shots plus repairs under about 35%. Per
+  player ship, a fight pays 7.70, 9.46, 11.34, 13.13, 14.98, 16.84, 18.64, 20.49 in bands 1–8, against shots of
+  0.64 / 0.96 / 1.28 and shots plus repairs of about 1.6 / 3.15 / 5.2 by tier, plus 1.21 a jump for the squad.
+  Shots over 25% of pay means fights run too long. Losses should come from fights and choices, never from a squad
+  that can't afford to shoot or jump.
+
+## F15. First bot run data, Eco's overnight read (2026-11-14, for heromedel's review)
+
+From Infall: Godot Version's playtester bots, 40 runs each (`docs/handoffs/build-report-2026-11-14.md` on
+`Cloud-C-Godot-Version`). Games won: careless 0, watcher 7, expert 15. All Ai-Generated-Proposal; no economy number
+was changed.
+
+1. **Shots against pay:** 3–6% of a fight's pay in most rows; worst 10–15% (Senti pickets, Malphen in band 5). Healthy,
+   under F14's 15%. The one 21% row (Senti, band 7, watcher) is low pay, not costly shots.
+2. **Pay per fight:** about band 2 8, band 4 15–17, band 7 23–30, the final 32–35; near F13 for the squads the bots
+   had. Malphen pay about half, because beaten ships flee; acceptable (the genre pays nothing for an escaped ship).
+3. **Running dry:** the watcher waited for want of Mawjig 87 times in 40 games and was swallowed 4 times (of 33
+   losses), mostly after fights it left or stalemated and long detours. Read as play, not an economy fault: Wait is
+   the Decided safety net (6B). No store floor and no bigger wait gain. Asked whether GDD 14L's warning is in the game.
+4. **Unspent at the end:** 77–280 Mawjig for the expert. Suggested late sinks rather than lower pay: more higher-tech
+   stock in later bands, and ships in more stores from band 4 (F14). Stores at 11% of clusters match the genre.
+5. **Senti pickets** take 32–54% of hull a fight and pay little (they flee or stalemate): the one fight that costs
+   more than it pays. A combat-balance question for Ship Designs and heromedel. Suggested: either a non-fight payoff
+   (GDD 8I surrender or negotiation, e.g. a records trade), or less damage, or more value.
+6. **Win rates:** a good player wins about one game in six. Sits sensibly around the genre's reported 9 runs in 10 lost
+   (its creator's target, not heromedel's); nothing for the economy to push.
+
+**heromedel (2026-11-14), on 5:** the Senti picket fights have counters, and both go into the ship strategies
+(captain plans): against the Senti, hit the Shield Projector with missiles or bombs, which ignore shields (GDD 8Q);
+playing as the Senti, beam the enemy's shield room right before firing the stronger beam. Passed to Infall: Godot
+Version for its bots and the Senti captain plans, with a rerun of the Senti rows asked for. No price change.
+
+**Rerun with both counters (Godot Version, 2026-11-14, same seeds, 30 games each):** hull lost against Senti pickets
+fell (watcher: band 4 29% from 35%, band 5 21% from 30%, band 6 37% from 54%, band 7 8% from 41%; expert: band 4 19%
+from 32%, bands 5 and 7 3–7%), and no fight was left or stalemated. Pay per Senti fight rose to 12–27 (was 4–10)
+because the fights are now won; shots 3–10% of pay. So the Senti problem was strategy, not price. Games won: watcher
+4 of 30, expert 16 of 30. The new Senti Census squad cost no hull in its 6 fights. **heromedel (2026-11-14):** that is
+expected: a crew killer isn't meant to damage the hull, it's meant to kill crew, so judge it by crew lost, not hull.
+**For heromedel:** the expert now wins over half its games, against the genre's reported 9 in 10 lost (its
+creator's target, not heromedel's; Infall has no set target); that is difficulty, not economy, but worth a look.
+
+## F16. Tech victory: piece prices (2026-11-14, for heromedel's review)
+
+Asked by Infall: Godot Version, building heromedel's Tech victory (`ideas.md`, Victory paths: one piece of tech from
+each of the seven races, carried to the rim; bought, from events, stolen, or demanded in surrender; never bought
+from the Malphen; the Mecha only on a good deal). All Ai-Generated-Proposal.
+
+1. **Store price:** 36.31 × 1.(band − 1), the wreck-reward curve (GDD 8I): band 3 43.57, band 4 47.21, band 5 50.83,
+   band 6 54.47, band 7 58.11, band 8 61.73. 36.31 is 150 scrap, heromedel's core-system price (FHP's
+   `CORE_SYSTEM`, used in `system-prices.md`), since each piece is a race's own version of a core part. Buying about
+   4 of the 7 in bands 5–6 costs about 210, inside the expert bot's 130–300 spare (F15).
+2. **Mecha good deal:** 1.5 × that band's store price (65.36 to 92.61), or a trade of one system or weapon worth at
+   least that.
+3. **Taking it from a whole ship** (crew dead): a 1-in-5 chance per ship from band 3 (or 1 in 3 from band 6, if it
+   should grow toward the rim). With two or three crew kills of a race, about 40–50%: a real route, not a sure one.
+
+## F17. Refit yards, selling ships, and Tech-event favours (2026-11-14, for heromedel's review)
+
+Asked by Infall: Godot Version. All Ai-Generated-Proposal unless noted.
+
+1. **Moving a system between ships** at a refit yard: a quarter of its value at its level (buy price plus upgrades;
+   the AZC by its level steps), as heromedel said ("like a quarter of the system's value"); no trailing zero.
+2. **Selling a ship** at a yard: 0.375 × its value (half the 0.75 store price). This is Federation Home Planet's
+   Trade In (`Pricing.tradeIn`, half her value at the Normal rate), with its deductions at 0.242: 1.21 a missing hull
+   point, 1.21 a broken system bar, 2.42 a broken bar of Piloting, Engines or Life Support, 1.21 a breach, and 15
+   percentage points off the share per missing core system (never under 5%); never below 0.
+3. **Tech-event favours:** Azurethea passage and the Lykario autopilot at a quarter of that band's piece price
+   (10.89 in band 3 up to 15.43 in band 8), not a flat 9.68; Mecha with a Mecha crew member 0.6 × the Mecha deal
+   (0.9 × the store price) and GATOS with a GATOS crew member half the store price, both kept.
+4. **First Tech-victory data** (Godot Version, 20 expert games going for it): 4 won, all by the plain ending with 5
+   or 6 pieces; pieces from events 72, surrenders 23, stores 3. If buying should be a real route, show pieces in
+   stores more often rather than lowering the price.
+5. **Crew killers** kill about 1.7 crew a fight, the same as ordinary ships (Godot Version's duels): not a price
+   question; see `concerns.md`, concern 5.
+
+## F18. Waits rising with the victory paths (2026-11-14, for heromedel's review)
+
+Godot Version's round from seed 2000 (after refit yards, real-system Tech pieces and the Alliance victory): the
+watcher bot waited for want of Mawjig 184 times in 30 games (about 6 a game, from about 2 in F15) and was swallowed 3
+times, while fights cost and paid the same (0.49 shots and 11.64 pay a fight, against 0.52 and 12.74). So the cause
+is outside fights. Suspects, in order: more jumps per fight on the way to race clusters for the victory paths; new
+spending (yard moves and fits, bought systems, pieces); fewer paying fights per band. Asked for a per-game breakdown
+(jumps, fights won, Mawjig spent by category, balance at each Wait). Suggested (Ai-Generated-Proposal): if it is
+travel, add paying encounters or events along the race routes rather than make Mawjig cheaper. No price change yet.
+
+Wins that round: watcher 5 of 30 (3 Alliance), expert 9 of 30 (5 Alliance), expert going for Tech 3 of 20, going for
+Alliance 5 of 20. Crew lost per fight: the Senti Census crew killers 0 in 3 fights, the lowest of any enemy (the Last
+Fleet 5.5, Senti pickets 0.8): with Ship Designs and heromedel (concern 5).
+
+**Breakdown (Godot Version, same 30 games, watcher, per game):** spent 192 (store 83, jumps 78 for 65 jumps, convoy
+pledges 12.1, other events 11.2, shots 7.8); earned 210 (fights 176, events 32, waits 1.8). The rise was the
+playtester paying pledges that left it short of a jump, which a player is warned about (GDD 14L); with that fixed,
+about 3 waits a game. **Structural point for heromedel:** the watcher fights about 15 times in 65 jumps (0.23 a
+jump), where F4–F13 assumed 0.7 and the genre sits between (about 31% of its beacons are hostile lists, plus neutral
+events that turn hostile). So jumps take 44% of fight pay, and a game nets only about +18 over the 12.11 start. If the
+early game should be less tight, the lever is more paying encounters per jump, not cheaper jumps (6C is Decided).
+
+**Split by category (Godot Version, first 6 watcher games, rough):** store purchases 84.70, repairs 13.72, jumps 97.40
+(80 jumps), shots 10.50, pledges 8.07, other events 7.78 a game; earned fights 213.01, events 36.80, waits 0.79. Fights
+a jump by band: 0.30, 0.27, 0.24, 0.28, 0.22, 0.15, 0.47, 0.36 (bands 1–8): about a quarter, lowest in band 6.
+Repairs are small (about 6% of fight pay), so the store money goes to upgrades, as in the genre. Band 6 is where more
+paying encounters would help most.
+
+## F19. Lymph Gland and the Vector Drive (2026-11-14, for heromedel's review)
+
+Asked by Infall: Godot Version for heromedel's GDD 8S and the Vector Drive victory (`ideas.md`). Ai-Generated-Proposal.
+
+1. **Lymph Gland** (Malphen, GDD 8S): Hacking plus half a Medbay, since it does Hacking's job and part of a Medbay's
+   (heals to 75%, one room aimed at; the jump heal only with a Growth Organ). Buy 25.41 (80 + 25 scrap), level 2
+   +12.71, level 3 +19.97 (`system-prices.md`: Hacking 19.36 / 8.47 / 14.52, Medbay 12.11 / 8.47 / 10.89). Per
+   activation against an enemy 0.04, as Hacking (F14); healing its own rooms is free, as a Medbay.
+2. **Growth Organ:** no change; priced as a Clone Bay (12.11, 8.47, 10.89), now working as one.
+3. **Vector Drive fitted to The Colony Ship:** 242.01 (1,000 scrap), fixed, with no band adjustment. That's about the
+   price of fully upgrading Shields and Engines together (256.55), so "like a very expensive system", and at the top
+   of the expert bot's 130–300 end-of-run spare. Fitted to a scout instead: the usual refit, a quarter of a core
+   system (9.08).
+4. heromedel (2026-11-14) doesn't think Mawjig is too tight; his change for fights a jump is structural (GDD 9D:
+   events compiled from the situation). No price change; recheck fights a jump once that runs.
