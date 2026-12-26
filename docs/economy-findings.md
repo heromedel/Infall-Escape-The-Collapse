@@ -1007,3 +1007,8 @@ something of their own, e.g. a longer stun and no ion); the Pounce has no `bands
 | Lykario Whelp Scavenger | 4–5 | 360.37 | 359.71 |
 
 All still fit their bands; the Scavenger is still light for bands 4–5 (F34).
+- **Scaled to Lori's full set** (2026-12-26: 211 choice events across `events-states-1` to `-8`, `events-hazards-chains`,
+  `events-shared` and `events-convoys`; now 79 can give crew and 42 a weapon): Mawjig in about 63 events, of which
+  about 18 low, 28 medium and 17 high; crew in about 19; weapons in about 11. Within about a quarter either way is
+  fine, so a story that earns a gift can keep it. Lori's 13 risk-tied lifts (F32) are already in and count towards
+  the highs and mediums.
