@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: more Azurethea events, for Struggling, Border, Unclaimed
+     and Abandoned (Infall: Production's gap list; the Azurethea had no Unclaimed events). Every text and every
+     design choice is Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Azurethea 2, 3, 6, 7, 8 and 9): doing fine they keep their technology and their
+     ships to themselves; struggling, they open up and trade, and sell their biomechanical systems. They reach out
+     along thin veins and willingly leave nearby clusters unclaimed. They make breathable air wherever they are,
+     survive briefly outside a ship without a suit, can't use EVA suits, and are fragile. Their weapons are
+     stingers and spores that put systems to sleep.
+     Rewards follow Infall: Eco's F36: of these twelve events, three pay Mawjig, one gives crew and none gives a
+     weapon. -->
+<events>
+	<!-- Struggling: open to trade at last -->
+	<event id="AZURETHEA_STRUGGLING_OPEN_FOR_TRADE" title="Open for Trade" kind="neutral" races="azurethea" states="Struggling" weight="1.2">
+		<text>An Azurethea yard that never let outsiders near it has opened its doors. Its grower hails you, a little stiffly. "We are willing to trade now. Even our own work. Times have changed."</text>
+		<choice text="Pay them to tune one of your systems." requires="mawjig:2.42">
+			<outcome><text>The grower works inside your system for an hour without letting you watch. When they are done, it runs better than it ever has.</text><mawjig amount="-2.42"/><upgrade/></outcome>
+		</choice>
+		<choice text="Sell them your charts.">
+			<outcome><text>"Charts of places we have never been. Yes." They pay well for them.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="AZURETHEA_STRUGGLING_CARRYING_AIR" title="Carrying Air" kind="neutral" races="azurethea" states="Struggling" weight="1">
+		<text>The Azurethea can make air anywhere, but they can't make enough for everyone. An Azurethea keeper has tanks of it ready for a struggling outpost further down the vein, and no ship big enough to carry them. "We will pay. We have to."</text>
+		<choice text="Carry the tanks.">
+			<outcome weight="2"><text>The trip is quiet. The outpost's keepers fill their lungs, and pay you in full.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>Raiders think air tanks are worth stealing.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Lend them a hold, but stay out of it.">
+			<outcome><text>They load the tanks into one of your holds and fly beside you the whole way, watching. When they unload, they patch your hulls in thanks.</text><repair amount="3"/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="AZURETHEA_STRUGGLING_FIRST_TIME" title="First Time Aboard" kind="neutral" races="azurethea" states="Struggling" weight="1">
+		<text>An Azurethea explorer hails you. "I have never been aboard another race's ship. We never used to allow it. Now we need to learn how others live. May I come aboard?"</text>
+		<choice text="Invite them aboard.">
+			<outcome weight="2"><text>They walk through every room, wings folded tight, filling each one with fresh air as they go. Before they leave, they tend your hull, which nobody asked them to do.</text><repair amount="3"/></outcome>
+			<outcome weight="1"><text>They walk through every room, wings folded tight. At the end they don't want to go. "I would like to learn more. Can I stay?"</text><crew race="azurethea"/></outcome>
+		</choice>
+		<choice text="Let {crew} show them around." requires="crew:azurethea">
+			<outcome><text>{crew} shows them around. The two of them talk softly for hours. The explorer leaves you their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Refuse.">
+			<outcome><text>"Of course. That is fair. We refused you for long enough."</text></outcome>
+		</choice>
+	</event>
+
+	<!-- Border -->
+	<event id="AZURETHEA_BORDER_SPORE_LINE" title="The Spore Line" kind="neutral" races="azurethea" states="Border" weight="1">
+		<text>The Azurethea have sown a field of spores along their border. Anything that crosses it falls asleep for a while, systems and all. Your squad has to cross. An Azurethea warden hails you. "We can show you the way through. Or you can sleep."</text>
+		<choice text="Ask them to show you.">
+			<outcome><text>The warden leads you through the gaps in the field. On the far side, they send you their charts of the border, in case you need to cross again.</text><reveal/></outcome>
+		</choice>
+		<choice text="Push through.">
+			<outcome><text>Your systems fall asleep one by one. They wake again on the far side, and one of them wakes badly.</text><system_damage amount="1"/></outcome>
+		</choice>
+		<choice text="Let {crew} lead you through." requires="crew:azurethea">
+			<outcome><text>{crew} knows how the Azurethea sow a field. They lead you through without needing the warden at all. Your pilots learn a great deal from following them.</text><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_BORDER_STINGER" title="A Warning Shot" kind="neutral" races="azurethea" states="Border" weight="1">
+		<text>An Azurethea moth on the border fires a single stinger across your bow. It doesn't hit. It isn't meant to. Its pilot hails you. "Turn back. Please. We do not want to do it again."</text>
+		<choice text="Tell them who you are.">
+			<outcome><text>A long pause. "Forgive us. We are frightened of everyone now." They let you pass, and send their charts as an apology.</text><reveal/></outcome>
+		</choice>
+		<choice text="Fire back.">
+			<outcome><text>"Then we are decided."</text><fight squad="azurethea-lone-moth"/></outcome>
+		</choice>
+		<choice text="Turn back.">
+			<outcome><text>You go the long way round. It's rough on your hulls.</text><hull amount="-2"/></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_BORDER_PULLED_BACK" title="Pulled Back" kind="neutral" races="azurethea" states="Border" weight="1">
+		<text>The tip of this Azurethea vein is pulling back from the border. Its keepers are leaving the outpost, and they don't want to carry everything. "Take what you need. Better you than the ones who are coming."</text>
+		<choice text="Take their spare parts.">
+			<outcome><text>Their parts are grown, not made. Your engineers have to learn how to fit them. When they do, they work.</text><repair amount="4"/><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="Help them carry the rest.">
+			<outcome><text>You help them carry their gardens out of the outpost and down the vein. It costs your hulls. The keepers thank you, and send you their charts.</text><hull amount="-2"/><reveal/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<!-- Unclaimed: the clusters the Azurethea leave empty -->
+	<event id="AZURETHEA_UNCLAIMED_DERELICT" title="Someone Else's Ship" kind="neutral" races="azurethea,any" states="Unclaimed" weight="1">
+		<text>An Azurethea explorer has found a derelict in this empty cluster, and won't go aboard. "It is not ours. We do not go aboard other people's ships." They hail you. "But you could. We would like to know what it is."</text>
+		<choice text="Go aboard.">
+			<outcome weight="2"><text>It's a freighter, long dead. Its hold isn't empty. You tell the explorer everything, and they listen to every word.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>It isn't as dead as it looked.</text><fight squad="terran-scavengers"/></outcome>
+		</choice>
+		<choice text="Scan it from outside." requires="system:sensors">
+			<outcome><text>Your sensors map every room. The explorer is delighted, and sends you their charts for the scan.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave it alone, as they do."/>
+	</event>
+
+	<event id="AZURETHEA_UNCLAIMED_THE_ONLY_AIR" title="The Only Air" kind="distress" races="azurethea,any" states="Unclaimed" weight="1">
+		<text>A mining camp in this empty cluster has lost its air. The only thing keeping its miners breathing is a single Azurethea explorer, going from room to room, making air faster than it can. The explorer is exhausted.</text>
+		<choice text="Ferry the miners out." requires="system:crew-teleporter">
+			<outcome><text>You pull the miners out room by room until the explorer can rest. The miners send you their charts. The explorer just sleeps.</text><reveal/></outcome>
+		</choice>
+		<choice text="Fix the camp's life support.">
+			<outcome><text>Your engineers work through the night. The air comes back, and the explorer falls asleep where they stand. Your engineers come away better at it.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<event id="AZURETHEA_UNCLAIMED_ONE_WING" title="One Wing" kind="distress" races="azurethea,any" states="Unclaimed" weight="1">
+		<text>An Azurethea skiff flew into a debris field and tore one of its wings. Now it can only fly in circles. Its pilot hails you, embarrassed. "I was exploring. I was not looking."</text>
+		<choice text="Tow them out of the field.">
+			<outcome><text>It's slow and the debris scrapes your hull, but you get them clear. The pilot sends you every chart they made before the accident.</text><hull amount="-2"/><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} tend the wing." requires="crew:azurethea">
+			<outcome><text>{crew} goes outside without a suit, the way only the Azurethea can. They tend the torn wing until it holds. The pilot flies home, and {crew} comes back shivering and proud.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<!-- Abandoned: what the Azurethea left -->
+	<event id="AZURETHEA_ABANDONED_SLEEPING_FIELD" title="Still Asleep" kind="neutral" races="azurethea" states="Abandoned" weight="1">
+		<text>The Azurethea left this cluster, but their spore field is still here. Inside it, a pirate ship has been asleep for who knows how long, drifting, its crew snoring at their stations.</text>
+		<choice text="Wake them up.">
+			<outcome><text>They wake up very confused, and very angry.</text><fight squad="terran-pirates"/></outcome>
+		</choice>
+		<choice text="Hack its systems while it sleeps." requires="system:hacking">
+			<outcome><text>You copy everything the pirate ship knows before it wakes, including where it hid its loot. Most of it's been taken since. You chart the rest.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave them to sleep.">
+			<outcome><text>You go round the field. Somewhere behind you, the pirates sleep on.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_ABANDONED_EMPTY_GARDEN" title="The Empty Garden" kind="items" races="azurethea" states="Abandoned" weight="1">
+		<text>An Azurethea garden ship was left behind when its people went. It isn't dead. It has gone on growing on its own, with nobody to tend it, and it's full of fresh air and strange plants.</text>
+		<choice text="Let your crews rest in it.">
+			<outcome><text>Your crews walk through the garden for an hour and breathe air that nobody made for them. They come back rested.</text><repair amount="3"/></outcome>
+		</choice>
+		<choice text="Strip it for its grown parts.">
+			<outcome weight="2"><text>The garden doesn't fight back. Your engineers fit what they took into one of your systems.</text><upgrade/></outcome>
+			<outcome weight="1"><text>The garden's defences are still alive. Spores fill the room, and one of your systems falls asleep and doesn't wake up right.</text><system_damage amount="1"/></outcome>
+		</choice>
+		<choice text="Leave it to grow."/>
+	</event>
+
+	<event id="AZURETHEA_ABANDONED_LAST_LIGHT" title="The Last Light" kind="nothing" races="azurethea" states="Abandoned" weight="0.6">
+		<text>The Azurethea outpost at the end of this vein has been empty for a long time. One light is still on in its window, blue on blue. Nobody has come to turn it off.</text>
+	</event>
+</events>

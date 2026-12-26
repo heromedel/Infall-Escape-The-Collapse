@@ -41,8 +41,10 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
     that no two events share a title.
 19. `events-states-17.xml`: 12 more Tentauri events, for Struggling, Doomed, Unclaimed (lone Tentauri far from
     home, the state they had one event in) and Abandoned, and 3 follow-ups. Three pay Mawjig, one gives crew.
+20. `events-states-18.xml`: 12 more Azurethea events, for Struggling (open to trade at last), Border, Unclaimed
+    (they had none) and Abandoned. Three pay Mawjig, one gives crew.
 
-That makes 468 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 480 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you
