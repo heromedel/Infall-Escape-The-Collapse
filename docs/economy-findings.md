@@ -641,3 +641,12 @@ sells a ship (GDD 2R: "stores short of stock", "fewer stores", "nearly barren").
   Doomed Refugee cluster sells 1 weapon, 1 system and 3 crew of the fleeing race.
 - **Higher bands** (F15: late Mawjig went unspent): from band 4, one more weapon or system in Doing Fine and Core
   stores, and the price cap rises with the band as now.
+
+**C3 corrected (2026-12-26), from Godot Version's playtests:** a Short-run squad usually reaches the rim with 3–4 ships,
+not 2, so the budget above was too small. Expert Short runs: the full frame with two Assault Frames won 0 of 16; the
+lighter frame with one Light Attack Frame 20 of 24; lighter with an Assault Frame, or with two Light Attack Frames,
+16 of 22; now built (the full frame with a Light Attack Frame, or the lighter frame with an Assault and a Light
+Attack Frame) 12 of 24. For 3–4 player ships a band 5 budget is about 1,300–1,700 (F13, about 428 a player ship).
+**Suggested target:** about a third won by an Expert, as Production's goal for a whole Expert run, so the Short run
+is a shorter game rather than an easier one: one step harder than the 12-of-24 setup, e.g. the full frame with a
+Light Attack Frame and one more light escort. Ship Designs owns the squad file and sets it.
