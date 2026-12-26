@@ -390,6 +390,7 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 | A dock with two kinds of battlesuit | It sends them out in turn |
 | Hiring by race and band (GDD 7G) | A hire event offers the ship that race sends in the current band, at that race's price and length of contract (Ship Designs' table, Eco's pay) |
 | The Vector Frame's escorts | Met again, its surviving escorts come back damaged and its lost ones are replaced from a weaker pool (Ship Designs' variants) |
+| Classic Rules (GDD 1K) | One button on the Game settings sets every rule with a classic choice to it, and back |
 | Mods (GDD 11A, 11B) | A folder dropped into `mods/` beside the game adds or replaces ships, weapons, squads and events; a sample ship comes with it |
 | Debug console | `event <ID>` opens any event |
 
@@ -460,7 +461,7 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 
 - Player profiles (GV 4G).
 - Instant saves with their ship folders (GDD 11C, 11D): left for heromedel, as Infall: Manager asked.
-- A Classic settings group (GDD 1K), buying and moving mounts (GDD 8M).
+- Buying and moving mounts (GDD 8M). A Solo Run and Classic Weapon Balance (GDD 1K's examples).
 - The Collection victory by refitting The Colony Ship.
 - Ship Designs' `final-vector-variants.xml` (escorts replaced from a pool at a second and third meeting) and
   `mercenaries.xml` (the hired ship by race and band): both files are on `Cloud-C-ShipDesign`. The second needs

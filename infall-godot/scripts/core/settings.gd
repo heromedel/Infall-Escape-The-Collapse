@@ -57,6 +57,20 @@ const TABS := {
 	"Display and Sound": ["art_style", "fullscreen", "master_volume", "music_volume", "effects_volume"],
 }
 
+## The Classic group (GDD 1K): every rule that has a choice closer to the genre's own, and that choice. One button
+## sets them all; another sets them back to this game's defaults.
+const CLASSIC := {
+	"rim_victory": "Last Fleet",                 # one way to win: beat the last fleet at the rim
+	"tech_victory": false,
+	"alliance_victory": false,
+	"terran_conduits": false,                    # a reactor and power bars, no conduits
+	"beams_vs_shields": "Penetrate (Classic)",
+	"auto_pause": false,
+	"send_commands": false,
+	"pause_between": true,
+	"gatos_species": "Terrans",
+}
+
 ## Settings that change what happens in a run, not just how it looks: in a session every machine uses the host's
 ## (GV 4C), so the simulation runs the same everywhere.
 const RULES := ["terran_conduits", "rim_victory", "tech_victory", "tech_pieces", "alliance_victory", "beams_vs_shields", "run_length", "difficulty", "formation", "gatos_species", "auto_pause",
@@ -104,6 +118,20 @@ func set_value(id: String, value: Variant) -> void:
 	file.save(PATH)
 	if id == "fullscreen":
 		apply_display()
+
+
+## Whether every setting of the Classic group is at its classic choice.
+func is_classic() -> bool:
+	for id in CLASSIC:
+		if get_value(id, OPTIONS[id][0]) != CLASSIC[id]:
+			return false
+	return true
+
+
+## Sets the Classic group to its classic choices, or back to this game's defaults.
+func set_classic(on: bool) -> void:
+	for id in CLASSIC:
+		set_value(id, CLASSIC[id] if on else OPTIONS[id][0])
 
 
 func apply_display() -> void:

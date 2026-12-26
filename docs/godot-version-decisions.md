@@ -9,6 +9,15 @@ Sections are numbered as in the GDD and points lettered within each section. Cit
 and letter, e.g. GV 3A. Points are tagged as in `docs/tag-styles.md`, with heromedel's words setting the tag and
 anything Claude added tagged Ai-Generated-Proposal.
 
+## 1. Overview
+
+- **A — Built (2026-12-26), GDD 1K (Likely):** the Classic group. The Game settings have one button,
+  `Classic Rules: Infall > Classic`, that sets every rule with a classic choice to it: `Rim Victory: Last Fleet`,
+  the Tech and Alliance victories off, no conduits, `Beams vs Shields: Penetrate (Classic)`, no auto pause or Turn
+  Mode, Terrans. Pressed again it sets them back to this game's defaults. Each can still be changed on its own.
+  Ai-Generated-Proposal: which settings belong to the group. GDD 1K's other examples (a Solo Run with no squads,
+  Classic Weapon Balance) are not settings yet.
+
 ## 2. The Collapse and Campaign Structure
 
 - **A — Proposed (heromedel, 2026-10-31):** the map is the whole galaxy, open in every direction but through the
@@ -882,7 +891,7 @@ All built in the build of 2026-11-05.
 ## Later (the road map)
 
 - Player profiles (GV 4G), instant saves with their ship folders
-  (GDD 11C, 11D), a Classic settings group (GDD 1K), buying and moving mounts (GDD 8M), the Collection victory by
+  (GDD 11C, 11D), buying and moving mounts (GDD 8M), the Collection victory by
   refitting The Colony Ship.
 
 ## Decision log

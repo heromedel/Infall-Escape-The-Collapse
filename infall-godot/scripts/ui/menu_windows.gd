@@ -83,6 +83,7 @@ static func settings(tab: String = "Game") -> Overlay:
 	window.body.add_child(tabs)
 	window.add_text("[color=#a8b8cc]Each setting lists its default first. Classic options bring play closer to the genre's own rules.[/color]", 16)
 	var rows := window.scrolling_area()
+	var again := [Callable()]       # the tab's own redraw, for a button that changes several settings at once
 	var show_tab := func(name: String) -> void:
 		window.clear(rows)
 		for button in tabs.get_children():
@@ -97,7 +98,18 @@ static func settings(tab: String = "Game") -> Overlay:
 		if name == "Battle":
 			rows.add_child(_colour_row("player_power_custom", "Used when Specific Power Color is Custom."))
 		if name == "Game":
+			# The Classic group (GDD 1K): one button for every rule that has a classic choice
+			var classic := HBoxContainer.new()
+			var classic_label := UiKit.label("Classic Rules  [one way to win, at the rim; no conduits; no auto pause]", 18)
+			classic_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			classic.add_child(classic_label)
+			classic.add_child(UiKit.button("Classic" if Settings.is_classic() else "Infall", func():
+				Settings.set_classic(not Settings.is_classic())
+				again[0].call_deferred("Game"), 360))
+			rows.add_child(classic)
+			rows.move_child(classic, 0)
 			rows.add_child(UiKit.label("Terran Ship Conduits and Run Length apply to new runs. In a game with others, the host's settings for a run are used.", 15, UiColours.TEXT_DIM, true))
+	again[0] = show_tab
 	for name in Settings.TABS:
 		var tab_name: String = name
 		tabs.add_child(UiKit.button(tab_name.to_upper(), func(): show_tab.call(tab_name), 0))
