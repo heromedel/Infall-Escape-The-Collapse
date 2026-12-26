@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Vector Drive victory, final-fight variety (docs/ideas.md: "ships its squad lost are not always replaced with
+     identical ones"), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review.
+
+     Already built (vector_hunt.gd): the Vector Frame gets back only some hull after each escape (RECOVERS 0.3, 0.15)
+     and folds at most twice, so the squad meets it at most three times. This file covers the other half: its escorts.
+
+     Proposed rule, for Godot Version: at the first meeting the squad's tiers pick the escorts as now. At a later meeting
+     the escorts that survived come back with the damage they took (less the same share the frame mends), and each
+     escort that was destroyed is replaced by one ship drawn from that meeting's pool below, by weight, for the run
+     length. So a second meeting is rarely the first again: the Mecha send what they can spare, then what they can
+     scrape together (race profile 4: teamwork when survival depends on it; profile 3: deals they profit from, so a
+     hired GATOS gunship can turn up). Pools grow weaker each meeting, as the frame does.
+
+     New elements: <replacements run="Standard|Short" meeting="2|3"> with <ship design weight/>; a weight 0 ship never
+     appears. All designs exist in Godot's content or docs/godot-ships. -->
+<final_vector_variants squad="final-vector">
+	<!-- Standard run (eight bands): the first meeting uses the bands 5-8 tiers as now. -->
+	<replacements run="Standard" meeting="2">
+		<ship design="light-attack-frame.breacher" weight="3"/>
+		<ship design="light-attack-frame.wingman" weight="3"/>
+		<ship design="assault-frame.lancer" weight="2"/>
+		<ship design="assault-frame.lockdown" weight="2"/>
+		<ship design="mercenary-gunship" weight="1"/>   <!-- a GATOS gun the Mecha hired: they deal when it profits them -->
+	</replacements>
+	<replacements run="Standard" meeting="3">
+		<ship design="light-attack-frame" weight="3"/>
+		<ship design="light-attack-frame.firestarter" weight="2"/>
+		<ship design="light-attack-frame.hullbreaker" weight="2"/>
+		<ship design="light-attack-frame.openstern" weight="2"/>   <!-- a frame not finished: scraped together -->
+		<ship design="none" weight="2"/>                           <!-- nothing left to send -->
+	</replacements>
+
+	<!-- Short run (four bands): the first meeting uses Godot Version's bands 1-4 tiers. -->
+	<replacements run="Short" meeting="2">
+		<ship design="light-attack-frame" weight="3"/>
+		<ship design="light-attack-frame.suitdock" weight="2"/>
+		<ship design="light-attack-frame.hullbreaker" weight="2"/>
+		<ship design="light-attack-frame.firestarter" weight="1"/>
+	</replacements>
+	<replacements run="Short" meeting="3">
+		<ship design="light-attack-frame.openstern" weight="3"/>
+		<ship design="light-attack-frame.opensternsuitdock" weight="1"/>
+		<ship design="none" weight="3"/>
+	</replacements>
+</final_vector_variants>

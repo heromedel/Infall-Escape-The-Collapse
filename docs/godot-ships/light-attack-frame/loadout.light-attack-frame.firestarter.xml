@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Frame", bands 4-6: the fire beam in the pod in place of the Hull Laser. -->
+<loadout id="firestarter" ship="light-attack-frame" name="Firestarter Frame" class="Firestarter" inherit="patch" hull="8">
+	<description>A battle-cross that leaves rooms burning behind its beam.</description>
+	<weapons>
+		<weapon id="fb-mr-fire-beam" mount="4"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="FB-MR Fire Beam" weight="0.8"/>
+		<target system="weapons" weapon="FB-MR Fire Beam" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

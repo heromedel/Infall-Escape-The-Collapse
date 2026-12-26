@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Locust", bands 5-6: an alternate Sporecarrier: Sporewing, Stinger and Ocellus. -->
+<loadout id="locust" ship="sporecarrier" name="Azurethea Locust" class="Locust" inherit="patch" hull="12" missiles="10">
+	<reactor type="pool" level="14"/>
+	<description>A Sporecarrier of a swarm on the move.</description>
+	<weapons>
+		<weapon id="sporewing" mount="3"/>
+		<weapon id="stinger" mount="4"/>
+		<weapon id="lanternfly" mount="5"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Sporewing" weight="0.8"/>
+		<target system="weapons" weapon="Stinger" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="Sporewing" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

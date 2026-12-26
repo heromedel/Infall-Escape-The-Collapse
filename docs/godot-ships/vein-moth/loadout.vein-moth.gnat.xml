@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Gnat", bands 1: band 1: an Ocellus laser and the Lantern beam, no missiles. -->
+<loadout id="gnat" ship="vein-moth" name="Azurethea Gnat" class="Gnat" inherit="patch" hull="8" missiles="0">
+	<reactor type="pool" level="7"/>
+	<description>A tiny Azurethea moth, more curious than dangerous.</description>
+	<weapons>
+		<weapon id="lanternfly" mount="1"/>
+		<weapon id="lantern" mount="2"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Ocellus" weight="0.8"/>
+		<target system="weapons" weapon="Lantern" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="Ocellus" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

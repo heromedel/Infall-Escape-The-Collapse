@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Abscess", bands 4-5: a Gristle missile and a Brood Swarm. -->
+<loadout id="abscess" ship="spawnling" name="Malphen Abscess" class="Abscess" inherit="patch" hull="14" missiles="8">
+	<reactor type="pool" level="10"/>
+	<description>A Cyst swollen with brood, waiting to burst.</description>
+	<system id="weapons" tile="1,-2" level="3" wall="north"/>
+	<weapons>
+		<weapon id="gristle-missile" mount="3"/>
+		<weapon id="brood-swarm" mount="4"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Gristle Missile" weight="0.8"/>
+		<target system="weapons" weapon="Brood Swarm" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="Gristle Missile" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Ravager", bands 6-7: a doomed pack's den, with Pack Call and Snarl bombs in place of the ion gun. -->
+<loadout id="ravager" ship="lykario-den" name="Lykario Ravager" class="Ravager" inherit="patch" hull="20" missiles="8">
+	<reactor type="pool" level="20"/>
+	<description>A den ship of a doomed pack, all bombs and teeth.</description>
+	<weapons>
+		<weapon id="chase" mount="1"/>
+		<weapon id="pack-call" mount="2"/>
+		<weapon id="fang" mount="3"/>
+		<weapon id="snarl" mount="4"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Chase" weight="0.8"/>
+		<target system="weapons" weapon="Pack Call" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="Chase" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

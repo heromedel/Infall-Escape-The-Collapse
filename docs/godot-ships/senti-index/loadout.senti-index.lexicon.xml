@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review.
+     "Lexicon", bands 7-8: the Index at full strength. Weapons 7: the 2B 03 V1 heavy beam and the 2L 02 V1 laser;
+     Projector 4; Backup Battery 2. -->
+<loadout id="lexicon" ship="senti-index" name="Senti Lexicon" class="Lexicon" inherit="patch" hull="20">
+	<reactor type="pool" level="20"/>
+	<description>The largest Senti archive ship in a region: four projected layers, and a beam that reads a hull end to end.</description>
+	<system id="weapons" tile="-1,-2" level="7" wall="west"/>
+	<system id="shield-projector" tile="2,0" level="4" wall="east"/>
+	<system id="backup-battery" tile="1,-2" level="2" wall="east"/>
+	<weapons>
+		<weapon id="2l-02-v1" mount="1"/>
+		<weapon id="2b-03-v1" mount="2"/>
+	</weapons>
+	<ai plan="destroy">
+		<hack system="shields" weight="0.85"/>
+		<target system="shields" weapon="2L 02 V1" weight="0.85"/>
+		<target system="weapons" weapon="2B 03 V1" when="enemyShieldsDown" weight="0.9"/>
+		<target system="piloting" weapon="2B 03 V1" when="enemyWeaponsDown" weight="0.7"/>
+	</ai>
+</loadout>

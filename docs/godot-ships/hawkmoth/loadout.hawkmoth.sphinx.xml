@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Sphinx Moth", bands 4-6: an alternate Hawkmoth: a Mandible and the Lantern. -->
+<loadout id="sphinx" ship="hawkmoth" name="Azurethea Sphinx Moth" class="Sphinx Moth" inherit="patch" hull="12" missiles="8">
+	<reactor type="pool" level="15"/>
+	<description>A Hawkmoth that trades its pollen for a heavier sting.</description>
+	<weapons>
+		<weapon id="hornet" mount="1"/>
+		<weapon id="lantern" mount="3"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Mandible" weight="0.8"/>
+		<target system="weapons" weapon="Lantern" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="Mandible" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

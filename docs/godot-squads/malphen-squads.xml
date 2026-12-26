@@ -7,7 +7,7 @@
      conduct-by-state.xml. -->
 <squads>
 	<squad id="malphen-patient-mass" name="Malphen Drifting Mass" race="malphen" faction="malphen" where_races="malphen" where_states="Doing Fine,Core">
-		<tier bands="1-2"><ship design="polyp" count="1"/></tier>
+		<tier bands="1-2"><ship design="polyp" count="2"/></tier>
 		<tier bands="3"><ship design="spawnling" count="1"/></tier>
 		<tier bands="4-5"><ship design="spawnling.swollen" count="1"/><ship design="polyp.hardened" count="0-1"/></tier>
 		<tier bands="6"><ship design="spawnling.broodmass" count="1"/></tier>
@@ -25,7 +25,7 @@
 		<description>Malphen growth spreading into a cluster that isn't theirs. It is theirs now.</description>
 	</squad>
 	<squad id="malphen-convoy-follower" name="Malphen Follower" race="malphen" faction="malphen" where_races="any" where_states="Refugee,Doomed,Collapsing">
-		<tier bands="1-2"><ship design="polyp.flak" count="1"/></tier>
+		<tier bands="1-2"><ship design="polyp.flak" count="1"/><ship design="polyp" count="1"/></tier>
 		<tier bands="3-4"><ship design="spawnling" count="1"/><ship design="polyp" count="1"/></tier>
 		<tier bands="5-6"><ship design="spawnling.swollen" count="1"/><ship design="polyp.hardened" count="1"/></tier>
 		<tier bands="7-8"><ship design="spawnling.broodmass" count="1"/><ship design="polyp.hardened" count="2"/></tier>
@@ -33,9 +33,9 @@
 		<description>A growth trailing a refugee convoy, waiting for a ship to fall behind. You fell behind.</description>
 	</squad>
 	<squad id="malphen-lone-polyp" name="Malphen Stray Growth" race="malphen" faction="malphen" where_races="malphen,any" where_states="Doing Fine,Struggling,Abandoned,Unclaimed">
-		<tier bands="1-2"><ship design="polyp" count="1"/></tier>
-		<tier bands="3-5"><ship design="polyp.hardened" count="1"/></tier>
-		<tier bands="6"><ship design="spawnling.swollen" count="1"/></tier>
+		<tier bands="1-2"><ship design="polyp" count="2"/></tier>
+		<tier bands="3-5"><ship design="spawnling.swollen" count="1"/></tier>
+		<tier bands="6"><ship design="spawnling.swarm" count="1"/></tier>
 		<tier bands="7-8"><ship design="spawnling.broodmass" count="1"/></tier>
 		<conduct surrender_chance="35" surrender_hull="0.3" escape_chance="30" escape_hull="0.25" targets="engines" hail="malphen"/>
 		<description>A single growth broken off from its mass, drifting. It reaches for you anyway.</description>

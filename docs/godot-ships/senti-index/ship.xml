@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Senti Index, a new hull (alpha set), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review.
+     The Senti have two hulls, both small (the Relay Picket and the Quiet Ledger); the Index is their own mid-to-late
+     line ship, bands 5-8, so the Curator need not be a patched picket. Built round an archive core: the AAA in the
+     middle of the ship with the weapons beside it, a Shield Projector (GDD 8Q, 1 bar a layer), a Backup Battery
+     (race profile: Senti like installing them), an Intrusion Array. No Life Support and no Med Bay: Senti crew are
+     holograms who need no air and come back through the AAA. Senti ship names are records (Census, Ledger, Archive). -->
+<ship id="senti-index" name="Senti Index" class="Index" race="senti" faction="senti" style="senti" center="Tile" hull="16">
+	<reactor type="pool" level="16"/>
+	<description>A Senti archive ship, its core packed with stored minds. It catalogues everything it fires on.</description>
+	<room id="0" from="-1,-3" to="1,-3" name="Bridge"/>
+	<room id="1" from="-1,-2" to="1,-1" name="Archive core"/>
+	<room id="2" from="-2,0" to="-1,1" name="Port array"/>
+	<room id="3" from="1,0" to="2,1" name="Projector room"/>
+	<room id="4" from="0,0" to="0,2" name="Drive"/>
+	<system id="piloting" tile="-1,-3" level="2" wall="north"/>
+	<system id="sensors" tile="1,-3" level="2" wall="north"/>
+	<system id="weapons" tile="-1,-2" level="6" wall="west"/>
+	<system id="aaa" tile="0,-1" level="3" wall="none"/>
+	<system id="backup-battery" tile="1,-2" level="1" wall="east"/>
+	<system id="intrusion-array" tile="-2,0" level="1" wall="west"/>
+	<system id="doors" tile="-2,1" level="1" wall="west"/>
+	<system id="shield-projector" tile="2,0" level="3" wall="east"/>
+	<system id="engines" tile="0,2" level="2" wall="south"/>
+	<door id="0" tile="0,-3" facing="south"/>
+	<door id="1" tile="-1,-1" facing="south"/>
+	<door id="2" tile="1,-1" facing="south"/>
+	<door id="3" tile="-1,1" facing="east"/>
+	<door id="4" tile="1,1" facing="west"/>
+	<door id="5" tile="2,1" facing="east" note="airlock"/>
+	<mount id="1" tile="-2,-3" slide="up"/>
+	<mount id="2" tile="2,-3" slide="up"/>
+	<mount id="3" tile="-2,-1" slide="left"/>
+	<mount id="4" tile="2,-1" slide="right"/>
+	<mount id="5" tile="-3,0" slide="left"/>
+	<mount id="6" tile="3,0" slide="right"/>
+	<weapons>
+		<weapon id="2l-02-v1" mount="1"/>
+		<weapon id="3b-01-v2" mount="2"/>
+		<weapon id="2b-01-v1" mount="3"/>
+	</weapons>
+	<crew>
+		<member race="senti" station="piloting"/>
+		<member race="senti" station="weapons"/>
+		<member race="senti" station="sensors"/>
+	</crew>
+	<!-- Captain plan: hack the shields, lase a layer down, then beam the guns; the light beam reads the sensors. -->
+	<ai plan="destroy">
+		<hack system="shields" weight="0.85"/>
+		<target system="shields" weapon="2L 02 V1" weight="0.85"/>
+		<target system="weapons" weapon="3B 01 V2" when="enemyShieldsDown" weight="0.85"/>
+		<target system="sensors" weapon="2B 01 V1" when="enemyShieldsDown" weight="0.6"/>
+	</ai>
+</ship>
