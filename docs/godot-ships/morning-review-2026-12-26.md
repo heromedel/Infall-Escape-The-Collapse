@@ -97,3 +97,10 @@ Scout Frame, Survey Picket descriptive); a bomb on the Quiet Ledger (Senti "occa
     two-shot Coil) and a third mount on the Nodule so stores have something to sell it.
     **Also for you (Godot's Q1):** the F39 mid-band trim is on this branch (ed14ce6), not merged; Godot's bot data says
     it would help an ordinary player and cost a good one nothing.
+16. **heromedel's answers (relayed by Manager, 2026-12-26), Decided:**
+    - Q1: Normal and Hard keep tonight's squads as built (an expert winning about a fifth is decent).
+    - Q2: Easy gets the squad cut. The F39 trim (ed14ce6, 31 tiers of bands 3–6) marks which second ships are optional;
+      Easy leaves them out, Normal and Hard keep them. So ed14ce6 is the list of optional ships, not the squads as played
+      on Normal: when Godot Version builds it, the full counts stay for Normal and Hard.
+    - Q3: the revised starts (Survey Picket, Mayfly, Lykario Prowler) are fine.
+    Recording only; Godot Version builds when heromedel says go.
