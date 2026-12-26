@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S6, Azurethea loadouts by band range (GDD 5J), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. Ship names are flying insects, weapons insect parts (race profile, Likely). -->
+<!-- "Emperor Moth", bands 7-8: the Hawkmoth at full size. Three shield layers, weapons 4 with a Mandible (hornet) in place of the
+     Stinger beside the Pollen Bomb and Lantern, Pheromone Gland 3. -->
+<loadout id="emperor" ship="hawkmoth" name="Azurethea Emperor Moth" class="Emperor Moth" inherit="patch" hull="16" missiles="10">
+	<reactor type="pool" level="20"/>
+	<description>A great Azurethea warship, wings spread wide: it calms your crew with pollen and stings what's left.</description>
+	<system id="shields" tile="-2,1" level="6" wall="west"/>
+	<system id="weapons" tile="-1,-2" level="4" wall="west"/>
+	<system id="pheromone-gland" tile="-1,-1" level="3" wall="west"/>
+	<weapons>
+		<weapon id="hornet" mount="1"/>
+		<weapon id="pollen-bomb" mount="2"/>
+		<weapon id="lantern" mount="3"/>
+	</weapons>
+</loadout>

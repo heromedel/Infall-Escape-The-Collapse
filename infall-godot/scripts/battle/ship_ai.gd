@@ -637,13 +637,47 @@ func _plan_pick(kind: String, weapon: WeaponDef) -> ShipSystem:
 		if line.kind != kind or (weapon and not CaptainPlan.names_weapon(line, weapon)):
 			continue
 		var system := target.system_by(line.system)
-		if system == null or system.is_broken():
+		if line.system == "crowded" and kind in ["target", "board"]:
+			system = _crowded_spot()      # where the enemy's crew are (Infall: Ship Designs, G33)
+			if system == null:
+				continue
+		elif system == null or system.is_broken():
 			continue
 		if not _holds(line.when, system, weapon) or (line.unless != "" and _holds(line.unless, system, weapon)):
 			continue
 		if encounter.rng.randf() < CaptainPlan.chance(line.weight, _difficulty()):
 			return system
 	return null
+
+
+## The enemy room holding the most of their crew, for a plan line aimed at "crowded": a room with a manned console
+## on ties. Returned as a place to aim at (a room and the tile most of them stand on), or null when the line's ship
+## can see no crew to aim at.
+func _crowded_spot() -> ShipSystem:
+	var count := {}
+	for member in target.crew:
+		if member.dead or not member.is_active() or member.ship != target:
+			continue
+		var room := target.room_at(member.cell)
+		if room >= 0 and room != _spared_room:
+			count[room] = int(count.get(room, 0)) + 1
+	var best := -1
+	var rooms: Array = count.keys()
+	rooms.sort()
+	for room in rooms:
+		var manned: bool = target.rooms[room].systems.any(func(s): return s.manned_by != null)
+		var best_manned: bool = best >= 0 and target.rooms[best].systems.any(func(s): return s.manned_by != null)
+		if best < 0 or count[room] > count[best] or (count[room] == count[best] and manned and not best_manned):
+			best = room
+	if best < 0:
+		return null
+	var spot := ShipSystem.new()
+	spot.room = best
+	for member in target.crew:
+		if not member.dead and member.is_active() and member.ship == target and target.room_at(member.cell) == best:
+			spot.cell = member.cell
+			break
+	return spot
 
 
 ## Whether a plan condition holds now, for a line aimed at `system` on the target.
@@ -664,6 +698,9 @@ func _holds(condition: String, system: ShipSystem, weapon: WeaponDef = null) -> 
 				if not member.dead and member.health < member.max_health * 0.7:
 					return true
 			return false
+		"enemyCrewInMedbay":
+			var medbay := target.system_by("medbay")
+			return medbay != null and target.crew.any(func(m): return not m.dead and m.is_active() and m.ship == target and target.room_at(m.cell) == medbay.room)
 		"ownBoardersAboard":
 			return ship.crew.any(func(m): return not m.dead and m.ship == target)
 		"enemyBoardersAboard":

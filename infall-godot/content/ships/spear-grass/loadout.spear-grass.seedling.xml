@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S5, Tentauri loadouts by band range (GDD 5J), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. Ship names are seeds (race profile, Proposed). -->
+<!-- "Seedling", band 3: Spear Grass before its Supershield and Med Bay, with two plain Coils (no non-vanilla weapon
+     types below band 2, and complicated systems kept out of band 2: ship-design-process.md). -->
+<loadout id="seedling" ship="spear-grass" name="Tentauri Seedling" class="Seedling" inherit="patch" hull="9">
+	<reactor type="pool" level="9"/>
+	<description>A young Spear Grass: long, thin and still growing its shield.</description>
+	<system id="supershield" removed="yes"/>
+	<system id="medbay" removed="yes"/>
+	<system id="shields" tile="-2,-1" level="2" wall="west"/>
+	<weapons>
+		<weapon id="coil" mount="1" system="A"/>
+		<weapon id="coil" mount="2" system="B"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="weapons" weapon="Coil" weight="0.8"/>
+		<target system="engines" weapon="Coil" when="enemyWeaponsDown"/>
+	</ai>
+</loadout>

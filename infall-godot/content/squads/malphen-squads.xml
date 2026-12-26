@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S9, Malphen squads per cluster state, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review.
+     Already in the game or added earlier: malphen-growth (most states), malphen-hunger (squads-additions.xml: Doomed,
+     Collapsing). No Malphen refugees (race profile 5). Behaviour from race profile 2-8: patient, rarely attacking ships
+     that keep their distance, payable in matter; hungry when struggling; launching crew at ships they can take when
+     doomed; growing into neighbouring clusters. Sizes follow Eco's F6 budgets. Conduct by state also from
+     conduct-by-state.xml. -->
+<squads>
+	<squad id="malphen-patient-mass" name="Malphen Drifting Mass" race="malphen" faction="malphen" where_races="malphen" where_states="Doing Fine,Core">
+		<tier bands="1-2"><ship design="polyp" count="1"/></tier>
+		<tier bands="3"><ship design="spawnling" count="1"/></tier>
+		<tier bands="4-5"><ship design="spawnling.swollen" count="1"/><ship design="polyp.hardened" count="0-1"/></tier>
+		<tier bands="6"><ship design="spawnling.broodmass" count="1"/></tier>
+		<tier bands="7-8"><ship design="spawnling.broodmass" count="1"/><ship design="polyp.hardened" count="2"/></tier>
+		<conduct surrender_chance="40" surrender_hull="0.35" escape_chance="30" escape_hull="0.25" targets="engines" hail="malphen"/>
+		<description>A Malphen mass drifting through its own space. Keep your distance, or pay it in matter.</description>
+	</squad>
+	<squad id="malphen-overgrowth" name="Malphen Overgrowth" race="malphen" faction="malphen" where_races="any" where_states="Border,Occupied,Abandoned,Unclaimed">
+		<tier bands="1-2"><ship design="polyp" count="2"/></tier>
+		<tier bands="3"><ship design="polyp.hardened" count="1"/><ship design="polyp" count="1"/></tier>
+		<tier bands="4-5"><ship design="spawnling" count="1"/><ship design="polyp.hardened" count="2"/></tier>
+		<tier bands="6"><ship design="spawnling.swarm" count="1"/><ship design="polyp.hardened" count="1"/></tier>
+		<tier bands="7-8"><ship design="spawnling.swarm" count="1"/><ship design="spawnling.swollen" count="1"/></tier>
+		<conduct surrender_chance="30" surrender_hull="0.3" escape_chance="25" escape_hull="0.2" targets="shields,engines" hail="malphen"/>
+		<description>Malphen growth spreading into a cluster that isn't theirs. It is theirs now.</description>
+	</squad>
+	<squad id="malphen-convoy-follower" name="Malphen Follower" race="malphen" faction="malphen" where_races="any" where_states="Refugee,Doomed,Collapsing">
+		<tier bands="1-2"><ship design="polyp.flak" count="1"/></tier>
+		<tier bands="3-4"><ship design="spawnling" count="1"/><ship design="polyp" count="1"/></tier>
+		<tier bands="5-6"><ship design="spawnling.swollen" count="1"/><ship design="polyp.hardened" count="1"/></tier>
+		<tier bands="7-8"><ship design="spawnling.broodmass" count="1"/><ship design="polyp.hardened" count="2"/></tier>
+		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="25" escape_hull="0.2" targets="engines,shields" hail="malphen"/>
+		<description>A growth trailing a refugee convoy, waiting for a ship to fall behind. You fell behind.</description>
+	</squad>
+	<squad id="malphen-lone-polyp" name="Malphen Stray Growth" race="malphen" faction="malphen" where_races="malphen,any" where_states="Doing Fine,Struggling,Abandoned,Unclaimed">
+		<tier bands="1-2"><ship design="polyp" count="1"/></tier>
+		<tier bands="3-5"><ship design="polyp.hardened" count="1"/></tier>
+		<tier bands="6"><ship design="spawnling.swollen" count="1"/></tier>
+		<tier bands="7-8"><ship design="spawnling.broodmass" count="1"/></tier>
+		<conduct surrender_chance="35" surrender_hull="0.3" escape_chance="30" escape_hull="0.25" targets="engines" hail="malphen"/>
+		<description>A single growth broken off from its mass, drifting. It reaches for you anyway.</description>
+	</squad>
+</squads>

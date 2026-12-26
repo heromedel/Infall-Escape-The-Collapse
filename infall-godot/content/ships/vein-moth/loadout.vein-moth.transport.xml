@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A refugee transport for B2's convoys, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs: the hull with its guns
+     taken out and its rooms full of people. Destroying it breaks a pledge to its race (docs/ideas.md, Alliance victory). -->
+<loadout id="transport" ship="vein-moth" name="Azurethea Refugee Moth" class="Transport" inherit="patch" hull="14" missiles="0">
+	<description>A Vein Moth carrying a cluster's people away, its weapon organs grown over.</description>
+	<system id="weapons" removed="yes"/>
+	<weapons/>
+	<crew>
+		<member race="azurethea" station="piloting"/>
+		<member race="azurethea" station="shields"/>
+		<member race="azurethea" count="3"/>
+	</crew>
+	<ai plan="destroy"/>
+</loadout>

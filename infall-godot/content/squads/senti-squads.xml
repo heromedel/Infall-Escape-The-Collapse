@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S7, Senti squads per cluster state, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review.
+     Already in the game or added earlier: senti-pickets (Doomed, Border, Struggling, Doing Fine; from band 3),
+     senti-census (Doomed, Struggling), senti-ark (squads-additions.xml). No Senti pirates. Behaviour from race profile
+     2-7: curious and logical, collecting knowledge, preserving data first, guarding relay stations; no qualms about
+     killing when doomed. Sizes follow Eco's F6 budgets. Conduct by state also from conduct-by-state.xml. -->
+<squads>
+	<squad id="senti-surveyors" name="Senti Surveyors" race="senti" faction="senti" where_races="senti,any" where_states="Doing Fine,Core,Unclaimed,Abandoned">
+		<tier bands="1-2"><ship design="relay-picket.sounding" count="1"/></tier>
+		<tier bands="3"><ship design="relay-picket" count="1"/></tier>
+		<tier bands="4"><ship design="relay-picket" count="1"/><ship design="relay-picket.sounding" count="1"/></tier>
+		<tier bands="5-6"><ship design="relay-picket.archive" count="1"/><ship design="relay-picket.sounding" count="1"/></tier>
+		<tier bands="7-8"><ship design="relay-picket.curator" count="1"/><ship design="relay-picket" count="1"/></tier>
+		<conduct surrender_chance="45" surrender_hull="0.35" escape_chance="40" escape_hull="0.35" targets="sensors,weapons" hail="senti"/>
+		<description>Senti recording a region: the stars, the wrecks, and you. They ask a great many questions.</description>
+	</squad>
+	<squad id="senti-relay-guard" name="Senti Relay Guard" race="senti" faction="senti" where_races="senti" where_states="Border,At War,Occupied">
+		<tier bands="1-2"><ship design="relay-picket.sounding" count="1"/></tier>
+		<tier bands="3-4"><ship design="relay-picket" count="2"/></tier>
+		<tier bands="5-6"><ship design="relay-picket.archive" count="1"/><ship design="relay-picket" count="1"/></tier>
+		<tier bands="7-8"><ship design="relay-picket.curator" count="1"/><ship design="relay-picket.archive" count="1"/></tier>
+		<conduct surrender_chance="40" surrender_hull="0.3" escape_chance="25" escape_hull="0.2" targets="sensors,shields,weapons" hail="senti"/>
+		<description>Senti guarding the relay stations that carry their people's records. They don't move.</description>
+	</squad>
+	<squad id="senti-record-traders" name="Senti Record Traders" race="senti" faction="senti" where_races="senti,any" where_states="Struggling,Refugee">
+		<tier bands="1-2"><ship design="relay-picket.sounding" count="1"/></tier>
+		<tier bands="3-4"><ship design="relay-picket.ark" count="1"/><ship design="relay-picket.sounding" count="1"/></tier>
+		<tier bands="5-6"><ship design="relay-picket.ark" count="1"/><ship design="relay-picket" count="1"/></tier>
+		<tier bands="7-8"><ship design="relay-picket.ark" count="1"/><ship design="relay-picket.archive" count="1"/></tier>
+		<conduct surrender_chance="50" surrender_hull="0.35" escape_chance="45" escape_hull="0.35" targets="sensors,weapons" hail="senti"/>
+		<description>Senti trading for the records of a falling people: star charts, histories, crew logs. They pay well.</description>
+	</squad>
+	<squad id="senti-lone-picket" name="Senti Lone Picket" race="senti" faction="senti" where_races="senti,any" where_states="Doing Fine,Struggling,Border,Unclaimed">
+		<tier bands="1-2"><ship design="relay-picket.sounding" count="1"/></tier>
+		<tier bands="3"><ship design="relay-picket" count="1"/></tier>
+		<tier bands="4-5"><ship design="relay-picket.census" count="1"/></tier>
+		<tier bands="6"><ship design="relay-picket.archive" count="1"/></tier>
+		<tier bands="7-8"><ship design="relay-picket.curator" count="1"/></tier>
+		<conduct surrender_chance="45" surrender_hull="0.35" escape_chance="40" escape_hull="0.35" targets="sensors" hail="senti"/>
+		<description>One Senti picket and its stored crew, a long way from any relay.</description>
+	</squad>
+</squads>

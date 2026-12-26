@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Lykario Den Ship, a new hull (S8), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review.
+     The Lykario's own bands 6-8 ship: a pack's home, five tiles wide, built round a central hall. A large teleporter
+     room (the den) next to the gunnery, a kennel Med Bay with life support only (GDD 5B), a cloak in the engine room for
+     the ambush, and four guns: a pack hunts with many teeth. Efficient when doing well (race profile 1). -->
+<ship id="lykario-den" name="Lykario Den Ship" class="Den Ship" race="lykario" faction="lykario" style="lykario" center="Tile" hull="20" missiles="6">
+	<reactor type="pool" level="20"/>
+	<description>A whole pack's home under bone-white claw marks: a hall full of hunters, and a den by the teleporter where they wait.</description>
+	<room id="0" from="-1,-3" to="1,-3" name="Bridge"/>
+	<room id="1" from="-2,-2" to="-1,-1" name="Gunnery"/>
+	<room id="2" from="1,-2" to="2,-1" name="Shields room"/>
+	<room id="3" from="-2,0" to="-1,1" name="Den"/>
+	<room id="4" from="1,0" to="2,1" name="Kennel"/>
+	<room id="5" from="0,-2" to="0,1" name="Hall"/>
+	<room id="6" from="-1,2" to="1,3" name="Engine room"/>
+	<system id="piloting" tile="-1,-3" level="2" wall="north"/>
+	<system id="sensors" tile="1,-3" level="2" wall="north"/>
+	<system id="weapons" tile="-2,-2" level="5" wall="west"/>
+	<system id="shields" tile="2,-2" level="6" wall="east"/>
+	<system id="crew-teleporter" tile="-2,0" level="3" wall="west"/>
+	<system id="medbay" tile="2,0" level="2" wall="east"/>
+	<system id="life-support" tile="2,1" level="1" wall="east"/>
+	<system id="doors" tile="0,0" level="2" wall="none"/>
+	<system id="engines" tile="0,3" level="4" wall="south"/>
+	<system id="cloaking" tile="1,3" level="2" wall="south"/>
+	<door id="0" tile="0,-3" facing="south"/>
+	<door id="1" tile="0,-2" facing="west"/>
+	<door id="2" tile="0,-1" facing="east"/>
+	<door id="3" tile="2,-1" facing="south"/>
+	<door id="4" tile="-1,-1" facing="south"/>
+	<door id="5" tile="0,1" facing="south"/>
+	<door id="6" tile="-1,2" facing="west" note="airlock"/>
+	<door id="7" tile="1,2" facing="east" note="airlock"/>
+	<mount id="1" tile="-2,-3" slide="up"/>
+	<mount id="2" tile="2,-3" slide="up"/>
+	<mount id="3" tile="-3,-2" slide="left"/>
+	<mount id="4" tile="3,-2" slide="right"/>
+	<mount id="5" tile="-3,1" slide="left"/>
+	<mount id="6" tile="3,1" slide="right"/>
+	<weapons>
+		<weapon id="chase" mount="1"/>
+		<weapon id="fang" mount="2"/>
+		<weapon id="gat-i1" mount="3"/>
+		<weapon id="snarl" mount="4"/>
+	</weapons>
+	<crew>
+		<member race="lykario" station="piloting"/>
+		<member race="lykario" station="weapons"/>
+		<member race="lykario" station="shields"/>
+		<member race="lykario" station="engines"/>
+		<member race="lykario" station="teleporter"/>
+		<member race="lykario" station="teleporter"/>
+	</crew>
+	<!-- Captain plan: ion the shields, bite the guns, and send the den over to the oxygen once the shields are down. -->
+	<ai plan="destroy">
+		<target system="shields" weapon="Gat I1" weight="0.85"/>
+		<target system="weapons" weapon="Chase" weight="0.85"/>
+		<target system="weapons" weapon="Fang" when="enemyShieldsDown" weight="0.8"/>
+		<board system="oxygen" when="enemyShieldsDown" weight="0.8"/>
+		<board system="weapons" when="enemyWeaponsDown" weight="0.7"/>
+	</ai>
+</ship>

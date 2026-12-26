@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S2, Terran loadouts by band range (GDD 5J), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. -->
+<!-- SC-1 "Long Patrol", bands 4-6: a veteran Outrider refitted for the middle bands. Bands 6-8 use the gunship and
+     the patrol cutter's heavy loadouts instead: a scout hull has no room left to grow. -->
+<loadout id="patrol" ship="outrider" name="SC-1 Long Patrol" class="Patrol Scout" inherit="patch" hull="18" missiles="6">
+	<reactor type="core" level="3"/>
+	<description>An Outrider that has been out a long time, with a heavier missile and a second shield layer.</description>
+	<system id="shields" tile="-1,-6" level="4" wall="north"/>
+	<system id="weapons" tile="1,-6" level="4" wall="north"/>
+	<weapons>
+		<weapon id="gat-3-1" mount="3"/>
+		<weapon id="gat-m2" mount="4"/>
+	</weapons>
+	<crew>
+		<member race="terran" station="piloting"/>
+		<member race="terran" station="weapons"/>
+		<member race="terran" station="shields"/>
+		<member race="terran" station="engines"/>
+	</crew>
+</loadout>

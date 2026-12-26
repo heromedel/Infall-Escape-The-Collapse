@@ -1,0 +1,317 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version (the Manager's batch A1 and A2). Batch 1 of the state events:
+     the GATOS in the six states that had few events, and four stores behind a fight. Every text and every design
+     choice here is Ai-Generated-Proposal (2026-12-26), checked against docs/lore-facts.md and docs/race-profiles.md
+     (Terrans 1-8), for heromedel's review.
+
+     New hooks, named for Infall: Godot Version (each is small):
+     - owners="terran" on an event: in an Occupied cluster, the race the cluster belonged to (cluster.race), while
+       races="mecha" matches the occupier as now. Without it, an occupied GATOS cluster's events could show in an
+       occupied Senti one.
+     - {refugees} in text: the name of the race with the most people on the road here (cluster.refugees).
+     - <crew race="refugees"/>: a crew member of that race.
+     Everything else uses the hooks in tools/check_content.gd. -->
+<events>
+	<!-- GATOS, Struggling: hopeful, they believe in coming together, but they are less tolerant of aggressive races
+	     and quicker to fight (Terrans 3, 5). -->
+	<event id="GATOS_STRUGGLING_FUEL_LINE" title="The Line" kind="neutral" races="terran" states="Struggling" weight="1.2">
+		<text>A GATOS hub is rationing Mawjig. Dozens of ships wait in a line that stretches out past the beacons, and the dock master hails every new arrival with the same words.
+
+"Everyone gets a share. Everyone waits. We get through this together, or we don't get through it."</text>
+		<choice text="Wait your turn for a share.">
+			<outcome><text>It takes hours. When your turn comes, the share is small, but it's fair.</text><mawjig size="tiny"/></outcome>
+		</choice>
+		<choice text="Give some of yours to the ships at the back." requires="mawjig:2.42">
+			<outcome><text>The dock master reads your transfer out on every channel. Before you leave, a pilot from the back of the line asks to fly with you instead.</text><mawjig amount="-2.42"/><crew race="terran"/></outcome>
+		</choice>
+		<choice text="Power the hub's converter from your AZC." requires="system:azc">
+			<outcome><text>You run a conduit across to the hub. Your ZeroPoint Core carries its converter until the engineers have it patched, and the line starts moving again. The dock master gives your squad a double share.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Push to the front.">
+			<outcome weight="1"><text>Nobody stops you. Nobody forgets it either. You take your share and go.</text><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>The ships in the line close ranks around the beacon. "Not here," the dock master says. "Not today."</text><fight squad="gatos-checkpoint"/></outcome>
+		</choice>
+		<choice text="Let {crew} plug into the hub's failing converter." requires="crew:mecha">
+			<outcome><text>{crew} integrates with the converter and holds it steady while the hub's engineers patch it. The line starts moving again, and the dock master gives your squad a double share.</text><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_STRUGGLING_VOLUNTEERS" title="Volunteers" kind="hostile" races="terran" states="Struggling" weight="1">
+		<text>A colony arm with no patrol left has armed its own freighters. Their leader hails you, voice steady.
+
+"A pirate gang is coming through here tonight. We're not running. Stand with us, and you'll get a share of whatever they're carrying."</text>
+		<choice text="Stand with them.">
+			<outcome><text>The freighters form up beside your squad. The gang drops out of its jump right on time.</text><fight squad="terran-pirates"/></outcome>
+		</choice>
+		<choice text="Let {crew} plan an ambush." requires="crew:lykario">
+			<outcome><text>{crew} spreads the freighters through the dark and waits. The gang never sees the trap until it closes.</text><fight squad="terran-pirates" first_strike="squad"/></outcome>
+		</choice>
+		<choice text="Wish them luck and leave."/>
+	</event>
+
+	<!-- GATOS, Doomed: aggressive and xenophobic, they blame others and turn to piracy; hubs become checkpoints with
+	     scans, tolls and shakedowns (Terrans 4, 7). -->
+	<event id="GATOS_DOOMED_SHAKEDOWN" title="Outsiders" kind="hostile" races="terran" states="Doomed" weight="1.5">
+		<text>Three GATOS ships in black paint block your path. Their leader scans your squad and doesn't like what the scan shows.
+
+"Outsiders brought this on us. You've got outsiders aboard. That costs extra."</text>
+		<choice text="Pay them." requires="mawjig:3.63">
+			<outcome><text>They take the Mawjig and let you through, still muttering about outsiders.</text><mawjig amount="-3.63"/></outcome>
+		</choice>
+		<choice text="Refuse.">
+			<outcome><text>"Then we'll take it." Their weapons come online.</text><fight squad="terran-pirates"/></outcome>
+		</choice>
+		<choice text="Let {crew} remind them about The Colony Ship." requires="crew:terran" also="squad:3">
+			<outcome><text>{crew} talks about The Colony Ship and the families aboard it, with three GATOS ships behind every word. The gang decides you aren't worth it and pulls aside.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_DOOMED_LAST_SHUTTLES" title="The Last Shuttles" kind="distress" races="terran" states="Doomed" weight="1.2">
+		<text>The last shuttles are leaving a GATOS world, and a hub boss is selling the seats. A crowd that can't pay is pressed against the dock. The boss's guards are watching it.</text>
+		<choice text="Carry who you can.">
+			<outcome><text>Your holds fill with families. It costs you a jump's worth of Mawjig to lift them, and one of them, a mechanic, stays on as crew.</text><mawjig amount="-1.21"/><crew race="terran"/></outcome>
+		</choice>
+		<choice text="Buy seats for the crowd." requires="mawjig:4.84">
+			<outcome><text>The boss counts your Mawjig and opens the gates. The shuttles leave full. Someone in the crowd sends you their old charts as thanks.</text><mawjig amount="-4.84"/><reveal/></outcome>
+		</choice>
+		<choice text="Open the boss's stockpile to the crowd.">
+			<outcome><text>You blast the stockpile doors and take a share for yourselves. The boss's guards open fire.</text><mawjig size="medium"/><fight squad="gatos-checkpoint" preys="yes"/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<!-- GATOS, Border: colony arms are thinly patrolled; borders mean more fights, ships of both sides and hiding
+	     criminals (Terrans 7; GDD 2R). -->
+	<event id="GATOS_BORDER_LONE_PATROL" title="A Lone Patrol" kind="hostile" races="terran" states="Border" weight="1.2">
+		<text>A single GATOS patrol cutter guards this whole stretch of the border. Its captain hails you, tired.
+
+"There's a gang hiding in the rocks over there with a mining crew they took last week. I can't go in alone. You could."</text>
+		<choice text="Go in with the patrol.">
+			<outcome><text>You go in together. The gang sees you coming.</text><fight squad="terran-pirates"/></outcome>
+		</choice>
+		<choice text="Let {crew} find where the miners are held." requires="crew:lykario">
+			<outcome><text>{crew}'s Animal Senses pick out the miners' Life Signs deep in the rocks, with the gang's beside them. You strike first. Afterwards, one of the miners asks to join your squad.</text><crew race="terran"/><fight squad="terran-pirates" first_strike="squad"/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="GATOS_BORDER_ESCORT_JOB" title="Freight Across the Line" kind="neutral" races="terran" states="Border" weight="1">
+		<text>A trading post on the border deals with both sides of it. The gang that runs it has a freighter that needs to cross, and no escort.
+
+"Get it across and you're paid. Lose it and you're not."</text>
+		<choice text="Take the escort job.">
+			<outcome weight="2"><text>The crossing is quiet. The gang pays on the far side, no questions asked.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>Halfway across, raiders come for the freighter.</text><fight squad="terran-pirates"/></outcome>
+		</choice>
+		<choice text="Scan the route before you take the job." requires="system:sensors">
+			<outcome><text>Your sensors find the raiders waiting halfway across. You take the long way round, and the gang pays in full for a freighter brought in whole.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Buy from their back room instead." requires="mawjig:3.63">
+			<outcome><text>The back room has a weapon nobody asks about.</text><mawjig amount="-3.63"/><weapon tier="mid"/></outcome>
+		</choice>
+		<choice text="Move on."/>
+	</event>
+
+	<!-- GATOS, Refugee: doing well they take in refugees of any race; struggling they are less tolerant of aggressive
+	     ones (Terrans 5). -->
+	<event id="GATOS_REFUGEE_FULL_HUB" title="A Full Hub" kind="neutral" races="terran" states="Refugee" weight="1.2">
+		<text>A GATOS hub has taken in so many {refugees} that its docks are full and its air is running thin. Its manager hails every ship that arrives.
+
+"We said we'd take anyone. We meant it. But we need help to keep that promise."</text>
+		<choice text="Ferry a shipload to the next hub.">
+			<outcome><text>You carry as many as your squad can hold. At the next hub one of them asks to stay aboard, and the manager's thanks come with a little Mawjig.</text><mawjig size="low"/><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Give Mawjig for the hub's air." requires="mawjig:2.42">
+			<outcome><text>The manager opens the hub's own stores to you as thanks.</text><mawjig amount="-2.42"/><store/></outcome>
+		</choice>
+		<choice text="Let {crew} go aboard and freshen the air." requires="crew:azurethea">
+			<outcome><text>{crew} walks the hub's most crowded decks, and the air turns sweet wherever they stand. The manager pays well. One of the refugees follows {crew} back to your ship.</text><mawjig size="low"/><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Move on."/>
+	</event>
+
+	<event id="GATOS_REFUGEE_STANDOFF" title="Turned Away" kind="neutral" races="terran" states="Refugee,Struggling" weight="1">
+		<text>A struggling GATOS colony has had enough. Its ships have formed a line to turn back a convoy of {refugees}, and both sides are shouting on the open channel.</text>
+		<choice text="Side with the colony.">
+			<outcome><text>The convoy turns back. The colony pays you for your trouble, and nobody on either side thanks you.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Escort the convoy through.">
+			<outcome><text>You put your squad between the convoy and the colony's line. One of the refugees joins your crew before the colony's gang opens fire.</text><crew race="refugees"/><fight squad="terran-scrappers"/></outcome>
+		</choice>
+		<choice text="Let {crew} shield the convoy while it passes." requires="crew_with:tentauri:supershield">
+			<outcome><text>{crew} wraps the convoy in a Supershield and flies it through the colony's line. Nobody fires at a shield that big. On the far side, one of the refugees asks to join you.</text><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Stay out of it."/>
+	</event>
+
+	<!-- GATOS, Occupied (by the Mecha, GV 2E): the original race lives on as resistance, prisoners or refugees; its
+	     stores are nearly barren and beggars may be met (GDD 2R). The Mecha deal for a profit (Mecha 2-3). -->
+	<event id="GATOS_OCCUPIED_PRISONERS" title="The Work Yard" kind="neutral" races="mecha" owners="terran" states="Occupied" weight="1.2">
+		<text>The Mecha have put their GATOS prisoners to work in an orbital yard. A message slips out on a GATOS frequency: names, a cell number, and "please".</text>
+		<choice text="Break them out.">
+			<outcome><text>You hit the yard before the guards can launch their suits.</text><fight squad="mecha-light-attack" preys="yes" then="GATOS_OCCUPIED_PRISONERS_FREED"/></outcome>
+		</choice>
+		<choice text="Buy their freedom." requires="mawjig:7.26">
+			<outcome><text>The yard boss takes the Mawjig without a word and opens one cell. One prisoner comes out, and joins your crew.</text><mawjig amount="-7.26"/><crew race="terran"/></outcome>
+		</choice>
+		<choice text="Let {crew} haggle in Mecha code." requires="crew_with:mecha:servicing-core,evb-dock">
+			<outcome><text>{crew} and the yard boss trade clipped bursts of code until the price is half what it was. One prisoner comes out, and joins your crew.</text><mawjig amount="-3.63"/><crew race="terran"/></outcome>
+		</choice>
+		<choice text="Send suited crew in through the yard's airlocks." requires="system:eva-dock,evb-dock">
+			<outcome weight="2"><text>Your crew cross in suits, open one cell from the inside and bring the prisoner back the same way. Nobody in the yard notices until you've gone.</text><crew race="terran"/></outcome>
+			<outcome weight="1"><text>Your crew get the prisoner out, but a guard sees the suits on the way back.</text><crew race="terran"/><fight squad="mecha-light-attack"/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="GATOS_OCCUPIED_PRISONERS_FREED" title="Out of the Yard" kind="message">
+		<text>The cells open. Most of the prisoners scatter to whatever ships they can reach, but one of them stays.
+
+"I owe you a jump. Probably more than one."</text>
+		<choice text="Continue...">
+			<outcome><crew race="terran"/><mawjig size="low"/></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_OCCUPIED_BEGGARS" title="Spare a Jump" kind="distress" races="mecha" owners="terran" states="Occupied" weight="1">
+		<text>A GATOS family hails you from a cutter with an empty tank. A Mecha patrol is watching them from a distance and doing nothing.
+
+"Just enough to jump. Please. We'll give you everything we've got."</text>
+		<choice text="Give them enough to jump." requires="mawjig:1.21">
+			<outcome><text>They jump the moment the Mawjig lands. What they leave behind is everything they had: charts of every cluster they ever flew through.</text><mawjig amount="-1.21"/><reveal/></outcome>
+		</choice>
+		<choice text="Offer one of them a place in your crew.">
+			<outcome><text>The eldest stays with you so the others can sell their share of the cutter. It's enough for them to jump.</text><crew race="terran"/></outcome>
+		</choice>
+		<choice text="Ignore them."/>
+	</event>
+
+	<!-- GATOS, Abandoned: no store; derelicts and wreckage to salvage; scavengers, pirates and Malphen move in
+	     (GDD 2R). -->
+	<event id="GATOS_ABANDONED_HUB" title="The Lights Still On" kind="items" races="terran" states="Abandoned" weight="1.2">
+		<text>A GATOS trade hub hangs empty, its lights still on and its docks still open. Everyone left in a hurry.</text>
+		<choice text="Strip the hub.">
+			<outcome weight="2"><text>You strip what's left and convert it.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>You aren't the first scavengers here. The others want you gone.</text><mawjig size="low"/><fight squad="terran-scrappers"/></outcome>
+		</choice>
+		<choice text="Search the hub's records.">
+			<outcome><text>The hub's traffic logs show every lane its traders still used.</text><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} read everything the hub kept." requires="crew:senti">
+			<outcome><text>{crew} links with the hub's computers and copies all of it: charts, traffic logs, and an account nobody closed before they ran.</text><reveal/><mawjig size="low"/></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_ABANDONED_HOLDOUT" title="The Holdout" kind="neutral" races="terran" states="Abandoned" weight="1">
+		<text>One person is still living in this abandoned GATOS colony: an old mechanic who refused to leave with the others, and who hails you mostly to complain about the quiet.</text>
+		<choice text="Talk them into coming with you.">
+			<outcome weight="2"><text>It takes a long time. In the end the mechanic packs one bag of tools and comes aboard.</text><crew race="terran"/></outcome>
+			<outcome weight="1"><text>"I'm staying," the mechanic says, and means it. They send you off with what they've been hoarding.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Trade for their stock." requires="mawjig:2.42">
+			<outcome><text>The mechanic has been salvaging the colony for months. They sell you a weapon and patch your hulls while you wait.</text><mawjig amount="-2.42"/><weapon tier="low"/><hull amount="5"/></outcome>
+		</choice>
+		<choice text="Leave them to the quiet."/>
+	</event>
+
+	<!-- A2: stores behind a fight, as kind store_guard (built by Infall: Godot Version): a store a guard fits stays
+	     shut until an outcome opens it with <store/>, so each guard fits one state only. SENTI_DOOMED_STORE and
+	     SENTI_DOOMED_STORE_OPEN replace Godot's stand-ins of the same ids. Leaving keeps the store shut. -->
+	<!-- Senti, Doomed: they mean to keep the squad's records and have no use for its crew (Senti 4; heromedel
+	     2026-11-14: a store, with a fight to get to it). -->
+	<event id="SENTI_DOOMED_STORE" title="The Last Archive Market" kind="store_guard" races="senti" states="Doomed" after_collapse="yes">
+		<text>A Senti archive station is still trading, but its pickets turn toward your squad as you arrive. They don't hail. They want your records first, and they have no use for your crew.</text>
+		<choice text="Fight through to the station.">
+			<outcome><text>The pickets close in, beams warming.</text><fight squad="senti-census" then="SENTI_DOOMED_STORE_OPEN"/></outcome>
+		</choice>
+		<choice text="Let them copy your records instead." requires="system:aaa">
+			<outcome><text>You open your Armoured Avatar Array to them. The pickets copy everything you carry, then pull back as if nothing had happened.
+
+"We, The Senti-, welcome you to look around our storage facilities if you would like to trade."</text><store/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="SENTI_DOOMED_STORE_OPEN" title="The Last Archive Market" kind="message">
+		<text>Past the wreckage of its pickets, the station hails you as if nothing had happened.
+
+"We, The Senti-, welcome you to look around our storage facilities if you would like to trade."</text>
+		<choice text="Continue...">
+			<outcome><store/></outcome>
+		</choice>
+	</event>
+
+	<!-- Mecha: they enjoy a contest, and winning more (Mecha 7, Character); anyone can be challenged in Mecha space. -->
+	<event id="MECHA_CONTEST_STORE" title="Winners Only" kind="store_guard" races="mecha" states="Border">
+		<text>A Mecha yard boss blocks the dock with a grin you can hear.
+
+"We sell to winners. Beat my frames and the yard's open. Lose, and you can pay the loser's fee like everyone else."</text>
+		<choice text="Take the contest.">
+			<outcome><text>"Good!" The yard's frames drop out of their cradles.</text><fight squad="mecha-light-attack" then="MECHA_CONTEST_STORE_OPEN"/></outcome>
+		</choice>
+		<choice text="Pay the loser's fee." requires="mawjig:4.84">
+			<outcome><text>"Smart. Boring, but smart." The yard opens.</text><mawjig amount="-4.84"/><store/></outcome>
+		</choice>
+		<choice text="Let {crew} challenge the yard boss alone." requires="crew_with:mecha:servicing-core,evb-dock">
+			<outcome><text>{crew} and the yard boss go at it suit to suit outside the dock while both crews cheer. {crew} comes back dented and grinning. The yard is open, no fee.</text><crew_hurt amount="30"/><store/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="MECHA_CONTEST_STORE_OPEN" title="Winners Only" kind="message">
+		<text>The yard boss hails you from a smoking frame, delighted. "That's a winner! The yard's open. Everything's for sale, and I mean everything."</text>
+		<choice text="Continue...">
+			<outcome><store/></outcome>
+		</choice>
+	</event>
+
+	<!-- Lykario: they take in anyone who proves useful on a hunt, and the rest are prey (Lykario 5). -->
+	<event id="LYKARIO_TOLL_STORE" title="The Pack's Market" kind="store_guard" races="lykario" states="Doomed">
+		<text>The pack holds a market of stolen goods here, and every ship that comes to trade pays the pack first. Their packleader circles your squad, grinning.
+
+"Toll, or a hunt. Your choice. We like hunts better."</text>
+		<choice text="Pay the toll." requires="mawjig:2.42">
+			<outcome><text>"Boring." The pack lets you through to the market.</text><mawjig amount="-2.42"/><store/></outcome>
+		</choice>
+		<choice text="Refuse the toll.">
+			<outcome><text>"Good!" The pack comes for you, fast.</text><fight squad="lykario-pack" then="LYKARIO_TOLL_STORE_OPEN"/></outcome>
+		</choice>
+		<choice text="Let {crew} tell them you hunt too." requires="crew:lykario" also="squad:2">
+			<outcome><text>{crew} tells the story of your last hunt, with a few details improved. The packleader laughs and waves you through. "Hunters don't pay."</text><store/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="LYKARIO_TOLL_STORE_OPEN" title="The Pack's Market" kind="message">
+		<text>The packleader hails you, bleeding and happy. "You hunt well. Hunters don't pay. Trade."</text>
+		<choice text="Continue...">
+			<outcome><store/></outcome>
+		</choice>
+	</event>
+
+	<!-- Azurethea, Doomed: optimistic but aggressively defensive; they cooperate with peaceful races and turn
+	     vengeful against violent ones (Azurethea 4). Here the way in is peace, and forcing it costs the store. -->
+	<event id="AZURETHEA_GUARDED_STORE" title="The Guarded Market" kind="store_guard" races="azurethea" states="Doomed">
+		<text>The last Azurethea market in this cluster is ringed by wardens. Their lead ship hails you, wings spread wide.
+
+"Nobody armed comes near our people now. Not after what armed ships have done here."</text>
+		<choice text="Power down your weapons and drift in.">
+			<outcome weight="3"><text>You power down every weapon and drift in slowly. The wardens let you pass, and the market opens.</text><store/></outcome>
+			<outcome weight="1"><text>You power down and drift in. A raider who was waiting for exactly that comes in behind you.</text><fight/></outcome>
+		</choice>
+		<choice text="Force your way in.">
+			<outcome><text>The wardens close their wings around the market and open fire.</text><fight squad="azurethea-wardens" preys="yes" then="AZURETHEA_GUARDED_STORE_TAKEN"/></outcome>
+		</choice>
+		<choice text="Let {crew} speak to the wardens." requires="crew:azurethea">
+			<outcome><text>{crew} speaks with the wardens in the quiet way of their people. The wardens part, and the traders give your squad something of their own to take with you.</text><weapon tier="low" race="azurethea"/><store/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="AZURETHEA_GUARDED_STORE_TAKEN" title="The Guarded Market" kind="message">
+		<text>The traders fled when their wardens fell. The market is yours to strip. The Azurethea here will remember who did it.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/><weapon tier="low" race="azurethea"/></outcome>
+		</choice>
+	</event>
+</events>

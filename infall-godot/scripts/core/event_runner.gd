@@ -231,6 +231,12 @@ func _fitting(kind: String) -> Array:
 			continue
 		if def.after_collapse and not collapse_known():
 			continue
+		# owners="terran": whose cluster this was, where races= names who holds it now (Infall: Lori)
+		if not def.owners.is_empty() and not def.owners.has(String(cluster.race)):
+			continue
+		# An event that speaks of the people on the road needs some here
+		if def.text.contains("{refugees}") and String(cluster.get("refugees", "")) == "":
+			continue
 		# A race's own piece of the Tech victory: only while the search is on and the squad lacks it
 		var piece := RimTech.race_of_event(def.id)
 		if piece != "" and (not run.tech_goal or run.has_tech(piece)):
@@ -267,6 +273,8 @@ func fill_text(text: String, crew_name: String = "") -> String:
 	var cluster := run.cluster()
 	var race: String = cluster.race if cluster.race != "" else "terran"
 	var result := text.replace("{race}", Library.race(race).name).replace("{cluster}", cluster.name)
+	var on_the_road: String = cluster.refugees if String(cluster.get("refugees", "")) != "" else race
+	result = result.replace("{refugees}", Library.race(on_the_road).name)
 	result = result.replace("{ship}", run.living_ships()[0].name if not run.living_ships().is_empty() else "your ship")
 	if mercenary:
 		result = result.replace("{merc}", mercenary.name).replace("{price}", Mawjig.format(run.renewal_price(mercenary)))
@@ -476,6 +484,8 @@ func _apply(tag: String, attrs: Dictionary, result: Dictionary) -> void:
 			result.lines.append("Squad repaired")
 		"crew":
 			var race_id: String = attrs.get("race", "")
+			if race_id == "refugees":      # one of the people on the road here
+				race_id = String(run.cluster().get("refugees", ""))
 			if race_id == "" or race_id == "region":
 				race_id = run.cluster().race if run.cluster().race != "" else "terran"
 			for copy in int(attrs.get("count", "1")):
@@ -678,14 +688,22 @@ func _ship_with_room(race: RaceDef = null) -> Ship:
 
 ## The enemy squad for a fight here: a named squad, or one that fits the cluster's race, state and band.
 func pick_squad(squad_id: String) -> SquadDef:
+	return _pick_squad(squad_id).in_states(run.cluster().states)
+
+
+## The squad an event's fight names; with no name, one of those found here, by the cluster's race and states.
+## squad="convoy" asks for travellers with unarmed ships among them (a convoy, traders, an ark), who are never
+## picked otherwise: they don't come looking for a fight.
+func _pick_squad(squad_id: String) -> SquadDef:
 	if not squad_id.is_empty() and Library.squads.has(squad_id):
 		return Library.squads[squad_id]
+	var civil := squad_id == "convoy"
 	var cluster := run.cluster()
 	var race: String = cluster.occupier if cluster.occupier != "" else cluster.race
 	var options: Array[SquadDef] = []
 	var weights: Array[float] = []
 	for squad in Library.squads.values():
-		if squad.id.begins_with("final") or not squad.has_band(run.band()):
+		if squad.id.begins_with("final") or not squad.has_band(run.band()) or squad.is_civil() != civil:
 			continue
 		# A race pledged to the convoy doesn't send its own ships against the squad (its pirates still come)
 		if squad.faction != run.galaxy.home_race and squad.faction != "gatos" and run.pledges.has(squad.faction):
@@ -700,7 +718,7 @@ func pick_squad(squad_id: String) -> SquadDef:
 			options.append(squad)
 			weights.append(weight)
 	if options.is_empty():
-		return Library.squads.values()[0]
+		return Library.squads["neutral-free-traders"] if civil and Library.squads.has("neutral-free-traders") else Library.squads.values()[0]
 	var total := 0.0
 	for weight in weights:
 		total += weight
@@ -871,6 +889,11 @@ func fight_rewards(encounter: Encounter) -> Dictionary:
 	var lines: Array = []
 	for ship in encounter.all_enemy_ships():
 		var base := ship.design.value * 0.025 * run.band_adjustment()
+		# A ship that carried no weapons pays nothing, so civilians are never a way to earn (Infall: Eco, F22 and F27;
+		# approved for the night by Infall: Manager; Ai-Generated-Proposal for heromedel's review)
+		if ship.design.weapons.is_empty() and (ship.destroyed or ship.crew_dead):
+			lines.append("%s: nothing worth converting." % ship.name)
+			continue
 		if ship.crew_dead and not ship.destroyed:
 			var paid := Mawjig.amount(base * 1.3 / 100.0)
 			total += paid
@@ -898,7 +921,7 @@ func fight_rewards(encounter: Encounter) -> Dictionary:
 	# A pledge is broken by destroying that race's own ships (not its pirates or mercenaries)
 	for ship in encounter.all_enemy_ships():
 		var flag: String = ship.design.faction
-		if (ship.destroyed or ship.crew_dead) and run.pledges.has(flag) and run.pledge_on_win != flag and (encounter.squad == null or not encounter.squad.id.begins_with("final")):
+		if (ship.destroyed or ship.crew_dead) and run.pledges.has(flag) and run.pledge_on_win != flag and (encounter.squad == null or not (encounter.squad.id.begins_with("final") or encounter.squad.faction == "neutral")):
 			run.pledges.erase(flag)
 			lines.append("The %s withdraw their pledge to the convoy." % Library.race(flag).name)
 	# A pledge that was staked on this fight (the Lykario's fair hunt, won)

@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S11, two neutral convoys, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review.
+     faction="neutral" is new: ships of several races travelling together under no one people's flag, so no pledge is
+     broken by attacking them, but any race whose ship is in the convoy remembers it. Tonight's rule (Manager, from
+     Infall: Eco F22): gunless transports pay nothing when destroyed, so a convoy is never a Mawjig farm; its escorts pay
+     as usual. Transports: patrol-cutter.transport, vein-moth.transport, relay-picket.ark. -->
+<squads>
+	<squad id="neutral-free-traders" name="Free Traders' Convoy" race="terran" faction="neutral" where_races="any" where_states="Doing Fine,Struggling,Border,Unclaimed">
+		<tier bands="1-2"><ship design="patrol-cutter.transport" count="1"/><ship design="mercenary-gunship.hireling" count="1"/></tier>
+		<tier bands="3-4"><ship design="patrol-cutter.transport" count="1"/><ship design="vein-moth.transport" count="1"/><ship design="mercenary-gunship.hireling" count="1"/><ship design="tentauri-scout.pappus" count="0-1"/></tier>
+		<tier bands="5-6"><ship design="patrol-cutter.transport" count="1"/><ship design="vein-moth.transport" count="1"/><ship design="mercenary-gunship" count="1"/></tier>
+		<tier bands="7-8"><ship design="patrol-cutter.transport" count="2"/><ship design="vein-moth.transport" count="1"/><ship design="mercenary-gunship.veteran" count="1"/></tier>
+		<conduct surrender_chance="60" surrender_hull="0.5" escape_chance="60" escape_hull="0.5" targets="weapons" hail="checkpoint"/>
+		<description>Traders of several peoples pooling their freighters and one hired gun. They'd rather sell to you than fight you.</description>
+	</squad>
+	<squad id="neutral-exodus" name="The Mixed Exodus" race="tentauri" faction="neutral" where_races="any" where_states="Refugee,Doomed,Collapsing">
+		<tier bands="1-2"><ship design="patrol-cutter.transport" count="1"/><ship design="tentauri-scout.pappus" count="1"/></tier>
+		<tier bands="3-4"><ship design="patrol-cutter.transport" count="1"/><ship design="relay-picket.ark" count="1"/><ship design="tentauri-scout" count="1"/></tier>
+		<tier bands="5-6"><ship design="vein-moth.transport" count="1"/><ship design="relay-picket.ark" count="1"/><ship design="tentauri-warden" count="1"/></tier>
+		<tier bands="7-8"><ship design="patrol-cutter.transport" count="1"/><ship design="vein-moth.transport" count="1"/><ship design="relay-picket.ark" count="1"/><ship design="tentauri-warden.vanguard" count="1"/></tier>
+		<conduct surrender_chance="75" surrender_hull="0.55" escape_chance="70" escape_hull="0.55" targets="engines" hail="tentauri"/>
+		<description>Refugees of every people who could reach the lane, GATOS, Azurethea and Senti, with a Tentauri escort seeing them through.</description>
+	</squad>
+</squads>

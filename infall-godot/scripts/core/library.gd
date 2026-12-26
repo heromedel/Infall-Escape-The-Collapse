@@ -10,6 +10,7 @@ var weapons: Dictionary = {}     # id -> WeaponDef (suits included)
 var races: Dictionary = {}       # id -> RaceDef
 var ships: Dictionary = {}       # id -> ShipDesign (base ships and loadouts)
 var squads: Dictionary = {}      # id -> SquadDef
+var conduct_by_state: Dictionary = {}   # race -> cluster state -> {surrender_chance, surrender_hull, escape_chance, escape_hull, to_the_death, mood}
 var events: Dictionary = {}      # id -> EventDef
 var problems: PackedStringArray = []
 var _textures: Dictionary = {}
@@ -118,7 +119,24 @@ func _note_problems(design: ShipDesign) -> void:
 			problems.append("%s: unknown weapon %s" % [design.id, weapon.id])
 
 
+## How a race's squads behave by the state of the cluster they are met in (GDD 2R; Infall: Ship Designs, S1).
+func _load_conduct() -> void:
+	var root := XmlTree.load_file(CONTENT + "/conduct/conduct-by-state.xml")
+	if root == null:
+		return
+	for race_node in root.all("race"):
+		var rows := {}
+		for state in race_node.all("state"):
+			rows[state.get_attr("name")] = {
+				"surrender_chance": state.get_int("surrender_chance", 0), "surrender_hull": state.get_float("surrender_hull", 0.3),
+				"escape_chance": state.get_int("escape_chance", 0), "escape_hull": state.get_float("escape_hull", 0.25),
+				"to_the_death": state.get_attr("to_the_death", "no") == "yes", "mood": state.get_attr("mood", ""),
+			}
+		conduct_by_state[race_node.get_attr("id")] = rows
+
+
 func _load_squads() -> void:
+	_load_conduct()
 	for file_name in _files(CONTENT + "/squads", "xml"):
 		var root := XmlTree.load_file(CONTENT + "/squads/" + file_name)
 		if root == null:

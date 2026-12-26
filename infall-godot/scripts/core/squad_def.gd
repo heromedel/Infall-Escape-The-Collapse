@@ -24,6 +24,8 @@ var hail: String = "hostile"      # which Hail answers it gives
 var description: String = ""
 var where_races: PackedStringArray = []   # region races it shows up in; "any" for anywhere
 var where_states: PackedStringArray = []  # cluster states it shows up in; empty for any
+var mood: String = ""             # how it opens a hail, from the conduct of the state it was met in (for hail texts)
+var state_conduct: String = ""    # the cluster state whose conduct it is using, if any
 
 
 static func from_xml(node: XmlTree) -> SquadDef:
@@ -86,3 +88,37 @@ func has_band(band: int) -> bool:
 		if band >= tier.low_band and band <= tier.high_band:
 			return true
 	return false
+
+
+## Whether the squad travels with ships that carry no weapons: a convoy, traders, an ark. Such a squad doesn't come
+## looking for a fight: it is met when an event names it (or asks for "convoy").
+func is_civil() -> bool:
+	for tier in tiers:
+		for ship in tier.ships:
+			var design := Library.ship(ship.design)
+			if design and design.weapons.is_empty() and int(ship.max) > 0:
+				return true
+	return false
+
+
+## The same squad with the conduct its race shows in a cluster in these states (GDD 2R): how readily it surrenders
+## or runs. Its ships, targets and hail stay its own. Fixed fights, pirates and mixed convoys keep their own conduct.
+func in_states(states: Array) -> SquadDef:
+	if id.begins_with("final") or id.begins_with("rival") or faction in ["pirate", "neutral", "mercenary"] or not Library.conduct_by_state.has(race):
+		return self
+	var rows: Dictionary = Library.conduct_by_state[race]
+	for state in ["Occupied", "Refugee", "Doomed", "Struggling", "Border", "Doing Fine"]:
+		if states.has(state) and rows.has(state):
+			var row: Dictionary = rows[state]
+			var copy := SquadDef.new()
+			for property in get_script().get_script_property_list():
+				if property.usage & PROPERTY_USAGE_SCRIPT_VARIABLE:
+					copy.set(property.name, get(property.name))
+			copy.surrender_chance = 0 if row.to_the_death else int(row.surrender_chance)
+			copy.surrender_hull = float(row.surrender_hull)
+			copy.escape_chance = 0 if row.to_the_death else int(row.escape_chance)
+			copy.escape_hull = float(row.escape_hull)
+			copy.mood = String(row.mood)
+			copy.state_conduct = state
+			return copy
+	return self

@@ -65,7 +65,7 @@ func _check_events() -> void:
 					if not EFFECTS.has(effect.tag):
 						print("PROBLEM: event %s: unknown effect <%s>" % [id, effect.tag])
 					if effect.tag == "fight":
-						if attrs.has("squad") and not Library.squads.has(attrs.squad):
+						if attrs.has("squad") and attrs.squad != "convoy" and not Library.squads.has(attrs.squad):
 							print("PROBLEM: event %s: fight with unknown squad %s" % [id, attrs.squad])
 						if attrs.has("then") and not Library.events.has(attrs.then):
 							print("PROBLEM: event %s: fight then unknown event %s" % [id, attrs.then])
@@ -75,7 +75,7 @@ func _check_events() -> void:
 						print("PROBLEM: event %s: leads to unknown event %s" % [id, attrs.get("id", "")])
 					if effect.tag == "ship" and Library.ship(attrs.get("design", "outrider")) == null:
 						print("PROBLEM: event %s: unknown ship %s" % [id, attrs.get("design", "")])
-					if effect.tag in ["pledge", "tech", "crew"] and attrs.get("race", "") not in ["", "region"] and Library.race(attrs.race) == null:
+					if effect.tag in ["pledge", "tech", "crew"] and attrs.get("race", "") not in ["", "region", "refugees"] and Library.race(attrs.race) == null:
 						print("PROBLEM: event %s: <%s> with unknown race %s" % [id, effect.tag, attrs.race])
 	for squad in Library.squads.values():
 		for tier in squad.tiers:

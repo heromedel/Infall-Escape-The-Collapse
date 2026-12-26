@@ -19,9 +19,11 @@
 		<member race="senti" station="teleporter"/>
 	</crew>
 	<ai plan="crew-kill">
-		<target unless="ownCrewIn" system="medbay" weapon="BB 00 X1" when="enemyWounded" weight="0.85"/>
-		<target unless="ownCrewIn" system="aaa" weapon="BB 00 X1" when="enemyWounded" weight="0.85"/>
-		<target unless="ownCrewIn" system="oxygen" weapon="3B 01 F1" weight="0.75"/>
+		<!-- B5 (2026-12-26): every crew weapon goes where the crew are (G33); the Med Bay only while crew are in it (G34). -->
+		<target unless="ownCrewIn" system="medbay" weapon="BB 00 X1" when="enemyCrewInMedbay" weight="0.95"/>
+		<target unless="ownCrewIn" system="crowded" weapon="BB 00 X1" weight="0.95"/>
+		<target unless="ownCrewIn" system="crowded" weapon="4B 00 X1" weight="0.95"/>
+		<target unless="ownCrewIn" system="crowded" weapon="3B 01 F1" weight="0.8"/>
 		<hack system="medbay" weight="0.9"/>
 		<hack system="aaa" weight="0.9"/>
 		<board system="medbay" when="enemyMedBayDown" weight="0.8"/>

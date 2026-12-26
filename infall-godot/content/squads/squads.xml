@@ -138,9 +138,9 @@
 	     unless the drive is damaged, jammed or spent; its escorts stay and fight. -->
 	<squad id="final-vector" name="The Vector Frame" race="mecha" faction="mecha" where_races="none">
 		<!-- A Short run reaches the rim in band 4: the Vector Frame is still fitting out there, with a light escort
-		     (Ai-Generated-Proposal, 2026-12-26, until Infall: Ship Designs sets it). -->
-		<tier bands="1-4"><ship design="vector-frame" count="1"/><ship design="light-attack-frame" count="1"/></tier>
-		<tier bands="1-4"><ship design="vector-frame.fitting-out" count="1"/><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="1"/></tier>
+		     (Infall: Ship Designs, B1 revised from playtests, Ai-Generated-Proposal, 2026-12-26: aimed at a third of expert Short runs won). -->
+		<tier bands="1-4"><ship design="vector-frame" count="1"/><ship design="light-attack-frame" count="1"/><ship design="light-attack-frame.suitdock" count="1"/></tier>
+		<tier bands="1-4"><ship design="vector-frame.fitting-out" count="1"/><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="2"/></tier>
 		<tier bands="5-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="2"/></tier>
 		<tier bands="5-8"><ship design="vector-frame" count="1"/><ship design="assault-frame.siege" count="1"/><ship design="light-attack-frame.breacher" count="1"/></tier>
 		<tier bands="5-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="2"/></tier>

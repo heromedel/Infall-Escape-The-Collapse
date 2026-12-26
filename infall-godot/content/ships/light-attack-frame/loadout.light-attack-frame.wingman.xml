@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S4, Mecha loadouts by band range (GDD 5J), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. -->
+<!-- "Wingman Frame", bands 6-8: the battle-cross as a high-band escort. Two shield layers, the pod at level 3 with a light
+     laser beside the Hull Laser, so it can pop a layer for itself. -->
+<loadout id="wingman" ship="light-attack-frame" name="Wingman Frame" class="Wingman" inherit="patch" hull="11">
+	<description>A veteran battle-cross flying escort: two shield layers and a light laser to open the way for its Hull Laser.</description>
+	<system id="shields" tile="1,-2" level="4" own_power="4" wall="north"/>
+	<system id="weapon-pod" tile="3,-1" level="3" own_power="2" wall="east"/>
+	<system id="engines" tile="-2,2" level="2" own_power="2" wall="west"/>
+	<weapons>
+		<weapon id="ts-st-light-laser" mount="3"/>
+		<weapon id="ds-st-hull-laser" mount="4"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="TS-ST Light Laser" weight="0.85"/>
+		<target system="weapons" weapon="DS-ST Hull Laser" when="enemyShieldsDown" weight="0.85"/>
+		<target system="shields" weapon="DS-ST Hull Laser" weight="0.7"/>
+	</ai>
+</loadout>

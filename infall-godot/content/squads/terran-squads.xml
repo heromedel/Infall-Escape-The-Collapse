@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S3, Terran squads per cluster state, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review.
+     Production's list asks for 15: patrol, convoy with escort, lone ship, raiders, hijackers, fleeing band, border group,
+     refugee convoy, occupier patrol, resistance, scavengers, plus the existing ones. Already in the game or in
+     squads-additions.xml: terran-pirates (hijackers), terran-scrappers, gatos-checkpoint (doomed and struggling patrol),
+     gatos-border (border group), gatos-holdouts (doomed), gatos-convoy (refugee convoy). These nine make fifteen.
+     Sizes follow Eco's F6 squad value budgets (137, 173, 414, 466, 772, 834, 1,178, 1,243 for bands 1-8): about one ship
+     in bands 1-2, two in 3-4, two or three in 5-6, three in 7-8. Conduct by state also comes from conduct-by-state.xml. -->
+<squads>
+	<squad id="gatos-patrol" name="GATOS Patrol" race="terran" faction="gatos" where_races="terran" where_states="Doing Fine,Core">
+		<tier bands="1-2"><ship design="outrider.picket" count="1"/></tier>
+		<tier bands="3"><ship design="patrol-cutter" count="1"/><ship design="outrider.picket" count="1"/></tier>
+		<tier bands="4"><ship design="patrol-cutter.scythe" count="1"/><ship design="outrider.picket" count="1"/></tier>
+		<tier bands="5-6"><ship design="patrol-cutter.checkpoint" count="1"/><ship design="outrider.patrol" count="1"/></tier>
+		<tier bands="7-8"><ship design="patrol-cutter.reaper" count="1"/><ship design="mercenary-gunship" count="1"/><ship design="outrider.patrol" count="1"/></tier>
+		<conduct surrender_chance="45" surrender_hull="0.35" escape_chance="30" escape_hull="0.3" targets="shields,weapons" hail="checkpoint"/>
+		<description>A GATOS patrol in a region still doing well: they scan you, warn you, and mostly let you go.</description>
+	</squad>
+	<squad id="gatos-lone-scout" name="GATOS Lone Scout" race="terran" faction="gatos" where_races="terran,any" where_states="Doing Fine,Struggling,Border,Unclaimed,Abandoned">
+		<tier bands="1-3"><ship design="outrider.picket" count="1"/></tier>
+		<tier bands="4-6"><ship design="outrider.patrol" count="1"/></tier>
+		<tier bands="7-8"><ship design="mercenary-gunship.veteran" count="1"/></tier>
+		<conduct surrender_chance="50" surrender_hull="0.4" escape_chance="50" escape_hull="0.4" targets="weapons" hail="checkpoint"/>
+		<description>One GATOS ship far from home, looking for a way out like everyone else.</description>
+	</squad>
+	<squad id="gatos-trade-convoy" name="GATOS Trade Convoy" race="terran" faction="gatos" where_races="terran,any" where_states="Doing Fine,Struggling,Border">
+		<tier bands="1-2"><ship design="patrol-cutter.transport" count="1"/><ship design="outrider.picket" count="1"/></tier>
+		<tier bands="3-4"><ship design="patrol-cutter.transport" count="2"/><ship design="mercenary-gunship.hireling" count="1"/></tier>
+		<tier bands="5-6"><ship design="patrol-cutter.transport" count="2"/><ship design="mercenary-gunship" count="1"/></tier>
+		<tier bands="7-8"><ship design="patrol-cutter.transport" count="2"/><ship design="mercenary-gunship.veteran" count="1"/><ship design="patrol-cutter.checkpoint" count="1"/></tier>
+		<conduct surrender_chance="55" surrender_hull="0.45" escape_chance="55" escape_hull="0.45" targets="weapons" hail="checkpoint"/>
+		<description>Freighters running cargo between GATOS hubs with hired guns alongside. Attacking them isn't free.</description>
+	</squad>
+	<squad id="terran-raiders" name="GATOS Raiders" race="terran" faction="pirate" where_races="terran,mecha,any" where_states="Doomed,Struggling,Abandoned,Unclaimed">
+		<tier bands="1"><ship design="pirate-scrapper" count="1"/></tier>
+		<tier bands="2"><ship design="pirate-scrapper.junker" count="1"/></tier>
+		<tier bands="3"><ship design="pirate-scrapper.junker" count="1"/><ship design="pirate-scrapper" count="0-1"/></tier>
+		<tier bands="4"><ship design="pirate-scrapper.junker" count="1"/><ship design="pirate-scrapper" count="1"/></tier>
+		<tier bands="5-6"><ship design="pirate-scrapper.junker" count="2"/><ship design="pirate-hijacker.firebrand" count="1"/></tier>
+		<tier bands="7-8"><ship design="pirate-hijacker.marauder" count="1"/><ship design="pirate-scrapper.junker" count="2"/></tier>
+		<conduct surrender_chance="40" surrender_hull="0.3" escape_chance="35" escape_hull="0.25" targets="weapons,shields" hail="pirate"/>
+		<description>Pirates who don't bother boarding: they shoot until something valuable falls off.</description>
+	</squad>
+	<squad id="gatos-fleeing-band" name="GATOS Fleeing Band" race="terran" faction="gatos" where_races="terran" where_states="Struggling,Doomed,Collapsing">
+		<tier bands="1-2"><ship design="patrol-cutter.transport" count="1"/></tier>
+		<tier bands="3-4"><ship design="patrol-cutter.transport" count="1"/><ship design="outrider.picket" count="1"/></tier>
+		<tier bands="5-6"><ship design="patrol-cutter.transport" count="2"/><ship design="outrider.patrol" count="1"/></tier>
+		<tier bands="7-8"><ship design="patrol-cutter.transport" count="2"/><ship design="patrol-cutter.sledge" count="1"/></tier>
+		<conduct surrender_chance="70" surrender_hull="0.55" escape_chance="75" escape_hull="0.6" targets="engines,weapons" hail="checkpoint"/>
+		<description>GATOS running from the collapse with whatever still flies. They want past you, nothing more.</description>
+	</squad>
+	<squad id="gatos-occupiers" name="GATOS Occupation Patrol" race="terran" faction="gatos" where_races="any" where_states="Occupied">
+		<tier bands="2-3"><ship design="patrol-cutter" count="1"/></tier>
+		<tier bands="4"><ship design="patrol-cutter.checkpoint" count="1"/><ship design="outrider.picket" count="1"/></tier>
+		<tier bands="5-6"><ship design="patrol-cutter.sledge" count="1"/><ship design="mercenary-gunship" count="1"/></tier>
+		<tier bands="7-8"><ship design="patrol-cutter.reaper" count="1"/><ship design="mercenary-gunship.veteran" count="1"/></tier>
+		<conduct surrender_chance="25" surrender_hull="0.3" escape_chance="30" escape_hull="0.25" targets="shields,weapons" hail="checkpoint"/>
+		<description>GATOS holding a cluster that was someone else's, sure of themselves and short on patience.</description>
+	</squad>
+	<squad id="gatos-resistance" name="GATOS Resistance" race="terran" faction="gatos" where_races="terran" where_states="Occupied">
+		<tier bands="1-3"><ship design="pirate-scrapper" count="1"/></tier>
+		<tier bands="4"><ship design="pirate-scrapper.junker" count="1"/><ship design="outrider.picket" count="1"/></tier>
+		<tier bands="5-6"><ship design="mercenary-gunship" count="1"/><ship design="pirate-scrapper.junker" count="1"/></tier>
+		<tier bands="7-8"><ship design="mercenary-gunship.veteran" count="1"/><ship design="pirate-scrapper.junker" count="2"/></tier>
+		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="45" escape_hull="0.35" targets="weapons,engines" hail="checkpoint"/>
+		<description>GATOS fighting an occupier with patched hulls and borrowed guns. They hit and run.</description>
+	</squad>
+	<squad id="terran-scavengers" name="GATOS Scavengers" race="terran" faction="pirate" where_races="any" where_states="Abandoned">
+		<tier bands="1-2"><ship design="pirate-scrapper" count="1"/></tier>
+		<tier bands="3-4"><ship design="pirate-scrapper" count="1"/><ship design="pirate-hijacker.pickpocket" count="1"/></tier>
+		<tier bands="5-6"><ship design="pirate-scrapper.junker" count="1"/><ship design="pirate-hijacker.cutpurse" count="1"/></tier>
+		<tier bands="7-8"><ship design="pirate-hijacker" count="1"/><ship design="pirate-scrapper.junker" count="2"/></tier>
+		<conduct surrender_chance="55" surrender_hull="0.4" escape_chance="50" escape_hull="0.4" targets="weapons" hail="pirate"/>
+		<description>Picking over an abandoned cluster's wrecks. They'd rather share the salvage than fight for it, at first.</description>
+	</squad>
+	<squad id="gatos-mercenaries" name="GATOS Mercenaries" race="terran" faction="gatos" where_races="any" where_states="Border,At War,Occupied,Struggling">
+		<tier bands="2-3"><ship design="mercenary-gunship.hireling" count="1"/></tier>
+		<tier bands="4"><ship design="mercenary-gunship" count="1"/></tier>
+		<tier bands="5-6"><ship design="mercenary-gunship" count="1"/><ship design="mercenary-gunship.hireling" count="1"/></tier>
+		<tier bands="7-8"><ship design="mercenary-gunship.veteran" count="1"/><ship design="mercenary-gunship" count="1"/></tier>
+		<conduct surrender_chance="50" surrender_hull="0.4" escape_chance="40" escape_hull="0.3" targets="shields,weapons" hail="checkpoint"/>
+		<description>Hired guns (GDD 7G): they fight for whoever paid, and stop when it stops paying.</description>
+	</squad>
+</squads>

@@ -11,6 +11,7 @@ var low_band: int = 1
 var high_band: int = 8
 var states: PackedStringArray = []   # cluster states it fits; empty is any
 var races: PackedStringArray = []    # region races it fits; empty or "any" is any
+var owners: PackedStringArray = []   # in an occupied cluster, the races it may have belonged to; empty is any
 var weight: float = 1.0
 var unique: bool = false
 var hazard: String = ""            # asteroids, sun, nebula, ion_storm, collapse_edge
@@ -29,6 +30,7 @@ static func from_xml(node: XmlTree) -> EventDef:
 	def.high_band = int(bands[bands.size() - 1])
 	def.states = node.get_attr("states", "").split(",", false)
 	def.races = node.get_attr("races", "").split(",", false)
+	def.owners = node.get_attr("owners", "").split(",", false)
 	def.weight = node.get_float("weight", 1.0)
 	def.unique = node.get_bool("unique", false)
 	def.hazard = node.get_attr("hazard", "")

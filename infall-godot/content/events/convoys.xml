@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Travellers with unarmed ships among them (Infall: Ship Designs' convoys, traders and arks, 2026-12-26). They
+     never come looking for a fight, so they are met through events. squad="convoy" picks one that fits the cluster.
+     Stand-in texts by Infall: Godot Version (Ai-Generated-Proposal, 2026-12-26) until Infall: Lori's. Destroying an
+     unarmed ship pays nothing (Infall: Eco, F22 and F27). -->
+<events>
+	<event id="CONVOY_PASSING" title="Ships in a Line" kind="neutral" weight="1.4" after_collapse="yes">
+		<text>A line of ships is crossing the cluster, slow ones in the middle and something armed keeping pace beside them. They have seen you. Nobody over there powers a weapon.</text>
+		<choice text="Let them pass."/>
+		<choice text="Hail them and travel alongside for a while.">
+			<outcome weight="2"><text>They are glad of the company. Before your ways part, one of their captains sends over what they can spare.</text><mawjig size="tiny"/></outcome>
+			<outcome weight="1"><text>They answer politely and keep their distance. You part without another word.</text></outcome>
+		</choice>
+		<choice text="Attack them.">
+			<outcome><text>The slow ships scatter behind their escort.</text><fight squad="convoy" preys="yes"/></outcome>
+		</choice>
+	</event>
+	<event id="CONVOY_IN_TROUBLE" title="A Call on Every Channel" kind="distress" weight="1.0" after_collapse="yes">
+		<text>A convoy is calling on every channel. One of its ships has fallen behind with a dead converter, and the rest won't leave it.</text>
+		<choice text="Give them Mawjig to restart it." requires="mawjig:1.21">
+			<outcome><text>The converter catches. The convoy forms up again, and its escort dips its bow to you as it passes.</text><mawjig amount="-1.21"/><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Send an engineer across." requires="crew:terran">
+			<outcome><text>{crew} has the converter running within the hour, and comes back with a crate the convoy insisted on.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Take what the stragglers have.">
+			<outcome><text>The escort turns back toward you.</text><fight squad="convoy" preys="yes"/></outcome>
+		</choice>
+		<choice text="Move on."/>
+	</event>
+</events>

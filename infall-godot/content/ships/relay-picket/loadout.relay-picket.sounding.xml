@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S7, Senti loadouts by band range (GDD 5J), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. -->
+<!-- "Sounding Picket", bands 1-2: the Relay Picket stripped to a plain laser and a light beam (no non-vanilla weapon
+     types in band 1), without its Backup Battery or second sensor level, so the Senti can appear from band 1. -->
+<loadout id="sounding" ship="relay-picket" name="Senti Sounding Picket" class="Sounding Picket" inherit="patch" hull="8">
+	<reactor type="pool" level="6"/>
+	<description>A small Senti probe taking readings. It shoots only to keep its records.</description>
+	<system id="backup-battery" removed="yes"/>
+	<system id="sensors" tile="1,-2" level="1" wall="north"/>
+	<weapons>
+		<weapon id="1l-02-p1" mount="1"/>
+		<weapon id="2b-01-v1" mount="2"/>
+	</weapons>
+	<crew>
+		<member race="senti" station="piloting"/>
+		<member race="senti" station="weapons"/>
+	</crew>
+	<ai plan="destroy">
+		<target system="shields" weapon="1L 02 P1" weight="0.8"/>
+		<target system="sensors" weapon="2B 01 V1" when="enemyShieldsDown" weight="0.8"/>
+		<target system="weapons" weapon="2B 01 V1" when="enemyShieldsDown" weight="0.7"/>
+	</ai>
+</loadout>

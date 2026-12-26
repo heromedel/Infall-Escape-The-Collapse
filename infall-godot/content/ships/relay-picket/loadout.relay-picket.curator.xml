@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S7, Senti loadouts by band range (GDD 5J), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. -->
+<!-- "Curator", bands 7-8: an Archive Cruiser refitted to hold the line. Weapons 7: the 2B 03 V1 heavy beam and the
+     2L 02 V1 laser; Shield Projector 4 (four layers, 1 bar each, GDD 8Q); two Backup Batteries' worth in one at level 2. -->
+<loadout id="curator" ship="relay-picket" name="Senti Curator" class="Curator" inherit="patch" hull="18">
+	<reactor type="pool" level="18"/>
+	<description>The senior Senti archive ship in a region: four projected layers, and a beam that reads a hull end to end.</description>
+	<system id="shield-projector" tile="1,1" level="4" wall="east"/>
+	<system id="weapons" tile="-1,-1" level="7" wall="west"/>
+	<system id="engines" tile="-1,2" level="2" wall="south"/>
+	<system id="aaa" tile="0,0" level="3" wall="none"/>
+	<system id="backup-battery" tile="1,-1" level="2" wall="east"/>
+	<system id="intrusion-array" tile="-1,1" level="1" wall="west"/>
+	<weapons>
+		<weapon id="2l-02-v1" mount="1"/>
+		<weapon id="2b-03-v1" mount="2"/>
+	</weapons>
+	<crew>
+		<member race="senti" station="piloting"/>
+		<member race="senti" station="weapons"/>
+		<member race="senti" station="sensors"/>
+	</crew>
+	<ai plan="destroy">
+		<hack system="shields" weight="0.85"/>
+		<target system="shields" weapon="2L 02 V1" weight="0.85"/>
+		<target system="weapons" weapon="2B 03 V1" when="enemyShieldsDown" weight="0.9"/>
+		<target system="piloting" weapon="2B 03 V1" when="enemyWeaponsDown" weight="0.7"/>
+	</ai>
+</loadout>
