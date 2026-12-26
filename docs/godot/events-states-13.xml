@@ -127,7 +127,7 @@
 		<text>Deep inside Senti space, every relay is talking at once. Cyan light lines run between the stations like a net. Your comms pick up countless avatars recording everything they can. None of them speak to you. They are too busy remembering.</text>
 	</event>
 
-	<event id="SENTI_CORE_THE_ARCHIVE" title="The Archive" kind="neutral" races="senti" states="Core" weight="1">
+	<event id="SENTI_CORE_THE_ARCHIVE" title="Nothing May Leave" kind="neutral" races="senti" states="Core" weight="1">
 		<text>At the heart of Senti space is one of their great archives, holding the records of every culture they have ever met. Its keeper hails you.
 
 "We, The Senti-, welcome you. You may look at anything here. Nothing here may leave."</text>

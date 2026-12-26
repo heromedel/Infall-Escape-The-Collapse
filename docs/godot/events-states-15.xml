@@ -24,7 +24,7 @@
 		</choice>
 	</event>
 
-	<event id="MALPHEN_STRUGGLING_THE_HUSK" title="The Husk" kind="items" races="malphen" states="Struggling" weight="1">
+	<event id="MALPHEN_STRUGGLING_THE_HUSK" title="Still Calling" kind="items" races="malphen" states="Struggling" weight="1">
 		<text>A freighter's distress beacon is still calling from inside a Malphen growth. The growth has eaten the freighter almost to the hull. The beacon doesn't know that.</text>
 		<choice text="Go in for what's left of its hold.">
 			<outcome weight="2"><text>The growth has eaten everything but the hold. You take what's in it, quickly.</text><mawjig size="medium"/></outcome>

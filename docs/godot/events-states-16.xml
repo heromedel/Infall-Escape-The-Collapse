@@ -1,0 +1,183 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: more Lykario events for Struggling, Doomed, Refugee and
+     Abandoned (Infall: Production's gap list). Every text and every design choice is Ai-Generated-Proposal
+     (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Lykario 3, 4, 5 and 9): struggling, the Lykario deny that anything is wrong and
+     just want to keep hunting, but they are more willing to trade or join up. Doomed, they are oddly vicious but
+     optimistic and very willing to team up, sure they will be fine as long as they keep going. They take in anyone
+     who proves useful on a hunt; the rest are prey. They rarely become refugees: doomed bands follow refugee
+     convoys instead. Animal Senses sense Life Signs and are never explained.
+     Rewards follow Infall: Eco's F36: of these twelve events, three pay Mawjig, one gives crew and none gives a
+     weapon. -->
+<events>
+	<!-- Struggling: denial, and more willing to trade or join up -->
+	<event id="LYKARIO_STRUGGLING_EVERYTHING_FINE" title="Great Hunting This Year" kind="neutral" races="lykario" states="Struggling" weight="1.2">
+		<text>A Lykario packleader hails you, cheerful. Behind them, half their pack's ships are dark, and the other half are patched with parts that don't fit. "Everything's fine! Great hunting this year! Want to trade?"</text>
+		<choice text="Trade with them.">
+			<outcome><text>They want food and spare parts, and they pay in things they stole from someone else. It's a fair trade, mostly.</text><repair amount="3"/></outcome>
+		</choice>
+		<choice text="Tell them it doesn't look fine.">
+			<outcome weight="1"><text>The packleader's grin doesn't move. "It's fine." They cut the channel.</text></outcome>
+			<outcome weight="1"><text>"Fine enough to take you on!"</text><fight squad="lykario-lone-whelp"/></outcome>
+		</choice>
+		<choice text="Let {crew} talk to them." requires="crew:lykario">
+			<outcome><text>{crew} doesn't argue. They just howl with the packleader about old hunts. At the end, the packleader quietly sends you their charts. "In case we need someone to remember where we hunted."</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_STRUGGLING_ONE_MORE_HUNT" title="One More Hunt" kind="neutral" races="lykario" states="Struggling" weight="1">
+		<text>A Lykario pack is setting out on a hunt it can't afford. Their ships are short of fuel and shorter of crew. The packleader hails you. "Hunt with us! Just one more, and we'll be back on top."</text>
+		<choice text="Hunt with them.">
+			<outcome><text>The pack goes in hungry, and you go in with them.</text><fight squad="terran-raiders" then="LYKARIO_STRUGGLING_BACK_ON_TOP"/></outcome>
+		</choice>
+		<choice text="Give them fuel instead." requires="mawjig:1.81">
+			<outcome><text>The packleader stares at the fuel for a long time. "We didn't need it." They take it anyway, and send their charts.</text><mawjig amount="-1.81"/><reveal/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Your loss!" They go anyway.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_STRUGGLING_BACK_ON_TOP" title="Back on Top" kind="message">
+		<text>The raiders are beaten. The pack howls louder than it has in weeks and splits the haul down the middle. "See? Back on top. Told you."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="high"/></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_STRUGGLING_STOLEN_PARTS" title="Spare Parts" kind="neutral" races="lykario" states="Struggling" weight="1">
+		<text>A Lykario yard is selling parts off its own ships to keep the rest flying. "Not because we're struggling," its boss says at once. "We just have too many ships."</text>
+		<choice text="Buy what they're selling." requires="mawjig:2.42">
+			<outcome><text>You pay, and they bolt it on. It's good work, whatever they say about why they're doing it.</text><mawjig amount="-2.42"/><upgrade/></outcome>
+		</choice>
+		<choice text="Offer them help with repairs instead.">
+			<outcome><text>"We don't need help." A pause. "Show us how you did that, though." Your crews and theirs work all day.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="LYKARIO_STRUGGLING_JOIN_UP" title="Join Up" kind="neutral" races="lykario" states="Struggling" weight="1">
+		<text>Two Lykario dens that have hunted each other for years have decided to join up. They need someone neither of them has fought to witness the howl. "Bad luck to join without a witness. You'll do."</text>
+		<choice text="Witness it.">
+			<outcome><text>Both dens howl together on every channel. It goes on for a long time. When it's over, they give you a share of their joined hoard.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Let {crew} howl with them." requires="crew:lykario">
+			<outcome><text>{crew} howls with both dens. Afterwards they won't hear of you leaving without a gift, and press a share of their hoard on you.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Bad luck for you, then." They find someone else.</text></outcome>
+		</choice>
+	</event>
+
+	<!-- Doomed: vicious, optimistic, very willing to team up -->
+	<event id="LYKARIO_DOOMED_FOR_LUCK" title="For Luck" kind="neutral" races="lykario" states="Doomed" weight="1">
+		<text>A doomed Lykario pack is painting fresh claw markings on every ship it meets, bone white, for luck. They have already started on yours. "Hold still! It's good luck. You'll need it."</text>
+		<choice text="Hold still.">
+			<outcome><text>They paint a claw mark across your hull, and patch a hole or two while they're at it. "There. Now you'll be fine."</text><hull amount="2"/></outcome>
+		</choice>
+		<choice text="Tell them to get off your hull.">
+			<outcome><text>"Bad luck to refuse!" They take it personally.</text><fight squad="lykario-lone-whelp"/></outcome>
+		</choice>
+		<choice text="Let {crew} paint one on their ship too." requires="crew:lykario">
+			<outcome><text>{crew} paints a claw mark on the packleader's ship in return. The pack howls with delight and sends you their charts. "Luck for luck!"</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_DOOMED_VICIOUS" title="Vicious" kind="hostile" races="lykario" states="Doomed" weight="1">
+		<text>A doomed Lykario pack teleports aboard your ship, howling, before it says a word. They aren't playing anymore. In the middle of the fight their leader hails you, grinning. "Good fighters! Join us, and we stop."</text>
+		<choice text="Fight them off.">
+			<outcome><text>They don't stop.</text><fight squad="lykario-lone-whelp" first_strike="squad"/></outcome>
+		</choice>
+		<choice text="Join them, for now.">
+			<outcome><text>The boarders teleport out at once, laughing. The pack flies beside you as far as the jump point, then goes off hunting. Your crews took a beating before it stopped.</text><crew_hurt amount="15"/></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_DOOMED_THE_LAST_DEN" title="The Last Den" kind="neutral" races="lykario" states="Doomed" weight="1">
+		<text>A single Lykario ship is all that's left of its den. Its pilot hails you, as cheerful as if nothing had happened. "The others went on ahead. I'll catch them up. Want to hunt together on the way?"</text>
+		<choice text="Hunt together.">
+			<outcome><text>"Prey ahead!"</text><fight squad="terran-raiders" then="LYKARIO_DOOMED_CAUGHT_UP"/></outcome>
+		</choice>
+		<choice text="Let {crew} talk to them." requires="crew:lykario">
+			<outcome><text>{crew} talks to the pilot for a long time. At the end, the pilot is quiet. Then they send you their den's charts. "They won't be needing them."</text><reveal/></outcome>
+		</choice>
+		<choice text="Wish them luck.">
+			<outcome><text>"Don't need luck. Just need to keep going." They go.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_DOOMED_CAUGHT_UP" title="Catching Up" kind="message">
+		<text>The raiders are beaten. The pilot howls, then stops, and listens to the silence on their den's channel for a long moment. "They're not answering. I'll hunt with you instead, if you'll have me."</text>
+		<choice text="Continue...">
+			<outcome><crew race="lykario"/></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_DOOMED_TEAM_UP" title="Stick Together" kind="neutral" races="lykario" states="Doomed" weight="1">
+		<text>A doomed Lykario pack and a GATOS patrol are both cornered by the same raiders. The Lykario hail everyone. "Team up! Everyone! We'll be fine if we stick together!" The GATOS captain doesn't look sure.</text>
+		<choice text="Team up with both of them.">
+			<outcome><text>For once, the Lykario and the GATOS fight on the same side.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Talk the GATOS captain into it.">
+			<outcome><text>It takes some talking. In the end the captain agrees, and the raiders decide three squads are too many. Both sides send you their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Slip away while the raiders are busy.">
+			<outcome><text>You slip away. Behind you, you hear the Lykario howling, and then nothing.</text></outcome>
+		</choice>
+	</event>
+
+	<!-- Refugee: people passing through Lykario space -->
+	<event id="LYKARIO_REFUGEE_PROVE_USEFUL" title="Which Are Prey" kind="neutral" races="lykario" states="Refugee" weight="1">
+		<text>A Lykario pack has stopped a {refugees} convoy. Their packleader hails you, casual. "We're deciding which of them are useful and which are prey. Want to help decide?"</text>
+		<choice text="Tell them they're all useful.">
+			<outcome weight="1"><text>"Prove it." The convoy's ships have to hunt beside the pack before they're let go. Most of them manage it.</text><xp skill="combat" amount="25"/></outcome>
+			<outcome weight="1"><text>"Then they can prove it on you."</text><fight squad="lykario-stalkers"/></outcome>
+		</choice>
+		<choice text="Fight for the convoy.">
+			<outcome><text>"Prey, then!"</text><fight squad="lykario-stalkers"/></outcome>
+		</choice>
+		<choice text="Let {crew} vouch for them." requires="crew:lykario">
+			<outcome><text>{crew} tells the pack the convoy are good hunters fallen on hard times. The pack lets them go. The convoy sends you their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="LYKARIO_REFUGEE_FINDERS_KEEPERS" title="Finders Keepers" kind="neutral" races="lykario" states="Refugee" weight="1">
+		<text>A {refugees} convoy came to grief here, and a Lykario pack is picking over the wrecks. Some of the convoy's people are still hiding in one of them. The packleader hails you. "Finders keepers. Unless you found them first?"</text>
+		<choice text="Say you found them first.">
+			<outcome weight="2"><text>"Fair! Your prey." The pack moves on to the next wreck. The survivors come out, shaking, and send you what charts they have left.</text><reveal/></outcome>
+			<outcome weight="1"><text>"Liar! Fight for them, then."</text><fight squad="lykario-stalkers"/></outcome>
+		</choice>
+		<choice text="Fight the pack for them.">
+			<outcome><text>"Now that's a hunt!"</text><fight squad="lykario-stalkers"/></outcome>
+		</choice>
+		<choice text="Pull the survivors out first." requires="system:crew-teleporter">
+			<outcome><text>You pull them out while the pack is still arguing about which wreck to search. By the time they look, it's empty. The survivors send you their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<!-- Abandoned: what the Lykario left -->
+	<event id="LYKARIO_ABANDONED_TROPHY_DEN" title="Empty Den" kind="items" races="lykario" states="Abandoned" weight="1">
+		<text>An abandoned Lykario den sits empty in the rocks. Its walls are still covered in trophies from every hunt the den ever made, mostly bits of other people's ships.</text>
+		<choice text="Search it.">
+			<outcome weight="2"><text>Most of the trophies are junk. Some of them are worth something.</text><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>Somebody still lives here.</text><fight squad="lykario-lone-whelp"/></outcome>
+		</choice>
+		<choice text="Let {crew} look for what's really worth having." requires="crew:lykario">
+			<outcome><text>{crew} goes straight past the trophies to a hidden cache in the floor. Every den has one.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Leave it."/>
+	</event>
+
+	<event id="LYKARIO_ABANDONED_STILL_HUNTING" title="Still Hunting" kind="neutral" races="lykario" states="Abandoned" weight="1">
+		<text>The Lykario left this cluster long ago, but one of their ships is still here, on autopilot, hunting. It keeps flying the same pattern through the rocks, chasing prey that isn't there anymore.</text>
+		<choice text="Switch its autopilot off." requires="system:hacking">
+			<outcome><text>The ship drifts to a stop. You find its logs still full of the den's last hunts, and their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Strip it as it goes past.">
+			<outcome><text>The autopilot decides you're prey.</text><fight squad="lykario-lone-whelp"/></outcome>
+		</choice>
+		<choice text="Let it hunt."/>
+	</event>
+</events>

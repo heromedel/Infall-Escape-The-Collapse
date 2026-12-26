@@ -118,7 +118,7 @@
 		</choice>
 	</event>
 
-	<event id="NOTHING_TENTAURI_CORE" title="The Calm" kind="nothing" races="tentauri" states="Core" weight="0.6" after_collapse="yes">
+	<event id="NOTHING_TENTAURI_CORE" title="Two by Two" kind="nothing" races="tentauri" states="Core" weight="0.6" after_collapse="yes">
 		<text>Inside the Tentauri region nothing moves fast. Prismatic ships drift between calm rocks, two by two, under a shield that glows faintly against the dark. Nobody hails you. Nobody needs to. For a little while your crews forget what is coming.</text>
 	</event>
 

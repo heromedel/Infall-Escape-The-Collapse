@@ -47,7 +47,7 @@
 		<choice text="Not interested."/>
 	</event>
 
-	<event id="GATOS_FINE_BOUNTY_PAID" title="Paid in Full" kind="message">
+	<event id="GATOS_FINE_BOUNTY_PAID" title="Crossed Off" kind="message">
 		<text>The hub master crosses the pirates' name off the board in front of you, and pays out. "Pleasure doing business. Come back when there's a new name."</text>
 		<choice text="Continue...">
 			<outcome><mawjig size="high"/></outcome>

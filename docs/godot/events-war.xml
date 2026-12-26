@@ -101,7 +101,7 @@
 		<choice text="You can't help them."/>
 	</event>
 
-	<event id="WAR_TENTAURI_ESCORTED" title="Through" kind="message">
+	<event id="WAR_TENTAURI_ESCORTED" title="Out the Other Side" kind="message">
 		<text>You are through the fighting. The Burr's pair hail you, in step. "Thank you. The family wishes to thank you as well." The family's eldest has a pilot's licence, and asks to fly for you.</text>
 		<choice text="Continue...">
 			<outcome><crew race="terran"/></outcome>
@@ -311,7 +311,7 @@
 		<choice text="You can't help them."/>
 	</event>
 
-	<event id="WAR_MALPHEN_LEFTOVERS" title="Half Eaten" kind="items" races="malphen" states="At War" weight="1">
+	<event id="WAR_MALPHEN_LEFTOVERS" title="After the Front" kind="items" races="malphen" states="At War" weight="1">
 		<text>Where the front has moved on, wrecks lie half eaten by growth that has gone quiet. Some of their holds are still sealed.</text>
 		<choice text="Search the holds.">
 			<outcome weight="2"><text>Most holds are empty, but one isn't.</text><mawjig size="low"/></outcome>

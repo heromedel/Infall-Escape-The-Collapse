@@ -36,8 +36,11 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
     Six pay Mawjig, two give crew, one gives a weapon.
 17. `events-states-15.xml`: 12 more Malphen events, for Struggling (hungry), Border (growing into the
     neighbours) and Refugee (other people passing through), and 4 follow-ups. Three pay Mawjig, one gives crew.
+18. `events-states-16.xml`: 12 more Lykario events, for Struggling (denial), Doomed (vicious but cheerful),
+    Refugee and Abandoned, and 2 follow-ups. Three pay Mawjig, one gives crew. Twelve new titles were also changed so
+    that no two events share a title.
 
-That makes 439 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 453 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you

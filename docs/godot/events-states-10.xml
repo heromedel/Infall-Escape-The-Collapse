@@ -145,7 +145,7 @@ You didn't see it.</text>
 		</choice>
 	</event>
 
-	<event id="LYKARIO_FINE_STRANDED" title="Left Behind" kind="distress" races="lykario" states="Doing Fine,Core" weight="1">
+	<event id="LYKARIO_FINE_STRANDED" title="Without a Ride" kind="distress" races="lykario" states="Doing Fine,Core" weight="1">
 		<text>A Lykario boarding party hails you from a drifting wreck. They boarded it, won, and then found their own ship had flown off on autopilot without them.
 
 "Embarrassing. Don't tell anyone. Can you catch it for us?"</text>
