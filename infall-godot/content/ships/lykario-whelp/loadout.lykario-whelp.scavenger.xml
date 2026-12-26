@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Scavenger", bands 4-5: a Whelp grown up on salvage: two shield layers, Chase and Pounce (alpha weapons, 2026-12-26: a Lykario-built light missile). -->
+<loadout id="scavenger" ship="lykario-whelp" name="Lykario Scavenger" class="Scavenger" inherit="patch" hull="11">
+	<reactor type="pool" level="10"/>
+	<description>A Whelp that has lived long enough to bolt on a second shield.</description>
+	<system id="shields" tile="-1,-1" level="4" wall="west"/>
+	<system id="weapons" tile="1,-2" level="3" wall="north"/>
+	<weapons>
+		<weapon id="chase" mount="3"/>
+		<weapon id="pounce" mount="4"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Chase" weight="0.8"/>
+		<target system="weapons" weapon="Pounce" weight="0.85"/>
+		<target system="weapons" weapon="Chase" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

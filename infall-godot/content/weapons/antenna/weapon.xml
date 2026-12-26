@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Ship Designs, Ai-Generated-Proposal (2026-12-26): alpha weapon set (Manager: Production's goal of 64), for a
+     role the Azurethea lacked, in the Azurethea naming style (race profile). Race profile 10, mid tech: weapons that disable systems and stun crew, with no breach or fire. Two pulses, one from each antenna, so it differs from the Tentauri Grasp (one shot): shape after the genre's two-shot ion laser, with a short stun. Cooldown 7 + ion 2 × 2.5 + stun 2 × 2 = 16.0; price 1.41 + 2 × 4.09 + ion rate 0.68 + stun rate 1.51 = 11.78; cost 2 × (0.02 + 0.02 + 0.02) = 0.12. Charge time and price built from
+     parts (GDD 8E, docs/reference/weapon-budget-table.md); cost per volley from docs/reference/mawjig-cost-table.md.
+     Bands: 2-8. -->
+<weapon id="antenna" name="Antenna" race="azurethea" tech="biomechanical" type="laser" power="2" shots="2" damage="0" charge="16.0" cost="0.12" price="11.78" colour="#9fd7ff" bands="2-8" ion="1" stun="2" crew_damage="0">
+	<description>Two pulses along a pair of grown antennae: each knocks a bar of power out and leaves the crew beside it dazed. Nothing burns, nothing breaks.</description>
+</weapon>

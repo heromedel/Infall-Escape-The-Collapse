@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Watch Picket", bands 2-3: a breach laser to open a room and a light beam. -->
+<loadout id="watch" ship="relay-picket" name="Senti Watch Picket" class="Watch Picket" inherit="patch" hull="9">
+	<reactor type="pool" level="7"/>
+	<description>A Senti picket keeping watch over a relay lane.</description>
+	<weapons>
+		<weapon id="2l-01-b1" mount="1"/>
+		<weapon id="2b-01-v1" mount="2"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="2L 01 B1" weight="0.8"/>
+		<target system="weapons" weapon="2B 01 V1" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="2L 01 B1" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

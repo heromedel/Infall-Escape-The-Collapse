@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Husk", bands 3: a Bud bomb on Weapons A in place of a Defense Laser. -->
+<loadout id="husk" ship="tentauri-scout" name="Tentauri Husk" class="Husk" inherit="patch" hull="8">
+	<reactor type="pool" level="10"/>
+	<description>A Burr that drops buds into the rooms it passes.</description>
+	<weapons>
+		<weapon id="bud" mount="3" system="A"/>
+		<weapon id="coil" mount="4" system="B"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Bud" weight="0.8"/>
+		<target system="weapons" weapon="Coil" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="Bud" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

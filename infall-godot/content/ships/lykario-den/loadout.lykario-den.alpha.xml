@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Alpha Den", bands 7-8: the pack leader's den: two Chase, Fang and an ion gun; teleporter 4. -->
+<loadout id="alpha" ship="lykario-den" name="Lykario Alpha Den" class="Alpha Den" inherit="patch" hull="22" missiles="6">
+	<reactor type="pool" level="22"/>
+	<description>The pack leader's own den ship. Everything it hunts, it boards.</description>
+	<system id="weapons" tile="-2,-2" level="6" wall="west"/>
+	<system id="crew-teleporter" tile="-2,0" level="4" wall="west"/>
+	<weapons>
+		<weapon id="chase" mount="1"/>
+		<weapon id="chase" mount="2"/>
+		<weapon id="fang" mount="3"/>
+		<weapon id="gat-i1" mount="4"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Chase" weight="0.8"/>
+		<target system="weapons" weapon="Chase" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="Chase" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

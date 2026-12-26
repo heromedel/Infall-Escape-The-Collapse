@@ -1,0 +1,371 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: the second round of state events, continued: the Azurethea
+     and the Tentauri, two more each for Struggling, Doomed, Border, Refugee, Occupied and Abandoned. Every text and
+     every design choice is Ai-Generated-Proposal (2026-12-26), checked against docs/lore-facts.md and
+     docs/race-profiles.md (Azurethea 1-10, Tentauri 1-10), for heromedel's review. Hooks as in events-states-1.xml. -->
+<events>
+	<!-- Azurethea, Struggling: more willing to cooperate and trade; explorers (Azurethea 2, 3). -->
+	<event id="AZURETHEA_STRUGGLING_PASSENGERS" title="Passengers" kind="neutral" races="azurethea" states="Struggling" weight="1.2">
+		<text>A group of Azurethea explorers asks for passage toward the rim. They are cheerful about it.
+
+"We have always wanted to see the far side of the galaxy. Now we have a reason. We will make our own air, and we will not be in the way."</text>
+		<choice text="Take one of them aboard.">
+			<outcome><text>The smallest of them comes aboard with a bag of charts and a great deal of curiosity.</text><crew race="azurethea"/></outcome>
+		</choice>
+		<choice text="Take all of them as far as the next cluster." requires="mawjig:1.21">
+			<outcome><text>They fill your cargo bays with fresh air and questions. At the next cluster they leave you their charts, and one of them stays.</text><mawjig amount="-1.21"/><crew race="azurethea"/><reveal/></outcome>
+		</choice>
+		<choice text="Wish them luck."/>
+	</event>
+
+	<event id="AZURETHEA_STRUGGLING_FOR_YOUR_LOGS" title="For Your Logs" kind="neutral" races="azurethea" states="Struggling" weight="1">
+		<text>An Azurethea exploration ship hails you. "You have been places we have not. We would trade for your logs, even with things we used to keep for ourselves."</text>
+		<choice text="Trade your logs for a weapon.">
+			<outcome><text>They read your logs with obvious delight and send across a weapon grown on one of their own ships.</text><weapon tier="low" race="azurethea"/></outcome>
+		</choice>
+		<choice text="Trade your logs for their charts.">
+			<outcome><text>Charts for logs. Both sides think they got the better deal.</text><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} share their own travels too." requires="crew:azurethea">
+			<outcome><text>{crew} and the explorers talk for hours. In the end the explorers send a weapon and their charts, and won't hear of taking anything else.</text><weapon tier="low" race="azurethea"/><reveal/></outcome>
+		</choice>
+		<choice text="Keep your logs."/>
+	</event>
+
+	<!-- Azurethea, Doomed: aggressively defensive, vengeful against violent enemies (Azurethea 4). -->
+	<event id="AZURETHEA_DOOMED_VENGEANCE" title="Vengeance" kind="hostile" races="azurethea" states="Doomed" weight="1.2">
+		<text>Azurethea wardens are hunting the raiders who burned one of their outposts. They have never hunted anything before, and they're very good at it. Their leader hails you.
+
+"Help us find them, or stay out of our way."</text>
+		<choice text="Hunt with them.">
+			<outcome><text>The raiders are hiding in the next cluster. They don't stay hidden.</text><fight squad="terran-raiders" then="AZURETHEA_VENGEANCE_DONE"/></outcome>
+		</choice>
+		<choice text="Let {crew} find the raiders." requires="crew:lykario">
+			<outcome><text>{crew}'s Animal Senses find the raiders at once. The wardens strike first.</text><fight squad="terran-raiders" first_strike="squad" then="AZURETHEA_VENGEANCE_DONE"/></outcome>
+		</choice>
+		<choice text="Stay out of their way."/>
+	</event>
+
+	<event id="AZURETHEA_VENGEANCE_DONE" title="It Is Finished" kind="message">
+		<text>The wardens fold their wings. "It is finished. Thank you." They send a weapon across, still warm from the fight.</text>
+		<choice text="Continue...">
+			<outcome><weapon tier="mid" race="azurethea"/></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_DOOMED_NO_SURRENDER" title="No Surrender" kind="distress" races="azurethea" states="Doomed" weight="1">
+		<text>A raider ship is trying to surrender to an Azurethea patrol. In better times the Azurethea always accepted. Not now. The raider hails you, desperate.
+
+"They won't take it! Take me prisoner, please. Anything."</text>
+		<choice text="Take the raider prisoner.">
+			<outcome><text>The Azurethea let you take them, coldly. The raider is so grateful they swear to serve on your crew.</text><crew race="region"/></outcome>
+		</choice>
+		<choice text="Leave the raider to the Azurethea.">
+			<outcome><text>The Azurethea finish what they started. Afterwards they send you a little Mawjig, for not getting in the way.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Let {crew} speak for the raider." requires="crew:azurethea">
+			<outcome><text>{crew} reminds the patrol who they used to be. After a long silence, the patrol accepts the surrender, and gives you the raider's ship, since they don't want it.</text><ship design="pirate-scrapper" hull="6"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Azurethea, Border: nearly pacifist explorers; rarely start fights (Azurethea 2). -->
+	<event id="AZURETHEA_BORDER_OFF_THE_CHARTS" title="Off the Charts" kind="distress" races="azurethea" states="Border" weight="1.2">
+		<text>An Azurethea explorer went past the border days ago and hasn't come back. Their outpost asks every passing ship to look.</text>
+		<choice text="Search beyond the border.">
+			<outcome weight="2"><text>You find them, lost but unhurt, and very glad to see you. They join your squad for the company.</text><crew race="azurethea"/></outcome>
+			<outcome weight="1"><text>You find them, and the raiders who found them first.</text><fight squad="terran-pirates" then="AZURETHEA_BORDER_SKIFF_SAVED"/></outcome>
+		</choice>
+		<choice text="Search with your sensors." requires="system:sensors">
+			<outcome><text>Your sensors pick out the explorer's skiff right away. They're fine, and their charts are full of places nobody has charted before.</text><crew race="azurethea"/><reveal/></outcome>
+		</choice>
+		<choice text="You can't help."/>
+	</event>
+
+	<event id="AZURETHEA_BORDER_PROVOKED" title="Provoked" kind="hostile" races="azurethea" states="Border" weight="1">
+		<text>A raider ship is circling an Azurethea patrol, firing warning shots, trying to make it fight. The patrol won't. It just waits, wings folded. The raider hails you, bored.
+
+"They won't shoot first. You want to have a go?"</text>
+		<choice text="Drive the raider off.">
+			<outcome><text>"Not you too!"</text><fight squad="terran-pirates" then="AZURETHEA_PROVOKED_THANKS"/></outcome>
+		</choice>
+		<choice text="Join the raider.">
+			<outcome><text>The patrol's wings open. Azurethea don't start fights, but they finish them.</text><fight squad="azurethea-wardens"/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="AZURETHEA_PROVOKED_THANKS" title="Wings Open" kind="message">
+		<text>The patrol opens its wings once the raider is gone. "We would not have fired first. We are glad you did." Their tenders come to your ships.</text>
+		<choice text="Continue...">
+			<outcome><hull amount="8"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Azurethea, Refugee: reluctant to take in refugees, especially violent ones (Azurethea 5). -->
+	<event id="AZURETHEA_REFUGEE_ARMED_ONES" title="The Armed Ones" kind="neutral" races="azurethea" states="Refugee" weight="1.2">
+		<text>The Azurethea will take in a convoy of {refugees}, but not its armed escort. The escort's captain hails you. "They'll take my people if I give up my guns. I'd rather give them to someone who'll use them."</text>
+		<choice text="Take the escort's weapons.">
+			<outcome><text>The escort hands its weapons to you, and the convoy goes in. The best of the weapons is worth keeping.</text><weapon tier="mid"/></outcome>
+		</choice>
+		<choice text="Take the escort's captain too.">
+			<outcome><text>The captain comes aboard with their best weapon. "If I can't guard them, I'll guard you."</text><weapon tier="low"/><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Leave them to sort it out."/>
+	</event>
+
+	<event id="AZURETHEA_REFUGEE_AIR_TENDERS" title="Air Tenders" kind="distress" races="azurethea" states="Refugee" weight="1">
+		<text>A ship of {refugees} has failing life support. The Azurethea won't take the refugees in, but they will lend their air tenders, for a price the refugees can't pay.</text>
+		<choice text="Pay for the tenders." requires="mawjig:2.42">
+			<outcome><text>The tenders fill the refugee ship with fresh air. One of the refugees asks to join you.</text><mawjig amount="-2.42"/><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Let {crew} tend the ship." requires="crew:azurethea">
+			<outcome><text>{crew} goes across and stays until the air is sweet again. The refugees try to pay, and in the end one of them comes aboard instead.</text><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Take the refugees aboard yourself.">
+			<outcome><text>Your own life support strains under the load, and it costs Mawjig to lift them. One stays on as crew.</text><mawjig amount="-1.21"/><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<!-- Azurethea, Occupied (by the Mecha). -->
+	<event id="AZURETHEA_OCCUPIED_GROWN_IN_SECRET" title="Grown in Secret" kind="neutral" races="mecha" owners="azurethea" states="Occupied" weight="1.2">
+		<text>The Azurethea here are growing weapons in secret, in gardens the Mecha think are only gardens. A grower hails you quietly. "We cannot use them yet. You can."</text>
+		<choice text="Buy one." requires="mawjig:3.63">
+			<outcome><text>The weapon is smuggled to you inside a crate of flowers.</text><mawjig amount="-3.63"/><weapon tier="mid" race="azurethea"/></outcome>
+		</choice>
+		<choice text="Promise to use it on the Mecha.">
+			<outcome><text>"Then it is yours." The weapon comes for free. A Mecha patrol sees the crate, and wants to know what's in it.</text><weapon tier="mid" race="azurethea"/><fight squad="mecha-expansion"/></outcome>
+		</choice>
+		<choice text="Report the gardens to the Mecha.">
+			<outcome><text>The Mecha pay for the tip. The gardens burn.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="AZURETHEA_OCCUPIED_IMPOUNDED" title="Impounded" kind="neutral" races="mecha" owners="azurethea" states="Occupied" weight="1">
+		<text>The Mecha have impounded every Azurethea skiff in this cluster. A keeper begs you to free one. "It is still alive. It is still afraid. It would fly with you."</text>
+		<choice text="Break it out.">
+			<outcome><text>You hit the impound yard.</text><fight squad="mecha-expansion" preys="yes" then="AZURETHEA_SKIFF_FREED"/></outcome>
+		</choice>
+		<choice text="Cloak and slip it out." requires="system:cloaking">
+			<outcome><text>You cloak, cut the skiff's chains and drift out with it. Nobody notices until it's gone.</text><ship design="moth-skiff"/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="AZURETHEA_SKIFF_FREED" title="Free Wings" kind="message">
+		<text>The skiff unfolds its wings for the first time in months, and falls in beside your squad.</text>
+		<choice text="Continue...">
+			<outcome><ship design="moth-skiff"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Azurethea, Abandoned: living ships (Azurethea 1, 6). -->
+	<event id="AZURETHEA_ABANDONED_STILL_BREATHING" title="Still Breathing" kind="items" races="azurethea" states="Abandoned" weight="1.2">
+		<text>The Azurethea left this outpost behind, but it is still alive, still making air, and still trying to heal itself. It has no one left to heal.</text>
+		<choice text="Dock and rest.">
+			<outcome><text>The outpost's tenders find your ships and set to work on them, as if nothing had changed.</text><repair/></outcome>
+		</choice>
+		<choice text="Strip it.">
+			<outcome><text>You strip it and convert it. It stops breathing.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Let {crew} show it your systems." requires="crew:azurethea">
+			<outcome><text>{crew} leads the outpost's tenders to your systems. One of them comes out better than it went in.</text><upgrade/></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_ABANDONED_LAST_FLIGHT" title="The Last Flight" kind="items" races="azurethea" states="Abandoned" weight="1">
+		<text>The Azurethea came to this cluster to let their oldest ships die, wings folded, side by side. The ships are still here. Nobody guards them.</text>
+		<choice text="Salvage them.">
+			<outcome><text>They convert well. It doesn't feel good.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Take one weapon and leave the rest.">
+			<outcome><text>You take one weapon from the nearest ship, and leave the others as they were.</text><weapon tier="low" race="azurethea"/></outcome>
+		</choice>
+		<choice text="Let {crew} choose what may be taken." requires="crew:azurethea">
+			<outcome><text>{crew} walks among the old ships for a long time. Then they show you what their makers would have wanted used.</text><weapon tier="mid" race="azurethea"/><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Leave them in peace."/>
+	</event>
+
+	<!-- Tentauri, Struggling: willing to ally, usually in joint operations (Tentauri 3). Two to a ship, possibly
+	     mates (Tentauri 1). -->
+	<event id="TENTAURI_STRUGGLING_TWO_MINDS" title="Two Minds" kind="neutral" races="tentauri" states="Struggling" weight="1.2">
+		<text>For once, the two Tentauri hailing you don't speak in step. One wants to fly with your squad. The other doesn't. They argue, politely, on an open channel.</text>
+		<choice text="Make your case to both of them.">
+			<outcome weight="1"><text>The doubtful one is won over. Their ship falls in with your squad.</text><ship design="tentauri-scout"/></outcome>
+			<outcome weight="1"><text>The doubtful one is not won over. They send a little Mawjig, to apologise for each other.</text><mawjig size="tiny"/></outcome>
+		</choice>
+		<choice text="Let {crew} settle it." requires="crew:tentauri">
+			<outcome><text>{crew} speaks to them both at once, the way Tentauri do. Soon all three are speaking in step, and the ship falls in with your squad.</text><ship design="tentauri-scout"/></outcome>
+		</choice>
+		<choice text="Leave them to decide."/>
+	</event>
+
+	<event id="TENTAURI_STRUGGLING_SHARED_PATROL" title="A Shared Patrol" kind="neutral" races="tentauri" states="Struggling" weight="1">
+		<text>The Tentauri here are stretched thin. They ask your squad to fly one patrol of their lane with them, as a joint operation.</text>
+		<choice text="Fly the patrol.">
+			<outcome weight="1"><text>The patrol is quiet. The Tentauri thank you with shield work.</text><upgrade/></outcome>
+			<outcome weight="1"><text>The patrol isn't quiet.</text><fight then="TENTAURI_PATROL_THANKS"/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="TENTAURI_PATROL_THANKS" title="Patrol Done" kind="message">
+		<text>Two voices, in step. "A good operation. Let us repay you." Their crews come to your ships.</text>
+		<choice text="Continue...">
+			<outcome><upgrade/></outcome>
+		</choice>
+	</event>
+
+	<!-- Tentauri, Doomed: highly cooperative, possibly even with aggressive races (Tentauri 4). -->
+	<event id="TENTAURI_DOOMED_EVEN_PIRATES" title="Even Pirates" kind="neutral" races="tentauri" states="Doomed" weight="1.2">
+		<text>A doomed Tentauri station has joined a pirate convoy to get out. The pirates are as surprised by it as you are. The convoy invites your squad along.
+
+"We fly with anyone who is leaving," two voices say. "Even them. Even you."</text>
+		<choice text="Fly with the convoy.">
+			<outcome><text>The convoy crosses the cluster with Tentauri shields over everyone. The pirates behave. You learn a lot about shields on the way.</text><xp skill="shields" amount="25"/><reveal/></outcome>
+		</choice>
+		<choice text="Attack the pirates.">
+			<outcome><text>The pirates fight. The Tentauri drop their shields and leave, without a word.</text><fight squad="terran-pirates"/></outcome>
+		</choice>
+		<choice text="Fly on alone."/>
+	</event>
+
+	<event id="TENTAURI_DOOMED_HOLDING_THE_LANE" title="Holding the Lane" kind="hostile" races="tentauri" states="Doomed" weight="1">
+		<text>The Tentauri are holding a lane open with their shields so the last ships can escape through it. Raiders are pressing on the shields from outside. Two voices hail you.
+
+"There is room for you in the lane. Or there is room for you beside us."</text>
+		<choice text="Hold the lane beside them.">
+			<outcome><text>You turn to face the raiders.</text><fight squad="terran-raiders" then="TENTAURI_LANE_HELD"/></outcome>
+		</choice>
+		<choice text="Take your place in the lane.">
+			<outcome><text>You go through with the others. The shields hold, behind you.</text></outcome>
+		</choice>
+		<choice text="Add your Supershield to theirs." requires="crew_with:tentauri:supershield">
+			<outcome><text>{crew} joins your Supershield to the lane. It holds until the last ship is through, and the Tentauri pull back with you, every one of them alive.</text><crew race="tentauri"/></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_LANE_HELD" title="The Lane Held" kind="message">
+		<text>The last ship goes through. The Tentauri lower their shields and turn to you. "One of our ships has no lane left to hold. It would hold yours."</text>
+		<choice text="Continue...">
+			<outcome><ship design="tentauri-warden" hull="6"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Tentauri, Border: they force their way into any place they want to go, without looking to destroy anyone;
+	     they spread by starting small regions far apart (Tentauri 2, 8). -->
+	<event id="TENTAURI_BORDER_NEW_SHELL" title="A New Shell" kind="neutral" races="tentauri" states="Border" weight="1.2">
+		<text>The Tentauri have pushed across the border and raised a small new shield in their neighbour's space, the start of a new region. The neighbours hail you, furious.
+
+"Break their shield and we'll pay you well."</text>
+		<choice text="Break the shield.">
+			<outcome><text>The Tentauri don't attack. They defend, and they're very good at it.</text><mawjig size="low"/><fight squad="tentauri-trespassers" preys="yes"/></outcome>
+		</choice>
+		<choice text="Refuse.">
+			<outcome><text>The Tentauri heard. Two voices thank you, and send their charts of the lanes beyond.</text><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} negotiate a border." requires="crew:tentauri">
+			<outcome><text>{crew} talks to both sides for a long time. In the end there's a line both can live with, and both sides pay you for it.</text><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_BORDER_ESCORT_ACROSS" title="Across With Them" kind="neutral" races="tentauri" states="Border" weight="1">
+		<text>A Tentauri squad is crossing the border, and offers to take your squad across under its shields. "For a share of the Mawjig for the drive."</text>
+		<choice text="Cross with them." requires="mawjig:1.81">
+			<outcome><text>Nothing touches you on the way across. On the far side they share their charts.</text><mawjig amount="-1.81"/><reveal/></outcome>
+		</choice>
+		<choice text="Cross on your own.">
+			<outcome weight="1"><text>You cross on your own, quietly.</text></outcome>
+			<outcome weight="1"><text>You cross on your own. The border notices.</text><fight/></outcome>
+		</choice>
+	</event>
+
+	<!-- Tentauri, Refugee: they rarely take refugees aboard, but readily escort refugee convoys (Tentauri 5). -->
+	<event id="TENTAURI_REFUGEE_TWO_CONVOYS" title="Two Convoys" kind="neutral" races="tentauri" states="Refugee" weight="1.2">
+		<text>Two convoys of {refugees} are waiting for a Tentauri escort, and the Tentauri can only take one. Two voices ask you, very calmly, to take the other.</text>
+		<choice text="Escort the second convoy.">
+			<outcome weight="2"><text>The crossing is quiet. One of the refugees asks to stay with you.</text><crew race="refugees"/></outcome>
+			<outcome weight="1"><text>The crossing is not quiet.</text><crew race="refugees"/><fight/></outcome>
+		</choice>
+		<choice text="Let {crew} shield both convoys." requires="crew_with:tentauri:supershield">
+			<outcome><text>With {crew}'s Supershield over one convoy and the Tentauri over the other, both cross safely. One of the refugees stays with you, and the Tentauri send a weapon.</text><crew race="refugees"/><weapon tier="low" race="tentauri"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>The second convoy waits. You don't see what happens to it.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_REFUGEE_UNDER_THE_SHIELD" title="Under the Shield" kind="neutral" races="tentauri" states="Refugee" weight="1">
+		<text>A crowd of {refugees} is camped under a Tentauri shield, waiting for an escort. While they wait, they trade, and some are looking for ships to join.</text>
+		<choice text="Recruit one of them.">
+			<outcome><text>One of them packs a bag and comes aboard.</text><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Buy what they're selling." requires="mawjig:2.42">
+			<outcome><text>They have one good weapon among them, and they need the Mawjig more.</text><mawjig amount="-2.42"/><weapon tier="low"/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<!-- Tentauri, Occupied (by the Mecha). -->
+	<event id="TENTAURI_OCCUPIED_FAULTY_SHIELDS" title="Faulty Shields" kind="hostile" races="mecha" owners="tentauri" states="Occupied" weight="1.2">
+		<text>The Tentauri make shields for the Mecha here, and some of those shields have been made badly, on purpose. A Tentauri hails you, two voices whispering. "That patrol's shields will fail when they are hit just so. We will tell you where."</text>
+		<choice text="Hit the patrol.">
+			<outcome><text>You hit them just so. The patrol's shields fail.</text><fight squad="mecha-expansion" first_strike="squad" preys="yes" then="TENTAURI_FAULTY_DONE"/></outcome>
+		</choice>
+		<choice text="Refuse.">
+			<outcome><text>"We understand. Please forget we spoke."</text></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_FAULTY_DONE" title="Just So" kind="message">
+		<text>The patrol is gone. Two voices, in step, very quietly. "Thank you. There will be more faulty shields." They send a weapon of their own.</text>
+		<choice text="Continue...">
+			<outcome><weapon tier="mid" race="tentauri"/></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_OCCUPIED_SEPARATED" title="Separated" kind="distress" races="mecha" owners="tentauri" states="Occupied" weight="1">
+		<text>The Mecha have separated a Tentauri pair. They keep one of them at a yard to make the other work. The one outside hails you alone, and doesn't sound like a Tentauri should.</text>
+		<choice text="Get the other one out.">
+			<outcome><text>You hit the yard.</text><fight squad="mecha-expansion" preys="yes" then="TENTAURI_REUNITED"/></outcome>
+		</choice>
+		<choice text="Buy the other one's release." requires="mawjig:4.84">
+			<outcome><text>The yard boss takes the Mawjig. "Business is business." The pair are together again, and they both come aboard.</text><mawjig amount="-4.84"/><crew race="tentauri"/><crew race="tentauri"/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="TENTAURI_REUNITED" title="Together" kind="message">
+		<text>Two voices, in step again. "We will fly with you. Both of us. For as long as you are flying."</text>
+		<choice text="Continue...">
+			<outcome><crew race="tentauri"/><crew race="tentauri"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Tentauri, Abandoned: heavily shielded and calm (Tentauri 7). -->
+	<event id="TENTAURI_ABANDONED_ASLEEP" title="Asleep" kind="items" races="tentauri" states="Abandoned" weight="1.2">
+		<text>A Tentauri seedpod drifts in the abandoned cluster, its shields down to almost nothing. Inside, a pair of Tentauri sleep, waiting for someone to come back for them.</text>
+		<choice text="Wake them.">
+			<outcome><text>They wake slowly, together. When they understand, they ask to fly with you, both of them.</text><crew race="tentauri"/><crew race="tentauri"/></outcome>
+		</choice>
+		<choice text="Tow the seedpod into your squad.">
+			<outcome><text>They wake as you tow, and decide to stay with their ship, in your squad.</text><ship design="tentauri-scout"/></outcome>
+		</choice>
+		<choice text="Let them sleep."/>
+	</event>
+
+	<event id="TENTAURI_ABANDONED_CALM" title="The Calm" kind="items" races="tentauri" states="Abandoned" weight="1">
+		<text>This Tentauri region is empty, but it is still as calm as the Tentauri left it. Its shields still keep everything else out.</text>
+		<choice text="Rest inside the calm.">
+			<outcome><text>Nothing touches you here. Your crews rest and repair.</text><repair/></outcome>
+		</choice>
+		<choice text="Take the shield generators.">
+			<outcome><text>The calm ends when the generators come out. They convert well.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Let {crew} study the generators." requires="crew:tentauri">
+			<outcome><text>{crew} works out how the generators were tuned, and tunes your shields the same way.</text><upgrade/></outcome>
+		</choice>
+	</event>
+</events>

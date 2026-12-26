@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Thorn", bands 4-6: an alternate Warden: a Tendril Beam behind two Coils. -->
+<loadout id="thorn" ship="tentauri-warden" name="Tentauri Thorn" class="Thorn" inherit="patch" hull="11">
+	<reactor type="pool" level="14"/>
+	<description>A Warden with more thorns than shell.</description>
+	<system id="weapons" tile="-2,-2" level="4" wall="west"/>
+	<weapons>
+		<weapon id="tendril-beam" mount="3"/>
+		<weapon id="coil" mount="4"/>
+		<weapon id="coil" mount="1"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Tendril Beam" weight="0.8"/>
+		<target system="weapons" weapon="Coil" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="Tendril Beam" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

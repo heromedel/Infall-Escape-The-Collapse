@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Torch", bands 5-6: the Torch fire bomb on Weapons A and a light missile on B. -->
+<loadout id="torch" ship="pirate-hijacker" name="Pirate Torch" class="Torch" inherit="patch" hull="14" missiles="8">
+	<description>A Hijacker that burns ships out before it boards them.</description>
+	<weapons>
+		<weapon id="gat-x2" mount="3" system="A"/>
+		<weapon id="gat-m1" mount="4" system="B"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Gat X2" weight="0.8"/>
+		<target system="weapons" weapon="Gat M1" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="Gat X2" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

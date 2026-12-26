@@ -14,7 +14,7 @@
 	<event id="HAZARD_ASTEROID_MINERS" title="The Miners' Rig" kind="hazard" hazard="asteroids" weight="1">
 		<text>A mining rig is pinned between two drifting asteroids, its crew trapped inside. Every time the rocks shift, its hull groans a little louder.</text>
 		<choice text="Push the rocks apart with your hulls.">
-			<outcome><text>It costs your hulls, but the rig comes free. One of the miners asks to come with you, and the rest send you their ore.</text><hull amount="-4"/><crew race="region"/><mawjig size="low"/></outcome>
+			<outcome><text>It costs your hulls, but the rig comes free. One of the miners asks to come with you, and the rest send you their ore.</text><hull amount="-4"/><crew race="region"/><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Shoot the smaller rock apart.">
 			<outcome weight="2"><text>The rock shatters, and the rig drifts clear. The miners send you their ore as thanks.</text><mawjig size="medium"/></outcome>
@@ -33,7 +33,7 @@
 		<text>One asteroid here is hollow. Someone has cut a hatch into it, and sealed it again.</text>
 		<choice text="Cut the hatch open.">
 			<outcome weight="2"><text>It's a smuggler's cache, and the smugglers aren't coming back for it.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
-			<outcome weight="1"><text>It's a smuggler's cache, and it's trapped. The blast scars your hull.</text><hull amount="-5"/><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>It's a smuggler's cache, and it's trapped. The blast scars your hull.</text><hull amount="-5"/><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Scan it before you cut." requires="system:sensors">
 			<outcome><text>Your scan finds the trap. You cut around it and take everything.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
@@ -51,7 +51,7 @@
 	<event id="HAZARD_SUN_SKIMMING" title="Skimming the Star" kind="hazard" hazard="sun" weight="1">
 		<text>Your converters could pull a great deal from the star's corona, if you dived in close. Its flares are already licking at your ships out here.</text>
 		<choice text="Dive in close.">
-			<outcome><text>The heat scorches your hulls, but your converters drink their fill.</text><hull amount="-4"/><mawjig size="medium"/></outcome>
+			<outcome><text>The heat scorches your hulls, but your converters drink their fill.</text><hull amount="-4"/><mawjig size="high"/></outcome>
 		</choice>
 		<choice text="Let {crew} shield the dive." requires="crew_with:tentauri:supershield">
 			<outcome><text>{crew} holds a Supershield between your ships and the star all the way in and all the way out. Not a mark on you.</text><mawjig size="medium"/></outcome>
@@ -126,7 +126,7 @@
 	<event id="HAZARD_ION_DARK_SHIPS" title="Dark Ships" kind="hazard" hazard="ion_storm" weight="1">
 		<text>The storm has knocked a whole convoy dark. Its ships drift with their crews inside, waiting for power. Scavengers are already moving in on the nearest.</text>
 		<choice text="Drive off the scavengers.">
-			<outcome><text>The scavengers are as weak in the storm as you are, and they don't like it either.</text><fight squad="terran-scrappers" then="HAZARD_ION_CONVOY_PAID"/></outcome>
+			<outcome><text>The scavengers are as weak in the storm as you are, and they don't like it either.</text><fight squad="terran-scavengers" then="HAZARD_ION_CONVOY_PAID"/></outcome>
 		</choice>
 		<choice text="Restart the convoy from your AZC." requires="system:azc">
 			<outcome><text>You run conduits to the nearest ships. Your ZeroPoint Core brings them back to life. The convoy's guns come on and the scavengers leave. Its captains pay you, and one of their crew asks to fly with you.</text><mawjig size="low"/><crew race="region"/></outcome>
@@ -197,7 +197,7 @@
 
 "How long was I under? Never mind. My crew left a cache in the next system before we ran. If anyone's alive, they'll be there. If no one is, it's yours."</text>
 		<choice text="Take them to the cache.">
-			<outcome><text>You find it where they said. Someone else found it first.</text><fight squad="terran-scrappers" then="CHAIN_SLEEPER_CACHE"/></outcome>
+			<outcome><text>You find it where they said. Someone else found it first.</text><fight squad="terran-scavengers" then="CHAIN_SLEEPER_CACHE"/></outcome>
 		</choice>
 		<choice text="Take them aboard, and forget the cache.">
 			<outcome><text>"Fair enough. I'd rather be alive than rich." They join your crew.</text><crew race="region"/></outcome>

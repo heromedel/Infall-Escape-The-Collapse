@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Raider", bands 4-6: a gun-heavy pirate alternate: Chase and Fang, two shield layers. -->
+<loadout id="raider" ship="packrunner" name="Lykario Raider" class="Raider" inherit="patch" hull="12">
+	<reactor type="pool" level="12"/>
+	<description>A Packrunner that stopped boarding and started shooting.</description>
+	<system id="shields" tile="2,-1" level="4" wall="east"/>
+	<system id="weapons" tile="1,-3" level="3" wall="north"/>
+	<weapons>
+		<weapon id="chase" mount="3"/>
+		<weapon id="fang" mount="4"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Chase" weight="0.8"/>
+		<target system="weapons" weapon="Fang" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="Chase" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

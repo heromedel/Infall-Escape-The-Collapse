@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Ember Picket", bands 4-6: a doomed Senti's fire beams (Senti, fire cannot hurt them). -->
+<loadout id="ember" ship="relay-picket" name="Senti Ember Picket" class="Ember Picket" inherit="patch" hull="12">
+	<reactor type="pool" level="11"/>
+	<description>A Senti picket that sets ships alight; its crew don't burn.</description>
+	<system id="weapons" tile="-1,-1" level="4" wall="west"/>
+	<weapons>
+		<weapon id="2b-01-f1" mount="1"/>
+		<weapon id="3b-01-f1" mount="2"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="2B 01 F1" weight="0.8"/>
+		<target system="weapons" weapon="3B 01 F1" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="2B 01 F1" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

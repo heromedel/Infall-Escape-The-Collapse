@@ -239,6 +239,12 @@ func assign_stations() -> void:
 
 ## Puts every crew member who is aboard at their station, on a free tile. Used when a fight or a cluster starts.
 func place_crew_at_stations() -> void:
+	# Everyone steps off their tile first, so who gets which tile depends only on the crew list and not on where the
+	# last fight left them: a loaded game then places its crew as the game it was saved from does.
+	for member in crew:
+		if not member.dead and member.ship == self:
+			member.cell = NO_CELL
+			member.destination = NO_CELL
 	for member in crew:
 		if member.dead or member.ship != self:
 			continue
@@ -1461,6 +1467,9 @@ func begin_encounter() -> void:
 	mind_cooldown = 0
 	for system in systems:
 		system.hacked_ticks = 0
+		system.manned_by = null
+		system.manned_count = 0
+		system.was_damaged = system.damage > 0
 	for member in crew:
 		member.end_mind_control()
 	charging_escape = false
@@ -1469,6 +1478,15 @@ func begin_encounter() -> void:
 		slot.charge = 0.0
 		slot.clear_target()
 		slot.shots_left = 0
+		slot.shot_timer = 0
+	# Nothing half done in the last fight carries into this one, as nothing of it is in a save
+	for member in crew:
+		member.shot_ticks = 0
+		member.shot_flight = 0
+		member.task = "idle"
+	for room in rooms:
+		if room.fires.is_empty():
+			room.fire_system_damage = 0.0
 	for door in doors:
 		door.health = door_max_health()
 		door.held_open = false
@@ -1497,7 +1515,7 @@ func to_save() -> Dictionary:
 	data["rooms"] = []
 	for room in rooms:
 		if room.oxygen < 1.0 or not room.fires.is_empty() or not room.breaches.is_empty() or room.infection > 0.0 or not room.scorch.is_empty():
-			data.rooms.append({"index": room.index, "oxygen": room.oxygen, "infection": room.infection,
+			data.rooms.append({"index": room.index, "oxygen": room.oxygen, "infection": room.infection, "fire_damage": room.fire_system_damage,
 					"fires": room.fires.keys().map(func(cell): return [cell.x, cell.y, room.fires[cell]]),
 					"breaches": room.breaches.keys().map(func(cell): return [cell.x, cell.y, room.breaches[cell]]),
 					"scorch": room.scorch.keys().map(func(cell): return [cell.x, cell.y])})
@@ -1572,6 +1590,7 @@ static func from_save(data: Dictionary, ship_side: int) -> Ship:
 		var room: ShipRoom = ship.rooms[index]
 		room.oxygen = float(entry.get("oxygen", 1.0))
 		room.infection = float(entry.get("infection", 0.0))
+		room.fire_system_damage = float(entry.get("fire_damage", 0.0))
 		for fire in entry.get("fires", []):
 			room.fires[Vector2i(int(fire[0]), int(fire[1]))] = float(fire[2])
 		for breach in entry.get("breaches", []):

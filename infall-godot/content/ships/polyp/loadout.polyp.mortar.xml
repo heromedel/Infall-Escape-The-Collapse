@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Wart", bands 2: the Flesh Mortar flak in place of its missile. -->
+<loadout id="mortar" ship="polyp" name="Malphen Wart" class="Wart" inherit="patch" hull="6">
+	<reactor type="pool" level="5"/>
+	<description>A Polyp that spits gristle.</description>
+	<system id="weapons" tile="0,-1" level="2" wall="north"/>
+	<weapons>
+		<weapon id="flesh-mortar" mount="1"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Sinew Flak" weight="0.8"/>
+		<target system="weapons" weapon="Sinew Flak" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

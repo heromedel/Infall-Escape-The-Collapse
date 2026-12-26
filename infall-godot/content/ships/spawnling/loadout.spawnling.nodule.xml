@@ -2,11 +2,11 @@
 <!-- A player starting ship (B3), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's morning review.
      A patch of an enemy design, given a player's hull (30, as the Outrider and every genre starting ship) and three crew. -->
 <!-- Malphen "Nodule": the Cyst as a starting ship (ship names are growths, race profile, Likely). Flesh Mortar and
-     Bone Flak on one level 2 weapon system, and a level 1 Lymph Gland beside the Growth Organ (GDD 8S), so a jump
+     Bone Flak on one level 3 weapon system (2 + 1 power), and a level 1 Lymph Gland beside the Growth Organ (GDD 8S), so a jump
      heals everyone aboard. -->
 <loadout id="nodule" ship="spawnling" name="Malphen Nodule" class="Nodule" inherit="patch" hull="30" missiles="8">
 	<description>A small growth that broke away from the mass, with its own mind, or something like one.</description>
-	<system id="weapons" tile="1,-2" level="2" wall="north"/>
+	<system id="weapons" tile="1,-2" level="3" wall="north"/>
 	<system id="lymph-gland" tile="-2,1" level="1" wall="west"/>
 	<weapons>
 		<weapon id="flesh-mortar" mount="3"/>

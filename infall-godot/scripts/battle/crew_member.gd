@@ -154,6 +154,8 @@ func to_save() -> Dictionary:
 	# Someone held in their ship's array, or still regrowing in its Growth Organ, is still held after a Continue
 	if offline or regrowing:
 		data["held"] = {"offline": offline, "regrowing": regrowing, "ticks": rebroadcast_ticks}
+	if kills > 0:
+		data["kills"] = kills
 	return data
 
 
@@ -164,6 +166,7 @@ static func from_save(data: Dictionary) -> CrewMember:
 	for skill in saved_xp:
 		member.xp[skill] = float(saved_xp[skill])
 	member.station_room = int(data.get("station", -1))
+	member.kills = int(data.get("kills", 0))
 	member.station_preference = String(data.get("post", ""))     # the console they man: without it a loaded ship gave a newcomer a console already taken
 	member.contract_id = int(data.get("contract", 0))
 	var held: Dictionary = data.get("held", {})

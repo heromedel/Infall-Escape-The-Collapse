@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Bloom", bands 6-8: a Brood Swarm, a Marrow Lance (alpha weapons, 2026-12-26) and Bone Flak; two shield layers; weapons 6. -->
+<loadout id="bloom" ship="spawnling" name="Malphen Bloom" class="Bloom" inherit="patch" hull="20" missiles="10">
+	<reactor type="pool" level="14"/>
+	<description>A Malphen growth in full bloom, shedding swarms.</description>
+	<system id="shields" tile="-1,-2" level="4" wall="north"/>
+	<system id="weapons" tile="1,-2" level="6" wall="north"/>
+	<weapons>
+		<weapon id="brood-swarm" mount="3"/>
+		<weapon id="marrow-lance" mount="4"/>
+		<weapon id="bone-flak" mount="1"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Brood Swarm" weight="0.8"/>
+		<target system="weapons" weapon="Marrow Lance" weight="0.85"/>
+		<target system="weapons" weapon="Brood Swarm" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

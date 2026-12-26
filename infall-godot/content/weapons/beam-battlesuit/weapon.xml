@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Ship Designs, Ai-Generated-Proposal (2026-12-26): alpha weapon set (Manager: Production's goal of 64), for a
+     role the Mecha lacked, in the Mecha naming style (race profile). Race profile 10, high tech: EVB Docks with beam battlesuits. Priced as the genre's larger beam drone (docs/reference/drone-prices.md, 14.52), as the laser battlesuit is priced as the 1-damage drone (12.11); cost per launch 0.22 plus the heavier arm, 0.27. No art yet: the game's missing-art fallback until Infall: Arty draws it. Charge time and price built from
+     parts (GDD 8E, docs/reference/weapon-budget-table.md); cost per volley from docs/reference/mawjig-cost-table.md.
+     Bands: 5-8. -->
+<weapon id="beam-battlesuit" name="Beam Battlesuit" race="mecha" tech="mechanical" type="suit" power="0" shots="1" damage="2" charge="5.0" cost="0.27" price="14.52" colour="#c35bff" bands="5-8" suit_shot_every="5.0" suit_oxygen="30">
+	<description>An EVB battlesuit with a heavy arm beam: 2 damage a shot, slower than the laser suit. Each launch uses a new suit and carries about six shots of air.</description>
+</weapon>

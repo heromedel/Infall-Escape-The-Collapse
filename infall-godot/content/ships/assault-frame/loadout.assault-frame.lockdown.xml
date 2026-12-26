@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Frame", bands 6-7: a lockdown bomb to seal a room, a light laser and a breach missile. -->
+<loadout id="lockdown" ship="assault-frame" name="Lockdown Frame" class="Lockdown" inherit="patch" hull="14" missiles="6">
+	<description>An Assault Frame that locks a room shut, then opens it to space.</description>
+	<system id="weapon-pod" tile="4,-2" level="6" wall="east" own_power="5"/>
+	<weapons>
+		<weapon id="lb-sr-lockdown-bomb" mount="1"/>
+		<weapon id="ts-st-light-laser" mount="2"/>
+		<weapon id="ss-st-breach-missile" mount="3"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="LB-SR Lockdown Bomb" weight="0.8"/>
+		<target system="weapons" weapon="TS-ST Light Laser" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="LB-SR Lockdown Bomb" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

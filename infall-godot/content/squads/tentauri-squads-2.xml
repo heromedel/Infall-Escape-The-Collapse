@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha squad set (Manager, 2026-12-26: Production's goal of about 105 squads, 15 a race by state, plus convoys and
+     finals), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. Races with the fewest
+     squads first. Conduct numbers come from conduct-by-state.xml for the squad's first state. Sizes follow the game's
+     existing scale where possible (Infall: Eco F22-F30: one ship in bands 1-2, a pair from band 3), not the larger
+     mid-band pairs of tonight's first batches. -->
+<squads>
+	<squad id="tentauri-patrol" name="Tentauri Patrol" race="tentauri" faction="tentauri" where_races="tentauri" where_states="Core,Doing Fine">
+		<tier bands="1-2"><ship design="tentauri-scout.pappus" count="1"/></tier>
+		<tier bands="3"><ship design="tentauri-scout" count="1"/></tier>
+		<tier bands="4-6"><ship design="tentauri-warden.thorn" count="1"/><ship design="tentauri-scout.bramble" count="0-1"/></tier>
+		<tier bands="7-8"><ship design="tentauri-warden.seedcase" count="1"/><ship design="tentauri-warden" count="1"/></tier>
+		<conduct surrender_chance="60" surrender_hull="0.4" escape_chance="70" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
+		<description>Tentauri watching their own lanes, polite and unhurried.</description>
+	</squad>
+	<squad id="tentauri-joint-operation" name="Tentauri Joint Operation" race="tentauri" faction="tentauri" where_races="any" where_states="Struggling">
+		<tier bands="1-2"><ship design="tentauri-scout.pappus" count="1"/></tier>
+		<tier bands="3"><ship design="tentauri-scout.husk" count="1"/></tier>
+		<tier bands="4-6"><ship design="tentauri-warden" count="1"/><ship design="spear-grass.seedling" count="1"/></tier>
+		<tier bands="7-8"><ship design="tentauri-warden.vanguard" count="1"/><ship design="spear-grass" count="1"/></tier>
+		<conduct surrender_chance="65" surrender_hull="0.4" escape_chance="65" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
+		<description>Tentauri working with whoever will work with them. They'd like that to be you.</description>
+	</squad>
+	<squad id="tentauri-border-watch" name="Tentauri Border Watch" race="tentauri" faction="tentauri" where_races="tentauri" where_states="Border">
+		<tier bands="1-2"><ship design="tentauri-scout.pappus" count="1"/></tier>
+		<tier bands="3"><ship design="spear-grass.seedling" count="1"/></tier>
+		<tier bands="4-6"><ship design="spear-grass" count="1"/><ship design="tentauri-scout.husk" count="1"/></tier>
+		<tier bands="7-8"><ship design="spear-grass.thicket" count="1"/><ship design="tentauri-warden.thorn" count="1"/></tier>
+		<conduct surrender_chance="55" surrender_hull="0.4" escape_chance="70" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
+		<description>Tentauri at the edge of their space, letting most through and turning a few back.</description>
+	</squad>
+	<squad id="tentauri-fleeing-band" name="Tentauri Drifting Seeds" race="tentauri" faction="tentauri" where_races="tentauri,any" where_states="Collapsing,Doomed">
+		<tier bands="1-2"><ship design="tentauri-scout.pappus" count="1"/></tier>
+		<tier bands="3"><ship design="tentauri-scout.husk" count="1"/></tier>
+		<tier bands="4-6"><ship design="tentauri-scout.bramble" count="1"/><ship design="tentauri-scout.pappus" count="1"/></tier>
+		<tier bands="7-8"><ship design="tentauri-warden.tender" count="1"/><ship design="tentauri-scout.bramble" count="1"/></tier>
+		<conduct surrender_chance="60" surrender_hull="0.4" escape_chance="70" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
+		<description>Tentauri scattering ahead of the collapse like seeds on the wind. They want only to pass.</description>
+	</squad>
+	<squad id="tentauri-gleaners" name="Tentauri Gleaners" race="tentauri" faction="tentauri" where_races="any" where_states="Abandoned,Unclaimed">
+		<tier bands="1-2"><ship design="tentauri-scout.pappus" count="1"/></tier>
+		<tier bands="3"><ship design="tentauri-scout" count="1"/></tier>
+		<tier bands="4-6"><ship design="tentauri-warden.tender" count="1"/></tier>
+		<tier bands="7-8"><ship design="tentauri-warden.tender" count="1"/><ship design="tentauri-scout.bramble" count="1"/></tier>
+		<conduct surrender_chance="60" surrender_hull="0.4" escape_chance="70" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
+		<description>Tentauri gathering what an abandoned cluster still has to give.</description>
+	</squad>
+	<squad id="tentauri-resistance" name="Tentauri Rooted" race="tentauri" faction="tentauri" where_races="tentauri" where_states="Occupied">
+		<tier bands="1-2"><ship design="tentauri-scout.pappus" count="1"/></tier>
+		<tier bands="3"><ship design="tentauri-scout.husk" count="1"/></tier>
+		<tier bands="4-6"><ship design="spear-grass" count="1"/><ship design="tentauri-scout.husk" count="1"/></tier>
+		<tier bands="7-8"><ship design="spear-grass.thicket" count="1"/><ship design="tentauri-warden.thorn" count="1"/></tier>
+		<conduct surrender_chance="60" surrender_hull="0.4" escape_chance="70" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
+		<description>Tentauri who will not be moved from their own space, quietly making it costly to stay.</description>
+	</squad>
+	<squad id="tentauri-mercenaries" name="Tentauri Fellow Travellers" race="tentauri" faction="tentauri" where_races="any" where_states="Struggling,Doomed,Refugee">
+		<tier bands="1-2"><ship design="tentauri-scout.pappus" count="1"/></tier>
+		<tier bands="3"><ship design="tentauri-scout" count="1"/></tier>
+		<tier bands="4-6"><ship design="tentauri-warden" count="1"/></tier>
+		<tier bands="7-8"><ship design="tentauri-warden.seedcase" count="1"/></tier>
+		<conduct surrender_chance="65" surrender_hull="0.4" escape_chance="65" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
+		<description>Tentauri flying with another fleet for a while (GDD 7G: joining a fleet rather than being sold).</description>
+	</squad>
+	<squad id="tentauri-at-war" name="Tentauri Wall" race="tentauri" faction="tentauri" where_races="tentauri" where_states="At War">
+		<tier bands="2-3"><ship design="tentauri-scout" count="1"/></tier>
+		<tier bands="4-5"><ship design="tentauri-warden.thorn" count="1"/><ship design="spear-grass.seedling" count="1"/></tier>
+		<tier bands="6"><ship design="tentauri-warden.seedcase" count="1"/></tier>
+		<tier bands="7-8"><ship design="tentauri-warden.seedcase" count="1"/><ship design="spear-grass.thicket" count="1"/></tier>
+		<conduct surrender_chance="60" surrender_hull="0.4" escape_chance="70" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
+		<description>Tentauri at war, which they avoid: they hold the line rather than take ground.</description>
+	</squad>
+</squads>

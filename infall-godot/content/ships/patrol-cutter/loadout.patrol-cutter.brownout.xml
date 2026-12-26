@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Brownout Cutter", bands 4-5: an ion gun (Brownout) and a light laser. -->
+<loadout id="brownout" ship="patrol-cutter" name="GATOS Brownout Cutter" class="Brownout" inherit="patch" hull="13">
+	<description>A patrol cutter that shuts your systems off before it asks questions.</description>
+	<weapons>
+		<weapon id="gat-i2" mount="3"/>
+		<weapon id="gat-2-1" mount="4"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Gat I2" weight="0.8"/>
+		<target system="weapons" weapon="Gat 2.1" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="Gat I2" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>

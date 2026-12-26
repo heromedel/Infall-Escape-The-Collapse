@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: the second round of state events, last part: the Mecha,
+     two more each for Struggling, Doomed, Border, Refugee, Occupied and Abandoned. Every text and every design
+     choice is Ai-Generated-Proposal (2026-12-26), checked against docs/lore-facts.md and docs/race-profiles.md
+     (Mecha 1-9 and Character), for heromedel's review. The Mecha are the only occupier (GV 2E), so their Occupied
+     events fit any occupied cluster, with {race} naming the people who lived there. -->
+<events>
+	<!-- Mecha, Struggling: trades or surrenders they can profit from (Mecha 3); greedy, competitive, they enjoy
+	     victory (Character). -->
+	<event id="MECHA_STRUGGLING_THE_WAGER" title="The Wager" kind="neutral" races="mecha" states="Struggling" weight="1.2">
+		<text>A Mecha yard boss is short of Mawjig and long on confidence. "My champion against your squad. Win and I pay double your stake. Lose and I keep it. Fair?"</text>
+		<choice text="Take the wager." requires="mawjig:2.42">
+			<outcome><text>"Excellent!" The champion's frame drops out of its cradle.</text><mawjig amount="-2.42"/><fight squad="mecha-lone-frame" then="MECHA_WAGER_WON"/></outcome>
+		</choice>
+		<choice text="Let {crew} fight the champion alone." requires="crew_with:mecha:servicing-core,evb-dock">
+			<outcome><text>{crew} and the champion go at it suit to suit while both crews bet on the side. {crew} comes back dented and very pleased. The yard boss pays up, grumbling.</text><crew_hurt amount="30"/><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"No sense of fun," the yard boss says. "No wonder you're losing."</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_WAGER_WON" title="Paid Double" kind="message">
+		<text>The yard boss pays double, exactly as promised. "Rematch? No? Pity."</text>
+		<choice text="Continue...">
+			<outcome><mawjig amount="4.84"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_STRUGGLING_SPARE_SUITS" title="Spare Suits" kind="neutral" races="mecha" states="Struggling" weight="1">
+		<text>A Mecha yard has more battlesuits than pilots now. "Suits, weapons, parts. Everything must go. Well. Everything must go for a good price."</text>
+		<choice text="Buy one of their heavy weapons." requires="mawjig:3.63">
+			<outcome><text>It's built to tear hulls apart, and not much else. That's enough.</text><mawjig amount="-3.63"/><weapon tier="mid" race="mecha"/></outcome>
+		</choice>
+		<choice text="Buy suit parts for your EVB Dock." requires="system:evb-dock" also="mawjig:1.81">
+			<outcome><text>The yard's suit parts fit your dock perfectly. It comes out the better for them.</text><mawjig amount="-1.81"/><upgrade/></outcome>
+		</choice>
+		<choice text="Move on."/>
+	</event>
+
+	<!-- Mecha, Doomed: still expect at least the appearance of an advantage; more inclined to teamwork when their
+	     survival depends on it (Mecha 4). They breathe, and suffocation is their key weakness (Mecha 9). -->
+	<event id="MECHA_DOOMED_LAST_CONTEST" title="The Last Contest" kind="hostile" races="mecha" states="Doomed" weight="1.2" unique="yes">
+		<text>A Mecha yard boss hails you, cheerful as ever. "Galaxy's ending. I want one last real contest before it does. Beat me, and my best frame is yours. I won't be needing it."</text>
+		<choice text="Accept the contest.">
+			<outcome><text>"Now that's the spirit!"</text><fight squad="mecha-last-stand" then="MECHA_LAST_CONTEST_WON"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Shame. I'll find someone else. There's always someone."</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_LAST_CONTEST_WON" title="The Best Frame" kind="message">
+		<text>The yard boss hails you from a wrecked frame, laughing. "Good contest! The best one. Take it. I mean it." Their best frame falls in with your squad.</text>
+		<choice text="Continue...">
+			<outcome><ship design="light-attack-frame"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_DOOMED_NO_AIR" title="No Air" kind="distress" races="mecha" states="Doomed" weight="1">
+		<text>A Mecha frame's life support has failed, and its pilot is running out of air. They hail you, still trying to sound like they're in charge.
+
+"Here's the deal. You give me air. I give you something. We'll work out what later."</text>
+		<choice text="Take them aboard.">
+			<outcome><text>They come aboard gasping and immediately start negotiating their share of everything. They're crew now.</text><crew race="mecha"/></outcome>
+		</choice>
+		<choice text="Let {crew} share their air." requires="crew:azurethea">
+			<outcome><text>{crew} crosses to the frame, and the air turns sweet around them. The pilot is so grateful they forget to negotiate. They give you the frame instead.</text><ship design="light-attack-frame" hull="6"/></outcome>
+		</choice>
+		<choice text="Strip the frame once they're gone.">
+			<outcome><text>You wait. It doesn't take long. The frame converts very well.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<!-- Mecha, Border: criminals hide in Mecha border clusters; criminals developing empty clusters just makes them
+	     better to take later (Mecha 7, 8). Inner Mecha battle each other if one side appears weak (Mecha 7). -->
+	<event id="MECHA_BORDER_THE_NEST" title="The Nest" kind="neutral" races="mecha" states="Border" weight="1.2">
+		<text>A crew of criminals has spent years building up an empty cluster just across the Mecha border. A Mecha scout hails you. "They've done all the work. Help me take it now, and you get a share."</text>
+		<choice text="Help take it.">
+			<outcome><text>The criminals fight for what they built.</text><fight squad="terran-pirates" then="MECHA_NEST_TAKEN"/></outcome>
+		</choice>
+		<choice text="Warn the criminals.">
+			<outcome><text>The criminals pack up and run. One of them stays with you, grateful. The Mecha scout is not grateful at all.</text><crew race="region"/></outcome>
+		</choice>
+		<choice text="Stay out of it."/>
+	</event>
+
+	<event id="MECHA_NEST_TAKEN" title="Taken" kind="message">
+		<text>The Mecha scout pays your share exactly. "Pleasure. Somebody else builds, we take. Best way to grow."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_BORDER_LOOKS_WEAK" title="Looking Weak" kind="distress" races="mecha" states="Border" weight="1">
+		<text>A damaged Mecha frame is being hunted by its own side. To them, it looks weak, and weak means fair game. Its pilot hails you. "Cover me and I'll owe you. I hate owing anyone."</text>
+		<choice text="Cover them.">
+			<outcome><text>The hunters don't care whose side you're on.</text><fight squad="mecha-light-attack" then="MECHA_WEAK_COVERED"/></outcome>
+		</choice>
+		<choice text="Join the hunters.">
+			<outcome><text>The frame doesn't last long. The hunters share it with you, fairly.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Stay out of it."/>
+	</event>
+
+	<event id="MECHA_WEAK_COVERED" title="Owed" kind="message">
+		<text>The pilot hails you, sulking. "Fine. I owe you. I'll fly with you until I don't." They climb out of their wreck and into your squad.</text>
+		<choice text="Continue...">
+			<outcome><crew race="mecha"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Mecha, Refugee: not likely to become refugees unless desperate, and then more likely raiders (Mecha 5). -->
+	<event id="MECHA_REFUGEE_NOT_REFUGEES" title="Not Refugees" kind="hostile" races="mecha" states="Refugee" weight="1.2">
+		<text>A group of Mecha frames has joined a convoy of {refugees}, claiming to be refugees too. They are not refugees. They are waiting for the convoy to reach empty space.</text>
+		<choice text="Warn the convoy.">
+			<outcome><text>The frames drop the act.</text><fight squad="mecha-desperate-raiders" then="MECHA_CONVOY_THROUGH"/></outcome>
+		</choice>
+		<choice text="Let {crew} call their bluff in Mecha code." requires="crew:mecha">
+			<outcome><text>{crew} tells the frames, in Mecha code, exactly what will happen if they try it. They decide there's easier prey elsewhere. The convoy never knows. One of the refugees asks to stay with you anyway.</text><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Stay out of it."/>
+	</event>
+
+	<event id="MECHA_REFUGEE_TRADE_IN" title="Trade-In" kind="neutral" races="mecha" states="Refugee" weight="1">
+		<text>The Mecha yard here offers {refugees} passage, in exchange for their ships. The refugees are taking it, because they have nothing else. One of them hails you. "You'd pay more than the Mecha would, wouldn't you?"</text>
+		<choice text="Buy their ship." requires="mawjig:4.84">
+			<outcome><text>You pay more than the Mecha would. The ship joins your squad, and its owner joins your crew to keep flying it.</text><mawjig amount="-4.84"/><ship design="pirate-scrapper"/><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Let {crew} get them a better deal." requires="crew_with:mecha:servicing-core,evb-dock">
+			<outcome><text>{crew} talks the yard boss into giving the refugees passage and keeping their ships out of it. The refugees are so grateful one of them joins your crew.</text><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Move on."/>
+	</event>
+
+	<!-- Mecha, Occupied: the occupied race lives on as resistance, prisoners or refugees; stores nearly barren (GDD
+	     2R). -->
+	<event id="MECHA_OCCUPIED_CURFEW" title="Curfew" kind="neutral" races="mecha" states="Occupied" weight="1.2">
+		<text>The Mecha have a curfew here. A {race} trader was caught out after it, and a Mecha patrol is deciding what to do about it. The trader sees you and hails, very quietly. "Please."</text>
+		<choice text="Pay the trader's fine." requires="mawjig:1.81">
+			<outcome><text>The patrol takes the Mawjig. "Business is business." The trader is free, and gives you everything they were carrying.</text><mawjig amount="-1.81"/><mawjig size="low"/><reveal/></outcome>
+		</choice>
+		<choice text="Take the trader from the patrol.">
+			<outcome><text>"A challenge? Excellent."</text><fight squad="mecha-expansion" then="MECHA_CURFEW_TRADER"/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="MECHA_CURFEW_TRADER" title="After Curfew" kind="message">
+		<text>The trader is still shaking when they come aboard. "I'm not going back. If you'll have me, I'll work."</text>
+		<choice text="Continue...">
+			<outcome><crew race="region"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MECHA_OCCUPIED_SPOILS" title="The Spoils" kind="neutral" races="mecha" states="Occupied" weight="1">
+		<text>The Mecha garrison is auctioning off everything it took from the {race}. A Mecha auctioneer hails every ship in range. "Everything must go. Bid high. Bid often."</text>
+		<choice text="Bid on a weapon." requires="mawjig:3.63">
+			<outcome><text>You win it. The auctioneer congratulates you on your victory.</text><mawjig amount="-3.63"/><weapon tier="mid"/></outcome>
+		</choice>
+		<choice text="Let {crew} rig the bidding." requires="crew:mecha" also="mawjig:1.81">
+			<outcome><text>{crew} bids in bursts of Mecha code until every other bidder thinks the lot is cursed. You win it cheap.</text><mawjig amount="-1.81"/><weapon tier="mid"/></outcome>
+		</choice>
+		<choice text="Buy back what belongs to the {race}." requires="mawjig:2.42">
+			<outcome><text>You buy a crate of the {race}'s own records and give it back to them. A {race} pilot finds you afterwards and asks to join your crew.</text><mawjig amount="-2.42"/><crew race="region"/><reveal/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<!-- Mecha, Abandoned: battlesuits vanish when taken off, recycled into a little energy (Mecha 6), so a field of
+	     suits is suits still being worn. -->
+	<event id="MECHA_ABANDONED_STILL_WORN" title="Still Worn" kind="items" races="mecha" states="Abandoned" weight="1.2">
+		<text>A field of Mecha battlesuits drifts here, still worn. A battlesuit vanishes when it is taken off, so every one of these still has its pilot inside. Most of them ran out of air long ago. One of them hasn't.</text>
+		<choice text="Bring the living one in.">
+			<outcome><text>They're barely breathing when you get them aboard. When they can talk, they ask what you'll pay them to stay. They stay anyway.</text><crew race="mecha"/></outcome>
+		</choice>
+		<choice text="Salvage the field.">
+			<outcome><text>You salvage the suits. Nobody aboard talks about it afterwards.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Leave them."/>
+	</event>
+
+	<event id="MECHA_ABANDONED_BETTING_HALL" title="The Betting Hall" kind="items" races="mecha" states="Abandoned" weight="1">
+		<text>An abandoned Mecha betting hall still holds the stakes from its last night of contests, locked in its vault. The vault's defences are still awake.</text>
+		<choice text="Break into the vault.">
+			<outcome><text>The defences hit your hull hard, but the vault opens.</text><hull amount="-5"/><mawjig size="high"/></outcome>
+		</choice>
+		<choice text="Open the vault quietly." requires="system:hacking">
+			<outcome><text>You reach into the vault's lock and open it. The defences never wake.</text><mawjig size="high"/></outcome>
+		</choice>
+		<choice text="Read the betting records.">
+			<outcome><text>The records show every contest the hall ever ran, and where its winners went. You can follow their lanes.</text><reveal/></outcome>
+		</choice>
+	</event>
+</events>

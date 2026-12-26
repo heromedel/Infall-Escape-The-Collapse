@@ -500,6 +500,7 @@ func _bring_those_outside_home() -> void:
 	for suit in suits:
 		if not suit.gone:
 			_suit_docks(suit)
+			suit.home.evb_cooldown = 0      # the dock is ready again by the next fight (and a save does not keep the wait)
 	suits.clear()
 	for crossing in crossings:
 		var member: CrewMember = crossing.member
@@ -1036,6 +1037,7 @@ func launch_suit(ship: Ship, target: Ship, target_room: int = -1) -> bool:
 	pilot.in_suit = true
 	pilot.path.clear()
 	ship.suit_out = true
+	ship.suits.append(ship.suits.pop_front())      # a dock with several kinds of suit sends them out in turn
 	suits.append(suit)
 	note("suit_launched", {"ship": ship, "position": suit.position})
 	return true

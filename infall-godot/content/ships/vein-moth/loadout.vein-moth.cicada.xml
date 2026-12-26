@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
+     Infall: Ship Designs, for heromedel's review. -->
+<!-- "Cicada", bands 3: a Vein Moth with a third gun, an Ocellus. -->
+<loadout id="cicada" ship="vein-moth" name="Azurethea Cicada" class="Cicada" inherit="patch" hull="11" missiles="8">
+	<reactor type="pool" level="10"/>
+	<description>A Vein Moth that sings before it strikes.</description>
+	<system id="weapons" tile="1,-2" level="3" wall="north"/>
+	<weapons>
+		<weapon id="stinger" mount="1"/>
+		<weapon id="lantern" mount="2"/>
+		<weapon id="lanternfly" mount="3"/>
+	</weapons>
+	<ai plan="destroy">
+		<target system="shields" weapon="Stinger" weight="0.8"/>
+		<target system="weapons" weapon="Lantern" when="enemyShieldsDown" weight="0.85"/>
+		<target system="weapons" weapon="Stinger" when="enemyShieldsDown" weight="0.8"/>
+	</ai>
+</loadout>
