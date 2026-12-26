@@ -420,7 +420,7 @@ func save_to_disk() -> void:
 	DirAccess.make_dir_recursive_absolute(ProjectSettings.globalize_path("user://saves"))
 	var file := FileAccess.open(SAVE_PATH, FileAccess.WRITE)
 	if file:
-		file.store_string(JSON.stringify(to_save(), "\t"))
+		file.store_string(JSON.stringify(to_save(), "\t", true, true))      # every digit of every number: a loaded run is the saved run exactly
 
 
 static func has_save() -> bool:

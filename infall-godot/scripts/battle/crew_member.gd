@@ -150,7 +150,7 @@ func is_boarding() -> bool:
 
 
 func to_save() -> Dictionary:
-	return {"name": name, "race": race.id, "health": health, "xp": xp.duplicate(), "station": station_room, "contract": contract_id, "rank": rank, "assigned": assigned.duplicate(), "own_assignment": own_assignment, "subtype": subtype}
+	return {"name": name, "race": race.id, "health": health, "xp": xp.duplicate(), "station": station_room, "post": station_preference, "contract": contract_id, "rank": rank, "assigned": assigned.duplicate(), "own_assignment": own_assignment, "subtype": subtype}
 
 
 static func from_save(data: Dictionary) -> CrewMember:
@@ -160,6 +160,7 @@ static func from_save(data: Dictionary) -> CrewMember:
 	for skill in saved_xp:
 		member.xp[skill] = float(saved_xp[skill])
 	member.station_room = int(data.get("station", -1))
+	member.station_preference = String(data.get("post", ""))     # the console they man: without it a loaded ship gave a newcomer a console already taken
 	member.contract_id = int(data.get("contract", 0))
 	member.rank = int(data.get("rank", -1))
 	member.subtype = data.get("subtype", "")

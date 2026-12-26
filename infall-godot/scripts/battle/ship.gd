@@ -214,6 +214,12 @@ func assign_stations() -> void:
 		if not member.station_preference.is_empty():
 			system = system_by(member.station_preference)
 		if member.station_room >= 0 and member.station_room < rooms.size() and system == null:
+			# Posted to a room by hand, or loaded from a save older than "post": the console there is theirs
+			for candidate in CONSOLE_ORDER:
+				var theirs := system_by(candidate)
+				if theirs and theirs.room == member.station_room and not taken.has(theirs):
+					taken.append(theirs)
+					break
 			continue
 		if system == null or taken.has(system):
 			system = null
@@ -1471,9 +1477,20 @@ func to_save() -> Dictionary:
 	for system in systems:
 		data.systems.append({"id": system.def.id, "label": system.label, "level": system.level, "damage": system.damage,
 				"room": system.room, "cell": [system.cell.x, system.cell.y], "wall": system.wall, "own_power": system.own_power, "make": system.make,
-				"power": system.power, "enabled": system.enabled})
+				"power": system.power, "enabled": system.enabled,
+				# What a fight left half done: power that damage took and is owed back, a repair or a sabotage under way
+				"power_lost": system.power_lost, "repair": system.repair_progress, "ion": system.ion, "ion_ticks": system.ion_ticks, "spored": system.spored})
 	for slot in weapons:
-		data.weapons.append({"id": slot.def.id, "mount": slot.mount_id, "powered": slot.powered, "system": weapon_system_of(slot).label if weapon_system_of(slot) else ""})
+		data.weapons.append({"id": slot.def.id, "mount": slot.mount_id, "powered": slot.powered, "system": weapon_system_of(slot).label if weapon_system_of(slot) else "",
+				"power_lost": slot.power_lost, "autofire": slot.autofire})
+	# Rooms as the last fight left them: a save must not put out fires or patch the hull
+	data["rooms"] = []
+	for room in rooms:
+		if room.oxygen < 1.0 or not room.fires.is_empty() or not room.breaches.is_empty() or room.infection > 0.0 or not room.scorch.is_empty():
+			data.rooms.append({"index": room.index, "oxygen": room.oxygen, "infection": room.infection,
+					"fires": room.fires.keys().map(func(cell): return [cell.x, cell.y, room.fires[cell]]),
+					"breaches": room.breaches.keys().map(func(cell): return [cell.x, cell.y, room.breaches[cell]]),
+					"scorch": room.scorch.keys().map(func(cell): return [cell.x, cell.y])})
 	for member in crew:
 		if not member.dead:
 			data.crew.append(member.to_save())
@@ -1512,6 +1529,11 @@ static func from_save(data: Dictionary, ship_side: int) -> Ship:
 		system.own_power = int(entry.get("own_power", 0))
 		system.power = int(entry.get("power", 0))
 		system.enabled = bool(entry.get("enabled", true))
+		system.power_lost = int(entry.get("power_lost", 0))
+		system.repair_progress = float(entry.get("repair", 0.0))
+		system.ion = int(entry.get("ion", 0))
+		system.ion_ticks = int(entry.get("ion_ticks", 0))
+		system.spored = bool(entry.get("spored", false))
 		ship.systems.append(system)
 	ship._build_layout()
 	for entry in data.get("weapons", []):
@@ -1519,6 +1541,8 @@ static func from_save(data: Dictionary, ship_side: int) -> Ship:
 		if def:
 			var slot := WeaponSlot.create(def, int(entry.mount))
 			slot.powered = bool(entry.get("powered", false))
+			slot.power_lost = bool(entry.get("power_lost", false))
+			slot.autofire = bool(entry.get("autofire", false))
 			slot.system = ship.weapon_system_labelled(String(entry.get("system", "")))
 			ship.weapons.append(slot)
 	ship.group_weapons()
@@ -1530,5 +1554,18 @@ static func from_save(data: Dictionary, ship_side: int) -> Ship:
 		ship.add_crew(CrewMember.from_save(entry))
 	for cell in data.get("broken_conduits", []):
 		ship.broken_conduits[Vector2i(int(cell[0]), int(cell[1]))] = 100.0
+	for entry in data.get("rooms", []):
+		var index := int(entry.get("index", -1))
+		if index < 0 or index >= ship.rooms.size():
+			continue
+		var room: ShipRoom = ship.rooms[index]
+		room.oxygen = float(entry.get("oxygen", 1.0))
+		room.infection = float(entry.get("infection", 0.0))
+		for fire in entry.get("fires", []):
+			room.fires[Vector2i(int(fire[0]), int(fire[1]))] = float(fire[2])
+		for breach in entry.get("breaches", []):
+			room.breaches[Vector2i(int(breach[0]), int(breach[1]))] = float(breach[2])
+		for cell in entry.get("scorch", []):
+			room.scorch[Vector2i(int(cell[0]), int(cell[1]))] = true
 	ship.assign_stations()
 	return ship

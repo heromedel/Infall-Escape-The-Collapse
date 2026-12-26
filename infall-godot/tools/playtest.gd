@@ -329,11 +329,12 @@ func _check_state(run: RunState, runner: EventRunner, after_event: String) -> vo
 	# Save, load and save again: the same run
 	if run.jumps % 10 == 0 and run.jumps != _checked_at and not run.living_ships().is_empty():
 		_checked_at = run.jumps
-		var first := JSON.stringify(run.to_save(), "", true)
+		var first := JSON.stringify(run.to_save(), "", true, true)
 		var again := RunState.from_data(JSON.parse_string(first))
-		var second := JSON.stringify(again.to_save(), "", true)
-		if first != second:
-			_bug(run, "a save does not load back the same", _first_difference(JSON.parse_string(first), JSON.parse_string(second), "save"))
+		var second := JSON.stringify(again.to_save(), "", true, true)
+		var gap := _first_difference(JSON.parse_string(first), JSON.parse_string(second), "save") if first != second else ""
+		if gap != "":
+			_bug(run, "a save does not load back the same", gap)
 		# and the loaded run meets the same thing next
 		if again.rng.state != run.rng.state:
 			_bug(run, "the loaded run's dice differ", "state %d saved, %d loaded" % [run.rng.state, again.rng.state])
@@ -362,6 +363,8 @@ func _first_difference(a: Variant, b: Variant, path: String) -> String:
 			if inner != "":
 				return inner
 		return ""
+	if a is float and b is float and is_equal_approx(a, b):
+		return ""      # a decimal read back from the save's text can differ in its last digit
 	return "" if a == b else "%s: %s against %s" % [path, str(a).left(60), str(b).left(60)]
 
 

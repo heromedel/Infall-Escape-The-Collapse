@@ -524,4 +524,9 @@ static func from_save(data: Dictionary) -> Galaxy:
 		if cluster.states.has("Swallowed"):
 			cluster.settled = {}
 			cluster.on_road = {}
+		# A save writes these counts in fewer digits than the game holds them in. Snapped again they are the same
+		# numbers to the last bit, so a loaded run's people move exactly as the saved run's would have.
+		for people in [cluster.settled, cluster.on_road]:
+			for race in people:
+				people[race] = snappedf(float(people[race]), 0.1)
 	return galaxy
