@@ -210,6 +210,10 @@ func _track_blocking(delta: float) -> void:
 			_blocked_for = STUCK_SECONDS - 3.0
 			return
 		var tried := " (its '%s' button was pressed and it stayed open)" % way_out.text if way_out else ""
+		# What the window and the session look like, to tell a window nobody may answer from one nobody could reach
+		var front_buttons: Array = _buttons_in(top) if top and is_instance_valid(top) else []
+		tried += " | buttons %s | admiral %d local %s, players %s, catching up %s, page %s" % [str(front_buttons.map(func(b): return "%s%s" % [String(b.text).left(18), " (disabled)" if b.disabled else ""])),
+				main.session.admiral, main.session.admiral_is_local(), str(main.session.players.map(func(p): return "%d:%s" % [int(p.id), String(p.get("name", ""))])), main.session.catching_up, str(top.page) if top is Overlay else "-"]
 		_fail("input blocked for %d s: windows %s, hold_pause %s%s (after %s)" % [int(_blocked_for), _names(windows), battle.hold_pause, tried, _action], "input blocked over 20 s")
 		_blocked_for = 0.0
 		_force_close_windows()
