@@ -1089,3 +1089,22 @@ Bands 7–8 and the finals stay as they are: of the 9 runs reaching band 8, 5 wo
   Occupiers bands 5–6 the Mercenary Gunship (492.84) was made optional, but the Sledge (444.68) is the cheaper
   ship. Suggested: make the Sledge optional, so a lone ship is the stronger one. Holdouts band 6 (the Sledge
   optional) is right.
+
+## F40. Lori's 480 events: trimming events-states-4, 5 and 7 (2026-12-26, for heromedel's review)
+
+Lori's count, following fights through to their payoff: crew 9%, weapons 3%, Mawjig about 40% (her new batches
+about 27%). The excess is in three files. Counted with F36's method (no hostile, store or message events), with
+Abandoned salvage set aside as in F38:
+
+| File | Pay Mawjig | Outside Abandoned | Aim (about 30%) |
+|---|:-:|:-:|:-:|
+| events-states-4 | 10 of 17 | 6 of 13 (46%) | 4 |
+| events-states-5 | 12 of 22 | 8 of 18 (44%) | 5–6 |
+| events-states-7 | 11 of 21 | 8 of 17 (47%) | 5 |
+
+Suggested (Ai-Generated-Proposal): about 8 fewer paying events across the three files. First, the ones whose
+paying outcome has no risk, cost or condition: MECHA_BORDER_HIDING_IN_PLAIN_SIGHT, MALPHEN_DOOMED_FEEDING,
+MALPHEN_DOOMED_THE_STRONGEST, the free outcome of MALPHEN_REFUGEE_ABSORBED, LYKARIO_BORDER_PAYBACK,
+SENTI_STRUGGLING_TEACH_US and GATOS_OCCUPIED_COLLABORATOR. Those become charts, experience or a repair, as in
+F38; LYKARIO_STRUGGLING_TALL_TALE's two highs become one. Lori's story judgment decides which ones keep their pay.
+The other files are at or under the target and stay.
