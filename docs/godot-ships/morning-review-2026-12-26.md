@@ -58,3 +58,7 @@ Scout Frame, Survey Picket descriptive); a bomb on the Quiet Ledger (Senti "occa
    - **Start unlocks:** `start-unlocks.md`. Each new start unlocks by meeting its people as their profile describes
      (spare the Azurethea, deal with the Mecha, trade records with the Senti, feed a Malphen growth), with a band
      fallback.
+10. **Alpha set reached: 25 hulls, 80 loadouts** (`alpha-set-count.md`), fewest-first. One new hull, the **Senti Index**
+    (bands 5–8, no art yet). Final-fight variety: `godot-squads/final-vector-variants.xml`, escort replacement pools by
+    meeting and run length (the game already mends only part of the Vector Frame's hull). Three earlier files were over
+    power and are fixed (Wingman, Scout Frame, Nodule).
