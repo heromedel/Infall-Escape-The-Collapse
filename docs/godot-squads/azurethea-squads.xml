@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S6, Azurethea squads per cluster state, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review.
+     Already in the game or added earlier: azurethea-wardens (Doomed, Border, Struggling, Occupied), azurethea-explorers
+     and azurethea-convoy (squads-additions.xml). No Azurethea pirates (near-pacifists). Behaviour from race profile 2-5:
+     nearly pacifist, readily surrendering, more cooperative when struggling, aggressively defensive and vengeful when
+     doomed, decisive once at war. Sizes follow Eco's F6 budgets. Conduct by state also from conduct-by-state.xml. -->
+<squads>
+	<squad id="azurethea-traders" name="Azurethea Trade Swarm" race="azurethea" faction="azurethea" where_races="azurethea,any" where_states="Struggling,Doing Fine,Border">
+		<tier bands="1-2"><ship design="vein-moth.transport" count="1"/><ship design="vein-moth" count="1"/></tier>
+		<tier bands="3-4"><ship design="vein-moth.transport" count="1"/><ship design="moth-skiff" count="1"/></tier>
+		<tier bands="5-6"><ship design="vein-moth.transport" count="2"/><ship design="moth-skiff.dragonfly" count="1"/></tier>
+		<tier bands="7-8"><ship design="vein-moth.transport" count="2"/><ship design="hawkmoth" count="1"/><ship design="moth-skiff.dragonfly" count="1"/></tier>
+		<conduct surrender_chance="80" surrender_hull="0.55" escape_chance="60" escape_hull="0.5" targets="weapons" hail="azurethea"/>
+		<description>Azurethea carrying goods along a vein, glad to trade and slow to fight.</description>
+	</squad>
+	<squad id="azurethea-vengeance" name="Azurethea Vengeance" race="azurethea" faction="azurethea" where_races="azurethea" where_states="Doomed,At War,Collapsing">
+		<tier bands="2-3"><ship design="moth-skiff" count="1"/></tier>
+		<tier bands="4"><ship design="moth-skiff.dragonfly" count="1"/><ship design="vein-moth" count="1"/></tier>
+		<tier bands="5-6"><ship design="hawkmoth" count="1"/><ship design="moth-skiff.dragonfly" count="1"/></tier>
+		<tier bands="7-8"><ship design="hawkmoth.emperor" count="1"/><ship design="sporecarrier" count="1"/></tier>
+		<conduct surrender_chance="35" surrender_hull="0.3" escape_chance="20" escape_hull="0.2" targets="weapons,piloting" hail="azurethea"/>
+		<description>The gentlest people in the cluster, pushed past their limit. They remember who struck first.</description>
+	</squad>
+	<squad id="azurethea-resistance" name="Azurethea Resistance" race="azurethea" faction="azurethea" where_races="azurethea" where_states="Occupied">
+		<tier bands="1-2"><ship design="vein-moth" count="1"/></tier>
+		<tier bands="3-4"><ship design="moth-skiff" count="2"/></tier>
+		<tier bands="5-6"><ship design="sporecarrier" count="1"/><ship design="moth-skiff" count="1"/></tier>
+		<tier bands="7-8"><ship design="sporecarrier.hive" count="1"/><ship design="moth-skiff.dragonfly" count="1"/></tier>
+		<conduct surrender_chance="45" surrender_hull="0.35" escape_chance="50" escape_hull="0.4" targets="weapons,engines" hail="azurethea"/>
+		<description>Azurethea taking back their veins from an occupier, one strike and away.</description>
+	</squad>
+	<squad id="azurethea-lone-moth" name="Azurethea Lone Moth" race="azurethea" faction="azurethea" where_races="azurethea,any" where_states="Doing Fine,Struggling,Border,Unclaimed,Abandoned">
+		<tier bands="1-2"><ship design="vein-moth" count="1"/></tier>
+		<tier bands="3"><ship design="moth-skiff" count="1"/></tier>
+		<tier bands="4-6"><ship design="moth-skiff.dragonfly" count="1"/></tier>
+		<tier bands="7-8"><ship design="hawkmoth" count="1"/></tier>
+		<conduct surrender_chance="85" surrender_hull="0.6" escape_chance="60" escape_hull="0.45" targets="weapons" hail="azurethea"/>
+		<description>A single Azurethea ship, curious and polite. It would rather share a vein than fight over one.</description>
+	</squad>
+</squads>
