@@ -83,3 +83,7 @@ Scout Frame, Survey Picket descriptive); a bomb on the Quiet Ledger (Senti "occa
     for a role its race profile names but had no weapon for, priced from parts, each given to one loadout and shield-checked.
     Also Eco's F35 squad trims and mercenary pay applied (single ships in bands 1–2, optional second ships in the
     heaviest pairs, Mecha 3-jump contracts, Lykario and Tentauri pay).
+14. **First EVA Dock design: the Lykario Leaper** (`packrunner/loadout.packrunner.leaper.xml`, bands 3–5): a
+    Packrunner that stole an EVA Dock instead of a teleporter, five crew so two can cross while three fly it. In two
+    Lykario squads at bands 3–4. The Malphen were not given one: their race profile has them board by a launch
+    mutation, not a suit.
