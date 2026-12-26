@@ -794,3 +794,14 @@ Ship Designs' S7 on `Cloud-C-ShipDesign`, checked as in F24. All Ai-Generated-Pr
   Traders fit with F27's gunless-transport rule (escorts 290, 290, 313, 498).
 - **Lone Picket** dips in bands 3–5 (one Relay Picket, 313, about 0.7×). Suggested: the Census Picket (405) in bands
   4–5. Its late Curator (604) is the dearest Relay Picket, which suits a lone squad.
+
+## F29. Lykario hulls and squads (S8) (2026-12-26, for heromedel's review)
+
+Ship Designs' S8 on `Cloud-C-ShipDesign`, checked as in F24. All Ai-Generated-Proposal.
+
+- **New hulls fit:** the Whelp 316.89 (bands 1–3, beside the Packrunner 328.38) and the Den 657.85 (bands 6–8, the
+  dearest Lykario ship, like the Desperate Sellsword 644.55 and the Final Archive 680.57).
+- **Squads (4):** Joint Hunt and Border Pack fit late and run 1.4–1.7× in the middle bands, as in S3–S7. A lone Den
+  in band 6 is 1.36×, since it's a band 7–8 ship. The Den Pack's three ships at bands 7–8 (1,414) are 1.5×, like
+  the other three-ship late tiers.
+- **Lone Whelp** is a little light in bands 4–6 (one Chaser, 384). Suggested: the Huntmaster (440).
