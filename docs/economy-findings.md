@@ -1015,3 +1015,24 @@ All still fit their bands; the Scavenger is still light for bands 4–5 (F34).
 - **Revised (2026-12-26):** the Antenna is now its own weapon (2 power, 2 shots of 1 ion and a 2 s stun, 16 s,
   11.78, 0.12 a volley), beside Brownout (2 ion, one shot) 10.49 and Capacitor 10.71: fits. The Sphinx, its
   Weapons raised to 4 to carry it, is now 462.02 and still fits bands 4–6. The Pounce has its bands.
+
+## F38. Lori's pass over tonight's events, checked (2026-12-26, for heromedel's review)
+
+Lori applied F32 and F36 across tonight's 211 choice events on `Cloud-C-Lori`. Counted again with F36's method
+(non-message, non-store events; 219 by that count): Mawjig 40%, crew 5%, weapons 3%; Lori's own count (follow-ups
+counted with the event that leads to them) gives crew 9% and weapons 5%. Sizes 28/45/27. All Ai-Generated-Proposal.
+
+1. **Mawjig in 40–43% of events, against 30%:** fine as it stands. 26 of the 31 Abandoned-only events pay
+   (salvage, which is that state's point); without them it's 62 of 188, 33%. Abandoned is rare on the map, so the
+   rate a player meets is near the target. If Godot's re-measure still shows too much Mawjig, lower those events'
+   weights rather than empty them, as Lori proposes.
+2. **Reveal in 38% of events:** no limit needed for the economy; a chart is information, not Mawjig.
+3. **Upgrade in 23 events (10%):** a free system level is worth about 2.42–29.04 (a medium to high reward at most
+   levels), and the genre gives free system levels rarely. Suggested: about half (10–12 events), each in place of a
+   Mawjig reward rather than beside one.
+4. **Weapon trades at 7.26 for a mid-tier weapon:** right. The mid tier is 7.00–15.00, which sells back for at most
+   7.50, so there's no profit in buying to sell; on average it's about a third off a store. The haggled 3.63 can
+   leave up to about 3.87 on a resale, once per event, which is fine.
+5. **Ships from events:** the Lykario's stolen Pirate Hijacker for 7.26 (4.84 haggled; a store asks about 355) is in
+   effect a free ship, with a fight as the risk. F14 plans about one free ship offer every two bands; asked of
+   Godot's re-measure: ships gained from events per run (aim: about four offers in a full run, about two taken).
