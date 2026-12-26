@@ -1164,3 +1164,9 @@ hull, never with more starting Mawjig). All Ai-Generated-Proposal:
   ship's value, and its fix (crew, medbay, doors) answers its weakness, boarders. Leave it until E4 is re-run; if it
   still loses early, add hull or a shield level. Points 2 and 3 (the Thistledown's guns, the Nodule's third mount)
   wait for heromedel.
+- **Applied by Lori (2026-12-26), checked:** outside Abandoned salvage, events-states-4 now pays in 4 of 13 events,
+  states-5 in 6 of 18 and states-7 in 6 of 17 (about a third; one over in states-7 for GATOS_OCCUPIED_COLLABORATOR,
+  kept as a temptation at a low reward, which is fine). Free system upgrades are down to 26 events (F38 point 3,
+  done). New events-hire.xml: 12 hire events, purchases only. Godot's hook multiplies the written pay by the race's
+  rate and the band, so a haggled 4.84–7.26 against the usual 9.66 is a half to three quarters, and the two free
+  hires (paid in records) and one won in a fight are rare enough. Fits.
