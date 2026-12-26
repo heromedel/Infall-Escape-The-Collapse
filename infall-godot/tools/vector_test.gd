@@ -55,10 +55,26 @@ func _ready() -> void:
 	encounter.step()
 	_check(not frame.charging_escape and frame.fold_ticks == 0, "a damaged drive loses the fold")
 	drive.damage = 0
+	# One escort is destroyed and one is hurt before it gets away
+	var escorts: Array = encounter.living(1).filter(func(ship): return ship != frame)
+	var lost_escort: Ship = escorts[0]
+	var hurt_escort: Ship = escorts[1]
+	lost_escort.destroyed = true
+	hurt_escort.hull = maxi(1, int(hurt_escort.max_hull * 0.4))
 	for tick in Encounter.FOLD_TICKS + 2:
 		encounter.step()
 	_check(frame.escaped, "left alone for %d seconds it is gone" % (Encounter.FOLD_TICKS / 20))
 	var lines := runner.vector_after_fight(encounter)
+	_check(run.vector_squad.size() == escorts.size() + 1 and run.vector_squad[0].design == frame.design.id, "the run remembers its squad: %d ships" % run.vector_squad.size())
+	var pool: Array = Library.vector_replacements.get("Standard 2", []).map(func(option): return option.design)
+	_check(pool.size() >= 4 and Library.vector_replacements.has("Short 3"), "replacement escorts are loaded: %s" % str(pool))
+	var second := runner.build_enemy_ships(Library.squads[VectorHunt.SQUAD])
+	var came_back: Array = second.filter(func(ship): return ship.design.id == hurt_escort.design.id and ship.hull < ship.max_hull)
+	_check(second[0].design.id == frame.design.id, "met again, it is the same frame")
+	_check(not came_back.is_empty() and float(came_back[0].hull) / came_back[0].max_hull < 0.85, "the escort that lived comes back damaged")
+	_check(second.size() == escorts.size() + 1 and second.any(func(ship): return pool.has(ship.design.id)), "the one lost is replaced from the second meeting's pool: %s" % str(second.map(func(ship): return ship.design.id)))
+	var copy_of_hunt: RunState = RunState.from_data(run.to_save())
+	_check(copy_of_hunt.vector_squad.size() == run.vector_squad.size(), "a save keeps its squad")
 	_check(run.vector_escapes == 1 and run.vector_at != run.current and run.vector_drive == "", "it folds to another cluster close by")
 	_check(run.vector_hull > 0.2 and run.vector_hull < 0.6, "and mends only some of its hull: %.2f" % run.vector_hull)
 	_check(VectorHunt.map_lines(run).size() == 2, "the squad saw where it went: %s" % str(VectorHunt.map_lines(run)))

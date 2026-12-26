@@ -815,11 +815,22 @@ func build_enemy_ships(squad: SquadDef) -> Array[Ship]:
 	var held := String(run.fight_terms.get("hold_back", ""))
 	if held.is_valid_int():
 		fielded = fielded.slice(0, maxi(1, fielded.size() - int(held)))
-	# The Vector Frame's lost escorts are replaced, not always by the same ships, but each time it folds away it has
-	# less time to gather them: one escort fewer after each escape
+	# The Vector Frame met again brings the squad the last meeting left it: the escorts that lived, with their
+	# damage, and for each one lost a replacement from a weaker pool, or nothing (VectorHunt.fielded_again). A save
+	# from before that was remembered loses one escort for each escape instead.
+	var hull_left := {}       # index in fielded -> the share of its hull a ship comes back with
 	if squad.id == VectorHunt.SQUAD:
-		fielded = fielded.slice(0, maxi(1, fielded.size() - run.vector_escapes))
-	for design_id in fielded:
+		var again := VectorHunt.fielded_again(run)
+		if not again.is_empty():
+			fielded.clear()
+			for entry in again:
+				if float(entry.hull) >= 0.0:
+					hull_left[fielded.size()] = float(entry.hull)
+				fielded.append(String(entry.design))
+		else:
+			fielded = fielded.slice(0, maxi(1, fielded.size() - run.vector_escapes))
+	for index in fielded.size():
+		var design_id: String = fielded[index]
 		var design := Library.ship(design_id)
 		if design == null:
 			continue
@@ -828,6 +839,8 @@ func build_enemy_ships(squad: SquadDef) -> Array[Ship]:
 		var band_hull := 1.0 + 0.04 * (run.band() - 1 + harder)
 		ship.max_hull = maxi(3, int(round(ship.max_hull * difficulty_hull * band_hull)))
 		ship.hull = maxi(1, int(round(ship.max_hull * squad.starts_at)))
+		if hull_left.has(index):
+			ship.hull = clampi(int(round(ship.max_hull * float(hull_left[index]))), 1, ship.max_hull)
 		if design.base_id == VectorHunt.FRAME:
 			_scar_the_vector_frame(ship)
 		ships.append(ship)
@@ -897,6 +910,10 @@ func vector_after_fight(encounter: Encounter) -> Array:
 	var mends: float = VectorHunt.RECOVERS[mini(run.vector_escapes, VectorHunt.RECOVERS.size() - 1)]
 	run.vector_hull = clampf(float(frame.hull) / frame.max_hull + mends, 0.2, 1.0)
 	run.vector_crew = mini(frame.design.crew.size(), frame.living_crew_count() + 1)
+	run.vector_squad = [{"design": frame.design.id, "hull": run.vector_hull, "lost": false}]
+	for ship in encounter.all_enemy_ships():
+		if ship != frame:
+			run.vector_squad.append({"design": ship.design.id, "hull": clampf(float(ship.hull) / ship.max_hull + mends, 0.2, 1.0), "lost": ship.destroyed or ship.crew_dead})
 	if folded:
 		run.vector_escapes += 1
 		VectorHunt.flee(run)

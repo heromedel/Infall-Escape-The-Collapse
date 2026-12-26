@@ -70,6 +70,32 @@ static func place(run: RunState) -> void:
 	run.vector_at = options[run.rng.randi_range(0, options.size() - 1)] if not options.is_empty() else landfall
 
 
+## The squad it brings to a later meeting (Infall: Ship Designs, Ai-Generated-Proposal 2026-12-26): the same frame;
+## each escort that lived comes back with the hull the last meeting left it; each one lost is replaced by a ship
+## drawn from that meeting's pool, weaker each time, and sometimes by nothing. Returns [{design, hull}], hull -1 for
+## a fresh ship; empty when nothing is remembered (the first meeting).
+static func fielded_again(run: RunState) -> Array:
+	var fielded: Array = []
+	var meeting := clampi(run.vector_met + 1, 2, 3)
+	var length := "Short" if run.galaxy.bands <= 4 else "Standard"
+	var pool: Array = Library.vector_replacements.get("%s %d" % [length, meeting], [])
+	for entry in run.vector_squad:
+		if not bool(entry.get("lost", false)):
+			fielded.append({"design": entry.design, "hull": float(entry.get("hull", 1.0))})
+			continue
+		var total := 0.0
+		for option in pool:
+			total += float(option.weight)
+		var roll := run.rng.randf() * total
+		for option in pool:
+			roll -= float(option.weight)
+			if roll <= 0.0:
+				if option.design != "none":
+					fielded.append({"design": option.design, "hull": -1.0})
+				break
+	return fielded
+
+
 ## It folds out of a fight to somewhere a jump or two away: outward or level with where it was, never a store.
 static func flee(run: RunState) -> void:
 	var from: Dictionary = run.cluster()

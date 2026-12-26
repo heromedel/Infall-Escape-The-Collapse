@@ -388,6 +388,8 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 | Captains | They store a charge weapon's volleys against shields, aim at the most crowded room or the medbay when a plan says so, and board from an EVA Dock |
 | A hacked room is seen | The room a hacking probe holds shows its crew, fires and breaches |
 | A dock with two kinds of battlesuit | It sends them out in turn |
+| Hiring by race and band (GDD 7G) | A hire event offers the ship that race sends in the current band, at that race's price and length of contract (Ship Designs' table, Eco's pay) |
+| The Vector Frame's escorts | Met again, its surviving escorts come back damaged and its lost ones are replaced from a weaker pool (Ship Designs' variants) |
 | Mods (GDD 11A, 11B) | A folder dropped into `mods/` beside the game adds or replaces ships, weapons, squads and events; a sample ship comes with it |
 | Debug console | `event <ID>` opens any event |
 
@@ -433,6 +435,16 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
    them one by one.
 10. **The reward mix for events** (Eco F36, from counting the genre's own files): about 30% of events pay Mawjig,
     9% give a crew member, 5% give a weapon; sizes 28% low, 45% medium, 27% high.
+
+11. **Hiring by race and band:** Ship Designs' table of who hires out where, the ship each race offers in each
+    band, and Eco's pay (F35): per jump of contract the Mecha are the dearest, then the Lykario (2 jumps), Terrans
+    (3), the Senti (4, half price, and they take the log), the Tentauri (5, cheapest).
+12. **The Vector Frame's escorts at a later meeting:** survivors return damaged; each one lost is replaced from a
+    pool that is weaker each time, and at the third meeting sometimes by nothing (Ship Designs' variants). Before
+    tonight it simply brought one escort fewer after each escape.
+13. **Mods:** a folder beside the game, laid out like the game's content; an id the game has is replaced.
+14. **No Malphen joins a crew or speaks for a region:** where an event means "the people of this region" in Malphen
+    space, it is whoever is on the road there, else Terrans (race profiles, Malphen 1 and 5; found by Infall: Lori).
 
 ## Bugs found and fixed
 

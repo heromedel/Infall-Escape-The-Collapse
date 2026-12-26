@@ -10,6 +10,7 @@ var weapons: Dictionary = {}     # id -> WeaponDef (suits included)
 var races: Dictionary = {}       # id -> RaceDef
 var ships: Dictionary = {}       # id -> ShipDesign (base ships and loadouts)
 var squads: Dictionary = {}      # id -> SquadDef
+var vector_replacements: Dictionary = {}   # "Standard 2" -> [{design, weight}]: who replaces a lost escort of the Vector Frame
 var mercenaries: Dictionary = {}   # race -> {states: [...], tiers: [{low, high, design, pay, contract}]} (GDD 7G)
 var conduct_by_state: Dictionary = {}   # race -> cluster state -> {surrender_chance, surrender_hull, escape_chance, escape_hull, to_the_death, mood}
 var events: Dictionary = {}      # id -> EventDef
@@ -214,6 +215,13 @@ func _load_squads() -> void:
 			var root := XmlTree.load_file(folder + "/squads/" + file_name)
 			if root == null:
 				continue
+			# The Vector Frame's replacement escorts, by run length and meeting (Infall: Ship Designs)
+			for node in root.all("replacements"):
+				var pool: Array = []
+				for ship in node.all("ship"):
+					if ship.get_float("weight", 1.0) > 0.0 and (ship.get_attr("design") == "none" or ships.has(ship.get_attr("design"))):
+						pool.append({"design": ship.get_attr("design"), "weight": ship.get_float("weight", 1.0)})
+				vector_replacements["%s %s" % [node.get_attr("run", "Standard"), node.get_attr("meeting", "2")]] = pool
 			for node in root.all("squad"):
 				var def := SquadDef.from_xml(node)
 				squads[def.id] = def

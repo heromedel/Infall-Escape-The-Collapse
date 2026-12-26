@@ -32,6 +32,7 @@ var vector_met: int = 0              # fights with it so far
 var vector_escapes: int = 0          # times it folded away
 var vector_hull: float = 1.0         # the share of its hull it has
 var vector_crew: int = -1            # the crew it has left; -1 for all of them
+var vector_squad: Array = []         # its squad as the last meeting left it: [{design, hull (share), lost}], the frame first
 var vector_drive: String = ""        # "" while it is at large, then "whole", "scarred", "lost" or "fitted"
 var vector_ship: String = ""         # what the drive was fitted to
 var preyed: Dictionary = {}          # race -> its own ships the squad destroyed in fights it chose to start (GDD 9D: a reputation)
@@ -388,7 +389,7 @@ func sensor_range() -> int:
 
 func vector_to_save() -> Dictionary:
 	return {"goal": vector_goal, "trail": vector_trail, "parts": vector_parts, "at": vector_at, "met": vector_met, "escapes": vector_escapes,
-			"hull": vector_hull, "crew": vector_crew, "drive": vector_drive, "ship": vector_ship, "after": after_fight_event, "terms": fight_terms.duplicate()}
+			"hull": vector_hull, "crew": vector_crew, "squad": vector_squad.duplicate(true), "drive": vector_drive, "ship": vector_ship, "after": after_fight_event, "terms": fight_terms.duplicate()}
 
 
 func vector_from_save(data: Dictionary) -> void:
@@ -400,6 +401,7 @@ func vector_from_save(data: Dictionary) -> void:
 	vector_escapes = int(data.get("escapes", 0))
 	vector_hull = float(data.get("hull", 1.0))
 	vector_crew = int(data.get("crew", -1))
+	vector_squad = (data.get("squad", []) as Array).duplicate(true)
 	vector_drive = String(data.get("drive", ""))
 	vector_ship = String(data.get("ship", ""))
 	after_fight_event = String(data.get("after", ""))

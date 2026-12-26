@@ -155,7 +155,11 @@ anything Claude added tagged Ai-Generated-Proposal.
       the first time and 15% the second, and with the crew it had left and one more.
     - *A part taken early* (the first event's cargo) lowers its shields a level.
     - *The escorts* are one of Ship Designs' three sets, rolled at each meeting: two Assault Frames; a Siege Frame
-      and a Breacher; an Assault Frame and two Light Attack Frames. After each escape it gathers one escort fewer.
+      and a Breacher; an Assault Frame and two Light Attack Frames. Met again (Infall: Ship Designs,
+      Ai-Generated-Proposal 2026-12-26, built), it is the same frame; each escort that lived comes back with the
+      damage it took, less what the frame's own share mends; each escort lost is replaced by one ship drawn from that
+      meeting's pool (`content/squads/final-vector-variants.xml`), weaker at the third meeting than the second, and
+      at the third sometimes by nothing.
     - *Fitting.* A ship of the squad's can be fitted in the window after the fight or at any store; The Colony
       Ship only at a refit yard. A scarred drive costs 4.54 more. Fitting ends the run, won.
     - *The drive lost:* the run goes on if the Tech or the Alliance victory is allowed, and is lost if neither is.
