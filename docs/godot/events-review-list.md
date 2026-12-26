@@ -61,8 +61,11 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
     charts, experience, plating or nothing, and one safe betrayal was lowered. Upgrades were cut from 56 events to 26
     (6%): free and blue-choice upgrades became experience, charts or repairs; those bought for Mawjig or won in a
     fight stay. A Lykario line that explained Animal Senses ("sniffs the air") was rewritten.
+28. `events-hire.xml`: 12 hire events for Godot's hire hook, two for each race that hires out (GATOS, Mecha,
+    Tentauri, Lykario, Senti) and a hiring board for whoever holds the cluster. The texts never describe the ship,
+    since it changes with the band. None for the Azurethea or the Malphen (GDD 7G).
 
-That makes 558 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 570 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you

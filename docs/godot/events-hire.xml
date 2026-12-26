@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: hire events for Godot's hire hook (Infall: Manager's request).
+     Every text and every design choice is Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     The hook (Infall: Godot Version): <ship hire="race" pay="..."/> hires the ship that Infall: Ship Designs'
+     mercenaries.xml gives that race for the current band, for that race's contract length. The game multiplies pay=
+     by the band and by the race's asking rate, and shows the price on the choice. {hire} is the ship's name,
+     {hire_race} the race's name and {hire_jumps} the contract's length. The ship changes with the band, so no text
+     here says how big it is or what kind of ship it is.
+     The Azurethea and the Malphen never hire out (GDD 7G), so there are none for them. Two for each race that hires
+     out, and one for whoever holds the cluster.
+     Lore followed: the GATOS are a loose alliance of mercenaries (Terrans 1). The Mecha want profit and enjoy a
+     victory (Mecha 2, 3). Struggling Tentauri join fleets in joint operations rather than trade, and doomed ones
+     cooperate with anyone (Tentauri 3, 4). The Lykario join anyone for a hunt and take in whoever proves useful on
+     one (Lykario 2, 5). Struggling Senti trade for records first (Senti 3).
+     Rewards: hiring is a purchase, so none of these pays Mawjig, crew or a weapon. -->
+<events>
+	<!-- The GATOS -->
+	<event id="HIRE_GATOS_BETWEEN_JOBS" title="Between Jobs" kind="neutral" races="terran" states="Struggling,Border" weight="0.8">
+		<text>A GATOS mercenary captain hails you from the hub's docking ring. "Between jobs. Ship's fuelled, guns are clean, crew's bored. {hire_jumps} with you, if the pay's right."</text>
+		<choice text="Hire them." requires="hire:9.66">
+			<outcome><text>"Pleasure doing business." The {hire} falls in with your squad.</text><ship hire="terran" pay="9.66"/></outcome>
+		</choice>
+		<choice text="Haggle." requires="hire:7.26">
+			<outcome><text>The captain laughs. "Fine. Times are hard for everyone." The {hire} falls in with your squad.</text><ship hire="terran" pay="7.26"/></outcome>
+		</choice>
+		<choice text="Not today.">
+			<outcome><text>"Your loss. We'll be here." They won't be, for long.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="HIRE_GATOS_BEFORE_THE_END" title="Before the End" kind="neutral" races="terran" states="Doomed,At War" weight="0.8">
+		<text>A GATOS crew with black paint and no emblem hails you. "We'd rather go down fighting for pay than for nothing. You pay, we fight. {hire_jumps}, then we're gone."</text>
+		<choice text="Hire them." requires="hire:9.66">
+			<outcome><text>"Done." The {hire} pulls in beside your ships without another word.</text><ship hire="terran" pay="9.66"/></outcome>
+		</choice>
+		<choice text="Offer them less." requires="hire:6.05">
+			<outcome><text>A long silence on the channel. "Fine. Not like anyone else is buying." The {hire} falls in with your squad.</text><ship hire="terran" pay="6.05"/></outcome>
+		</choice>
+		<choice text="Tell them no.">
+			<outcome><text>"Then good luck. You'll need it more than us."</text></outcome>
+		</choice>
+	</event>
+
+	<!-- The Mecha -->
+	<event id="HIRE_MECHA_FOR_PROFIT" title="For Profit" kind="neutral" races="mecha" states="Doing Fine,Border,Struggling" weight="0.8">
+		<text>A Mecha commander hails you. "You are weaker than you should be. That is an opportunity. For a price, one of ours will fight beside you for {hire_jumps}. The price is high."</text>
+		<choice text="Pay their price." requires="hire:9.66">
+			<outcome><text>"Correct." The {hire} takes its place in your squad, guns already warm.</text><ship hire="mecha" pay="9.66"/></outcome>
+		</choice>
+		<choice text="Haggle." requires="hire:7.26">
+			<outcome weight="1"><text>"Greedy. Good. We respect it." The {hire} takes its place in your squad.</text><ship hire="mecha" pay="7.26"/></outcome>
+			<outcome weight="1"><text>"No." The commander closes the channel, and that's the end of it.</text></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Then stay weak."</text></outcome>
+		</choice>
+	</event>
+
+	<event id="HIRE_MECHA_ON_THE_SIDE" title="On the Side" kind="neutral" races="mecha" states="Occupied,At War" weight="0.8">
+		<text>A Mecha garrison officer hails you on a quiet channel. "The garrison has more ships than it needs today. One of them could be yours for {hire_jumps}. My superiors need not know. The fee comes to me."</text>
+		<choice text="Pay the fee." requires="hire:9.66">
+			<outcome><text>"Profitable for everyone." The {hire} slips out of the garrison and falls in with your squad.</text><ship hire="mecha" pay="9.66"/></outcome>
+		</choice>
+		<choice text="Threaten to tell their superiors." requires="hire:4.84">
+			<outcome weight="1"><text>The officer goes quiet. Then the price drops sharply. "A misunderstanding." The {hire} falls in with your squad, for much less.</text><ship hire="mecha" pay="4.84"/></outcome>
+			<outcome weight="1"><text>"Then nobody will hear you tell them."</text><fight squad="mecha-expansion"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Pity. Profit waits for no one."</text></outcome>
+		</choice>
+	</event>
+
+	<!-- The Tentauri -->
+	<event id="HIRE_TENTAURI_JOINT_OPERATION" title="Rather Join Than Trade" kind="neutral" races="tentauri" states="Struggling" weight="0.8">
+		<text>Two Tentauri hail you, in step. "We would rather join your squad than trade with you. We will fly with you for {hire_jumps}, and shield you as we shield ourselves. We ask only a little, for fuel."</text>
+		<choice text="Welcome them." requires="hire:9.66">
+			<outcome><text>"Thank you." The {hire} takes its place in your squad, its prismatic hull catching the light.</text><ship hire="tentauri" pay="9.66"/></outcome>
+		</choice>
+		<choice text="Let {crew} speak with them." requires="crew:tentauri">
+			<outcome><text>{crew} speaks with the pair in step. They agree to come for even less. The {hire} takes its place in your squad.</text><ship hire="tentauri" pay="6.05"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"We understand. We will ask someone else." They drift on.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="HIRE_TENTAURI_ANY_SQUAD" title="Any Squad at All" kind="neutral" races="tentauri" states="Doomed" weight="0.8">
+		<text>A Tentauri pair hails you, in step, very calmly. "Our region is ending. We would like to be useful before it does. We will fly with you for {hire_jumps}, with whoever you fight beside."</text>
+		<choice text="Accept." requires="hire:7.26">
+			<outcome><text>"Good. Thank you." The {hire} falls in with your squad.</text><ship hire="tentauri" pay="7.26"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Then we will find another squad." They don't sound worried.</text></outcome>
+		</choice>
+	</event>
+
+	<!-- The Lykario -->
+	<event id="HIRE_LYKARIO_HUNT_WITH_YOU" title="Hunt With You" kind="neutral" races="lykario" states="Doing Fine,Border" weight="0.8">
+		<text>A Lykario hunter hails you, grinning. "Your squad looks like it hunts. I'll hunt with you for {hire_jumps}. Pay me a little, and I'll bring my own fangs."</text>
+		<choice text="Hire them." requires="hire:9.66">
+			<outcome><text>"Good hunting!" The {hire} falls in with your squad, howling on every channel.</text><ship hire="lykario" pay="9.66"/></outcome>
+		</choice>
+		<choice text="Let {crew} talk them down." requires="crew:lykario">
+			<outcome><text>{crew} and the hunter trade boasts until the hunter laughs. "Fine! Half price for a good pack." The {hire} falls in with your squad.</text><ship hire="lykario" pay="4.84"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Prey!" The hunter goes off to find a better pack.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="HIRE_LYKARIO_PROVE_IT" title="Prove You're a Pack" kind="neutral" races="lykario" states="Struggling,Unclaimed" weight="0.8">
+		<text>A Lykario hunter on their own hails you. "I'll hunt with you for nothing, if you're a real pack. Prove it. Beat me."</text>
+		<choice text="Prove it.">
+			<outcome><text>"Good! Come on!"</text><fight squad="lykario-lone-whelp" then="HIRE_LYKARIO_PROVEN"/></outcome>
+		</choice>
+		<choice text="Pay them instead." requires="hire:9.66">
+			<outcome><text>"Boring, but fine." The {hire} falls in with your squad anyway.</text><ship hire="lykario" pay="9.66"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Prey, then!" The hunter laughs and leaves.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="HIRE_LYKARIO_PROVEN" title="A Real Pack" kind="message">
+		<text>The hunter surrenders, laughing. "A real pack! I'll hunt with you, like I said. {hire_jumps}, no pay." The {hire} falls in with your squad.</text>
+		<choice text="Continue...">
+			<outcome><ship hire="lykario" pay="9.66" free="yes"/></outcome>
+		</choice>
+	</event>
+
+	<!-- The Senti -->
+	<event id="HIRE_SENTI_FOR_RECORDS" title="Paid in Records" kind="neutral" races="senti" states="Struggling" weight="0.8">
+		<text>A Senti relay hails you. "We, The Senti-, will lend you one of our ships for {hire_jumps}. We would rather be paid in records than in Mawjig. Your sensor logs, for example."</text>
+		<choice text="Give them your sensor logs." requires="system:sensors">
+			<outcome><text>The relay copies every log you have, to the last reading. "Acceptable." The {hire} falls in with your squad.</text><ship hire="senti" pay="9.66" free="yes"/></outcome>
+		</choice>
+		<choice text="Pay in Mawjig." requires="hire:9.66">
+			<outcome><text>"Less interesting. Accepted." The {hire} falls in with your squad.</text><ship hire="senti" pay="9.66"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Logical. Records are valuable." The relay goes back to recording.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="HIRE_SENTI_SURVEY_ESCORT" title="Along for the Record" kind="neutral" races="senti" states="Struggling" weight="0.8">
+		<text>A Senti avatar flickers onto your bridge. "Your journey has not been recorded. That is a loss. One of our ships will fly with you for {hire_jumps}, and record it. You pay only half. The record is the other half."</text>
+		<choice text="Agree." requires="hire:4.84">
+			<outcome><text>"Excellent. Recording." The {hire} falls in with your squad, its light lines already pointed at everything.</text><ship hire="senti" pay="4.84"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Then it will be lost." The avatar fades, a little sadly.</text></outcome>
+		</choice>
+	</event>
+
+	<!-- Whoever holds the cluster -->
+	<event id="HIRE_THE_HIRING_BOARD" title="The Hiring Board" kind="neutral" weight="0.6">
+		<text>The station here keeps a hiring board for ships between contracts. Only one ship is on it today: the {hire}, free for {hire_jumps}.</text>
+		<choice text="Hire them." requires="hire:9.66">
+			<outcome><text>The station takes its cut, and the {hire} falls in with your squad.</text><ship hire="region" pay="9.66"/></outcome>
+		</choice>
+		<choice text="Leave the name on the board."/>
+	</event>
+</events>
