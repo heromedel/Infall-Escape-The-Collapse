@@ -15,7 +15,7 @@ for a race and role that lacked one (race profiles' tech tiers), built from part
 | **Pounce** | Lykario | a missile of their own (most of their guns are stolen) | 1 | missile, 1 damage, 30% breach | 1–8 | 7.12 | Scavenger (in place of the Fang) |
 
 **Shield check** on each loadout that gets one (can it get through the shields its bands meet?):
-- Thicket (7–8): Siphon (missile) and Ink (bomb) ignore shields and knock layers out; the Lash-free Tendril Beam then lands. Yes.
+- Thicket (7–8): Siphon (missile) and Ink (bomb) ignore shields and knock layers out; the Tendril Beam on Weapons A then lands. Yes.
 - Seedcase (6–8): the Siphon takes a layer, Grasp holds a crew member; Lash lands once the shield is down. Yes, slowly.
 - Lancer Frame (7–8): the TS-ST Light Laser's three shots and two battlesuits (suits ignore shields) bring shields down for the heavy beam. Yes.
 - Bloom (6–8): Brood Swarm and Marrow Lance are missiles, through shields. Yes.
