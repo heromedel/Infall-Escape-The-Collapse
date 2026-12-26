@@ -1,0 +1,58 @@
+# Events of 2026-12-26: for heromedel's review
+
+Infall: Lori wrote these overnight, at the Manager's request, for Infall: Godot Version. Everything in them is tagged
+Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without you, so you can check them by number.
+
+## The files (all in `docs/godot/`)
+
+1. `events-states-1.xml`: the GATOS in six states (Struggling, Doomed, Border, Refugee, Occupied, Abandoned), two
+   events each. Also four stores behind a fight.
+2. `events-states-2.xml`: the Azurethea and the Tentauri, the same six states.
+3. `events-states-3.xml`: the Senti and the Lykario.
+4. `events-states-4.xml`: the Mecha and the Malphen.
+5. `events-hazards-chains.xml`: hazard events, three short chains, and the collapse by distance.
+
+That makes 140 events, counting the short follow-up messages. Each state event has at least one choice that changes
+something (GDD 9E), and most have a choice for a race's crew or a system.
+
+## Decisions made without you
+
+1. **Stores behind a fight.** Godot built a guarded store: if a guard fits a store, the store stays shut until you
+   get past the guard. I gave each guard one state:
+   - Senti, Doomed: they want your records. You can fight, or let them copy your records through an AAA.
+   - Mecha, Border: a contest. You can fight, pay a "loser's fee", or have a Mecha crew member duel the yard boss.
+   - Lykario, Doomed: a toll or a hunt. "Hunters don't pay."
+   - Azurethea, Doomed: you power down your weapons to be let in. If you force your way in, there is no store, only
+     plunder, and the Azurethea remember it.
+2. **Occupied events for each race.** The game matches an occupied cluster to its occupier, the Mecha. To give an
+   occupied GATOS cluster GATOS events, I asked Godot for a small hook (`owners=`) that matches the original race.
+   The Mecha's own two Occupied events fit any occupied cluster.
+3. **Refugees by race.** I asked Godot for a way to name the race on the road (`{refugees}`) and to recruit one of
+   them. Several refugee events give you a crew member of that race.
+4. **The collapse by distance (GDD 2B).** The game's cluster states already follow distance from the collapse
+   (Doomed near it, Struggling further out, Doing Fine far away). So the shock texts use Doomed and the disbelief
+   texts use Doing Fine.
+5. **Senti crew always need an AAA.** Every Senti who joins does so through a choice that needs an Armoured Avatar
+   Array, because they live in one (Senti 9).
+6. **No Malphen ever joins the crew, and no Malphen speaks** (Malphen 1, 5). Their events show only what they do.
+   Two choices turn a Malphen growth away with a gland's scent (Pheromone Gland or Lymph Gland).
+7. **A6, Collection victory events, was skipped**, because Godot hasn't confirmed it is being built.
+
+## Suggestions that go a little beyond the docs
+
+These are extrapolations. None is in `lore-facts.md`, and I would not add them without your word.
+
+1. Tentauri ships hold two each, so they can't take refugees aboard. They ask a bigger squad to carry them.
+2. An Azurethea "nursery ship": a living garden ship the Azurethea leave a doomed cluster in.
+3. A Tentauri "seed vault" of small ships waiting to start a new region, from their habit of spreading by starting
+   small regions far apart.
+4. A Senti avatar left alone on an abandoned relay, still greeting ships.
+5. Mecha "trophy rooms" full of weapons taken from ships they beat. Mecha yards taking bets on how far the collapse
+   will spread.
+6. A pulsing Malphen organ that is growing something. A line of beacons that tracks the Malphen edge as it moves.
+7. A Lykario pack broadcasting "a race to the rim", with prizes.
+
+## Questions still open from earlier
+
+1. Does pledging the Malphen cost goodwill with the Azurethea and the Tentauri?
+2. Does a Malphen ship use a Jig Drive?
