@@ -1170,3 +1170,13 @@ hull, never with more starting Mawjig). All Ai-Generated-Proposal:
   done). New events-hire.xml: 12 hire events, purchases only. Godot's hook multiplies the written pay by the race's
   rate and the band, so a haggled 4.84–7.26 against the usual 9.66 is a half to three quarters, and the two free
   hires (paid in records) and one won in a fight are rare enough. Fits.
+- **Re-measured (Godot Version, d9c5407, 12 games each):** the revised starts no longer die at the start (1 of 36
+  expert games ended in band 1, was 15), but none won as expert (Prowler, Survey Picket, Mayfly 0 each; watcher 1, 0,
+  0). Most end in bands 3–4: crews lost to Lykario boarders and pirates, the Survey Picket shot apart. Suggested for a
+  next round, if heromedel wants one (Ai-Generated-Proposal): the Prowler and Mayfly against boarders (doors 2, or a
+  crew member who fights well), the Survey Picket a shield level; their Mawjig stays as it is.
+- **Easy with the squad cut (Godot Version, Outrider):** expert won 2 against Normal's 1, watcher 0 against 1.
+  Fights lost in bands 3–6 fell (expert 3 of 200 against 5 of 145; watcher 2 of 126 against 7 of 123), and watcher
+  games reaching band 8 rose from 1 to 7, where the Vector Frame, a fifth less hull on Easy, beats them. So the cut
+  works mid-game. Suggested, if heromedel wants Easy to ease the final too: on Easy the Vector Frame also starts with
+  one weapon fewer powered. Both questions are with heromedel; recorded only.
