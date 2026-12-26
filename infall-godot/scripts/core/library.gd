@@ -10,6 +10,7 @@ var weapons: Dictionary = {}     # id -> WeaponDef (suits included)
 var races: Dictionary = {}       # id -> RaceDef
 var ships: Dictionary = {}       # id -> ShipDesign (base ships and loadouts)
 var squads: Dictionary = {}      # id -> SquadDef
+var mercenaries: Dictionary = {}   # race -> {states: [...], tiers: [{low, high, design, pay, contract}]} (GDD 7G)
 var conduct_by_state: Dictionary = {}   # race -> cluster state -> {surrender_chance, surrender_hull, escape_chance, escape_hull, to_the_death, mood}
 var events: Dictionary = {}      # id -> EventDef
 var problems: PackedStringArray = []
@@ -163,8 +164,51 @@ func _load_conduct() -> void:
 		conduct_by_state[race_node.get_attr("id")] = rows
 
 
+## Who hires out, where, and the ship they offer in each band (Infall: Ship Designs' mercenaries.xml).
+func _load_mercenaries() -> void:
+	for folder in _roots:
+		var root := XmlTree.load_file(folder + "/mercenaries/mercenaries.xml")
+		if root == null:
+			continue
+		for race_node in root.all("race"):
+			var tiers: Array = []
+			for hire in race_node.all("hire"):
+				var bands := hire.get_attr("bands", "1-8").split("-")
+				tiers.append({"low": int(bands[0]), "high": int(bands[bands.size() - 1]), "design": hire.get_attr("design"),
+						"pay": hire.get_float("pay", 1.0), "contract": hire.get_int("contract", 3)})
+			mercenaries[race_node.get_attr("id")] = {"states": race_node.get_attr("states", "").split(",", false), "tiers": tiers}
+
+
+## The ship a race offers for hire in a band: {race, design, pay (a multiplier on the event's price), contract (jumps)}.
+## Empty when the race doesn't hire out, or not in these cluster states. `anywhere` skips the states and takes the
+## nearest band's ship, for an event opened where it would not have come up.
+func hire_offer(race: String, band: int, cluster_states: Array, anywhere: bool = false) -> Dictionary:
+	var entry: Dictionary = mercenaries.get(race, {})
+	if entry.is_empty():
+		return {}
+	if not anywhere and not entry.states.is_empty():
+		var found := false
+		for state in cluster_states:
+			found = found or entry.states.has(state)
+		if not found:
+			return {}
+	var best := {}
+	for tier in entry.tiers:
+		if ship(tier.design) == null:
+			continue
+		if band >= tier.low and band <= tier.high:
+			best = tier
+			break
+		if anywhere and (best.is_empty() or absi(band - tier.low) < absi(band - int(best.low))):
+			best = tier
+	if best.is_empty():
+		return {}
+	return {"race": race, "design": best.design, "pay": best.pay, "contract": best.contract}
+
+
 func _load_squads() -> void:
 	_load_conduct()
+	_load_mercenaries()
 	for folder in _roots:
 		for file_name in _files(folder + "/squads", "xml"):
 			var root := XmlTree.load_file(folder + "/squads/" + file_name)

@@ -73,7 +73,10 @@ func _check_events() -> void:
 							print("PROBLEM: event %s: fight pledges unknown race %s" % [id, attrs.pledge])
 					if effect.tag == "event" and not Library.events.has(attrs.get("id", "")):
 						print("PROBLEM: event %s: leads to unknown event %s" % [id, attrs.get("id", "")])
-					if effect.tag == "ship" and Library.ship(attrs.get("design", "outrider")) == null:
+					if effect.tag == "ship" and attrs.has("hire"):
+						if attrs.hire != "region" and not Library.mercenaries.has(attrs.hire):
+							print("PROBLEM: event %s: hires from %s, who don't hire out" % [id, attrs.hire])
+					elif effect.tag == "ship" and Library.ship(attrs.get("design", "outrider")) == null:
 						print("PROBLEM: event %s: unknown ship %s" % [id, attrs.get("design", "")])
 					if effect.tag in ["pledge", "tech", "crew"] and attrs.get("race", "") not in ["", "region", "refugees"] and Library.race(attrs.race) == null:
 						print("PROBLEM: event %s: <%s> with unknown race %s" % [id, effect.tag, attrs.race])

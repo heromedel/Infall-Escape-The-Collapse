@@ -11,6 +11,7 @@ const LATE_ALLIES_TICKS := 600    # allies an event left "a long way behind" arr
 var run: RunState
 var hard_fight: bool = false   # the event this arrival rolled is a fight the situation makes a hard one (Situations)
 var mercenary: Ship = null   # the hired ship a contract event is about: {merc}, {price}, {jumps} ("3 jumps")
+var hire_offer: Dictionary = {}   # the ship the open event offers for hire: {race, design, pay, contract} ({hire} in its text)
 
 
 func _init(owner: RunState) -> void:
@@ -234,6 +235,9 @@ func _fitting(kind: String) -> Array:
 		# owners="terran": whose cluster this was, where races= names who holds it now (Infall: Lori)
 		if not def.owners.is_empty() and not def.owners.has(String(cluster.race)):
 			continue
+		# An offer of a ship for hire needs that race to hire out here, in this band (GDD 7G)
+		if def.hire != "" and _hire_for(def).is_empty():
+			continue
 		# An event that speaks of the people on the road needs some here
 		if def.text.contains("{refugees}") and String(cluster.get("refugees", "")) == "":
 			continue
@@ -263,6 +267,7 @@ func _fitting(kind: String) -> Array:
 ## An event's opening text. The search for the right techs ends by pointing at the other way out, while the Vector
 ## Frame is still out there (Infall: Lori's paragraph; heromedel: "mentioned again").
 func event_text(def: EventDef) -> String:
+	hire_offer = _hire_for(def, true) if def.hire != "" else {}
 	if def.id == "TECH_GOAL_FOUND" and VectorHunt.at_large(run) and run.vector_goal:
 		return def.text + "\n\nThere may be another way. If the Mecha's Vector Frame is real, its drive could take a single ship across in one jump. Take that, and you'll need none of this."
 	return def.text
@@ -280,6 +285,27 @@ func _people_here() -> String:
 	return race
 
 
+## The ship an event offers for hire: its race's ship for this band (Library.hire_offer). `anywhere` is for opening
+## the event: it always finds a ship if the race hires out at all, so an event opened by hand still works.
+func _hire_for(def: EventDef, anywhere: bool = false) -> Dictionary:
+	return _hire_from(def.hire, anywhere)
+
+
+func _hire_from(race: String, anywhere: bool = false) -> Dictionary:
+	var cluster := run.cluster()
+	if race == "region":
+		race = cluster.race if String(cluster.get("occupier", "")) == "" else cluster.occupier
+	var offer := Library.hire_offer(race, run.band(), cluster.states, anywhere)
+	if offer.is_empty() and anywhere:
+		offer = Library.hire_offer("terran", run.band(), cluster.states, true)
+	return offer
+
+
+## A hire's price: the event's written pay, times what that race asks (hire_offer.pay), at this band.
+func _hire_price(base: float) -> int:
+	return run.hire_price(base * float(hire_offer.get("pay", 1.0)))
+
+
 ## The text with placeholders filled: {crew} a crew member who fits the choice, {race} the cluster's race.
 func fill_text(text: String, crew_name: String = "") -> String:
 	var cluster := run.cluster()
@@ -288,6 +314,9 @@ func fill_text(text: String, crew_name: String = "") -> String:
 	var on_the_road: String = cluster.refugees if String(cluster.get("refugees", "")) != "" else race
 	result = result.replace("{refugees}", Library.race(on_the_road).name)
 	result = result.replace("{ship}", run.living_ships()[0].name if not run.living_ships().is_empty() else "your ship")
+	if not hire_offer.is_empty():
+		result = result.replace("{hire}", Library.ship(hire_offer.design).name).replace("{hire_race}", Library.race(hire_offer.race).name)
+		result = result.replace("{hire_jumps}", str(hire_offer.contract))
 	if mercenary:
 		result = result.replace("{merc}", mercenary.name).replace("{price}", Mawjig.format(run.renewal_price(mercenary)))
 		var jumps := int(mercenary.contract.get("jumps", 0))
@@ -323,7 +352,7 @@ func _meets(requirement: String) -> bool:
 		"mawjig":
 			return run.mawjig >= Mawjig.amount(float(parts[1]))
 		"hire":
-			return run.mawjig >= run.hire_price(float(parts[1]))
+			return run.mawjig >= _hire_price(float(parts[1]))
 		"weapon":
 			for ship in run.living_ships():
 				for slot in ship.weapons:
@@ -397,7 +426,7 @@ func requirement_label(choice: Dictionary) -> String:
 		"mawjig":
 			return "(%s Mawjig)" % parts[1]
 		"hire":
-			return "(%s Mawjig)" % Mawjig.format(run.hire_price(float(parts[1])))
+			return "(%s Mawjig)" % Mawjig.format(_hire_price(float(parts[1])))
 		"renewal":
 			return "(%s Mawjig)" % Mawjig.format(run.renewal_price(mercenary)) if mercenary else ""
 	return ""
@@ -442,6 +471,8 @@ func most_given_away(choice: Dictionary) -> int:
 		for effect in outcome.effects:
 			if effect.tag == "mawjig" and not effect.attrs.has("size"):
 				most = maxi(most, -_fixed_amount(effect.attrs))
+			elif effect.tag == "ship" and effect.attrs.has("hire") and effect.attrs.get("free", "") != "yes":
+				most = maxi(most, _hire_price(float(effect.attrs.get("pay", "0"))))
 			elif effect.tag == "renew_contract" and mercenary:
 				most = maxi(most, run.renewal_price(mercenary))
 	return mini(most, run.mawjig)
@@ -549,6 +580,23 @@ func _apply(tag: String, attrs: Dictionary, result: Dictionary) -> void:
 		"ship":
 			if run.living_ships().size() >= MAX_SQUAD:
 				result.lines.append("The squad is full; the ship goes its own way")
+				return
+			# <ship hire="lykario" pay="9.66"/>: the ship that race hires out in this band, for its own length of
+			# contract, at the written pay times what that race asks; the Mawjig is taken here
+			if attrs.has("hire"):
+				if hire_offer.is_empty() or (attrs.hire != "region" and hire_offer.race != attrs.hire):
+					hire_offer = _hire_from(attrs.hire, true)
+				var price := _hire_price(float(attrs.get("pay", "0")))
+				var hired := Library.ship(hire_offer.design)
+				var hired_ship := Ship.from_design(hired, 0, run.rng, Settings.get_value("terran_conduits", false))
+				run.squad.append(hired_ship)
+				var paid: bool = attrs.get("free", "") != "yes" and price > 0
+				if paid:
+					run.mawjig -= mini(price, run.mawjig)
+				run.hire(hired_ship, int(attrs.get("contract", str(hire_offer.contract))), price)
+				if paid:
+					result.lines.append("Mawjig -%s" % Mawjig.format(price))
+				result.lines.append("+1 ship: the %s signs on for %d jumps" % [hired_ship.name, hired_ship.contract.jumps])
 				return
 			var design := Library.ship(attrs.get("design", "outrider"))
 			if design:

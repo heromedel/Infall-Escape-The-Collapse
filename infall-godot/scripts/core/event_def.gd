@@ -18,6 +18,7 @@ var hazard: String = ""            # asteroids, sun, nebula, ion_storm, collapse
 var after_collapse: bool = false   # needs the collapse to be known: not during the collapse opening (GDD 2P)
 var text: String = ""
 var choices: Array = []            # {text, requires, outcomes: [{weight, text, effects: [{tag, attrs}]}]}
+var hire: String = ""              # the race whose ship it offers for hire (<ship hire="lykario"/>, or "region"); "" for none
 
 
 static func from_xml(node: XmlTree) -> EventDef:
@@ -40,6 +41,11 @@ static func from_xml(node: XmlTree) -> EventDef:
 		def.text = text_node.get_clean_text()
 	for choice_node in node.all("choice"):
 		def.choices.append(_read_choice(choice_node))
+	for choice in def.choices:
+		for outcome in choice.outcomes:
+			for effect in outcome.effects:
+				if effect.tag == "ship" and effect.attrs.has("hire") and def.hire == "":
+					def.hire = effect.attrs.hire
 	if def.choices.is_empty():
 		def.choices.append({"text": "Continue...", "requires": "", "also": "", "outcomes": [{"weight": 1.0, "text": "", "effects": []}]})
 	return def

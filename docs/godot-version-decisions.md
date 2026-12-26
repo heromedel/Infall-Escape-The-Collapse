@@ -490,6 +490,12 @@ anything Claude added tagged Ai-Generated-Proposal.
     if a Mecha crew member haggles), Tentauri in struggling or doomed space (flying the same way, sharing the
     drive's Mawjig), struggling Senti (paid in Mawjig or in your sensor logs) and doomed Terran survivalists (who
     are now and then still pirates). Their words are for Lori to check; their prices for Eco.
+  - **Ai-Generated-Proposal (2026-12-26), built:** the ship offered grows with the run. An event's
+    `<ship hire="lykario" pay="9.66"/>` hires the ship that race offers in the current band, for that race's length
+    of contract, at the event's pay times what the race asks (`content/mercenaries/mercenaries.xml`, from Infall:
+    Ship Designs, pay per Infall: Eco F35: Lykario 2 jumps, Mecha 3 and the dearest, Terran 3, Senti 4, Tentauri 5).
+    Such an event comes up only where that race hires out (GDD 7G's table: its cluster states, and never the
+    Azurethea or the Malphen). `{hire}` in its text is the ship's name. This replaces the contract lengths above.
 - **D — Proposed (heromedel, 2026-10-31):** with Tabbys (GV 7A), the HalfMechs are kitten-like rather than
   childlike, and the Senti are holographic cats. Crew portraits follow: cats in the HalfMech colour palette for the
   Mecha, and semi-transparent yellow-green cats with holographic distortion or scan lines for the Senti. With
