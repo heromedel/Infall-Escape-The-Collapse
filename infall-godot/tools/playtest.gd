@@ -51,6 +51,7 @@ func _ready() -> void:
 		Settings._values["run_length"] = _env("LENGTH", "Standard")      # LENGTH=Short: a four-band run
 	if _env("DIFFICULTY", "") != "":
 		Settings._values["difficulty"] = _env("DIFFICULTY", "Normal")
+	_limit_squads()
 	var reports: Array = []
 	for index in runs:
 		var report := _play_one(first + index, _env("SHIP", "outrider"))
@@ -58,6 +59,24 @@ func _ready() -> void:
 		print("run %d %-5s band %d jump %3d  fights %2d (%2d won, %d fled, %d stalemates)  most ships %d  mawjig %7s  tech %d  pledges %d  %s" % [report.seed, report.result, report.band, report.jumps, report.fights, report.won, report.fled, report.stalemates, report.most_ships, Mawjig.format(report.mawjig), report.tech, report.pledges, report.ended_by])
 	_summary(reports)
 	get_tree().quit()
+
+
+## SQUADS=only or SQUADS=except, with SQUAD_LIST=a,b,c: the squads the game may pick by itself are only those in
+## the list, or all but those. A squad an event names is still met. For comparing two sets of squads on the same seeds.
+func _limit_squads() -> void:
+	var mode := _env("SQUADS", "")
+	if mode == "":
+		return
+	var listed := _env("SQUAD_LIST", "").split(",", false)
+	var kept := 0
+	for squad in Library.squads.values():
+		if squad.id.begins_with("final") or squad.is_civil():
+			continue
+		if (mode == "only") != listed.has(squad.id):
+			squad.where_races = PackedStringArray(["none"])
+		else:
+			kept += 1
+	print("squads the game may pick: %d (%s the %d listed)" % [kept, mode, listed.size()])
 
 
 func _env(name: String, fallback: String) -> String:
