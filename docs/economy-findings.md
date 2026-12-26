@@ -450,6 +450,12 @@ come about three times as fast as in the genre.
   so a band 1 fight pays about 3.85). The other options were leaving core systems out of the wreck (a special case)
   or accepting it.
 
+**Bridge note: F13's scale and the built game's (heromedel, 2026-12-26, relayed by Infall: Manager).** F13's squad
+budgets run about 1.5–2.5× the built game's squads in bands 3–6 (F22, F24–F30, F35). Tonight's new squads were built
+to F13, the older ones to the game's scale. Both are kept as they are for now, on purpose: Godot Version, with its
+blind playtester agents, will find what feels right in play. Once they report, F13 or the squads change to match
+what they find. Until then, F39's suggestion to make second ships optional is held.
+
 ## F14. Growing the squad, and prices Godot Version needed (2026-11-14)
 
 Asked by Infall: Godot Version while finishing the game with playtester bots. About 9 runs in 10 lost is the genre's
@@ -694,7 +700,7 @@ the 12-of-24 setups (about 1,080 and 1,340), and F20 suggests one step harder st
 the 3-power anti-bio beam); the base Quiet Ledger from 524.46 to 580.13 (the bio bomb 10.89, Weapons 4 → 6, two
 bars); the Final Archive is unchanged at 680.57. A band 5 Census Picket then pays about 1.17 more. No price changes.
 
-**Open for heromedel: F13's late budgets are not the game's.** The built game's band 7–8 squads are worth about
+**Open for heromedel: F13's late budgets are not the game's** (decided for now: see the bridge note at F13). The built game's band 7–8 squads are worth about
 900–1,100, against F13's 1,864–1,928 (worked out for four player ships). An Expert wins about a third of runs at
 this scale, and late Mawjig went unspent (F15), so the squads are right and F13's late budgets should come down,
 not the squads go up. Late fights then pay about half F13's table (band 8: about 42 against 81.94).
@@ -1060,6 +1066,7 @@ expected of the mid-band pairs, and Waits rose because fights there cost more hu
 the genre than always losing at the end, but a quarter won is below the third Production aims for. The 59.0 left is
 from runs that died mid-run with Mawjig unspent, so the Abandoned weights stay.
 
+**Held (heromedel, 2026-12-26: both scales kept until the blind playtester agents report; bridge note at F13).**
 **Suggested (Ai-Generated-Proposal):** in bands 3–6, every fighting tier over about 1.6× the game's scale (transports
 not counted) makes its cheaper second ship optional (count 0–1). That keeps the pairs but meets half of them as a
 lone ship, about 1.3× on average:
