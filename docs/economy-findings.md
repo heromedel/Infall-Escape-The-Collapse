@@ -783,3 +783,14 @@ Ship Designs' S6 on `Cloud-C-ShipDesign`, checked as in F24. All Ai-Generated-Pr
   Ai-Generated-Proposal and on heromedel's morning list.
 - **Lone Moth is light** from band 4: one Dragonfly (341) in bands 4–6 and one Hawkmoth (456) in bands 7–8.
   Suggested: the Hawkmoth in bands 4–6 and the Emperor (554) in bands 7–8, as for the other lone squads.
+
+## F28. Senti loadouts and squads (S7) (2026-12-26, for heromedel's review)
+
+Ship Designs' S7 on `Cloud-C-ShipDesign`, checked as in F24. All Ai-Generated-Proposal.
+
+- **Loadouts fit:** Relay Picket Sounding 290.08 (bands 1–2, a little under the base 313.35); Curator 603.64 (bands
+  7–8, above the Archive 498.06 and below the Final Archive 680.57).
+- **Squads (4):** Surveyors and Relay Guard fit late and run 1.3–1.7× in the middle bands, as in S3–S6. The Record
+  Traders fit with F27's gunless-transport rule (escorts 290, 290, 313, 498).
+- **Lone Picket** dips in bands 3–5 (one Relay Picket, 313, about 0.7×). Suggested: the Census Picket (405) in bands
+  4–5. Its late Curator (604) is the dearest Relay Picket, which suits a lone squad.
