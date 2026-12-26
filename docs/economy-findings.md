@@ -719,3 +719,23 @@ Godot's Fitting-out frame, 668.29):
 - Fitting-out frame + Assault Frame + two Light Attack Frames: 1,815.
 The first is inside F20's 1,300–1,700; the second is above it and about 400 dearer. If Godot measures the two lines
 winning at very different rates, even them up (e.g. the second with one Light Attack Frame fewer, 1,477).
+
+## F24. Terran squads per state (S3), checked against the game's scale (2026-12-26, for heromedel's review)
+
+Ship Designs' S3 (`docs/godot-squads/terran-squads.xml` on `Cloud-C-ShipDesign`, 9 squads). Two yardsticks: F13's
+budgets, which S3 was sized to, and the squads already in the game, which F22 found are about half F13 late and
+which give the measured win rates. The game's median tier: bands 1–3 about 330–375, bands 4–6 about 475–495 (one
+ship), bands 7–8 about 935 (two ships). All Ai-Generated-Proposal.
+
+- **Against F13** every tier is within or under its band's budget. **Against the game**, most bands 3–6 tiers are
+  pairs, 1.5–2.5× the game's single ships there, and bands 7–8 are 1.2–1.6× (the GATOS Patrol's three ships, 1,484).
+- **Convoys and the fleeing band** are heavy only because the transports count. With F22's rule (a refugee transport
+  pays nothing) and counting only escorts for danger, they fit: the trade convoy's escorts are 366, 377, 493 and
+  1,055.
+- **Low:** the Lone Scout at bands 7–8 (one Sellsword, 493) is about half a late tier; the Veteran (615) fits a lone
+  late ship better. The Resistance and the raiders and scavengers in bands 1–2 (one Scrapper, 239) are light, as
+  pirate starts already are in the game.
+- **Suggested:** don't resize yet. Godot measures one squad set first; if fights in bands 3–6 come out harder than
+  now, make each pair's second ship optional (count 0–1), which brings them to about 1.3× the game's scale.
+- **The real question for heromedel** is the one in F22: which scale is right, F13's (enemy squads grow with the
+  player's) or the built game's. S3 follows F13; the rest of the game doesn't yet.
