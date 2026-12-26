@@ -55,10 +55,19 @@ something (GDD 9E), and most have a choice for a race's crew or a system.
 10. **Quest chains.** Production's list says chains wait until you say what a quest chain is in Infall. The three
     I wrote (a cryo sleeper, a bounty, a poisoned ship) are short stories inside one visit, as a first guess.
 
-11. **Rewards.** Eco found too few big rewards, and I lifted the 13 risky outcomes it named. Godot then measured
-    that tonight's events pay too often (expert runs end with far more Mawjig, and crew and weapons come much more
-    often than before). I held the rest of Eco's resizing and added no more crew or weapon rewards, until Eco sets a
-    target for how often events should pay.
+11. **Rewards.** Godot measured that tonight's events made the game too easy, because they gave too much too
+    often. Eco set targets from the genre (F32 and F36), and I did one pass over all of tonight's events:
+    - **Crew** now joins in 20 of 211 events (was 79). I kept the ones the story earns: a rescue that costs hull, a
+      won fight, a paid release, a chain's ending. Elsewhere the person rides with you to the next cluster and pays
+      in charts, experience or a hull patch, or the kindness is its own reward. A recruit choice that sat beside a
+      ship was removed.
+    - **Weapons** now come in 11 events (was 46): six after a won fight, two salvage finds and three real trades,
+      now priced at 7.26. Cut-price weapon sales became system upgrades or plating, or were removed.
+    - **Mawjig** without a fight now comes in 78 of 178 events (was 104). Thank-you payments went. Betrayals, trades,
+      jobs with risk and salvage in abandoned clusters still pay. Sizes now match the genre's split: risky outcomes
+      pay high, safe free ones (most betrayals among them) pay low.
+    - **Still above the target:** Eco's target is about 30% of events paying Mawjig, and this is 43%. The rest is
+      mostly salvage in abandoned clusters, which is what that state is for, so I left it for Eco and you to judge.
 12. **New squads.** 84 fights now name the new squads where the text fits, such as the Malphen Overgrowth at
     borders and in abandoned clusters, or the Lykario Stalkers that follow refugee convoys.
 
