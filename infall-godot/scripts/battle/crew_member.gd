@@ -150,7 +150,11 @@ func is_boarding() -> bool:
 
 
 func to_save() -> Dictionary:
-	return {"name": name, "race": race.id, "health": health, "xp": xp.duplicate(), "station": station_room, "post": station_preference, "contract": contract_id, "rank": rank, "assigned": assigned.duplicate(), "own_assignment": own_assignment, "subtype": subtype}
+	var data := {"name": name, "race": race.id, "health": health, "xp": xp.duplicate(), "station": station_room, "post": station_preference, "contract": contract_id, "rank": rank, "assigned": assigned.duplicate(), "own_assignment": own_assignment, "subtype": subtype}
+	# Someone held in their ship's array, or still regrowing in its Growth Organ, is still held after a Continue
+	if offline or regrowing:
+		data["held"] = {"offline": offline, "regrowing": regrowing, "ticks": rebroadcast_ticks}
+	return data
 
 
 static func from_save(data: Dictionary) -> CrewMember:
@@ -162,6 +166,10 @@ static func from_save(data: Dictionary) -> CrewMember:
 	member.station_room = int(data.get("station", -1))
 	member.station_preference = String(data.get("post", ""))     # the console they man: without it a loaded ship gave a newcomer a console already taken
 	member.contract_id = int(data.get("contract", 0))
+	var held: Dictionary = data.get("held", {})
+	member.offline = bool(held.get("offline", false))
+	member.regrowing = bool(held.get("regrowing", false))
+	member.rebroadcast_ticks = int(held.get("ticks", 0))
 	member.rank = int(data.get("rank", -1))
 	member.subtype = data.get("subtype", "")
 	member.assigned.assign(data.get("assigned", []).map(func(id): return int(id)))

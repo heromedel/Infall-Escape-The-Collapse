@@ -267,6 +267,12 @@ func _aim_weapons() -> void:
 		if hold_lasers and not slot.def.ignores_shields():
 			slot.clear_target()
 			continue
+		# A charge weapon is held until it has stored all it can while the target's shields are up: its volleys
+		# together are what gets through them
+		if slot.def.charges > 1 and not careless and not slot.def.ignores_shields() and target.shield_layers > 0 \
+				and slot.stored_volleys(ship.tech) < slot.def.charges:
+			slot.clear_target()
+			continue
 		if not slot.has_target() or slot.target_ship != target:
 			_aim(slot, taken_rooms)
 

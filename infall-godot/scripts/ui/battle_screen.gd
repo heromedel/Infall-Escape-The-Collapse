@@ -89,6 +89,11 @@ func _process(_delta: float) -> void:
 		view.selected = player_views.any(func(p): return p.selected_ship == ship)
 		view.interior_visible = ship.side == 0 or player_sees or _player_crew_aboard(ship)
 		view.life_signs_visible = ship.side != 0 and senses
+		view.seen_rooms.clear()
+		if ship.side != 0:
+			for own in encounter.ships:
+				if own.side == 0 and own.hack_target == ship and own.hack_system != null and not own.is_gone():
+					view.seen_rooms.append(own.hack_system.room)
 		view.target_marks.clear()
 		view.beam_marks.clear()
 	# Every player ship's weapon targets, seen by everyone

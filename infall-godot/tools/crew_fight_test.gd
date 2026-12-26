@@ -100,6 +100,13 @@ func _ready() -> void:
 			check("a ship whose whole crew died aboard an exploding enemy is lost with them", away.crew_dead and fight.outcome == "won")
 		else:
 			check("and if they were the squad's last crew, the fight is lost", away.crew_dead and fight.outcome == "lost")
+	# Someone regrowing in a Growth Organ when the run is saved is still regrowing after a Continue
+	var grower := Ship.from_design(Library.ship("spawnling.nodule"), 0, RandomNumberGenerator.new())
+	var regrown: CrewMember = grower.crew[0]
+	grower.take_back_growth(regrown)
+	var reloaded := Ship.from_save(grower.to_save(), 0)
+	var again: CrewMember = reloaded.crew[0]
+	check("a crew member regrowing in a Growth Organ is still regrowing after a save and load", again.regrowing and again.offline and again.rebroadcast_ticks == regrown.rebroadcast_ticks and not again.is_active())
 	print("crew fight rules: %s" % ("all hold" if failed == 0 else "%d FAILED" % failed))
 	get_tree().quit(failed)
 

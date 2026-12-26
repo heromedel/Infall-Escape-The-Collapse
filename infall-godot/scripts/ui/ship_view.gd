@@ -31,6 +31,7 @@ var encounter: Encounter
 var alpha: float = 0.0             # how far between the last tick and the next, for smooth movement
 var selected: bool = false         # the player's selected ship: conduits glow
 var interior_visible: bool = true  # sensors decide whether the player sees inside enemy ships
+var seen_rooms: Array[int] = []         # rooms seen though the inside is not: where the player's hacking probe sits
 var life_signs_visible: bool = false   # Animal Senses: the crew aboard are seen even when the inside is not
 var hover_room: int = -1
 var highlight_rooms: Dictionary = {}   # room -> Color (aiming, moving crew)
@@ -234,8 +235,9 @@ func _draw_floor() -> void:
 	var canvas := _floor_layer
 	var design := ship.design
 	var tile := ShipDesign.TILE
-	var seen := interior_visible
-	for room in ship.rooms:
+	for room_index in ship.rooms.size():
+		var room = ship.rooms[room_index]
+		var seen: bool = interior_visible or seen_rooms.has(room_index)      # a hacking probe shows its room (as in the genre)
 		var rect := Rect2(design.cell_top_left(room.rect.position), Vector2(room.rect.size) * tile)
 		var floor_colour := UiColours.FLOOR if ship.side == 0 else UiColours.ENEMY_FLOOR
 		if not seen:
@@ -263,8 +265,9 @@ func _draw_floor() -> void:
 	_draw_doors(canvas)
 	for system in ship.systems:
 		_draw_console(canvas, system)
-	if seen:
-		for room in ship.rooms:
+	for room_index in ship.rooms.size():
+		if interior_visible or seen_rooms.has(room_index):
+			var room = ship.rooms[room_index]
 			for cell in room.breaches:
 				_draw_breach(canvas, design.cell_centre(cell), cell)
 			for cell in room.fires:
@@ -817,12 +820,14 @@ func _crew_to_draw() -> Array:
 	var turn := _screen_turn()
 	var found: Array = (ship.crew + ship.visitors).filter(func(member: CrewMember):
 		return not member.dead and not member.in_suit and not member.offline and member.ship == ship)
+	if not interior_visible and not life_signs_visible:
+		found = found.filter(func(member: CrewMember): return seen_rooms.has(ship.room_at(member.cell)))
 	found.sort_custom(func(a: CrewMember, b: CrewMember): return _drawn_at(a).rotated(turn).y < _drawn_at(b).rotated(turn).y)
 	return found
 
 
 func _draw_crew() -> void:
-	if not interior_visible and not life_signs_visible:
+	if not interior_visible and not life_signs_visible and seen_rooms.is_empty():
 		return
 	var canvas := _crew_layer
 	_draw_reaches(canvas)
@@ -852,7 +857,7 @@ func _draw_crew() -> void:
 ## Drawn over the crew: a console a Facing sprite stands behind, the shots crew fire at each other, the mark of a
 ## hit, and the health bars.
 func _draw_over_crew() -> void:
-	if not interior_visible:
+	if not interior_visible and seen_rooms.is_empty():
 		return
 	var canvas := _over_layer
 	var contested := _contested_rooms()
