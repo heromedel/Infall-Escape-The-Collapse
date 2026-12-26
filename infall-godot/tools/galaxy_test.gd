@@ -110,6 +110,40 @@ func _check_people_and_situations() -> int:
 		if Populations.total(galaxy.clusters[index].on_road) != Populations.total(copy.clusters[index].on_road) or galaxy.clusters[index].states != copy.clusters[index].states or galaxy.clusters[index].refugees != copy.clusters[index].refugees:
 			same = false
 	checks.append(["a save keeps the people and the states", same])
+	# A store with a fight in front of it (GV 2K): a doomed Senti store is shut until its keepers are beaten
+	var fresh := RunState.start(12, "outrider")
+	var runner := EventRunner.new(fresh)
+	fresh.galaxy.collapse_radius = 900.0
+	var store_index := -1
+	for index in fresh.galaxy.clusters.size():
+		if fresh.galaxy.clusters[index].kind == "store" and int(fresh.galaxy.clusters[index].band) >= 2:
+			store_index = index
+			break
+	var store: Dictionary = fresh.galaxy.clusters[store_index]
+	fresh.current = store_index
+	var plain := runner.event_for_arrival()
+	checks.append(["an ordinary store is open on arrival: %s" % plain.id, plain.kind == "store" and store.store and store.get("store_open", false)])
+	store.erase("store_open")
+	store.race = "senti"
+	store.occupier = ""
+	store.states = ["Doomed", "Border"]
+	var guard := runner.event_for_arrival()
+	checks.append(["a doomed Senti store is held against the squad: %s" % guard.id, guard.kind == "store_guard" and not store.store and not Refit.has_yard(store)])
+	checks.append(["and still is when the squad comes back", runner.event_for_arrival().kind == "store_guard"])
+	runner.resolve(Library.events["SENTI_DOOMED_STORE_OPEN"].choices[0], "")
+	checks.append(["until its keepers are beaten: then it is a store", store.store and store.get("store_open", false) and runner._store_guard(store) == null])
+	# In a hazard, the hazard's own events are part of the situation's list, not the whole of it (GV 2I)
+	var hazard_index := -1
+	for index in fresh.galaxy.clusters.size():
+		if fresh.galaxy.clusters[index].kind == "hazard" and fresh.galaxy.clusters[index].race != "":
+			hazard_index = index
+			break
+	fresh.current = hazard_index
+	var met := {}
+	for roll in 300:
+		var event := runner.pick_from_situation()
+		met[event.kind] = int(met.get(event.kind, 0)) + 1
+	checks.append(["a hazard cluster meets its hazard and other things too: %s" % str(met), int(met.get("hazard", 0)) > 20 and met.size() >= 3])
 	for check in checks:
 		print("  %s  %s" % ["ok  " if check[1] else "FAIL", check[0]])
 		failed += 0 if check[1] else 1

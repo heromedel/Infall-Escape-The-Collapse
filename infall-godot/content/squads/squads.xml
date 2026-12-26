@@ -137,9 +137,13 @@
 	     Designs' three), a different set each time it is met. Beaten down, the Vector Frame folds away on its drive,
 	     unless the drive is damaged, jammed or spent; its escorts stay and fight. -->
 	<squad id="final-vector" name="The Vector Frame" race="mecha" faction="mecha" where_races="none">
-		<tier bands="1-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="2"/></tier>
-		<tier bands="1-8"><ship design="vector-frame" count="1"/><ship design="assault-frame.siege" count="1"/><ship design="light-attack-frame.breacher" count="1"/></tier>
-		<tier bands="1-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="2"/></tier>
+		<!-- A Short run reaches the rim in band 4: the Vector Frame is still fitting out there, with a light escort
+		     (Ai-Generated-Proposal, 2026-12-26, until Infall: Ship Designs sets it). -->
+		<tier bands="1-4"><ship design="vector-frame" count="1"/><ship design="light-attack-frame" count="1"/></tier>
+		<tier bands="1-4"><ship design="vector-frame.fitting-out" count="1"/><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="1"/></tier>
+		<tier bands="5-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="2"/></tier>
+		<tier bands="5-8"><ship design="vector-frame" count="1"/><ship design="assault-frame.siege" count="1"/><ship design="light-attack-frame.breacher" count="1"/></tier>
+		<tier bands="5-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="2"/></tier>
 		<conduct surrender_chance="0" escape_chance="0" breaks_off_at="0.25" break_off_design="vector-frame" break_off_needs="vector-drive" augment="Mawjig Vector Drive" targets="weapons,shields,piloting" hail="vector"/>
 		<description>The best frame the Mecha ever built, and the drive that could take one ship out of this galaxy. They were hoping for a contest before they leave.</description>
 	</squad>

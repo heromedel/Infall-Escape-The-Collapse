@@ -138,7 +138,11 @@ func _weapons_column() -> VBoxContainer:
 		row.add_child(name_label)
 		row.add_child(UiKit.button("TO HOLD", func(): _order({"op": "unfit", "w": ship.weapons.find(slot)}), 110))
 		column.add_child(row)
-	column.add_child(UiKit.label("Free mounts: %d" % ShipOutfitter.free_mounts(ship).size(), 15, UiColours.TEXT_DIM))
+	# Slots by weapon system (GDD 8M): a system holds one weapon a level, up to six, and each weapon takes a mount
+	var slot_words := PackedStringArray()
+	for system in ship.weapon_systems():
+		slot_words.append("%s %d of %d" % [("Weapons " + system.label).strip_edges(), ship.weapons_on(system).size(), ship.weapon_slots(system)])
+	column.add_child(UiKit.label("Weapon slots: %s  ·  free mounts: %d" % [", ".join(slot_words), ShipOutfitter.free_mounts(ship).size()], 15, UiColours.TEXT_DIM))
 	if not ship.suits.is_empty():
 		column.add_child(UiKit.label("EVB suits: %s" % Library.weapon(ship.suits[0]).name, 16))
 	column.add_child(UiKit.label("THE HOLD", 16, UiColours.ACCENT, true))
@@ -157,7 +161,8 @@ func _weapons_column() -> VBoxContainer:
 		name_label.mouse_filter = Control.MOUSE_FILTER_PASS
 		row.add_child(name_label)
 		var fit := UiKit.button("FIT", func(): _order({"op": "fit", "index": index}), 80)
-		fit.disabled = ShipOutfitter.free_mounts(ship).is_empty() or weapons_system == null
+		fit.disabled = not ShipOutfitter.fit_refusal(ship).is_empty()
+		fit.tooltip_text = ShipOutfitter.fit_refusal(ship)
 		row.add_child(fit)
 		column.add_child(row)
 	return column

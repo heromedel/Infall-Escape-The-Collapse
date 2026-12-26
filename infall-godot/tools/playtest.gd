@@ -917,7 +917,7 @@ func _shop(run: RunState) -> void:
 	for ship in ships:
 		var index := run.squad.find(ship)
 		var weapons_system := ship.system_by("weapons")
-		if weapons_system == null or ShipOutfitter.free_mounts(ship).is_empty():
+		if weapons_system == null or ShipOutfitter.system_for_weapon(ship) == null:
 			continue
 		var load := 0
 		for slot in ship.weapons:

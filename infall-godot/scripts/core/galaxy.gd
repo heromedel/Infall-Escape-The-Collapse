@@ -502,13 +502,16 @@ func to_save() -> Dictionary:
 		var cluster: Dictionary = clusters[index]
 		# A swallowed cluster's people are gone, which loading works out for itself
 		var moved: bool = not cluster.states.has("Swallowed") and (not cluster.on_road.is_empty() or (cluster.race != "" and absf(float(cluster.settled.get(cluster.race, 0.0)) - Populations.home(cluster)) > 0.05))
-		if cluster.visited or cluster.seen or cluster.event_done or cluster.occupier != "" or cluster.refugees != "" or moved or not cluster.store_stock.is_empty() or (cluster.store and cluster.kind != "store") or cluster.get("talked", false):
+		if cluster.visited or cluster.seen or cluster.event_done or cluster.occupier != "" or cluster.refugees != "" or moved or not cluster.store_stock.is_empty() or (cluster.store and cluster.kind != "store") or cluster.get("talked", false) or cluster.get("guarded", false) or cluster.get("store_open", false):
 			changed[str(index)] = {"visited": cluster.visited, "seen": cluster.seen, "event_done": cluster.event_done, "occupier": cluster.occupier, "store": cluster.store, "store_stock": cluster.store_stock, "refugees": cluster.refugees}
 			if moved:
 				changed[str(index)]["settled"] = cluster.settled.duplicate()
 				changed[str(index)]["on_road"] = cluster.on_road.duplicate()
 			if cluster.get("talked", false):
 				changed[str(index)]["talked"] = true
+			for flag in ["guarded", "store_open"]:
+				if cluster.get(flag, false):
+					changed[str(index)][flag] = true
 	return {"version": 2, "seed": seed_value, "bands": bands, "home_race": home_race, "collapse_radius": collapse_radius, "changed": changed}
 
 

@@ -56,6 +56,12 @@ static func from_file(path: String) -> ShipDesign:
 	return design
 
 
+## The weapon system a mount belongs to, by its letter, from system="Weapons B" (GDD 8M); "" for a shared mount.
+static func _mount_system(node: XmlTree) -> String:
+	var words := node.get_attr("system", "").strip_edges().split(" ", false)
+	return String(words[words.size() - 1]) if words.size() > 0 else ""
+
+
 ## Reads a loadout file over its ship's XML (GDD 5J): Patch keeps everything it doesn't list; Replace starts clean.
 static func from_loadout(loadout_path: String, ship_path: String) -> ShipDesign:
 	var patch := XmlTree.load_file(loadout_path)
@@ -183,6 +189,7 @@ func _read(node: XmlTree) -> void:
 					"wall": child.get_attr("wall", "north").to_lower(),
 					"level": child.get_int("level", 1),
 					"own_power": child.get_int("own_power", 0),
+					"max_slots": child.get_int("maxSlots", 0),      # a hull's cap on a weapon system's slots (GDD 8M); 0 for none
 					"room": -1,
 				})
 			"door":
@@ -202,9 +209,9 @@ func _read(node: XmlTree) -> void:
 				elif child.has_attr("tile"):
 					var mount_cell: Vector2i = to_cell.call(child.get_attr("tile"))
 					position = cell_centre(mount_cell) + slide * (TILE * 0.5 + child.get_float("out", 14.0))
-					mounts.append({"id": child.get_int("id"), "position": position, "slide": slide, "cell": mount_cell, "out": child.get_float("out", 14.0)})
+					mounts.append({"id": child.get_int("id"), "position": position, "slide": slide, "cell": mount_cell, "out": child.get_float("out", 14.0), "system": _mount_system(child)})
 					continue
-				mounts.append({"id": child.get_int("id"), "position": position, "slide": slide})
+				mounts.append({"id": child.get_int("id"), "position": position, "slide": slide, "system": _mount_system(child)})
 			"weapons":
 				weapons.clear()
 				for weapon_node in child.all("weapon"):

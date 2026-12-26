@@ -149,6 +149,7 @@ func _build_layout() -> void:
 			system.make = design.race
 			system.level = entry.level
 			system.own_power = entry.own_power
+			system.max_slots = int(entry.get("max_slots", 0))
 			system.room = entry.room
 			system.cell = entry.cell
 			system.wall = entry.wall
@@ -466,6 +467,15 @@ func weapon_systems() -> Array[ShipSystem]:
 		if system.behaviour == "weapons":
 			found.append(system)
 	return found
+
+
+## How many weapons a weapon system holds (GDD 8M): one slot a level up to six (levels 7 and 8 add bars only), fewer
+## where the hull's file caps it.
+func weapon_slots(system: ShipSystem) -> int:
+	if system == null:
+		return 0
+	var slots := mini(system.level, 6)
+	return mini(slots, system.max_slots) if system.max_slots > 0 else slots
 
 
 ## The weapon system with this label ("A", "B"); the first one when the label is empty or unknown.
@@ -1479,7 +1489,7 @@ func to_save() -> Dictionary:
 				"room": system.room, "cell": [system.cell.x, system.cell.y], "wall": system.wall, "own_power": system.own_power, "make": system.make,
 				"power": system.power, "enabled": system.enabled,
 				# What a fight left half done: power that damage took and is owed back, a repair or a sabotage under way
-				"power_lost": system.power_lost, "repair": system.repair_progress, "ion": system.ion, "ion_ticks": system.ion_ticks, "spored": system.spored})
+				"max_slots": system.max_slots, "power_lost": system.power_lost, "repair": system.repair_progress, "ion": system.ion, "ion_ticks": system.ion_ticks, "spored": system.spored})
 	for slot in weapons:
 		data.weapons.append({"id": slot.def.id, "mount": slot.mount_id, "powered": slot.powered, "system": weapon_system_of(slot).label if weapon_system_of(slot) else "",
 				"power_lost": slot.power_lost, "autofire": slot.autofire})
@@ -1529,6 +1539,7 @@ static func from_save(data: Dictionary, ship_side: int) -> Ship:
 		system.own_power = int(entry.get("own_power", 0))
 		system.power = int(entry.get("power", 0))
 		system.enabled = bool(entry.get("enabled", true))
+		system.max_slots = int(entry.get("max_slots", 0))
 		system.power_lost = int(entry.get("power_lost", 0))
 		system.repair_progress = float(entry.get("repair", 0.0))
 		system.ion = int(entry.get("ion", 0))

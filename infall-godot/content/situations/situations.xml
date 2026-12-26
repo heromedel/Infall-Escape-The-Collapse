@@ -18,7 +18,7 @@
        <reputation> line. -->
 <situations>
 	<!-- The weight of each kind of event with nothing else known -->
-	<base hostile="2.0" distress="0.45" neutral="0.6" items="0.4" nothing="0.5"/>
+	<base hostile="2.0" distress="0.45" neutral="0.6" items="0.4" nothing="0.5" hazard="1.5"/>      <!-- hazard: only where there is one -->
 
 	<!-- Who holds the cluster: its occupier, or its own race; "none" for space nobody holds -->
 	<holder race="terran" hostile="0.9"/>

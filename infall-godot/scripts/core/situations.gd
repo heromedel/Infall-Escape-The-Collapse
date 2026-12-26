@@ -54,7 +54,7 @@ static func load_from(node: XmlTree) -> void:
 static func _weights(node: XmlTree) -> Dictionary:
 	var weights := {}
 	if node:
-		for kind in KINDS:
+		for kind in KINDS + ["hazard"]:
 			if node.attributes.has(kind):
 				weights[kind] = node.get_float(kind, 1.0)
 	return weights
@@ -113,7 +113,7 @@ static func reasons(run: RunState, cluster: Dictionary) -> Array:
 
 ## The weight of each kind of event at a cluster.
 static func kind_weights(run: RunState, cluster: Dictionary) -> Dictionary:
-	var weights := {}
+	var weights := {"hazard": 1.0}      # a hazard's own events, where there is a hazard
 	for kind in KINDS:
 		weights[kind] = 1.0
 	for reason in reasons(run, cluster):

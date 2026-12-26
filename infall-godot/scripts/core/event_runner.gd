@@ -32,6 +32,11 @@ func event_for_arrival() -> EventDef:
 	# Where the Vector Frame folded away to, off the rim
 	if VectorHunt.at_large(run) and run.current == run.vector_at and Library.events.has("VECTOR_CAUGHT"):
 		return _vector_met_again()
+	# A store somebody holds against all comers (GV 2K): the squad meets its keepers first, on every arrival until
+	# the store is open to it
+	var guard := _store_guard(cluster)
+	if guard:
+		return guard
 	# The search for the seven pieces begins on the squad's first arrival two bands from the rim (GV 2F)
 	if Settings.get_value("tech_victory", true) and not run.tech_goal and run.galaxy.bands >= 8 and run.band() >= run.galaxy.bands - RimTech.goal_bands_from_rim and not cluster.store \
 			and Library.events.has("TECH_GOAL_FOUND") and not run.used_events.has("TECH_GOAL_FOUND") and not cluster.event_done:
@@ -53,9 +58,10 @@ func event_for_arrival() -> EventDef:
 	var rival := _rival_event()
 	if rival:
 		return rival
-	# A store and a hazard are places; anywhere else, what the squad meets comes from the situation (GDD 9D)
-	if cluster.kind in ["store", "hazard"]:
-		return pick(cluster.kind)
+	# A store is a place. Anywhere else, what the squad meets comes from the situation (GDD 9D); in a hazard, the
+	# hazard's own events are part of that list, and whatever is met is met inside the hazard (GV 2I).
+	if cluster.kind == "store":
+		return pick("store")
 	return pick_from_situation()
 
 
@@ -117,6 +123,43 @@ func opening_message() -> EventDef:
 	return null
 
 
+## A store with a fight in front of it (heromedel, 2026-11-14: a doomed Senti store "but a fight to get to it"). A
+## store is guarded when an event of kind store_guard fits it (its race, its states, the band): the store stays shut
+## until an outcome opens it (<store/>). Which stores are guarded is therefore content, not code.
+func _store_guard(cluster: Dictionary) -> EventDef:
+	if cluster.kind != "store" or cluster.get("store_open", false) or cluster.states.has("Abandoned"):
+		return null
+	var pool := _fitting("store_guard")
+	if pool[0].is_empty():
+		if not cluster.get("guarded", false):
+			cluster["store_open"] = true      # nobody holds it: an ordinary store
+			return null
+		cluster.store = true                  # its keepers are gone (the state changed): it is open now
+		cluster["store_open"] = true
+		return null
+	cluster["guarded"] = true
+	cluster.store = false
+	var total := 0.0
+	for weight in pool[1]:
+		total += weight
+	var roll := run.rng.randf() * total
+	for index in pool[0].size():
+		roll -= pool[1][index]
+		if roll <= 0.0:
+			return pool[0][index]
+	return pool[0].back()
+
+
+## The hazards an event may name at a cluster: the place's own, and the collapse's edge where it is close.
+func _hazards_here(cluster: Dictionary) -> Array:
+	var here: Array = []
+	if String(cluster.hazard) != "":
+		here.append(String(cluster.hazard))
+	if cluster.states.has("Doomed"):
+		here.append("collapse_edge")
+	return here
+
+
 ## Events come from the situation (GDD 9D; heromedel, 2026-11-14): no cluster is flagged hostile in advance. On
 ## arrival the game compiles the list of events that could happen here, weights them by the situation (Situations:
 ## who holds the cluster and how the squad's race stands with them, its states, people on the road, the squad's
@@ -126,7 +169,10 @@ func pick_from_situation() -> EventDef:
 	var by_kind := Situations.kind_weights(run, cluster)
 	var candidates: Array[EventDef] = []
 	var weights: Array[float] = []
-	for kind in Situations.KINDS:
+	var kinds: Array = Situations.KINDS.duplicate()
+	if not _hazards_here(cluster).is_empty():
+		kinds.append("hazard")
+	for kind in kinds:
 		var pool := _fitting(kind)
 		var pool_total := 0.0
 		for weight in pool[1]:
@@ -194,7 +240,7 @@ func _fitting(kind: String) -> Array:
 		# The Vector Frame's trail: only while the squad is looking for it and it is still out there
 		if def.id.begins_with("VECTOR_") and (def.id == "VECTOR_FIRST_WORD" or not run.vector_goal or not VectorHunt.at_large(run)):
 			continue
-		if not def.hazard.is_empty() and def.hazard != cluster.hazard:
+		if not def.hazard.is_empty() and not _hazards_here(cluster).has(def.hazard):
 			continue
 		var weight: float = def.weight
 		if not def.races.is_empty() and def.races.has(race):
@@ -556,6 +602,7 @@ func _apply(tag: String, attrs: Dictionary, result: Dictionary) -> void:
 		"store":
 			result.store = true
 			run.cluster().store = true
+			run.cluster()["store_open"] = true
 		"event":
 			result.next_event = attrs.get("id", "")
 		"reveal":

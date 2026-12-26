@@ -19,22 +19,52 @@ static func free_mounts(ship: Ship) -> Array[int]:
 	return free
 
 
-static func fit_weapon(ship: Ship, def: WeaponDef) -> bool:
-	if ship.system_by("weapons") == null:
-		return false
+## The free mounts a weapon system may use (GDD 8M): the hull's mounts are a shared pool, except a mount whose file
+## entry names a system, which is that system's only.
+static func free_mounts_for(ship: Ship, system: ShipSystem) -> Array[int]:
 	var free := free_mounts(ship)
-	if free.is_empty():
-		return false
-	var slot := WeaponSlot.create(def, free[0])
-	# Onto the weapon system with the most bars to spare for it (GDD 8L); a ship with one system has no choice
+	var usable: Array[int] = []
+	for mount in ship.design.mounts:
+		var owner := String(mount.get("system", ""))
+		if free.has(mount.id) and (owner == "" or owner == system.label):
+			usable.append(mount.id)
+	return usable
+
+
+## The weapon system a new weapon goes onto: one with a free slot and a mount it may use, the one with the most bars
+## to spare for it (GDD 8L, 8M); null when none can take it.
+static func system_for_weapon(ship: Ship) -> ShipSystem:
+	var best: ShipSystem = null
 	var most := -999
 	for system in ship.weapon_systems():
+		if ship.weapons_on(system).size() >= ship.weapon_slots(system) or free_mounts_for(ship, system).is_empty():
+			continue
 		var spare: int = system.level
 		for fitted in ship.weapons_on(system):
 			spare -= fitted.def.power
 		if spare > most:
 			most = spare
-			slot.system = system
+			best = system
+	return best
+
+
+## Why a weapon can't be fitted to a ship, or "".
+static func fit_refusal(ship: Ship) -> String:
+	if ship.system_by("weapons") == null:
+		return "The %s has no weapon system." % ship.name
+	if system_for_weapon(ship) != null:
+		return ""
+	if free_mounts(ship).is_empty():
+		return "Every mount is in use."
+	return "No free weapon slot. A weapon system holds one weapon for each of its levels, up to six: upgrade it, or add another weapon system."
+
+
+static func fit_weapon(ship: Ship, def: WeaponDef) -> bool:
+	var onto := system_for_weapon(ship)
+	if onto == null:
+		return false
+	var slot := WeaponSlot.create(def, free_mounts_for(ship, onto)[0])
+	slot.system = onto
 	ship.weapons.append(slot)
 	ship.group_weapons()
 	ship.set_weapon_powered(slot, true)

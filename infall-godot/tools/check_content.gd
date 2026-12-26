@@ -22,12 +22,17 @@ const REQUIREMENTS := ["crew", "system", "mawjig", "hire", "weapon", "squad", "c
 		"pledges", "state", "not_state", "crew_with", "afford_tech"]
 const EFFECTS := ["mawjig", "hull", "repair", "crew", "crew_hurt", "crew_lose", "weapon", "system_damage", "upgrade", "ship", "renew_contract",
 		"end_contract", "tech", "alliance_goal", "pledge", "tech_goal", "fight", "store", "event", "reveal", "xp", "vector_goal", "vector_trail", "vector_part", "vector_drive"]
+const KINDS := ["store", "store_guard", "hostile", "distress", "neutral", "nothing", "hazard", "items", "opening", "final", "message", "revisit", "wait", "contract", "surrender", "rival", "alliance"]
 const STATES := ["Doing Fine", "Struggling", "Doomed", "Refugee", "Core", "Border", "Occupied", "At War", "Abandoned", "Unclaimed", "Collapsing"]
 
 func _check_events() -> void:
 	var choices := 0
 	for id in Library.events:
 		var def: EventDef = Library.events[id]
+		if not KINDS.has(def.kind):
+			print("PROBLEM: event %s: unknown kind %s" % [id, def.kind])
+		if def.hazard != "" and def.hazard not in ["asteroids", "sun", "nebula", "ion_storm", "collapse_edge"]:
+			print("PROBLEM: event %s: unknown hazard %s" % [id, def.hazard])
 		for state in def.states:
 			if not STATES.has(state):
 				print("PROBLEM: event %s: unknown state %s" % [id, state])

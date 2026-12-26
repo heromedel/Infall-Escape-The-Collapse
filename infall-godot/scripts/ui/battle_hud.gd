@@ -838,7 +838,7 @@ func _draw_weapons(ship: Ship, card_at: Vector2) -> void:
 		UiKit.draw_text(self, row_at + Vector2(0, -10), title, 15, UiColours.TEXT_DIM, UiKit.font_bold())
 		if weapons_system:
 			var capacity := ship.weapon_capacity(weapons_system) if ship.reactor_type != "pool" else weapons_system.working_bars()
-			UiKit.draw_text(self, row_at + Vector2(112 if not weapons_system.label.is_empty() else 90, -10), "%d / %d power" % [ship.powered_weapon_load(weapons_system), maxi(0, capacity)], 14, UiColours.TEXT_DIM)
+			UiKit.draw_text(self, row_at + Vector2(112 if not weapons_system.label.is_empty() else 90, -10), "%d / %d power  ·  %d / %d slots" % [ship.powered_weapon_load(weapons_system), maxi(0, capacity), ship.weapons_on(weapons_system).size(), ship.weapon_slots(weapons_system)], 14, UiColours.TEXT_DIM)
 		var row_slots: Array = rows[index][1]
 		for place in row_slots.size():
 			var slot: WeaponSlot = row_slots[place]

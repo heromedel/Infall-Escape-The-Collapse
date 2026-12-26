@@ -80,4 +80,20 @@ The station's dockmaster hails you. "Clean hulls and clear lanes, scouts. Our sh
 		<choice text="Trade anyway."><outcome><store/></outcome></choice>
 		<choice text="Leave."/>
 	</event>
+	<!-- A store with a fight in front of it (heromedel, 2026-11-14: a doomed Senti store, "but a fight to get to it").
+	     Stand-in texts by Infall: Godot Version (Ai-Generated-Proposal, 2026-12-26) until Infall: Lori's. An event of
+	     kind store_guard that fits a store keeps it shut until an outcome opens it with <store/>. -->
+	<event id="SENTI_DOOMED_STORE" title="The Guarded Archive" kind="store_guard" races="senti" states="Doomed" after_collapse="yes">
+		<text>There is a store here, and Senti ships between you and it. They are doomed, and they know it. They turn toward your squad before you can hail them: they mean to keep your records, and have no use for your crew.</text>
+		<choice text="Fight through to the store.">
+			<outcome><text>The Senti ships close in, their beams already warm.</text><fight squad="senti-census" then="SENTI_DOOMED_STORE_OPEN"/></outcome>
+		</choice>
+		<choice text="Leave it."/>
+	</event>
+	<event id="SENTI_DOOMED_STORE_OPEN" title="The Guarded Archive" kind="message">
+		<text>The last of the guard ships goes dark. Behind them the store's docks are still lit, and whoever keeps it will trade with anyone left to trade with.</text>
+		<choice text="Dock.">
+			<outcome><store/></outcome>
+		</choice>
+	</event>
 </events>

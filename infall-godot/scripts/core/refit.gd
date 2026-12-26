@@ -174,6 +174,8 @@ const SHIP_SALE_SHARE := 0.5      # of what a store asks for the design (Infall:
 static func has_yard(cluster: Dictionary) -> bool:
 	if not cluster.get("store", false) and cluster.kind != "store":
 		return false
+	if cluster.get("guarded", false) and not cluster.get("store_open", false):
+		return false      # a store still held against the squad
 	var stock: Dictionary = cluster.get("store_stock", {})
 	return String(stock.get("ship", "")) != "" or int(cluster.seed) % 2 == 0
 
