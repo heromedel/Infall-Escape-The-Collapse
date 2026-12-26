@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S9, Malphen loadouts by band range (GDD 5J), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review.
+     "Callus", bands 3-6: a Polyp that has thickened, so the Malphen's cheapest growth can fill out mid-band squads beside
+     a Cyst. Weapons 2 with Bone Flak beside its Flesh Mortar missile; growth organ 2. Ship names are growths (race
+     profile, Likely). -->
+<loadout id="hardened" ship="polyp" name="Malphen Callus" class="Callus" inherit="patch" hull="8" missiles="6">
+	<reactor type="pool" level="6"/>
+	<description>A Polyp grown a thick hide. It doesn't think much, but it keeps coming.</description>
+	<system id="weapons" tile="0,-1" level="2" wall="north"/>
+	<system id="growth-organ" tile="-1,0" level="2" wall="west"/>
+	<weapons>
+		<weapon id="flesh-mortar-missile" mount="1"/>
+		<weapon id="bone-flak" mount="2"/>
+	</weapons>
+</loadout>
