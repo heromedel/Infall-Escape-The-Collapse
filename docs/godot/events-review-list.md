@@ -11,8 +11,12 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
 3. `events-states-3.xml`: the Senti and the Lykario.
 4. `events-states-4.xml`: the Mecha and the Malphen.
 5. `events-hazards-chains.xml`: hazard events, three short chains, and the collapse by distance.
+6. `stores-by-state.xml`: 32 store texts, one for each race and state that had none, written to Eco's store stock
+   table (F21): Core full, Doomed nearly empty with crew wanting out, Refugee with crew to hire, At War weapons first.
+7. `events-shared.xml`: 24 events for the shared pool (items, unclaimed and abandoned clusters, distress) and four
+   mercenary encounters in Azurethea and Malphen space.
 
-That makes 140 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 196 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you
@@ -37,6 +41,15 @@ something (GDD 9E), and most have a choice for a race's crew or a system.
 6. **No Malphen ever joins the crew, and no Malphen speaks** (Malphen 1, 5). Their events show only what they do.
    Two choices turn a Malphen growth away with a gland's scent (Pheromone Gland or Lymph Gland).
 7. **A6, Collection victory events, was skipped**, because Godot hasn't confirmed it is being built.
+8. **Blue choices for race systems.** 23 were added, so every race system now appears in at least three events:
+   AZC, Backup Battery, Shield Projector, Hull Polarizer, Weapon Pod, Growth Organ, EVA Dock and Medbay. A Growth
+   Organ lets you send in a crew member it can grow back.
+9. **Azurethea and Malphen mercenaries.** Production asked for them, but GDD 7G says neither race works as a
+   mercenary. So the four events are other mercenaries met in their space: a bored Lykario pack the Azurethea hired
+   as guards, a Mecha frame hired against you, and crews burning the Malphen edge for a bounty. If you want
+   Azurethea or Malphen ships for hire, 7G needs changing first.
+10. **Quest chains.** Production's list says chains wait until you say what a quest chain is in Infall. The three
+    I wrote (a cryo sleeper, a bounty, a poisoned ship) are short stories inside one visit, as a first guess.
 
 ## Suggestions that go a little beyond the docs
 
@@ -51,6 +64,9 @@ These are extrapolations. None is in `lore-facts.md`, and I would not add them w
    will spread.
 6. A pulsing Malphen organ that is growing something. A line of beacons that tracks the Malphen edge as it moves.
 7. A Lykario pack broadcasting "a race to the rim", with prizes.
+8. The Azurethea hiring a Lykario pack to guard their lanes, because they won't fight for others themselves.
+9. A small Malphen growth that follows a squad and feeds on the wrecks it leaves. A mercenary says some crews think
+   it fights for whoever feeds it.
 
 ## Questions still open from earlier
 
