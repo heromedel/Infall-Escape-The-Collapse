@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S2, Terran loadouts by band range (GDD 5J), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. -->
+<!-- SC-1 "Picket", bands 1-3: the Outrider as an enemy GATOS scout. The player's Outrider has a player's hull (30);
+     an enemy one met in band 1 carries a band 1 hull and the Outrider's lighter guns. -->
+<loadout id="picket" ship="outrider" name="SC-1 Picket" class="Picket Scout" inherit="patch" hull="12" missiles="4">
+	<description>A GATOS scout cruiser on picket duty, lightly armed, sent to look rather than fight.</description>
+	<system id="weapons" tile="1,-6" level="2" wall="north"/>
+	<weapons>
+		<weapon id="gat-2-1" mount="3"/>
+		<weapon id="gat-m1" mount="4"/>
+	</weapons>
+</loadout>

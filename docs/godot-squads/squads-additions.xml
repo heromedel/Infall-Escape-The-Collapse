@@ -17,9 +17,9 @@
      fight; destroying a transport breaks a pledge to its race (ideas.md, Alliance victory). -->
 <squads>
 	<squad id="gatos-border" name="GATOS Border Patrol" race="terran" faction="gatos" where_races="terran" where_states="Border,Doing Fine">
-		<tier bands="1-2"><ship design="outrider" count="1"/></tier>
+		<tier bands="1-2"><ship design="outrider.picket" count="1"/></tier>
 		<tier bands="2-3"><ship design="patrol-cutter" count="1"/></tier>
-		<tier bands="4-5"><ship design="patrol-cutter.scythe" count="1"/><ship design="outrider" count="0-1"/></tier>
+		<tier bands="4-5"><ship design="patrol-cutter.scythe" count="1"/><ship design="outrider.picket" count="0-1"/></tier>
 		<tier bands="5-6"><ship design="mercenary-gunship" count="1"/></tier>
 		<tier bands="7-8"><ship design="mercenary-gunship" count="1"/><ship design="patrol-cutter.reaper" count="1"/></tier>
 		<conduct surrender_chance="40" surrender_hull="0.35" escape_chance="25" escape_hull="0.25" targets="shields,weapons" hail="checkpoint"/>
@@ -34,7 +34,7 @@
 		<description>The last GATOS of a doomed hub, darker paint and scarier emblems, turning on outsiders.</description>
 	</squad>
 	<squad id="gatos-convoy" name="GATOS Refugee Convoy" race="terran" faction="gatos" where_races="terran,any" where_states="Refugee,Doomed,Struggling">
-		<tier bands="1-2"><ship design="patrol-cutter.transport" count="1"/><ship design="outrider" count="1"/></tier>
+		<tier bands="1-2"><ship design="patrol-cutter.transport" count="1"/><ship design="outrider.picket" count="1"/></tier>
 		<tier bands="3-4"><ship design="patrol-cutter.transport" count="2"/><ship design="patrol-cutter" count="1"/></tier>
 		<tier bands="3-6"><ship design="patrol-cutter.transport" count="2"/><ship design="tentauri-warden" count="1"/></tier>
 		<tier bands="5-6"><ship design="patrol-cutter.transport" count="2"/><ship design="mercenary-gunship" count="1"/></tier>
