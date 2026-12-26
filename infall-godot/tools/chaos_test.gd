@@ -169,13 +169,17 @@ func _check_ship(ship: Ship) -> void:
 			_overdraw[key] = true
 		else:
 			_overdraw[key] = false
-		var weapons := ship.system_by("weapons")
-		if weapons and ship.powered_weapon_load() > maxi(0, weapons.usable_bars() - weapons.ion) + 0:
-			if _overdraw.get(key + "w", false):
-				_fail("%s powers %d weapon bars on a weapons system with %d usable" % [tag, ship.powered_weapon_load(), weapons.usable_bars() - weapons.ion], "weapons overpowered")
-			_overdraw[key + "w"] = true
-		else:
-			_overdraw[key + "w"] = false
+		# Each weapon system powers its own weapons (GDD 8L): a ship may carry several
+		for weapons in ship.systems:
+			if weapons.behaviour != "weapons":
+				continue
+			var weapons_key := "%s:w%s" % [key, weapons.label]
+			if ship.powered_weapon_load(weapons) > maxi(0, weapons.usable_bars() - weapons.ion):
+				if _overdraw.get(weapons_key, false):
+					_fail("%s powers %d weapon bars on a weapons system %s with %d usable" % [tag, ship.powered_weapon_load(weapons), weapons.label, weapons.usable_bars() - weapons.ion], "weapons overpowered")
+				_overdraw[weapons_key] = true
+			else:
+				_overdraw[weapons_key] = false
 
 
 ## Input is blocked when a window is open or the battle is held; a window open for 20 s while the chaos keeps
