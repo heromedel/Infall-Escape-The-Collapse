@@ -1,0 +1,356 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: the second round of state events, continued: the Senti and
+     the GATOS, two more each for Struggling, Doomed, Border, Refugee, Occupied and Abandoned. Every text and every
+     design choice is Ai-Generated-Proposal (2026-12-26), checked against docs/lore-facts.md and
+     docs/race-profiles.md (Senti-GPH 1-10, Terrans 1-9), for heromedel's review. Hooks as in events-states-1.xml.
+     {gatos:children|kittens} is Godot's own GATOS Species placeholder (content/events/core.xml). Every Senti who
+     joins comes through a choice that requires system:aaa (Senti 9). -->
+<events>
+	<!-- Senti, Struggling: preserving data comes first; they learn very poorly on their own (Senti 3, 9; GDD 7H).
+	     They like Backup Batteries, especially for their AAA (Senti 6). -->
+	<event id="SENTI_STRUGGLING_TEACH_US" title="Teach Us" kind="neutral" races="senti" states="Struggling" weight="1.2">
+		<text>A Senti relay hails you with an unusual request. "We, The Senti-, learn very poorly on our own. Our pilots are failing. Your crews could teach them. We will pay for every lesson."</text>
+		<choice text="Teach them.">
+			<outcome><text>Your crews spend a day teaching. The Senti record every word, and pay well.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Offer one of them a place in your AAA, to learn on the job." requires="system:aaa">
+			<outcome><text>One avatar asks to be broadcast across at once. "Logical. Learning by doing is the only way we learn at all."</text><crew race="senti"/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="SENTI_STRUGGLING_BATTERIES" title="Batteries Wanted" kind="neutral" races="senti" states="Struggling" weight="1">
+		<text>"We, The Senti-, are short of batteries for our arrays," the relay announces. "We will trade for anything that stores power, or for the plating to protect what we have."</text>
+		<choice text="Sell them spare plating.">
+			<outcome><text>Your crews strip spare plating from your hulls. The Senti pay without haggling.</text><hull amount="-4"/><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Let them copy your Backup Battery's design." requires="system:backup-battery">
+			<outcome><text>The Senti scan your battery from every angle. "Recorded. This is better than ours." They pay with one of their own weapons.</text><weapon tier="mid" race="senti"/></outcome>
+		</choice>
+		<choice text="Move on."/>
+	</event>
+
+	<!-- Senti, Doomed: no qualms about killing living people, while still storing their information and biological
+	     data (Senti 4). -->
+	<event id="SENTI_DOOMED_COLD_LOGIC" title="Cold Logic" kind="hostile" races="senti" states="Doomed" weight="1.2">
+		<text>Senti pickets have disabled a passenger liner. They are recording every passenger aboard, biological data included. When they finish, they will leave it to drift. Its life support is already failing.</text>
+		<choice text="Drive off the pickets.">
+			<outcome><text>The pickets turn their beams on you. "Your records will also be kept."</text><fight squad="senti-pickets" then="SENTI_LINER_SAVED"/></outcome>
+		</choice>
+		<choice text="Give them your own records in exchange for the liner." requires="system:aaa">
+			<outcome><text>You open your Armoured Avatar Array to them. They copy everything, then lose interest in the liner. Its captain sends you everything they can spare.</text><mawjig size="low"/><reveal/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="SENTI_LINER_SAVED" title="The Liner" kind="message">
+		<text>The liner's captain gets life support running again and hails you, voice shaking. "They were going to let us die once they'd written us down. Take whatever you want." One of their crew asks to fly with you.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/><crew race="region"/></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_DOOMED_ARCHIVE_RUN" title="The Archive Run" kind="neutral" races="senti" states="Doomed" weight="1">
+		<text>The last Senti in this cluster want an archive core carried outward, toward the rim. It holds everything they know. "We, The Senti-, will pay. Do not open it. Do not sell it."</text>
+		<choice text="Carry the core.">
+			<outcome><text>You load the core. The Senti pay with a weapon and with charts of every lane ahead.</text><weapon tier="mid" race="senti"/><reveal/></outcome>
+		</choice>
+		<choice text="Carry it, then sell it.">
+			<outcome><text>An archive core sells for a fortune. The Senti pickets that follow you don't care about the money.</text><mawjig size="high"/><fight squad="senti-pickets"/></outcome>
+		</choice>
+		<choice text="Refuse."/>
+	</event>
+
+	<!-- Senti, Border: disrupted by ion, and rarely use ion weapons themselves (Senti 6, 9). Curious (Senti 2). -->
+	<event id="SENTI_BORDER_ION_RAIDERS" title="Ion Raiders" kind="hostile" races="senti" states="Border" weight="1.2">
+		<text>Raiders from across the border have learned that ion disrupts the Senti. They are raiding this relay with ion weapons, and the Senti can barely hold their shape to fight back. A flickering avatar hails you.
+
+"Assistance. Requested. Logically."</text>
+		<choice text="Drive off the raiders.">
+			<outcome><text>The raiders turn their ion on you. It hurts your systems less than it hurts the Senti.</text><fight squad="terran-pirates" then="SENTI_ION_RAIDERS_GONE"/></outcome>
+		</choice>
+		<choice text="Cloak and hit them from behind." requires="system:cloaking">
+			<outcome><text>The raiders never see you. They're gone before the Senti finish flickering.</text><fight squad="terran-pirates" first_strike="squad" then="SENTI_ION_RAIDERS_GONE"/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="SENTI_ION_RAIDERS_GONE" title="Steady Again" kind="message">
+		<text>The relay's avatars steady once the raiders are gone. "We, The Senti-, record our thanks. And our payment." It's a weapon, coded with numbers.</text>
+		<choice text="Continue...">
+			<outcome><weapon tier="mid" race="senti"/></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_BORDER_CURIOUS" title="Curious" kind="neutral" races="senti" states="Border" weight="1">
+		<text>A Senti scout wants to examine your ships. Not scan them: examine them, from the inside, every system. "We, The Senti-, are curious. We will pay for what we learn, and we may improve what we touch."</text>
+		<choice text="Let them examine your ships.">
+			<outcome weight="2"><text>The scout goes through everything, then improves one system before it leaves.</text><upgrade/></outcome>
+			<outcome weight="1"><text>The scout goes through everything and takes one system apart to see how it works. It doesn't quite put it back.</text><system_damage amount="1"/><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Broadcast the scout into your AAA to study it properly." requires="system:aaa">
+			<outcome><text>From inside your array the scout can study everything at once. It improves a system, and asks to stay and keep studying.</text><upgrade/><crew race="senti"/></outcome>
+		</choice>
+		<choice text="Refuse."/>
+	</event>
+
+	<!-- Senti, Refugee: they would rather preserve a refugee race's records than house its people (Senti 5). -->
+	<event id="SENTI_REFUGEE_NAMES_KEPT" title="Names Kept" kind="neutral" races="senti" states="Refugee" weight="1.2">
+		<text>A convoy of {refugees} has come to the Senti to have their names recorded, every one of them, in case nobody else remembers. The Senti are recording them slowly, one by one. The refugees ask your crews to help.</text>
+		<choice text="Help with the recording.">
+			<outcome><text>It takes a long time. When it's done, the refugees give you their charts, and one of them stays with your squad.</text><reveal/><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Let {crew} record them all at once." requires="crew:senti">
+			<outcome><text>{crew} records the whole convoy in an instant. The refugees can't believe it. They give you everything they can spare, and one of them stays.</text><mawjig size="low"/><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Leave them to it."/>
+	</event>
+
+	<event id="SENTI_REFUGEE_ION_DRIVE" title="An Ion Drive" kind="neutral" races="senti" states="Refugee" weight="1">
+		<text>A ship of {refugees} has an old ion drive, and every time it fires, it disrupts the Senti station next to it. The Senti want it gone. The refugees have nowhere else to go.</text>
+		<choice text="Tow the refugee ship away from the station.">
+			<outcome><text>You tow it to a safe distance. It costs your hull a little. One of the refugees asks to stay with you.</text><hull amount="-2"/><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Refit their drive." requires="mawjig:2.42">
+			<outcome><text>A new drive, no more ion. The refugees stay, and the Senti pay you for the quiet with a weapon of their own.</text><mawjig amount="-2.42"/><weapon tier="low" race="senti"/></outcome>
+		</choice>
+		<choice text="Stay out of it."/>
+	</event>
+
+	<!-- Senti, Occupied (by the Mecha). -->
+	<event id="SENTI_OCCUPIED_COUNTED" title="Counted" kind="neutral" races="mecha" owners="senti" states="Occupied" weight="1.2">
+		<text>The Mecha make the Senti here count everything in their yards. A Senti counter hails you on a hidden channel. "I could miscount one crate. For a price. Or for a place on your ship."</text>
+		<choice text="Pay for the miscount." requires="mawjig:2.42">
+			<outcome><text>One crate goes missing from the Mecha's records and turns up in your hold. It holds a weapon.</text><mawjig amount="-2.42"/><weapon tier="mid"/></outcome>
+		</choice>
+		<choice text="Offer them a place in your AAA." requires="system:aaa">
+			<outcome><text>The counter broadcasts across, and brings the crate with them. The Mecha's records will never add up again.</text><crew race="senti"/><weapon tier="mid"/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="SENTI_OCCUPIED_ION_CAGE" title="The Ion Cage" kind="neutral" races="mecha" owners="senti" states="Occupied" weight="1">
+		<text>The Mecha keep their Senti workers in line with an ion field around the relay station. Inside it, the Senti can barely hold their shape. A flickering message reaches you. "Switch it off."</text>
+		<choice text="Destroy the field generator.">
+			<outcome><text>The generator's guards come out.</text><fight squad="mecha-light-attack" preys="yes" then="SENTI_ION_CAGE_OPEN"/></outcome>
+		</choice>
+		<choice text="Switch it off from outside." requires="system:hacking">
+			<outcome><text>You reach into the generator and switch it off. The avatars inside steady at once, and send you everything they have been saving.</text><reveal/><weapon tier="low" race="senti"/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="SENTI_ION_CAGE_OPEN" title="Steady" kind="message">
+		<text>The field fails. Inside the station, every avatar steadies at once. "We, The Senti-, are ourselves again. We will not forget who did this."</text>
+		<choice text="Continue...">
+			<outcome><reveal/><weapon tier="mid" race="senti"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Senti, Abandoned. -->
+	<event id="SENTI_ABANDONED_ECHOES" title="Echoes" kind="items" races="senti" states="Abandoned" weight="1.2">
+		<text>The archive here was abandoned with its last recordings still playing. Avatars of people long gone walk its halls in loops, greeting no one.</text>
+		<choice text="Take the archive cores.">
+			<outcome><text>The echoes stop. The cores convert well.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Copy the recordings first.">
+			<outcome><text>Most of the recordings are beyond you. The charts aren't.</text><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} carry the recordings out." requires="crew:senti">
+			<outcome><text>{crew} keeps every recording and every chart. They take only the cores nobody needs. "Kept," {crew} says.</text><reveal/><mawjig size="low"/></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_ABANDONED_DARK_LINES" title="Dark Lines" kind="items" races="senti" states="Abandoned" weight="1" unique="yes">
+		<text>A Senti picket ship drifts here, its white hull still whole, its light lines dark. Its crew broadcast home long ago and left the ship behind.</text>
+		<choice text="Strip it.">
+			<outcome><text>You strip it and convert it.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Let {crew} light it up again." requires="crew:senti">
+			<outcome><text>{crew} broadcasts into the ship's array. One by one, its light lines come back on. It flies, and it's yours.</text><ship design="relay-picket" hull="6"/></outcome>
+		</choice>
+		<choice text="Leave it."/>
+	</event>
+
+	<!-- GATOS, Struggling: hopeful, they believe in coming together; a loose alliance of gangs (Terrans 1, 3). -->
+	<event id="GATOS_STRUGGLING_TRUCE" title="The Truce" kind="neutral" races="terran" states="Struggling" weight="1.2">
+		<text>Two GATOS gangs that have hated each other for years have called a truce to share one convoy out of the cluster. Neither trusts the other. One of their captains hails you. "Fly with us. Watch them for us. They'll ask you to watch us too."</text>
+		<choice text="Watch both of them.">
+			<outcome weight="2"><text>The truce holds the whole way. Both gangs pay you, each sure you were on their side.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The truce doesn't hold. One gang turns on the other, and you're in the middle.</text><fight squad="terran-pirates"/></outcome>
+		</choice>
+		<choice text="Let {crew} remind them they're all GATOS." requires="crew:terran">
+			<outcome><text>{crew} talks to both gangs about The Colony Ship and the families on it. None of it matters if they don't make it out. The truce holds. Both gangs pay you, and one of their pilots asks to stay.</text><mawjig size="medium"/><crew race="terran"/></outcome>
+		</choice>
+		<choice text="Stay out of it."/>
+	</event>
+
+	<event id="GATOS_STRUGGLING_SCHOOL_SHIP" title="The School Ship" kind="distress" races="terran" states="Struggling" weight="1">
+		<text>A GATOS school ship is evacuating a colony's {gatos:children|kittens}, with no escort and a pirate gang on the same lane. Its teacher hails you, very calm for the sake of everyone listening.
+
+"Would you fly with us? Just to the next cluster."</text>
+		<choice text="Escort the school ship.">
+			<outcome weight="2"><text>The pirates see your squad and decide the lane isn't worth it. The {gatos:children|kittens} send you a drawing of your ships, and their teacher sends charts.</text><reveal/></outcome>
+			<outcome weight="1"><text>The pirates come anyway.</text><fight squad="terran-pirates" then="GATOS_SCHOOL_SHIP_SAFE"/></outcome>
+		</choice>
+		<choice text="Give them Mawjig to jump further." requires="mawjig:2.42">
+			<outcome><text>The school ship jumps past the pirates' lane altogether. Its teacher sends you their thanks, and their charts.</text><mawjig amount="-2.42"/><reveal/></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<event id="GATOS_SCHOOL_SHIP_SAFE" title="Safe" kind="message">
+		<text>The pirates are gone. The school ship's teacher hails you once the {gatos:children|kittens} are asleep. "Thank you. I'm told I should offer you something. I'm a very good engineer, and they'll be safe at the next hub. If you'll have me."</text>
+		<choice text="Continue...">
+			<outcome><crew race="terran"/></outcome>
+		</choice>
+	</event>
+
+	<!-- GATOS, Doomed: theft, hijacking, stolen technology and piracy (Terrans 4). -->
+	<event id="GATOS_DOOMED_HIJACKERS" title="Hijackers" kind="hostile" races="terran" states="Doomed" weight="1.2">
+		<text>A GATOS crew has latched onto one of your ships and is cutting through the hull. They don't want to kill you. They want your Jig Drive.</text>
+		<choice text="Repel the boarders.">
+			<outcome><text>Your crews meet them at the breach. Someone gets hurt, and their ship attacks to cover them.</text><crew_hurt amount="30"/><fight squad="terran-pirates"/></outcome>
+		</choice>
+		<choice text="Vent the room they're cutting into." requires="system:doors">
+			<outcome><text>They cut through into a room with no air. They retreat to their own ship fast, and then it attacks.</text><fight squad="terran-pirates"/></outcome>
+		</choice>
+		<choice text="Pay them to cut somewhere else." requires="mawjig:3.63">
+			<outcome><text>They take the Mawjig, patch the hole they made, sort of, and leave.</text><mawjig amount="-3.63"/><hull amount="-2"/></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_DOOMED_STOLEN_TECH" title="Stolen Tech" kind="neutral" races="terran" states="Doomed" weight="1">
+		<text>A GATOS hub is selling technology stolen from every race that came through it. Some of it still has its owners' markings on it. Some of it still has its owners' blood.</text>
+		<choice text="Buy a stolen weapon." requires="mawjig:3.63">
+			<outcome><text>It works. You try not to think about where it came from.</text><mawjig amount="-3.63"/><weapon tier="mid"/></outcome>
+		</choice>
+		<choice text="Find out who it was stolen from.">
+			<outcome><text>The sellers don't like the question.</text><fight squad="gatos-checkpoint" then="GATOS_STOLEN_RETURNED"/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<event id="GATOS_STOLEN_RETURNED" title="Returned" kind="message">
+		<text>The sellers are gone. In their hold you find the stolen goods, and the logs that say who they belonged to. Most of the owners are beyond returning anything to. You keep what you can use.</text>
+		<choice text="Continue...">
+			<outcome><weapon tier="mid"/><reveal/></outcome>
+		</choice>
+	</event>
+
+	<!-- GATOS, Border: colony arms are thinly patrolled (Terrans 7). -->
+	<event id="GATOS_BORDER_END_OF_THE_ARM" title="The End of the Arm" kind="neutral" races="terran" states="Border" weight="1.2">
+		<text>This is the last colony at the very tip of a GATOS colony arm. No patrol has come through in weeks. The colony's mayor hails you, hungry for news.
+
+"Is it true? About the core? And if it is, is anyone coming for us?"</text>
+		<choice text="Fly a patrol for them.">
+			<outcome weight="1"><text>The lanes are quiet. The colony pays you in supplies.</text><mawjig size="low"/><hull amount="3"/></outcome>
+			<outcome weight="1"><text>The lanes aren't quiet. Something has been waiting for a patrol to stop coming.</text><fight then="GATOS_ARM_PATROLLED"/></outcome>
+		</choice>
+		<choice text="Tell them the truth.">
+			<outcome><text>The mayor is quiet for a long time. Then they thank you, and ask you to take their eldest with you, toward the rim.</text><crew race="terran"/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="GATOS_ARM_PATROLLED" title="Patrolled" kind="message">
+		<text>The colony saw the whole fight on their sensors. The mayor hails you. "Nobody's fought for us in a long time. Take what we can give."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_BORDER_DESERTERS" title="Deserters" kind="neutral" races="terran" states="Border" weight="1" unique="yes">
+		<text>A GATOS patrol cutter hails you. Its crew have deserted their gang, and their gang wants the cutter back. "Let us fly with you. We'll fight for you. Just don't hand us back."</text>
+		<choice text="Take them in.">
+			<outcome><text>The cutter falls in with your squad. Not long after, their old gang comes looking.</text><ship design="patrol-cutter"/><fight squad="gatos-checkpoint"/></outcome>
+		</choice>
+		<choice text="Hand them back.">
+			<outcome><text>The gang pays well for its cutter. The deserters don't say anything at all.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Let {crew} talk to their gang." requires="crew:terran">
+			<outcome><text>{crew} talks to the gang's boss, GATOS to GATOS. The boss lets the cutter go, with some very rude words.</text><ship design="patrol-cutter"/></outcome>
+		</choice>
+		<choice text="Leave them to it."/>
+	</event>
+
+	<!-- GATOS, Refugee: doing well they take in refugees of any race (Terrans 5). Terrans are quick learners
+	     (Terrans 9). -->
+	<event id="GATOS_REFUGEE_SPONSORS" title="Sponsors" kind="neutral" races="terran" states="Refugee" weight="1.2">
+		<text>The GATOS hub here has asked every ship that docks to sponsor one family of {refugees}. A board on the dock lists the ones still waiting.</text>
+		<choice text="Take one aboard.">
+			<outcome><text>The family thanks you, over and over. One of them is a pilot, and asks to work for their passage.</text><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Pay for a family's passage." requires="mawjig:1.81">
+			<outcome><text>The hub manager crosses a name off the board, and sends you the hub's charts with their thanks.</text><mawjig amount="-1.81"/><reveal/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="GATOS_REFUGEE_QUICK_LEARNERS" title="Quick Learners" kind="neutral" races="terran" states="Refugee" weight="1">
+		<text>A GATOS hub is teaching young {refugees} to repair ships, so they can earn their way. Their instructor hails you. "They learn fast. Want an apprentice? Or I could teach your crews a few tricks."</text>
+		<choice text="Take an apprentice.">
+			<outcome><text>The apprentice comes aboard with a toolbag and far too many questions.</text><crew race="refugees"/></outcome>
+		</choice>
+		<choice text="Pay for lessons." requires="mawjig:1.81">
+			<outcome><text>The instructor spends a day with your crews. They come back better at repairs.</text><mawjig amount="-1.81"/><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="Move on."/>
+	</event>
+
+	<!-- GATOS, Occupied (by the Mecha): a loose alliance of gangs, still running. -->
+	<event id="GATOS_OCCUPIED_STILL_RUNNING" title="Still Running" kind="neutral" races="mecha" owners="terran" states="Occupied" weight="1.2">
+		<text>The Mecha took the cluster, but a GATOS smuggling gang is still running cargo under their noses. Its boss hails you. "Got a crate that needs to go past a Mecha checkpoint. You look like you've got nothing to hide."</text>
+		<choice text="Carry the crate.">
+			<outcome weight="2"><text>The checkpoint waves you through. The boss pays well.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The checkpoint doesn't wave you through.</text><fight squad="mecha-light-attack"/></outcome>
+		</choice>
+		<choice text="Cloak past the checkpoint." requires="system:cloaking">
+			<outcome><text>You don't go past the checkpoint so much as around it. The boss pays well, and throws in a weapon from the crate.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="GATOS_OCCUPIED_COLLABORATOR" title="The Collaborator" kind="neutral" races="mecha" owners="terran" states="Occupied" weight="1">
+		<text>A GATOS hub boss works for the Mecha now, and does very well out of it. They offer you a deal. "There's a resistance cell in the next system. Tell the Mecha where. Nobody has to know it was you."</text>
+		<choice text="Take the deal.">
+			<outcome><text>The Mecha pay, and so does the boss. You don't hear what happens to the cell.</text><mawjig size="high"/></outcome>
+		</choice>
+		<choice text="Warn the cell instead.">
+			<outcome><text>The cell gets away. The boss works out who warned them, and sends the Mecha after you instead.</text><fight squad="mecha-light-attack" then="GATOS_CELL_WARNED"/></outcome>
+		</choice>
+		<choice text="Refuse and leave."/>
+	</event>
+
+	<event id="GATOS_CELL_WARNED" title="The Cell" kind="message">
+		<text>The resistance cell finds you after the fight. "You could've sold us. You didn't." One of them joins your crew, and the rest send you their charts.</text>
+		<choice text="Continue...">
+			<outcome><crew race="terran"/><reveal/></outcome>
+		</choice>
+	</event>
+
+	<!-- GATOS, Abandoned. -->
+	<event id="GATOS_ABANDONED_SCHOOL" title="The Empty School" kind="items" races="terran" states="Abandoned" weight="1">
+		<text>The school in this abandoned GATOS colony was left in a hurry. The {gatos:children|kittens}' drawings are still on the walls: ships, mostly, flying away from a black circle.</text>
+		<choice text="Search the school.">
+			<outcome><text>The school's supply room is still stocked.</text><mawjig size="low"/><hull amount="3"/></outcome>
+		</choice>
+		<choice text="Take the star charts from the classroom.">
+			<outcome><text>The charts are old and hand-labelled by {gatos:children|kittens}. They show every lane the colony ever used.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave it as it is."/>
+	</event>
+
+	<event id="GATOS_ABANDONED_GARAGE" title="The Garage" kind="items" races="terran" states="Abandoned" weight="1.2" unique="yes">
+		<text>A GATOS gang's garage, left behind when the gang ran. In the middle of it sits a half-built ship. It just needs parts, Mawjig and someone who knows what they're doing.</text>
+		<choice text="Finish it." requires="mawjig:4.84">
+			<outcome><text>It takes a while, but it flies. It's yours.</text><mawjig amount="-4.84"/><ship design="outrider"/></outcome>
+		</choice>
+		<choice text="Let {crew} finish it cheaply." requires="crew:mecha" also="mawjig:2.42">
+			<outcome><text>{crew} integrates with the garage's tools and finishes the ship in half the time, with half the parts.</text><mawjig amount="-2.42"/><ship design="outrider"/></outcome>
+		</choice>
+		<choice text="Strip the garage.">
+			<outcome><text>You strip the garage and the half-built ship and convert them.</text><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+</events>
