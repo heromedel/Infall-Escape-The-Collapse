@@ -753,3 +753,15 @@ Ship Designs' S4 on `Cloud-C-ShipDesign`, checked as in F24. All Ai-Generated-Pr
   (532) suits a lone late ship better, as the Veteran for the GATOS Lone Scout (F24).
 - **Suggested:** as F24, measure before resizing; if bands 3–6 come out harder, the second ship of each pair becomes
   optional (count 0–1).
+
+## F26. Tentauri loadouts and squads (S5) (2026-12-26, for heromedel's review)
+
+Ship Designs' S5 on `Cloud-C-ShipDesign`, checked as in F24. All Ai-Generated-Proposal.
+
+- **Loadouts fit:** Scout Bramble 427.23 (bands 4–6; the Burr is 388.95); Spear-grass Seedling 334.98 (band 3) and
+  Thicket 548.67 (bands 7–8; the Vanguard is 561.51).
+- **Squads (4):** the Envoys and the Lone Seed sit at the game's scale (0.9–1.1×). The Trespassers' bands 4–6 pairs
+  are 1.6–1.9×, as in S3 and S4. The Tentauri Escort is 1.7–2.3× only because of the other races' transports; its
+  own escorts (305, 694, 464, 1,032) fit, so it depends on F22's rule that a refugee transport pays nothing.
+- The Lone Seed at bands 7–8 (one Thicket, 549) is light against a late pair but is about the dearest single
+  Tentauri ship, which suits a lone squad.
