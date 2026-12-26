@@ -1219,13 +1219,16 @@ func _draw_overlays() -> void:
 			if control in ["All", "Majority"]:
 				resumes = "press Space to vote to resume"
 			line = ("paused by %s · " % session.titled_name(by) if by > 0 else "") + resumes
+		if screen.battle.turn_pause:
+			line = "give your orders, then press Space to send them"
 		UiKit.draw_text(self, Vector2(centre.x, 178), line, 17, UiColours.TEXT_DIM, null, HORIZONTAL_ALIGNMENT_CENTER, 0)
 	# A vote to pause or resume that is still open: who has voted, and how many it takes (GDD 4L)
 	if screen.session and not screen.battle.pause_votes.is_empty():
 		var names := PackedStringArray()
 		for id in screen.battle.pause_votes:
 			names.append(screen.session.titled_name(int(id)))
-		_draw_notice("Vote to %s: %s  ·  %d of %d" % ["resume" if screen.paused else "pause", ", ".join(names), screen.battle.pause_votes.size(), screen.battle.pause_votes_needed], 204, UiColours.TARGET_YELLOW)
+		var what := "Commands sent" if screen.battle.turn_pause else "Vote to %s" % ("resume" if screen.paused else "pause")
+		_draw_notice("%s: %s  ·  %d of %d" % [what, ", ".join(names), screen.battle.pause_votes.size(), screen.battle.pause_votes_needed], 204, UiColours.TARGET_YELLOW)
 	if screen.aim_mode == "" and _wants_a_hint():
 		_draw_notice("To attack: click a weapon at the bottom, then a room of the enemy ship. Space pauses.", 226, UiColours.TARGET_YELLOW)
 	if screen.aim_mode != "":

@@ -357,8 +357,8 @@ anything Claude added tagged Ai-Generated-Proposal.
   `Local Co-op View: Split > Shared`. Shared things (events, the pause and who paused) show once across the screen;
   a player's own windows open in their view. Over LAN each player has their own screen.
 - **G — Saved for later (heromedel, 2026-11-01):** the vote and lock-in options of the multiplayer settings, and
-  player profiles. (Assigning ships and crew moved to GV 4I.) The vote options are built (GV 4L, 2026-12-26); the
-  lock-in of Turn Mode (GDD 4I) and player profiles are still to come.
+  player profiles. (Assigning ships and crew moved to GV 4I.) The vote options and Turn Mode's lock-in are built (GV 4L,
+  2026-12-26); player profiles are still to come.
 - **H — Decided (heromedel, 2026-11-05):** one player setup menu, on the title and during a run: every player, their
   name and colour, which input they use (keyboard and mouse, or a controller), and what they command. Any player can
   leave and everyone else stays in.
@@ -393,7 +393,12 @@ anything Claude added tagged Ai-Generated-Proposal.
     they named in the Players menu, else to the longest-connected one, and has it again on coming back. When the
     host's own machine goes, the heir's machine opens to LAN and starts the run again from where every machine
     stood (a fight in progress starts over, as on Continue), and the others join it by themselves.
-  - Tests: `tools/lan_vote_test.sh` (two machines) and `tools/lan_transfer_test.sh` (three).
+  - **Turn Mode (GDD 4I, Decided), on the Battle tab:** `Auto Pause: Off > On` and its interval were built before.
+    Now also `Require "Send Commands": Off > On` (at each auto pause the game waits; a press of the pause key sends
+    that player's commands, a second press takes them back, and play goes on when every player has sent) and
+    `Allow Pausing Between Auto Pauses: On > Off`. The pause shows who has sent.
+  - Tests: `tools/lan_vote_test.sh` (two machines; votes, pause control and Turn Mode) and
+    `tools/lan_transfer_test.sh` (three).
 
 ## 5. Ships
 
@@ -860,7 +865,7 @@ All built in the build of 2026-11-05.
 
 ## Later (the road map)
 
-- Turn Mode's lock-in ("Send Commands", GDD 4I), player profiles (GV 4G), instant saves with their ship folders
+- Player profiles (GV 4G), instant saves with their ship folders
   (GDD 11C, 11D), a Classic settings group (GDD 1K), buying and moving mounts (GDD 8M), the Collection victory by
   refitting The Colony Ship, and the mod folder with a sample ship.
 

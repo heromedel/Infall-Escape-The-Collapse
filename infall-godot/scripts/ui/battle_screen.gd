@@ -16,6 +16,7 @@ var run: RunState
 var paused: bool = false
 var pause_votes: Array = []          # who has voted to pause or resume so far (GDD 4H, 4L)
 var pause_votes_needed: int = 0
+var turn_pause: bool = false         # this pause is a turn's: the game waits for every player to send their commands (GDD 4I)
 var paused_by: int = 0               # the player who paused, for the indicator (GDD 4L)
 var hold_pause: bool = false         # a shared window is open (an event): nobody plays the battle meanwhile
 var store_here: bool = false
@@ -133,12 +134,15 @@ func _tick_auto_pause() -> void:
 		auto_pause_ticks = 0
 		paused = true
 		paused_by = 0
+		turn_pause = bool(Settings.get_value("send_commands", false))
+		pause_votes = []
 
 
 func set_paused(on: bool, by: int = 0) -> void:
 	if on == paused:
 		return
 	paused = on
+	turn_pause = false
 	paused_by = by if on else 0
 	auto_pause_ticks = 0
 	_sound("pause" if paused else "unpause")

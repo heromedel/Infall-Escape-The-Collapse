@@ -8,6 +8,8 @@ const PATH := "user://settings.cfg"
 const OPTIONS := {
 	"auto_pause": [false, [false, true], "Auto Pause"],
 	"auto_pause_seconds": [5.0, [5.0, 3.0, 8.0, 12.0], "Auto Pause Interval (seconds)"],
+	"send_commands": [false, [false, true], "Require \"Send Commands\""],              # Turn Mode (GDD 4I)
+	"pause_between": [true, [true, false], "Allow Pausing Between Auto Pauses"],
 	"event_auto_pause": [true, [true, false], "Events Pause the Game"],
 	"terran_conduits": [false, [false, true], "Terran Ship Conduits"],     # off: a classic reactor (heromedel, 2026-11-14)
 	"player_power_colour": ["Default (Green)", ["Default (Green)", "Racial", "Specific Color"], "Player Power Color"],
@@ -48,7 +50,7 @@ const OPTIONS := {
 ## The settings window's tabs (GV 14G), in order, and the settings on each.
 const TABS := {
 	"Game": ["run_length", "difficulty", "rim_victory", "tech_victory", "tech_pieces", "alliance_victory", "terran_conduits", "gatos_species", "low_mawjig_warning", "hints"],
-	"Battle": ["battlefield", "formation", "auto_pause", "auto_pause_seconds", "event_auto_pause", "screen_shake", "beams_vs_shields", "player_power_colour", "player_power_specific", "enemy_terran_colour"],
+	"Battle": ["battlefield", "formation", "auto_pause", "auto_pause_seconds", "send_commands", "pause_between", "event_auto_pause", "screen_shake", "beams_vs_shields", "player_power_colour", "player_power_specific", "enemy_terran_colour"],
 	"Controls": ["mouse_control", "map_zoom"],
 	"HUD": ["hud_layout", "hud_card_opacity", "collapsed_cards_reopen", "reopened_cards_fold_back"],
 	"Players": ["local_coop_view", "pause_control", "event_choices", "admiral_transfer"],
@@ -58,7 +60,7 @@ const TABS := {
 ## Settings that change what happens in a run, not just how it looks: in a session every machine uses the host's
 ## (GV 4C), so the simulation runs the same everywhere.
 const RULES := ["terran_conduits", "rim_victory", "tech_victory", "tech_pieces", "alliance_victory", "beams_vs_shields", "run_length", "difficulty", "formation", "gatos_species", "auto_pause",
-		"auto_pause_seconds", "event_auto_pause", "pause_control", "event_choices", "admiral_transfer"]
+		"auto_pause_seconds", "send_commands", "pause_between", "event_auto_pause", "pause_control", "event_choices", "admiral_transfer"]
 
 var _values: Dictionary = {}
 var session_rules: Dictionary = {}   # the host's values of RULES while a run is shared

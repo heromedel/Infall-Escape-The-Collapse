@@ -312,6 +312,21 @@ func _sequence(order: Dictionary) -> void:
 ## press is a vote for the change, and a second press takes it back; the change happens when every player, or more
 ## than half, has voted. The Admiral pressing a second time ends a stalled vote (GDD 4J).
 func _pause_asked(from: int) -> void:
+	# Turn Mode (GDD 4I). At a turn's pause a press sends that player's commands, and a second press takes them
+	# back; play goes on when everyone has. Between the pauses, pausing may be switched off.
+	if _turn_waiting():
+		if main.battle.pause_votes.is_empty():
+			pause_votes.clear()      # nothing is left of a vote from before this turn's pause
+		if pause_votes.has(from):
+			pause_votes.erase(from)
+		else:
+			pause_votes.append(from)
+		_count_pause_votes(from, false)
+		return
+	if Settings.get_value("auto_pause", false) and not Settings.get_value("pause_between", true) and not _paused_now() \
+			and main != null and main.battle != null and main.battle.encounter != null and main.battle.encounter.in_fight():
+		_refuse(from, "Pausing between the auto pauses is switched off.")
+		return
 	var mode := String(Settings.get_value("pause_control", "Admiral"))
 	if mode == "Admiral" or here_count() <= 1:
 		if from == admiral or here_count() <= 1:
@@ -332,10 +347,15 @@ func _paused_now() -> bool:
 	return main != null and main.battle != null and main.battle.paused
 
 
+## A turn's pause with Require "Send Commands" on: the game waits for every player.
+func _turn_waiting() -> bool:
+	return _paused_now() and main.battle.turn_pause and bool(Settings.get_value("send_commands", false))
+
+
 func _count_pause_votes(from: int, force: bool) -> void:
 	var here: Array = players.filter(func(p): return p.here).map(func(p): return int(p.id))
 	pause_votes = pause_votes.filter(func(id): return here.has(id))
-	var needed: int = here.size() if String(Settings.get_value("pause_control", "Admiral")) == "All" else here.size() / 2 + 1
+	var needed: int = here.size() if _turn_waiting() or String(Settings.get_value("pause_control", "Admiral")) == "All" else here.size() / 2 + 1
 	if force or pause_votes.size() >= needed:
 		var by: int = from if from != 0 else (int(pause_votes.back()) if not pause_votes.is_empty() else admiral)
 		pause_votes.clear()

@@ -134,7 +134,24 @@ func _host() -> void:
 	_check("with All, the Admiral's press is one vote of two: %s" % str(main.battle.pause_votes), main.battle.paused and main.battle.pause_votes.size() == 1 and main.battle.pause_votes_needed == 2)
 	await _until(27.0)     # the client votes at 26.0
 	_check("when all have voted the game resumes", not main.battle.paused and main.battle.pause_votes.is_empty())
-	await _until(30.0)
+	# Turn Mode (GDD 4I): an auto pause every 3 s, everyone sends their commands, no pausing in between
+	await _until(28.0)
+	for rule in [["pause_control", "Admiral"], ["auto_pause_seconds", 3.0], ["send_commands", true], ["pause_between", false], ["auto_pause", true]]:
+		main.session.submit(main.session.admiral, {"k": "rule", "id": rule[0], "value": rule[1]})
+	await _until(29.0)
+	main.session.submit(main.session.admiral, {"k": "pause", "on": true})
+	await _until(29.4)
+	_check("between the auto pauses nobody pauses, the Admiral included", not main.battle.paused and main.encounter.in_fight())
+	await _until(32.2)
+	_check("the turn's pause came", main.battle.paused and main.battle.turn_pause)
+	main.session.submit(main.session.admiral, {"k": "pause", "on": false})
+	await _until(32.8)
+	_check("the Admiral's commands are sent and the game waits for the Commodore: %s" % str(main.battle.pause_votes), main.battle.paused and main.battle.pause_votes.size() == 1 and main.battle.pause_votes_needed == 2)
+	await _until(34.3)     # the client sends at 33.5
+	_check("when everyone has sent, play goes on", not main.battle.paused and not main.battle.turn_pause)
+	await _until(38.0)
+	_check("and stops again at the next auto pause", main.battle.paused and main.battle.turn_pause)
+	await _until(39.0)
 
 
 func _client() -> void:
@@ -162,7 +179,13 @@ func _client() -> void:
 	main.session.submit(me, {"k": "pause", "on": false})
 	await _until(27.2)
 	_check("the game resumed here", not main.battle.paused)
-	await _until(30.5)
+	await _until(33.0)
+	_check("the turn's pause came here too", main.battle.paused and main.battle.turn_pause)
+	await _until(33.5)
+	main.session.submit(me, {"k": "pause", "on": false})
+	await _until(34.4)
+	_check("play goes on here when everyone has sent", not main.battle.paused)
+	await _until(39.5)
 
 
 func _until(mark: float) -> void:

@@ -384,6 +384,7 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 | A starting ship for every race | Eight starts on the title, each with a player's hull (30 at least) |
 | Event Choices and Pause Control (GDD 4H, 4L, 4M) | Commodores vote on an event's choices and on pausing, and everyone sees who voted for what |
 | Admiral transfer (GDD 4N, 4O) | With the setting on, an Admiral who drops out hands the role on and gets it back on returning; if the host's machine goes, another machine hosts the game from where it stood |
+| Turn Mode (GDD 4I) | With `Require "Send Commands"` the game waits at each auto pause until every player has sent their commands; `Allow Pausing Between Auto Pauses` can be switched off |
 | Captains | They store a charge weapon's volleys against shields, aim at the most crowded room or the medbay when a plan says so, and board from an EVA Dock |
 | A hacked room is seen | The room a hacking probe holds shows its crew, fires and breaches |
 | A dock with two kinds of battlesuit | It sends them out in turn |
@@ -444,7 +445,7 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 
 ## Not built
 
-- Turn Mode's lock-in (GDD 4I) and player profiles (GV 4G).
+- Player profiles (GV 4G).
 - Instant saves with their ship folders (GDD 11C, 11D): left for heromedel, as Infall: Manager asked.
 - A Classic settings group (GDD 1K), buying and moving mounts (GDD 8M), the mod folder with a sample ship.
 - The Collection victory by refitting The Colony Ship.
