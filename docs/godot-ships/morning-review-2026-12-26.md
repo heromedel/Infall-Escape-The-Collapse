@@ -47,3 +47,14 @@ Scout Frame, Survey Picket descriptive); a bomb on the Quiet Ledger (Senti "occa
 
    Judgment calls: which states get which squad, and the Border, Occupied and Refugee behaviour where the race profiles
    are silent. Names follow the naming themes (seeds, flying insects, growths) where a race has one.
+9. **After pricing and playtests (later in the night).**
+   - **Squads:** Eco's small fixes applied (lone-ship tiers, the Junker as a band 2–3 ship, Malphen Hunger and Last
+     Passage trimmed); the bands 3–6 squad sizes are left until Godot measures them. Eco finds the new mid-band squads
+     about 1.5× the game's existing squads, though within his budgets. **Which scale is right is yours to decide.**
+   - **Starts revised:** the Mayfly (4 crew, Doors), Survey Picket (a laser in place of a beam) and Scout Frame (a light
+     laser beside the Hull Laser) after losing early. The Thistledown and Nodule reach the last bands as they are.
+   - **S11:** two neutral convoys (`godot-squads/neutral-convoys.xml`, a new "neutral" faction). Both second-opinion
+     items are already done in the game and can close (`second-opinion-2026-12-26.md`).
+   - **Start unlocks:** `start-unlocks.md`. Each new start unlocks by meeting its people as their profile describes
+     (spare the Azurethea, deal with the Mecha, trade records with the Senti, feed a Malphen growth), with a band
+     fallback.
