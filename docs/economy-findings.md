@@ -696,3 +696,26 @@ bars); the Final Archive is unchanged at 680.57. A band 5 Census Picket then pay
 900–1,100, against F13's 1,864–1,928 (worked out for four player ships). An Expert wins about a third of runs at
 this scale, and late Mawjig went unspent (F15), so the squads are right and F13's late budgets should come down,
 not the squads go up. Late fights then pay about half F13's table (band 8: about 42 against 81.94).
+
+## F23. Terran loadouts by band range (S2), and the revised Short final (2026-12-26, for heromedel's review)
+
+Ship Designs' S2 (`docs/godot-ships/terran-band-ranges.md` on `Cloud-C-ShipDesign`), valued as in F22. All
+Ai-Generated-Proposal.
+
+| Loadout | Bands | Value | Existing ships in those bands |
+|---|:-:|:-:|---|
+| Outrider Picket (hull 12) | 1–3 | 365.83 | Patrol Cutter 368.39, Scythe 373.93 |
+| Sellsword Hireling | 2–3 | 377.49 | as above |
+| Scrapper Junker | 4–6 | 311.39 | Checkpoint 439.69, Sledge 444.68, Sellsword 492.84 |
+| Outrider Patrol | 4–6 | 446.81 | as above |
+| Sellsword Veteran | 6–8 | 615.35 | Reaper 544.51, Marauder 623.84, Desperate 644.55 |
+
+- All fit their bands except the **Junker**, which is worth a band 2–3 ship. As a second ship beside a band 4–6
+  one it's fine; alone in a band 4–6 tier it pays and fights like a band 2 encounter.
+
+**Short final, revised by Ship Designs** (`final-vector-short.xml`, its lighter frame withdrawn; the dearer line uses
+Godot's Fitting-out frame, 668.29):
+- full frame + Light Attack Frame + Suit-dock Light Attack Frame: 1,415;
+- Fitting-out frame + Assault Frame + two Light Attack Frames: 1,815.
+The first is inside F20's 1,300–1,700; the second is above it and about 400 dearer. If Godot measures the two lines
+winning at very different rates, even them up (e.g. the second with one Light Attack Frame fewer, 1,477).
