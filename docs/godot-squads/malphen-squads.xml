@@ -24,7 +24,7 @@
 		<conduct surrender_chance="30" surrender_hull="0.3" escape_chance="25" escape_hull="0.2" targets="shields,engines" hail="malphen"/>
 		<description>Malphen growth spreading into a cluster that isn't theirs. It is theirs now.</description>
 	</squad>
-	<squad id="malphen-convoy-follower" name="Malphen Follower" race="malphen" faction="malphen" where_races="any" where_states="Refugee,Doomed,Collapsing">
+	<squad id="malphen-convoy-follower" name="Malphen Follower" race="malphen" faction="malphen" where_races="any" where_states="Refugee,Doomed">
 		<tier bands="1-2"><ship design="polyp.flak" count="1"/><ship design="polyp" count="1"/></tier>
 		<tier bands="3-4"><ship design="spawnling" count="1"/><ship design="polyp" count="1"/></tier>
 		<tier bands="5-6"><ship design="spawnling.swollen" count="1"/><ship design="polyp.hardened" count="1"/></tier>

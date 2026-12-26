@@ -29,7 +29,7 @@
 		<conduct surrender_chance="55" surrender_hull="0.4" escape_chance="70" escape_hull="0.4" targets="weapons,engines" hail="tentauri"/>
 		<description>Tentauri at the edge of their space, letting most through and turning a few back.</description>
 	</squad>
-	<squad id="tentauri-fleeing-band" name="Tentauri Drifting Seeds" race="tentauri" faction="tentauri" where_races="tentauri,any" where_states="Collapsing,Doomed">
+	<squad id="tentauri-fleeing-band" name="Tentauri Drifting Seeds" race="tentauri" faction="tentauri" where_races="tentauri,any" where_states="Doomed">
 		<tier bands="1-2"><ship design="tentauri-scout.pappus" count="1"/></tier>
 		<tier bands="3"><ship design="tentauri-scout.husk" count="1"/></tier>
 		<tier bands="4-6"><ship design="tentauri-scout.bramble" count="1"/><ship design="tentauri-scout.pappus" count="1"/></tier>

@@ -23,7 +23,7 @@
 		<conduct surrender_chance="40" surrender_hull="0.35" escape_chance="45" escape_hull="0.35" targets="weapons" hail="mecha"/>
 		<description>Mecha stripping wrecks for parts. They'd rather sell you some than fight, if the price is right.</description>
 	</squad>
-	<squad id="mecha-last-stand" name="Mecha Joint Defence" race="mecha" faction="mecha" where_races="mecha" where_states="Doomed,Collapsing">
+	<squad id="mecha-last-stand" name="Mecha Joint Defence" race="mecha" faction="mecha" where_races="mecha" where_states="Doomed">
 		<tier bands="3"><ship design="light-attack-frame.breacher" count="1"/></tier>
 		<tier bands="4"><ship design="light-attack-frame.breacher" count="1"/><ship design="light-attack-frame" count="0-1"/></tier>
 		<tier bands="5-6"><ship design="assault-frame" count="1"/><ship design="light-attack-frame.breacher" count="0-1"/></tier>

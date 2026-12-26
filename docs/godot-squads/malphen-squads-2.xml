@@ -63,7 +63,7 @@
 		<conduct surrender_chance="30" surrender_hull="0.3" escape_chance="25" escape_hull="0.2" targets="shields,engines" hail="malphen"/>
 		<description>A hungry mass spending its brood to bring in matter.</description>
 	</squad>
-	<squad id="malphen-absorbers" name="Malphen Absorbers" race="malphen" faction="malphen" where_races="any" where_states="Collapsing,Doomed">
+	<squad id="malphen-absorbers" name="Malphen Absorbers" race="malphen" faction="malphen" where_races="any" where_states="Doomed">
 		<tier bands="1"><ship design="polyp" count="1"/><ship design="polyp.flak" count="1"/></tier>
 		<tier bands="2"><ship design="polyp.mortar" count="1"/><ship design="polyp" count="1"/></tier>
 		<tier bands="3-4"><ship design="spawnling.abscess" count="1"/></tier>

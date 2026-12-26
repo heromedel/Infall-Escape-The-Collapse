@@ -13,7 +13,7 @@
 		<conduct surrender_chance="45" surrender_hull="0.35" escape_chance="30" escape_hull="0.3" targets="sensors,shields,weapons" hail="senti"/>
 		<description>Senti cataloguing traffic in their own space. You are now in the catalogue.</description>
 	</squad>
-	<squad id="senti-fire-wardens" name="Senti Burning Archive" race="senti" faction="senti" where_races="senti" where_states="Doomed,Collapsing">
+	<squad id="senti-fire-wardens" name="Senti Burning Archive" race="senti" faction="senti" where_races="senti" where_states="Doomed">
 		<tier bands="3"><ship design="relay-picket.ember" count="1"/></tier>
 		<tier bands="4-5"><ship design="relay-picket.ember" count="1"/><ship design="relay-picket.watch" count="1"/></tier>
 		<tier bands="6"><ship design="quiet-ledger" count="1"/><ship design="relay-picket.ember" count="0-1"/></tier>
@@ -53,7 +53,7 @@
 		<conduct surrender_chance="50" surrender_hull="0.35" escape_chance="35" escape_hull="0.3" targets="sensors,shields,weapons" hail="senti"/>
 		<description>Senti hired against you, paid in records and archives (GDD 7G).</description>
 	</squad>
-	<squad id="senti-evacuation" name="Senti Last Upload" race="senti" faction="senti" where_races="senti,any" where_states="Collapsing">
+	<squad id="senti-evacuation" name="Senti Last Upload" race="senti" faction="senti" where_races="senti,any" where_states="Doomed">
 		<tier bands="3-4"><ship design="relay-picket.ark" count="1"/><ship design="relay-picket.watch" count="1"/></tier>
 		<tier bands="5-6"><ship design="relay-picket.ark" count="2"/><ship design="relay-picket.lance" count="1"/></tier>
 		<tier bands="7-8"><ship design="relay-picket.ark" count="2"/><ship design="senti-index" count="1"/></tier>

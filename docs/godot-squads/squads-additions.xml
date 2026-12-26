@@ -91,7 +91,7 @@
 		<conduct surrender_chance="15" surrender_hull="0.2" escape_chance="35" escape_hull="0.25" targets="weapons,oxygen" hail="lykario"/>
 		<description>A doomed pack following a refugee convoy, sure they'll be fine as long as they keep hunting.</description>
 	</squad>
-	<squad id="malphen-hunger" name="Malphen Hunger" race="malphen" faction="malphen" where_races="malphen,any" where_states="Doomed,Collapsing">
+	<squad id="malphen-hunger" name="Malphen Hunger" race="malphen" faction="malphen" where_races="malphen,any" where_states="Doomed">
 		<tier bands="1"><ship design="polyp" count="2"/></tier>
 		<tier bands="2-3"><ship design="polyp" count="2"/><ship design="polyp.flak" count="2"/></tier>
 		<tier bands="4-5"><ship design="spawnling.swollen" count="1"/><ship design="polyp.flak" count="2"/></tier>

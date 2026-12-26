@@ -13,7 +13,7 @@
 		<conduct surrender_chance="80" surrender_hull="0.55" escape_chance="60" escape_hull="0.5" targets="weapons" hail="azurethea"/>
 		<description>Azurethea carrying goods along a vein, glad to trade and slow to fight.</description>
 	</squad>
-	<squad id="azurethea-vengeance" name="Azurethea Vengeance" race="azurethea" faction="azurethea" where_races="azurethea" where_states="Doomed,At War,Collapsing">
+	<squad id="azurethea-vengeance" name="Azurethea Vengeance" race="azurethea" faction="azurethea" where_races="azurethea" where_states="Doomed,At War">
 		<tier bands="2-3"><ship design="moth-skiff" count="1"/></tier>
 		<tier bands="4"><ship design="moth-skiff.dragonfly" count="1"/><ship design="vein-moth" count="1"/></tier>
 		<tier bands="5-6"><ship design="hawkmoth" count="1"/><ship design="moth-skiff.dragonfly" count="0-1"/></tier>
