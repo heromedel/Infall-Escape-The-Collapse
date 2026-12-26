@@ -975,3 +975,35 @@ non-fight, non-store events in which some choice gives each thing. All Ai-Genera
 - **Content, not code:** a cap on crew gifts a band would be a special case the content then has to work around.
   Better that the events give what the genre's do; Godot re-measures after Lori's pass. Expected: expert wins back
   near a third, and less Mawjig left at the end.
+
+## F37. Seven alpha weapons and the loadouts that got them (2026-12-26, for heromedel's review)
+
+Ship Designs' `docs/godot-weapons/` on `Cloud-C-ShipDesign`. All Ai-Generated-Proposal.
+
+**Prices check against the nearest weapons already in the game** (same power, shape and effects):
+
+| Weapon | Price | Nearest existing | Price |
+|---|:-:|---|:-:|
+| HB-DR Heavy Beam (4 power, 3 damage, 24 s) | 20.91 | 2B 03 V1, the same numbers | 20.91 |
+| Lash (3, beam 2 damage, 24 s, three rooms) | 16.82 | Reaper (20 s, two rooms) 16.24; Hull Beam 17.84 | |
+| Marrow Lance (3, missile 3 damage, 30% infection) | 16.43 | SS-ST Breach Missile (80% breach, 30% fire) | 16.91 |
+| Ink (1, bomb, 2 ion, 17 s) | 11.68 | Blackout (4 ion, 22 s) | 12.02 |
+| Pounce (1, missile 1 damage, 30% breach) | 7.12 | Pathfinder (10% breach) 6.91; Gristle (30% infection) | 7.02 |
+| Antenna (1, laser 1 ion, 3 s stun) | 7.02 | Grasp, the same numbers | 7.02 |
+| Beam Battlesuit | 14.52 | the larger beam drone, as Ship Designs priced it | |
+
+All fit. Two notes, not prices: the Antenna is the Tentauri Grasp's numbers exactly (the Azurethea may want
+something of their own, e.g. a longer stun and no ion); the Pounce has no `bands` attribute, as the others do.
+
+**Loadouts re-priced** (suits aren't counted in ship value, as in Godot's `ship_value.gd`):
+
+| Loadout | Bands | Before | Now |
+|---|:-:|:-:|:-:|
+| Spear-grass Thicket | 7–8 | 548.67 | 553.33 |
+| Tentauri Warden Seedcase | 6–8 | 558.83 | 575.61 |
+| Assault Frame Lancer | 6–8 | 531.78 | 543.32 |
+| Spawnling Bloom | 6–8 | 409.00 | 431.05 |
+| Hawkmoth Sphinx | 4–6 | 448.34 | 448.79 |
+| Lykario Whelp Scavenger | 4–5 | 360.37 | 359.71 |
+
+All still fit their bands; the Scavenger is still light for bands 4–5 (F34).
