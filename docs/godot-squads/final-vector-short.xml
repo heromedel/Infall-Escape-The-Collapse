@@ -1,0 +1,10 @@
+<!-- B1, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs: tiers for the Vector Drive victory's last squad
+     (final-vector in content/squads/squads.xml) so a Short run's band 4 meets a fight it can win. Replace the three
+     bands="1-8" tiers with these; conduct unchanged. Band 4's squad budget is 466 (two player ships):
+     the unfinished frame plus one light escort. -->
+		<tier bands="1-4"><ship design="vector-frame.short" count="1"/><ship design="light-attack-frame" count="1"/></tier>
+		<tier bands="1-4"><ship design="vector-frame.short" count="1"/><ship design="light-attack-frame.suitdock" count="1"/></tier>
+		<tier bands="5-6"><ship design="vector-frame.short" count="1"/><ship design="assault-frame" count="1"/></tier>
+		<tier bands="7-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="2"/></tier>
+		<tier bands="7-8"><ship design="vector-frame" count="1"/><ship design="assault-frame.siege" count="1"/><ship design="light-attack-frame.breacher" count="1"/></tier>
+		<tier bands="7-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="2"/></tier>
