@@ -13,6 +13,8 @@ var squads: Dictionary = {}      # id -> SquadDef
 var conduct_by_state: Dictionary = {}   # race -> cluster state -> {surrender_chance, surrender_hull, escape_chance, escape_hull, to_the_death, mood}
 var events: Dictionary = {}      # id -> EventDef
 var problems: PackedStringArray = []
+var mods: PackedStringArray = []           # the mod folders loaded, in order (GDD 11A, 11B)
+var _roots: PackedStringArray = [CONTENT]  # the game's own content, then each mod's folder, laid out the same way
 var _textures: Dictionary = {}
 
 
@@ -21,6 +23,7 @@ func _ready() -> void:
 
 
 func load_all() -> void:
+	_find_mods()
 	_load_systems()
 	_load_weapons()
 	_load_races()
@@ -38,6 +41,23 @@ func load_all() -> void:
 		Situations.load_from(situations)
 	for problem in problems:
 		push_warning(problem)
+
+
+## Mods are folders dropped into "mods" beside the game, or into the user folder's "mods" (GDD 11A: adding a ship
+## means dropping in its folder). Each is laid out like content/: ships/<ship>/ship.xml, weapons/<weapon>/weapon.xml,
+## systems/, races/, squads/*.xml, events/*.xml. A mod's ship, weapon or event with an id the game already has
+## replaces it. A folder whose name starts with "_" is not loaded. INFALL_MOD names one more folder to load.
+func _find_mods() -> void:
+	_roots = [CONTENT]
+	mods = []
+	for base in [OS.get_executable_path().get_base_dir().path_join("mods"), "user://mods"]:
+		for folder in _folders(base):
+			if not folder.begins_with("_") and not folder.begins_with("."):
+				_roots.append(base.path_join(folder))
+				mods.append(folder)
+	if OS.has_environment("INFALL_MOD") and DirAccess.dir_exists_absolute(OS.get_environment("INFALL_MOD")):
+		_roots.append(OS.get_environment("INFALL_MOD"))
+		mods.append(OS.get_environment("INFALL_MOD").get_file())
 
 
 func _folders(path: String) -> PackedStringArray:
@@ -63,46 +83,54 @@ func _files(path: String, extension: String) -> PackedStringArray:
 
 
 func _load_systems() -> void:
-	for folder in _folders(CONTENT + "/systems"):
-		var node := XmlTree.load_file(CONTENT + "/systems/" + folder + "/system.xml")
-		if node:
-			var def := SystemDef.from_xml(node)
-			systems[def.id] = def
+	for root in _roots:
+		for folder in _folders(root + "/systems"):
+			var node := XmlTree.load_file(root + "/systems/" + folder + "/system.xml")
+			if node:
+				var def := SystemDef.from_xml(node)
+				systems[def.id] = def
 
 
 func _load_weapons() -> void:
-	for folder in _folders(CONTENT + "/weapons"):
-		var path := CONTENT + "/weapons/" + folder
-		var node := XmlTree.load_file(path + "/weapon.xml")
-		if node:
-			var def := WeaponDef.from_xml(node, path)
-			weapons[def.id] = def
+	for root in _roots:
+		for folder in _folders(root + "/weapons"):
+			var path := root + "/weapons/" + folder
+			var node := XmlTree.load_file(path + "/weapon.xml")
+			if node:
+				var def := WeaponDef.from_xml(node, path)
+				weapons[def.id] = def
 
 
 func _load_races() -> void:
-	for folder in _folders(CONTENT + "/races"):
-		var path := CONTENT + "/races/" + folder
-		var node := XmlTree.load_file(path + "/race.xml")
-		if node:
-			var def := RaceDef.from_xml(node, path)
-			races[def.id] = def
+	for root in _roots:
+		for folder in _folders(root + "/races"):
+			var path := root + "/races/" + folder
+			var node := XmlTree.load_file(path + "/race.xml")
+			if node:
+				var def := RaceDef.from_xml(node, path)
+				races[def.id] = def
 
 
 func _load_ships() -> void:
-	for folder in _folders(CONTENT + "/ships"):
-		var path := CONTENT + "/ships/" + folder
-		var ship_path := path + "/ship.xml"
-		var design := ShipDesign.from_file(ship_path)
-		if design == null:
-			continue
-		ships[design.id] = design
-		_note_problems(design)
-		for file_name in _files(path, "xml"):
-			if file_name.begins_with("loadout."):
-				var loadout := ShipDesign.from_loadout(path + "/" + file_name, ship_path)
-				if loadout:
-					ships[loadout.id] = loadout
-					_note_problems(loadout)
+	for root in _roots:
+		for folder in _folders(root + "/ships"):
+			var path := root + "/ships/" + folder
+			var ship_path := path + "/ship.xml"
+			# A mod may hold only loadouts for one of the game's own ships: the ship's file is then the game's
+			if not FileAccess.file_exists(ship_path):
+				ship_path = CONTENT + "/ships/" + folder + "/ship.xml"
+			var design := ShipDesign.from_file(ship_path)
+			if design == null:
+				continue
+			if ship_path.begins_with(path):
+				ships[design.id] = design
+				_note_problems(design)
+			for file_name in _files(path, "xml"):
+				if file_name.begins_with("loadout."):
+					var loadout := ShipDesign.from_loadout(path + "/" + file_name, ship_path)
+					if loadout:
+						ships[loadout.id] = loadout
+						_note_problems(loadout)
 	# Values come from the ships' parts (system-prices.md), once every system and weapon is loaded
 	for design in ships.values():
 		design.value = ShipValue.of(design)
@@ -137,29 +165,31 @@ func _load_conduct() -> void:
 
 func _load_squads() -> void:
 	_load_conduct()
-	for file_name in _files(CONTENT + "/squads", "xml"):
-		var root := XmlTree.load_file(CONTENT + "/squads/" + file_name)
-		if root == null:
-			continue
-		for node in root.all("squad"):
-			var def := SquadDef.from_xml(node)
-			squads[def.id] = def
-			for tier in def.tiers:
-				for ship in tier.ships:
-					if not ships.has(ship.design):
-						problems.append("squad %s: unknown ship %s" % [def.id, ship.design])
+	for folder in _roots:
+		for file_name in _files(folder + "/squads", "xml"):
+			var root := XmlTree.load_file(folder + "/squads/" + file_name)
+			if root == null:
+				continue
+			for node in root.all("squad"):
+				var def := SquadDef.from_xml(node)
+				squads[def.id] = def
+				for tier in def.tiers:
+					for ship in tier.ships:
+						if not ships.has(ship.design):
+							problems.append("squad %s: unknown ship %s" % [def.id, ship.design])
 
 
 func _load_events() -> void:
-	for file_name in _files(CONTENT + "/events", "xml"):
-		var root := XmlTree.load_file(CONTENT + "/events/" + file_name)
-		if root == null:
-			continue
-		for node in root.all("event"):
-			var def := EventDef.from_xml(node)
-			if events.has(def.id):
-				problems.append("event %s is defined twice" % def.id)
-			events[def.id] = def
+	for folder in _roots:
+		for file_name in _files(folder + "/events", "xml"):
+			var root := XmlTree.load_file(folder + "/events/" + file_name)
+			if root == null:
+				continue
+			for node in root.all("event"):
+				var def := EventDef.from_xml(node)
+				if events.has(def.id) and folder == CONTENT:
+					problems.append("event %s is defined twice" % def.id)      # a mod may replace one of the game's
+				events[def.id] = def
 
 
 func system(id: String) -> SystemDef:

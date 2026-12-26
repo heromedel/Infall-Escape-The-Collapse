@@ -54,6 +54,8 @@ func _process(delta: float) -> void:
 
 func _draw() -> void:
 	draw_rect(Rect2(Vector2.ZERO, size), Color(0.008, 0.01, 0.025))
+	if not Library.mods.is_empty():
+		UiKit.draw_text(self, Vector2(24, size.y - 22), "Mods: " + ", ".join(Library.mods), 15, UiColours.TEXT_DIM, null, HORIZONTAL_ALIGNMENT_LEFT, 0)
 	var centre := Vector2(size.x * 0.66, size.y * 0.52)
 	for ring in 18:
 		draw_circle(centre, 40.0 + ring * 26.0, Color(0.55, 0.45, 0.85, 0.012))

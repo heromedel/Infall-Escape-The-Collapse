@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- An event that meets the sample squad by name. Event ids are capitals; one the game already has is replaced. -->
+<events>
+	<event id="SAMPLE_COURIER_GONE_ROGUE" title="Courier Gone Rogue" kind="hostile" weight="1">
+		<text>An old courier drops out of its jump across your bow. Its mail flags are painted over and its guns are run out.</text>
+		<choice text="Battle stations!"><outcome><fight squad="sample-couriers"/></outcome></choice>
+		<choice text="Hail them."><outcome weight="2"><text>"Nothing personal," says the courier's captain, and opens fire.</text><fight squad="sample-couriers"/></outcome><outcome><text>The courier thinks better of it and jumps away.</text></outcome></choice>
+	</event>
+</events>

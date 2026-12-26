@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A squad that flies the sample ship. Without a squad (or an event's <ship design=.../>) a new ship is never met.
+     where_races and where_states say where the game may pick it; a tier says what flies in which bands. -->
+<squads>
+	<squad id="sample-couriers" name="Courier Gone Rogue" race="terran" faction="pirate" where_races="any" where_states="Doomed,Struggling,Border,Unclaimed">
+		<tier bands="1-3"><ship design="sample-courier" count="1"/></tier>
+		<tier bands="4-8"><ship design="sample-courier" count="2"/></tier>
+	</squad>
+</squads>

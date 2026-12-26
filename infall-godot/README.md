@@ -242,6 +242,13 @@ The Art Style setting shows a token for any race with no sheet in the chosen sty
   `<particles kind="spray" animation="fire" down="…" right="…" up="…"/>`). Repair sparks take the ship's power
   colour; extinguisher spray is white and pale blue. The game does not draw a crew member's shot yet.
 
+## Mods
+
+Mods are folders in `mods/` beside the game (or under `mods` in the user folder), each laid out like `content/`:
+ships, weapons, systems, races, squads and events (GDD 11A, 11B). `mods/README.md` explains it and
+`mods/_sample-ship` is a working example (a folder starting with `_` is not loaded). `INFALL_MOD=<folder>` loads one
+more folder, for trying a mod from anywhere. `tools/export_windows.sh` puts `mods/` beside the exported game.
+
 ## Tools
 
 - `tools/check_content.tscn` lists the content and any problems in the XML.
