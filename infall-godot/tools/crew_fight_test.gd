@@ -121,6 +121,34 @@ func _ready() -> void:
 	prey.damage_hull(999)
 	suit_fight.step()
 	check("a battlesuit out when the last enemy falls docks, and its suit_pilot is out of the suit", launched and suit_pilot != null and suit_fight.outcome == "won" and not suit_pilot.in_suit and suit_pilot.ship == carrier and not carrier.suit_out)
+	# An enemy captain whose ship has an EVA Dock sends two of the crew across, and the rest stay to fly the ship
+	var rng4 := RandomNumberGenerator.new()
+	rng4.seed = 11
+	var defender := Ship.from_design(Library.ship("outrider"), 0, rng4)
+	var crosser := Ship.from_design(Library.ship("pirate-hijacker.cutpurse"), 1, rng4)
+	var eva_def := Library.system("eva-dock")
+	var eva_room := -1
+	for room in crosser.rooms:
+		if eva_room < 0 and ShipOutfitter.install_refusal(crosser, eva_def, room.index) == "":
+			eva_room = room.index
+	var fitted := eva_room >= 0 and ShipOutfitter.install_system(crosser, eva_def, eva_room) != null
+	var teleporter := crosser.system_by("teleporter")
+	if teleporter:
+		ShipOutfitter.remove_system(crosser, teleporter)
+	while crosser.living_crew_count() < 5:
+		crosser.add_crew(CrewMember.create(Library.race("terran"), "Extra %d" % crosser.crew.size()))
+	var eva_fight := Encounter.new()
+	eva_fight.wallet = RunState.new()
+	eva_fight.setup([defender], [crosser], 11)
+	var aboard := 0
+	var most_away := 0
+	for tick in 4000:
+		eva_fight.step()
+		aboard = crosser.crew.filter(func(member): return not member.dead and member.ship == defender).size()
+		most_away = maxi(most_away, crosser.crew.filter(func(member): return not member.dead and (member.ship != crosser or member.crossing)).size())
+		if aboard >= 2 or eva_fight.outcome != "":
+			break
+	check("an enemy captain with an EVA Dock sends two crew across (fitted %s, most away %d)" % [fitted, most_away], fitted and most_away == 2)
 	# Someone regrowing in a Growth Organ when the run is saved is still regrowing after a Continue
 	var grower := Ship.from_design(Library.ship("spawnling.nodule"), 0, RandomNumberGenerator.new())
 	var regrown: CrewMember = grower.crew[0]

@@ -122,7 +122,7 @@ func _tactics() -> String:
 func _manage_power() -> void:
 	match ship.reactor_type:
 		"pool":
-			var wanted := ["aaa", "shields", "weapons", "engines", "supershield", "hacking", "mind_control", "cloaking", "teleporter", "evb_dock"]
+			var wanted := ["aaa", "shields", "weapons", "engines", "supershield", "hacking", "mind_control", "cloaking", "teleporter", "evb_dock", "eva_dock"]
 			if _air_is_low():
 				wanted.insert(1, "oxygen")
 			else:
@@ -138,7 +138,7 @@ func _manage_power() -> void:
 					ship.add_power(system)
 					guard += 1
 		"core":
-			var order := ["aaa", "shields", "weapons", "engines", "hacking", "lymph_gland", "mind_control", "clone_bay", "teleporter", "evb_dock", "supershield", "cloaking", "oxygen", "medbay"]
+			var order := ["aaa", "shields", "weapons", "engines", "hacking", "lymph_gland", "mind_control", "clone_bay", "teleporter", "evb_dock", "eva_dock", "supershield", "cloaking", "oxygen", "medbay"]
 			if _air_is_low():
 				order.erase("oxygen")
 				order.insert(1, "oxygen")
@@ -487,7 +487,7 @@ func _closest(pool: Array[CrewMember], room_index: int, plans: Dictionary) -> Cr
 
 
 func boarding_reserved(member: CrewMember) -> bool:
-	return gathering.has(member) and member.ship == ship
+	return (gathering.has(member) and member.ship == ship) or member.eva_to != null      # called to board, or walking to the airlock
 
 
 ## Boarders aboard the player's ship head for its systems and wreck them; badly hurt ones are recalled.
@@ -498,6 +498,8 @@ func _order_boarders() -> void:
 			continue
 		if member.health < member.max_health * 0.3:
 			recall = true
+			if member.eva_to == null and encounter.can_eva(member):
+				encounter.order_eva(member, ship)      # no teleporter to pull them out: they cross back as they came
 			continue
 		var host := member.ship
 		var here := host.room_at(member.cell)
@@ -556,6 +558,7 @@ func _use_specials() -> void:
 						CrewBrain.order_to_room(member, teleporter.room)
 						gathering.append(member)
 						sent += 1
+	_board_by_eva()
 	if ship.system_by("evb_dock") and not ship.suit_out:
 		var planned := _plan_pick("suit", null)
 		encounter.launch_suit(ship, target, planned.room if planned else -1)
@@ -600,6 +603,35 @@ func _use_specials() -> void:
 
 
 ## Who to take over: an intruder aboard this ship first; else someone at a console on the target, else anyone there.
+## A ship with an EVA Dock (GDD 8R) and no teleporter boards the slow way: up to two of its crew suit up and cross,
+## while enough stay to fly and fight the ship.
+func _board_by_eva() -> void:
+	var dock := ship.system_by("eva_dock")
+	if dock == null or ship.system_power(dock) <= 0 or ship.system_by("teleporter") != null or target.supershield > 0:
+		return
+	# They leave by one airlock, so one goes at a time; three stay aboard at least
+	var out := 0
+	for member in ship.crew:
+		if not member.dead and (member.ship != ship or member.crossing or member.eva_to != null):
+			out += 1
+	if out >= 2 or ship.living_crew_count() - out <= 3:
+		return
+	var sent := 0
+	for member in ship.crew:
+		if sent >= 1 or member.dead or member.ship != ship or not member.can_act() or member.health < member.max_health * 0.7:
+			continue
+		var manning := false
+		for behaviour in ["piloting", "weapons", "shields"]:
+			var station := ship.system_by(behaviour)
+			manning = manning or (station != null and station.manned_by == member)
+		if manning:
+			continue
+		if encounter.order_eva(member, target):
+			sent += 1
+	if sent > 0:
+		boarding_party_out = true
+
+
 func _mind_control_pick() -> CrewMember:
 	var aboard := ship.crew_present().filter(func(member: CrewMember): return member.side != ship.side and member.mind_ticks <= 0)
 	if not aboard.is_empty():
