@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: more Senti events, for Unclaimed (they had none),
+     Struggling, Border and Abandoned (Infall: Production's gap list). Every text and every design choice is
+     Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Senti-GPH names and 2, 3, 6, 7 and 9): one Senti says I and me; in negotiations
+     they say "We, The Senti-". Doing fine, curious and logical; struggling, preserving data comes first, and they
+     trade for records, storage and defensive equipment. They live close together around relays and broadcast
+     stations, because their avatars depend on arrays. Beam weapons with number codes. A Senti who joins needs an
+     AAA.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, three pay Mawjig, one gives crew and one gives a
+     weapon. -->
+<events>
+	<!-- Unclaimed: surveyors in empty space -->
+	<event id="SENTI_UNCLAIMED_BEFORE_ANYONE" title="Before Anyone Comes" kind="neutral" races="senti,any" states="Unclaimed" weight="1">
+		<text>A Senti survey ship is recording this empty cluster before anyone claims it. "We, The Senti-, would like a record of it as it was. Our probe cannot reach the far side. Your ships can."</text>
+		<choice text="Carry their probe across.">
+			<outcome weight="2"><text>You fly the length of the cluster with the probe recording everything. The surveyors pay to the last decimal.</text><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>Somebody has already claimed the far side, and doesn't want to be recorded.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Ask for a copy of the record instead.">
+			<outcome><text>"Logical. Records should be shared." They send you everything they have so far.</text><reveal/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="SENTI_UNCLAIMED_LONE_AVATAR" title="Alone Out Here" kind="neutral" races="senti,any" states="Unclaimed" weight="1">
+		<text>A single Senti avatar is broadcasting from a tiny relay in the middle of nowhere, recording the stars. Nobody has come by in a very long time. It flickers with surprise when you hail it. "Oh. Hello. I have so many questions."</text>
+		<choice text="Answer its questions.">
+			<outcome><text>It asks about everything. When you finally leave, it sends you its whole record of the cluster, with thanks.</text><reveal/></outcome>
+		</choice>
+		<choice text="Offer it a place in your array." requires="system:aaa">
+			<outcome><text>The avatar thinks about it for a very long time, for a Senti. "Yes. I have recorded enough stars." It crosses into your array.</text><crew race="senti"/></outcome>
+		</choice>
+		<choice text="Fly on.">
+			<outcome><text>"Goodbye." It goes back to recording the stars.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_UNCLAIMED_DRIFTED" title="Drifted" kind="neutral" races="senti,any" states="Unclaimed" weight="1">
+		<text>A Senti relay was set in this empty cluster to mark a lane. It has drifted. Now it marks the wrong place, and every record it sends is a little bit wrong. Its avatar is very upset about it.</text>
+		<choice text="Tow it back where it belongs.">
+			<outcome><text>It's slow work, and the relay bumps your hull more than once. Once it's back in place, its avatar sends you its corrected charts.</text><hull amount="-1"/><reveal/></outcome>
+		</choice>
+		<choice text="Tell it where it is now.">
+			<outcome><text>"I will correct every record." It is still correcting them when you leave.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_UNCLAIMED_COUNTING" title="Counting Rocks" kind="neutral" races="senti,any" states="Unclaimed" weight="1">
+		<text>Senti surveyors are counting every rock in the empty cluster. Their count keeps coming out different. "This is unacceptable. Will you count them too? We will pay for a second count."</text>
+		<choice text="Count them." requires="system:sensors">
+			<outcome><text>Your sensors count every rock. Your count agrees with one of theirs. They are very relieved, and pay to the last decimal.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Count them by hand.">
+			<outcome><text>It takes hours of careful flying. Your pilots will never want to see another rock, but they fly better for it.</text><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Tell them nobody needs to know.">
+			<outcome><text>"We need to know." They go back to counting.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="NOTHING_SENTI_UNCLAIMED" title="Quiet Static" kind="nothing" races="senti,any" states="Unclaimed" weight="0.6">
+		<text>A single Senti relay hangs in the empty cluster, its cyan light lines faint. It is recording everything, and sending its records to nobody.</text>
+	</event>
+
+	<!-- Struggling: data first -->
+	<event id="SENTI_STRUGGLING_STORAGE" title="Storage Space" kind="neutral" races="senti" states="Struggling" weight="1">
+		<text>A Senti relay is running out of room for its records. Its avatar hails you. "We, The Senti-, would like to store some records in your ship's systems until we have room. We will pay rent."</text>
+		<choice text="Rent them the space.">
+			<outcome weight="2"><text>The records fill a corner of your systems you never use. When the relay has room again, it takes them back and pays the rent, exactly.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The records fill more than a corner. One of your systems stops working while it's full. The relay pays the rent, and apologises precisely.</text><system_damage amount="1"/><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Store them in your array." requires="system:aaa">
+			<outcome><text>Your array holds the records easily. When the relay takes them back, it tunes your array in thanks.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="SENTI_STRUGGLING_PLATING_FOR_RECORDS" title="Plating for Records" kind="neutral" races="senti" states="Struggling" weight="1">
+		<text>A Senti relay has started trading for defensive equipment as well as records. Its avatar hails you. "Plating. Shield parts. Anything that keeps a relay in one piece. We will trade the plans for a better system in return."</text>
+		<choice text="Give them your spare plating.">
+			<outcome><text>Your crews strip some plating off your hulls for them. The plans they send back let your engineers improve one of your systems.</text><hull amount="-3"/><upgrade/></outcome>
+		</choice>
+		<choice text="Let {crew} work out what they need most." requires="crew:senti">
+			<outcome><text>{crew} reads the relay's damage records and finds the one weak point. Your crews patch it for them, and the relay sends you its charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="You can't spare anything."/>
+	</event>
+
+	<event id="SENTI_STRUGGLING_WHICH_TO_KEEP" title="Which to Keep" kind="neutral" races="senti" states="Struggling" weight="1">
+		<text>A Senti archive only has room left for one more culture's records. It has two. Its keeper hails you. "We, The Senti-, cannot decide. We are too close to both. You are not. Which should we keep?"</text>
+		<choice text="The GATOS records.">
+			<outcome><text>"Recorded." The keeper keeps them, and sends you a copy of the records it lets go, so they aren't lost entirely.</text><reveal/></outcome>
+		</choice>
+		<choice text="The Lykario records.">
+			<outcome><text>"Recorded. An unusual choice." The keeper sends you a copy of the records it lets go. Most of them are charts of hunting grounds.</text><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} decide." requires="crew:senti">
+			<outcome><text>{crew} finds a way to compress both. The keeper is astonished. "Logical. We had not thought of that." They tune your array to match.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Refuse to choose.">
+			<outcome><text>"Then we will flip a coin. Metaphorically." The keeper goes back to deciding.</text></outcome>
+		</choice>
+	</event>
+
+	<!-- Border -->
+	<event id="SENTI_BORDER_RECORDED_TRESPASS" title="Recorded Trespass" kind="neutral" races="senti" states="Border" weight="1">
+		<text>A Senti border relay hails you as you cross. "Your squad has been recorded as a trespasser. To correct the record, please submit your logs."</text>
+		<choice text="Submit your logs.">
+			<outcome><text>"Record corrected. Welcome." They send you the relay's charts, since you shared yours.</text><reveal/></outcome>
+		</choice>
+		<choice text="Refuse.">
+			<outcome><text>"Then the record stands." The relay's guards come out to make sure.</text><fight squad="senti-relay-guard"/></outcome>
+		</choice>
+		<choice text="Let {crew} vouch for you." requires="crew:senti">
+			<outcome><text>{crew} sends the relay their own record of your journey. "Record corrected. One of us has been watching you." The relay lets you pass.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_BORDER_WATCHING_THE_LINE" title="Watching the Line" kind="neutral" races="senti" states="Border" weight="1">
+		<text>A Senti relay sits right on the border, recording everything the neighbours do. The neighbours want it gone, and a squad of them is coming to see to it. The relay's avatar hails you. "We would like to go on recording. Will you help?"</text>
+		<choice text="Defend the relay.">
+			<outcome><text>The neighbours arrive.</text><fight then="SENTI_BORDER_STILL_RECORDING"/></outcome>
+		</choice>
+		<choice text="Help them move the relay back from the line.">
+			<outcome><text>You tow the relay a cluster back. It can't see as much from there, but it's still recording. The avatar sends you its charts of the border.</text><reveal/></outcome>
+		</choice>
+		<choice text="Stay out of it."/>
+	</event>
+
+	<event id="SENTI_BORDER_STILL_RECORDING" title="Still Recording" kind="message">
+		<text>The neighbours have gone back over the border. The relay records their going. Then its avatar sends one of its own weapons across to your ship. "We will not need it. They will not try again soon."</text>
+		<choice text="Continue...">
+			<outcome><weapon tier="low" race="senti"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Abandoned -->
+	<event id="SENTI_ABANDONED_PAUSED" title="Paused" kind="neutral" races="senti" states="Abandoned" weight="1">
+		<text>An abandoned Senti relay still has its avatars, frozen mid-word, waiting for power that stopped coming when everyone left. They have been paused like this for a long time.</text>
+		<choice text="Give the relay power." requires="system:backup-battery">
+			<outcome><text>The avatars wake mid-sentence and finish it. Then they look around, and understand. "Thank you. We will copy ourselves to the nearest relay." Before they go, they send you every chart they have.</text><reveal/></outcome>
+		</choice>
+		<choice text="Copy what you can from them." requires="system:aaa">
+			<outcome><text>Your array copies what's left of their records before the relay's last power fades. It is mostly charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave them as they are."/>
+	</event>
+
+	<event id="SENTI_ABANDONED_UNFINISHED" title="Unfinished" kind="neutral" races="senti" states="Abandoned" weight="1">
+		<text>An abandoned Senti archive was halfway through a record of your own kind when its keepers left. The last line reads: "Incomplete. Requires more data."</text>
+		<choice text="Finish it with your own logs.">
+			<outcome><text>You upload your logs and the record completes itself. "Complete," it says, to nobody. Your crews feel oddly better for it.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="Let {crew} finish it." requires="crew:senti">
+			<outcome><text>{crew} finishes the record perfectly, then reads it all the way through. They tune your array before you leave, as if it were the most natural thing to do.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Leave it unfinished."/>
+	</event>
+</events>

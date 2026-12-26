@@ -43,8 +43,10 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
     home, the state they had one event in) and Abandoned, and 3 follow-ups. Three pay Mawjig, one gives crew.
 20. `events-states-18.xml`: 12 more Azurethea events, for Struggling (open to trade at last), Border, Unclaimed
     (they had none) and Abandoned. Three pay Mawjig, one gives crew.
+21. `events-states-19.xml`: 12 more Senti events, for Unclaimed (they had none), Struggling, Border and
+    Abandoned, and a follow-up. Three pay Mawjig, one gives crew (with an AAA), one gives a weapon.
 
-That makes 480 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 493 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you
