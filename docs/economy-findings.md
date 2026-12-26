@@ -1108,3 +1108,42 @@ MALPHEN_DOOMED_THE_STRONGEST, the free outcome of MALPHEN_REFUGEE_ABSORBED, LYKA
 SENTI_STRUGGLING_TEACH_US and GATOS_OCCUPIED_COLLABORATOR. Those become charts, experience or a repair, as in
 F38; LYKARIO_STRUGGLING_TALL_TALE's two highs become one. Lori's story judgment decides which ones keep their pay.
 The other files are at or under the target and stay.
+
+## F41. E4, the eight starts, and Easy, measured (2026-12-26, for heromedel's review)
+
+Godot Version, 12 games a start (seeds 4600–4611), Normal, after Lori's reward pass and Ship Designs' second batch:
+
+| Start | Value | Expert won | Expert Waits | Expert Mawjig at end | Watcher won |
+|---|:-:|:-:|:-:|:-:|:-:|
+| Outrider | 420.11 | 2 | 16 | 41.7 | 1 |
+| Patrol Cutter | 409.53 | 2 | 26 | 27.0 | 0 |
+| Thistledown | 431.74 | 2 | 92 | 13.1 | 0 |
+| Scout Frame | 472.38 | 1 | 38 | 28.3 | 0 |
+| Nodule (10 games) | 376.75 | 0 | — | 62.5 | 0 |
+| Packrunner | about 379 | 0 | 0 | 28.2 | 0 |
+| Survey Picket | 378.41 | 0 | 0 | 21.2 | 0 |
+| Mayfly | 349.04 | 0 | 14 | 19.5 | 0 |
+
+Read against F33's E4 aim (win rate within 10 points of the Outrider's, Waits at most 1.5× its; fix with guns or
+hull, never with more starting Mawjig). All Ai-Generated-Proposal:
+
+1. **Patrol Cutter, Scout Frame: fit.** The Scout Frame's 38 Waits are a little over 1.5× (24); leave it for now.
+2. **Thistledown: wins fit, Waits don't (92 against 16).** It is the dearest start but its guns are the weakest: a
+   Siphon and a Coil, 2 damage a volley against the Outrider's 4. Its fights run long, its hull pays for them, and
+   from band 5 it waits to afford repairs. Fix with guns: about 3–4 damage a volley at the same power (for example
+   the Coil becomes a two-shot laser), its value kept near 430 by trimming a system level.
+3. **Nodule: reaches band 8 most often (6 of 10), wins none, 62.5 Mawjig unspent.** A spending problem, not an
+   income one: it has two weapons on two mounts and a full weapons system, so a store has little it can use. Asked
+   of Godot: what the Nodule bot looked to buy and couldn't. Likely fix: a third mount, so a weapon bought in a store
+   has somewhere to go.
+4. **Packrunner, Survey Picket, Mayfly: lose early with either player**, and Godot's band 1 duels show it's the
+   ships. They are three of the four cheapest starts (349–379 against the Outrider's 420). Fix with guns and hull
+   towards about 400–430, chosen by Ship Designs from the duel table: the Packrunner against flak and boarders, the
+   Survey Picket's guns, the Mayfly against boarders.
+5. **Easy is not easier** (1 of 10 expert wins on the same seeds as Normal, only 9 Waits). Mawjig isn't what loses
+   on Easy, so more rewards wouldn't help; the fights are too strong, and enemy hull × 0.8 isn't enough on its own.
+   Suggested: on Easy, a squad's optional ships are always left out. It is one rule, works whatever Godot rules on
+   F39, and the more optional ships the squads have, the more Easy does. A setting: `Easy squads: Lone escorts >
+   As Normal`.
+6. **The two squad scales** (being measured for the F13 bridge note): so far tonight's squads cost about twice the
+   hull and crew a fight of the older ones in bands 1–6. Godot's ruling follows the full run.
