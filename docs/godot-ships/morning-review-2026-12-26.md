@@ -23,3 +23,13 @@ Infall: Ship Designs' overnight work for the Godot finish (Manager's list B1–B
 
 Judgment calls: hull 30 and 3 crew on every start; the start names (Thistledown, Mayfly, Nodule from the naming themes;
 Scout Frame, Survey Picket descriptive); a bomb on the Quiet Ledger (Senti "occasionally" use bombs, 2026-10-30).
+
+## Added later in the night
+
+6. **B1 revised** after Godot Version's Expert playtests (Short-run squads reach the rim with 3–4 ships): target about a
+   third of Expert Short runs won at the last fight (Production's goal; Infall: Eco, F20). Each band 1–4 line gets one
+   more light escort (`godot-squads/final-vector-short.xml`); my lighter frame is withdrawn.
+7. **S1, conduct by state.** `godot-squads/conduct-by-state.xml`: one table, race × cluster state (Doing Fine,
+   Struggling, Doomed, Border, Refugee, Occupied), giving who surrenders, who flees, who fights to the death (only doomed
+   Senti) and how each opens a hail (a new `mood`). Each row cites its race profile point; Border, Refugee and Occupied
+   are extrapolated where the profiles are silent.
