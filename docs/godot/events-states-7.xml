@@ -67,10 +67,10 @@
 
 "Assistance. Requested. Logically."</text>
 		<choice text="Drive off the raiders.">
-			<outcome><text>The raiders turn their ion on you. It hurts your systems less than it hurts the Senti.</text><fight squad="terran-pirates" then="SENTI_ION_RAIDERS_GONE"/></outcome>
+			<outcome><text>The raiders turn their ion on you. It hurts your systems less than it hurts the Senti.</text><fight squad="terran-raiders" then="SENTI_ION_RAIDERS_GONE"/></outcome>
 		</choice>
 		<choice text="Cloak and hit them from behind." requires="system:cloaking">
-			<outcome><text>The raiders never see you. They're gone before the Senti finish flickering.</text><fight squad="terran-pirates" first_strike="squad" then="SENTI_ION_RAIDERS_GONE"/></outcome>
+			<outcome><text>The raiders never see you. They're gone before the Senti finish flickering.</text><fight squad="terran-raiders" first_strike="squad" then="SENTI_ION_RAIDERS_GONE"/></outcome>
 		</choice>
 		<choice text="Leave."/>
 	</event>
@@ -132,7 +132,7 @@
 	<event id="SENTI_OCCUPIED_ION_CAGE" title="The Ion Cage" kind="neutral" races="mecha" owners="senti" states="Occupied" weight="1">
 		<text>The Mecha keep their Senti workers in line with an ion field around the relay station. Inside it, the Senti can barely hold their shape. A flickering message reaches you. "Switch it off."</text>
 		<choice text="Destroy the field generator.">
-			<outcome><text>The generator's guards come out.</text><fight squad="mecha-light-attack" preys="yes" then="SENTI_ION_CAGE_OPEN"/></outcome>
+			<outcome><text>The generator's guards come out.</text><fight squad="mecha-expansion" preys="yes" then="SENTI_ION_CAGE_OPEN"/></outcome>
 		</choice>
 		<choice text="Switch it off from outside." requires="system:hacking">
 			<outcome><text>You reach into the generator and switch it off. The avatars inside steady at once, and send you everything they have been saving.</text><reveal/><weapon tier="low" race="senti"/></outcome>
@@ -303,7 +303,7 @@
 		<text>The Mecha took the cluster, but a GATOS smuggling gang is still running cargo under their noses. Its boss hails you. "Got a crate that needs to go past a Mecha checkpoint. You look like you've got nothing to hide."</text>
 		<choice text="Carry the crate.">
 			<outcome weight="2"><text>The checkpoint waves you through. The boss pays well.</text><mawjig size="medium"/></outcome>
-			<outcome weight="1"><text>The checkpoint doesn't wave you through.</text><fight squad="mecha-light-attack"/></outcome>
+			<outcome weight="1"><text>The checkpoint doesn't wave you through.</text><fight squad="mecha-expansion"/></outcome>
 		</choice>
 		<choice text="Cloak past the checkpoint." requires="system:cloaking">
 			<outcome><text>You don't go past the checkpoint so much as around it. The boss pays well, and throws in a weapon from the crate.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
@@ -317,7 +317,7 @@
 			<outcome><text>The Mecha pay, and so does the boss. You don't hear what happens to the cell.</text><mawjig size="high"/></outcome>
 		</choice>
 		<choice text="Warn the cell instead.">
-			<outcome><text>The cell gets away. The boss works out who warned them, and sends the Mecha after you instead.</text><fight squad="mecha-light-attack" then="GATOS_CELL_WARNED"/></outcome>
+			<outcome><text>The cell gets away. The boss works out who warned them, and sends the Mecha after you instead.</text><fight squad="mecha-expansion" then="GATOS_CELL_WARNED"/></outcome>
 		</choice>
 		<choice text="Refuse and leave."/>
 	</event>

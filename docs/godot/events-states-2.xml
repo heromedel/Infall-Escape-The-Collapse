@@ -42,10 +42,10 @@
 "If you are with them, leave. If you are not, prove it."</text>
 		<choice text="Hold fire and hail them.">
 			<outcome weight="2"><text>The wardens take a long look at your squad, then fold their wings. "Then go in peace." They share what little they have.</text><mawjig size="low"/></outcome>
-			<outcome weight="1"><text>They have been lied to once today already. The wardens open fire.</text><fight squad="azurethea-wardens"/></outcome>
+			<outcome weight="1"><text>They have been lied to once today already. The wardens open fire.</text><fight squad="azurethea-vengeance"/></outcome>
 		</choice>
 		<choice text="Hunt down the raiders who are still here.">
-			<outcome><text>You turn your squad toward the raiders' last position. They're still here, picking through the wrecks.</text><fight squad="terran-pirates" then="AZURETHEA_DOOMED_WINGS_THANKS"/></outcome>
+			<outcome><text>You turn your squad toward the raiders' last position. They're still here, picking through the wrecks.</text><fight squad="terran-raiders" then="AZURETHEA_DOOMED_WINGS_THANKS"/></outcome>
 		</choice>
 		<choice text="Jump away."/>
 	</event>
@@ -148,7 +148,7 @@
 	<event id="AZURETHEA_OCCUPIED_SPORES" title="Spores in the Yard" kind="neutral" races="mecha" owners="azurethea" states="Occupied" weight="1.2">
 		<text>An Azurethea resistance cell has grown a crate of spores that can choke every system in a Mecha yard. They can't get close enough to deliver it. You could.</text>
 		<choice text="Fly the spores into the yard.">
-			<outcome><text>The spores go in. The yard's frames come out to find out why.</text><fight squad="mecha-light-attack" preys="yes" then="AZURETHEA_OCCUPIED_SPORES_DONE"/></outcome>
+			<outcome><text>The spores go in. The yard's frames come out to find out why.</text><fight squad="mecha-expansion" preys="yes" then="AZURETHEA_OCCUPIED_SPORES_DONE"/></outcome>
 		</choice>
 		<choice text="Cloak and deliver them unseen." requires="system:cloaking">
 			<outcome><text>You drift in unseen, release the spores and drift out again. Behind you, the yard goes dark system by system. The cell gives you one of their weapons.</text><weapon tier="mid" race="azurethea"/></outcome>
@@ -169,7 +169,7 @@
 "I only need a way out. I can make my own air. I will take up almost no room."</text>
 		<choice text="Smuggle them out.">
 			<outcome weight="2"><text>You slip them aboard between two inspections. They curl up in a cargo bay and fill it with fresh air.</text><crew race="azurethea"/></outcome>
-			<outcome weight="1"><text>A Mecha patrol catches the transfer.</text><crew race="azurethea"/><fight squad="mecha-light-attack"/></outcome>
+			<outcome weight="1"><text>A Mecha patrol catches the transfer.</text><crew race="azurethea"/><fight squad="mecha-expansion"/></outcome>
 		</choice>
 		<choice text="Buy their release." requires="mawjig:4.84">
 			<outcome><text>The yard boss counts the Mawjig and lets the pilot go. Business is business.</text><mawjig amount="-4.84"/><crew race="azurethea"/></outcome>
@@ -185,7 +185,7 @@
 		<text>Azurethea ships drift here, abandoned, their wings folded. Part of each is still alive, breathing slowly in the dark.</text>
 		<choice text="Salvage them.">
 			<outcome weight="2"><text>You salvage the husks and convert what you take.</text><mawjig size="medium"/></outcome>
-			<outcome weight="1"><text>Something else is already feeding on the husks. It turns toward you.</text><mawjig size="low"/><fight squad="malphen-growth"/></outcome>
+			<outcome weight="1"><text>Something else is already feeding on the husks. It turns toward you.</text><mawjig size="medium"/><fight squad="malphen-overgrowth"/></outcome>
 		</choice>
 		<choice text="Let {crew} try to wake one." requires="crew:azurethea">
 			<outcome><text>{crew} spends hours beside the smallest skiff, coaxing it. At last its wings open. It will fly again, and it's yours.</text><ship design="moth-skiff"/></outcome>
@@ -213,10 +213,10 @@
 
 "Raiders are using our lane. We want them gone. We do not want to do it alone."</text>
 		<choice text="Fly the operation with them.">
-			<outcome><text>The Tentauri ship falls in beside yours, shields overlapping, and the raiders come out to meet you both.</text><fight squad="terran-pirates" then="TENTAURI_JOINT_OP_DONE"/></outcome>
+			<outcome><text>The Tentauri ship falls in beside yours, shields overlapping, and the raiders come out to meet you both.</text><fight squad="terran-raiders" then="TENTAURI_JOINT_OP_DONE"/></outcome>
 		</choice>
 		<choice text="Let {crew} link both squads' shields." requires="crew:tentauri">
-			<outcome><text>{crew} works four stations at once, linking your shields with theirs. The raiders don't see the joined squad until it's on top of them.</text><fight squad="terran-pirates" first_strike="squad" then="TENTAURI_JOINT_OP_DONE"/></outcome>
+			<outcome><text>{crew} works four stations at once, linking your shields with theirs. The raiders don't see the joined squad until it's on top of them.</text><fight squad="terran-raiders" first_strike="squad" then="TENTAURI_JOINT_OP_DONE"/></outcome>
 		</choice>
 		<choice text="Decline."/>
 	</event>
@@ -261,7 +261,7 @@
 
 "Inside the wall you will be safe," the Tentauri tell you. "Outside it, you could help."</text>
 		<choice text="Fight outside the wall.">
-			<outcome><text>Your squad goes out to meet the raiders.</text><fight squad="terran-pirates" then="TENTAURI_SHIELD_WALL_HELD"/></outcome>
+			<outcome><text>Your squad goes out to meet the raiders.</text><fight squad="terran-raiders" then="TENTAURI_SHIELD_WALL_HELD"/></outcome>
 		</choice>
 		<choice text="Add your Supershield to the wall." requires="crew_with:tentauri:supershield">
 			<outcome><text>{crew} joins your Supershield to theirs. The wall grows too strong for the raiders, and they leave. The Tentauri send you a weapon of their own as thanks.</text><weapon tier="mid" race="tentauri"/></outcome>
@@ -293,7 +293,7 @@
 			<outcome><text>They pass you without a shot. On the way, they send a little Mawjig across for your patience.</text><mawjig size="tiny"/></outcome>
 		</choice>
 		<choice text="Block them, for the neighbours' bounty.">
-			<outcome><text>The neighbours pay well for anyone who stops the Tentauri. The Tentauri don't stop.</text><mawjig size="low"/><fight squad="tentauri-passage" preys="yes"/></outcome>
+			<outcome><text>The neighbours pay well for anyone who stops the Tentauri. The Tentauri don't stop.</text><mawjig size="medium"/><fight squad="tentauri-trespassers" preys="yes"/></outcome>
 		</choice>
 		<choice text="Let {crew} ask them where they're going." requires="crew:tentauri">
 			<outcome><text>{crew} and the two voices talk quietly for a while. The Tentauri share their charts of the lanes beyond the border.</text><reveal/></outcome>
@@ -356,7 +356,7 @@
 "Take us with you. Quietly, please."</text>
 		<choice text="Bring them aboard.">
 			<outcome weight="2"><text>They slip aboard between patrols.</text><crew race="tentauri"/></outcome>
-			<outcome weight="1"><text>A Mecha patrol spots the shield as it drops.</text><crew race="tentauri"/><fight squad="mecha-light-attack"/></outcome>
+			<outcome weight="1"><text>A Mecha patrol spots the shield as it drops.</text><crew race="tentauri"/><fight squad="mecha-expansion"/></outcome>
 		</choice>
 		<choice text="Cloak them out." requires="system:cloaking">
 			<outcome><text>You cloak, they drop their shield, and they come aboard unseen.</text><crew race="tentauri"/></outcome>
@@ -389,7 +389,7 @@
 		</choice>
 		<choice text="Salvage its generators.">
 			<outcome weight="2"><text>The shield falls when the generators come out. They convert well.</text><mawjig size="medium"/></outcome>
-			<outcome weight="1"><text>The shield falls when the generators come out, and the thing that was waiting outside it comes in.</text><mawjig size="low"/><fight squad="malphen-growth"/></outcome>
+			<outcome weight="1"><text>The shield falls when the generators come out, and the thing that was waiting outside it comes in.</text><mawjig size="medium"/><fight squad="malphen-overgrowth"/></outcome>
 		</choice>
 		<choice text="Let {crew} wake the shield's controls." requires="crew:tentauri">
 			<outcome><text>{crew} finds the controls and teaches your ships to answer the shell. One of your systems comes away the better for it.</text><upgrade/></outcome>

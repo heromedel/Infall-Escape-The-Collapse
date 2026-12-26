@@ -85,7 +85,7 @@
 		</choice>
 		<choice text="Refuse.">
 			<outcome weight="1"><text>The picket records your refusal and lets you pass.</text></outcome>
-			<outcome weight="1"><text>The picket decides to take the charts some other way.</text><fight squad="senti-pickets"/></outcome>
+			<outcome weight="1"><text>The picket decides to take the charts some other way.</text><fight squad="senti-relay-guard"/></outcome>
 		</choice>
 		<choice text="Let {crew} link with the picket." requires="crew:senti">
 			<outcome><text>{crew} and the picket exchange everything in an instant. The picket is so pleased with what it gets that it pays for the difference.</text><reveal/><mawjig size="low"/></outcome>
@@ -141,7 +141,7 @@
 
 "Restart one array. Just one."</text>
 		<choice text="Restart the array.">
-			<outcome><text>The array's guards come out to stop you.</text><fight squad="mecha-light-attack" preys="yes" then="SENTI_OCCUPIED_ARRAY_LIT"/></outcome>
+			<outcome><text>The array's guards come out to stop you.</text><fight squad="mecha-expansion" preys="yes" then="SENTI_OCCUPIED_ARRAY_LIT"/></outcome>
 		</choice>
 		<choice text="Restart it remotely." requires="system:hacking">
 			<outcome><text>You reach into the array and switch it back on. Avatars light up all over the cluster. The Senti send charts and a weapon before the Mecha work out what happened.</text><reveal/><weapon tier="low" race="senti"/></outcome>
@@ -277,7 +277,7 @@
 			<outcome><text>The freighter doesn't fight back. You take your share of its hold.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Protect the freighter.">
-			<outcome><text>"Then you're the next one!"</text><fight squad="lykario-pack" then="LYKARIO_FREIGHTER_SAVED"/></outcome>
+			<outcome><text>"Then you're the next one!"</text><fight squad="lykario-border-pack" then="LYKARIO_FREIGHTER_SAVED"/></outcome>
 		</choice>
 		<choice text="Stay out of it."/>
 	</event>
@@ -292,11 +292,11 @@
 	<event id="LYKARIO_BORDER_TWO_PACKS" title="Two Packs" kind="hostile" races="lykario" states="Border" weight="1">
 		<text>Two Lykario packs are fighting over this border cluster, and both of them want your squad on their side.</text>
 		<choice text="Side with one pack.">
-			<outcome><text>The other pack turns on you at once.</text><fight squad="lykario-pack" then="LYKARIO_PACK_WON"/></outcome>
+			<outcome><text>The other pack turns on you at once.</text><fight squad="lykario-border-pack" then="LYKARIO_PACK_WON"/></outcome>
 		</choice>
 		<choice text="Stay out of it.">
 			<outcome weight="1"><text>Both packs ignore you. You pass through.</text></outcome>
-			<outcome weight="1"><text>Both packs decide you'd be easier prey than each other.</text><fight squad="lykario-pack"/></outcome>
+			<outcome weight="1"><text>Both packs decide you'd be easier prey than each other.</text><fight squad="lykario-border-pack"/></outcome>
 		</choice>
 		<choice text="Let {crew} stop them both." requires="crew:lykario">
 			<outcome><text>{crew} howls something across both packs that you don't understand. They stop, embarrassed, and each sends you a share to forget it happened.</text><mawjig size="low"/><reveal/></outcome>
@@ -317,11 +317,11 @@
 
 "The ones who can fight can join the pack. The rest are prey."</text>
 		<choice text="Stand between the pack and the convoy.">
-			<outcome><text>"Then you're prey too."</text><fight squad="lykario-pack" then="LYKARIO_CONVOY_SAVED"/></outcome>
+			<outcome><text>"Then you're prey too."</text><fight squad="lykario-stalkers" then="LYKARIO_CONVOY_SAVED"/></outcome>
 		</choice>
 		<choice text="Argue that the refugees are useful.">
 			<outcome weight="1"><text>The packleader thinks about it, takes a few volunteers, and lets the rest go.</text></outcome>
-			<outcome weight="1"><text>"Useful? Prove it." The pack comes for you first.</text><fight squad="lykario-pack"/></outcome>
+			<outcome weight="1"><text>"Useful? Prove it." The pack comes for you first.</text><fight squad="lykario-stalkers"/></outcome>
 		</choice>
 		<choice text="Let {crew} pick out the fighters." requires="crew:lykario">
 			<outcome><text>{crew} walks the convoy and picks out everyone who can fight. They join the pack, proud. The pack lets the rest go. One of the fighters chooses your squad instead.</text><crew race="refugees"/></outcome>
@@ -341,7 +341,7 @@
 	<event id="LYKARIO_REFUGEE_FOLLOWERS" title="Followers" kind="neutral" races="lykario" states="Refugee" weight="1">
 		<text>A doomed Lykario band has been following a convoy of {refugees} for three jumps. The convoy is terrified and asks you to drive the band off.</text>
 		<choice text="Drive the band off.">
-			<outcome><text>The band doesn't run.</text><fight squad="lykario-pack" preys="yes"/></outcome>
+			<outcome><text>The band doesn't run.</text><fight squad="lykario-stalkers" preys="yes"/></outcome>
 		</choice>
 		<choice text="Talk to the band first.">
 			<outcome><text>The band's leader laughs. "We're not hunting them. Anything that hunts them, we hunt. They just haven't noticed." The convoy, much relieved, pays you for finding out.</text><mawjig size="low"/></outcome>
@@ -357,7 +357,7 @@
 
 "Let us out! We'll hunt them for you!"</text>
 		<choice text="Free them.">
-			<outcome><text>The station's guards launch their suits.</text><fight squad="mecha-light-attack" preys="yes" then="LYKARIO_CAGES_OPEN"/></outcome>
+			<outcome><text>The station's guards launch their suits.</text><fight squad="mecha-expansion" preys="yes" then="LYKARIO_CAGES_OPEN"/></outcome>
 		</choice>
 		<choice text="Bribe the guards." requires="mawjig:3.63">
 			<outcome><text>The guards open one cage and look the other way. The prisoner joins your crew at once.</text><mawjig amount="-3.63"/><crew race="lykario"/></outcome>
@@ -377,7 +377,7 @@
 	<event id="LYKARIO_OCCUPIED_TEETH" title="Teeth in the Dark" kind="neutral" races="mecha" owners="lykario" states="Occupied" weight="1">
 		<text>A Lykario resistance band wants to board a Mecha patrol ship, but they can't get close enough. They ask you for a ride.</text>
 		<choice text="Give them a ride.">
-			<outcome><text>You bring them in close. They board, and the patrol is fighting two fights at once.</text><fight squad="mecha-light-attack" first_strike="squad" preys="yes"/></outcome>
+			<outcome><text>You bring them in close. They board, and the patrol is fighting two fights at once.</text><fight squad="mecha-expansion" first_strike="squad" preys="yes"/></outcome>
 		</choice>
 		<choice text="Teleport them across yourself." requires="system:crew-teleporter">
 			<outcome><text>Your teleporter puts the band right inside the patrol ship. Not long after, the band sends back a share of what they found aboard.</text><mawjig size="medium"/></outcome>

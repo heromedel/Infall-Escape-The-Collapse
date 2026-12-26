@@ -10,7 +10,7 @@
 	<event id="MECHA_STRUGGLING_THE_WAGER" title="The Wager" kind="neutral" races="mecha" states="Struggling" weight="1.2">
 		<text>A Mecha yard boss is short of Mawjig and long on confidence. "My champion against your squad. Win and I pay double your stake. Lose and I keep it. Fair?"</text>
 		<choice text="Take the wager." requires="mawjig:2.42">
-			<outcome><text>"Excellent!" The champion's frame drops out of its cradle.</text><mawjig amount="-2.42"/><fight squad="mecha-light-attack" then="MECHA_WAGER_WON"/></outcome>
+			<outcome><text>"Excellent!" The champion's frame drops out of its cradle.</text><mawjig amount="-2.42"/><fight squad="mecha-lone-frame" then="MECHA_WAGER_WON"/></outcome>
 		</choice>
 		<choice text="Let {crew} fight the champion alone." requires="crew_with:mecha:servicing-core,evb-dock">
 			<outcome><text>{crew} and the champion go at it suit to suit while both crews bet on the side. {crew} comes back dented and very pleased. The yard boss pays up, grumbling.</text><crew_hurt amount="30"/><mawjig size="medium"/></outcome>
@@ -43,7 +43,7 @@
 	<event id="MECHA_DOOMED_LAST_CONTEST" title="The Last Contest" kind="hostile" races="mecha" states="Doomed" weight="1.2" unique="yes">
 		<text>A Mecha yard boss hails you, cheerful as ever. "Galaxy's ending. I want one last real contest before it does. Beat me, and my best frame is yours. I won't be needing it."</text>
 		<choice text="Accept the contest.">
-			<outcome><text>"Now that's the spirit!"</text><fight squad="mecha-light-attack" then="MECHA_LAST_CONTEST_WON"/></outcome>
+			<outcome><text>"Now that's the spirit!"</text><fight squad="mecha-last-stand" then="MECHA_LAST_CONTEST_WON"/></outcome>
 		</choice>
 		<choice text="Decline.">
 			<outcome><text>"Shame. I'll find someone else. There's always someone."</text></outcome>
@@ -115,7 +115,7 @@
 	<event id="MECHA_REFUGEE_NOT_REFUGEES" title="Not Refugees" kind="hostile" races="mecha" states="Refugee" weight="1.2">
 		<text>A group of Mecha frames has joined a convoy of {refugees}, claiming to be refugees too. They are not refugees. They are waiting for the convoy to reach empty space.</text>
 		<choice text="Warn the convoy.">
-			<outcome><text>The frames drop the act.</text><fight squad="mecha-raiders" then="MECHA_CONVOY_THROUGH"/></outcome>
+			<outcome><text>The frames drop the act.</text><fight squad="mecha-desperate-raiders" then="MECHA_CONVOY_THROUGH"/></outcome>
 		</choice>
 		<choice text="Let {crew} call their bluff in Mecha code." requires="crew:mecha">
 			<outcome><text>{crew} tells the frames, in Mecha code, exactly what will happen if they try it. They decide there's easier prey elsewhere. The convoy never knows. One of the refugees asks to stay with you anyway.</text><crew race="refugees"/></outcome>
@@ -142,7 +142,7 @@
 			<outcome><text>The patrol takes the Mawjig. "Business is business." The trader is free, and gives you everything they were carrying.</text><mawjig amount="-1.81"/><mawjig size="low"/><reveal/></outcome>
 		</choice>
 		<choice text="Take the trader from the patrol.">
-			<outcome><text>"A challenge? Excellent."</text><fight squad="mecha-light-attack" then="MECHA_CURFEW_TRADER"/></outcome>
+			<outcome><text>"A challenge? Excellent."</text><fight squad="mecha-expansion" then="MECHA_CURFEW_TRADER"/></outcome>
 		</choice>
 		<choice text="Leave."/>
 	</event>

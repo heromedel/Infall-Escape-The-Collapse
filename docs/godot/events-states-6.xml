@@ -38,10 +38,10 @@
 
 "Help us find them, or stay out of our way."</text>
 		<choice text="Hunt with them.">
-			<outcome><text>The raiders are hiding in the next cluster. They don't stay hidden.</text><fight squad="terran-pirates" then="AZURETHEA_VENGEANCE_DONE"/></outcome>
+			<outcome><text>The raiders are hiding in the next cluster. They don't stay hidden.</text><fight squad="terran-raiders" then="AZURETHEA_VENGEANCE_DONE"/></outcome>
 		</choice>
 		<choice text="Let {crew} find the raiders." requires="crew:lykario">
-			<outcome><text>{crew}'s Animal Senses find the raiders at once. The wardens strike first.</text><fight squad="terran-pirates" first_strike="squad" then="AZURETHEA_VENGEANCE_DONE"/></outcome>
+			<outcome><text>{crew}'s Animal Senses find the raiders at once. The wardens strike first.</text><fight squad="terran-raiders" first_strike="squad" then="AZURETHEA_VENGEANCE_DONE"/></outcome>
 		</choice>
 		<choice text="Stay out of their way."/>
 	</event>
@@ -134,7 +134,7 @@
 			<outcome><text>The weapon is smuggled to you inside a crate of flowers.</text><mawjig amount="-3.63"/><weapon tier="mid" race="azurethea"/></outcome>
 		</choice>
 		<choice text="Promise to use it on the Mecha.">
-			<outcome><text>"Then it is yours." The weapon comes for free. A Mecha patrol sees the crate, and wants to know what's in it.</text><weapon tier="mid" race="azurethea"/><fight squad="mecha-light-attack"/></outcome>
+			<outcome><text>"Then it is yours." The weapon comes for free. A Mecha patrol sees the crate, and wants to know what's in it.</text><weapon tier="mid" race="azurethea"/><fight squad="mecha-expansion"/></outcome>
 		</choice>
 		<choice text="Report the gardens to the Mecha.">
 			<outcome><text>The Mecha pay for the tip. The gardens burn.</text><mawjig size="medium"/></outcome>
@@ -145,7 +145,7 @@
 	<event id="AZURETHEA_OCCUPIED_IMPOUNDED" title="Impounded" kind="neutral" races="mecha" owners="azurethea" states="Occupied" weight="1">
 		<text>The Mecha have impounded every Azurethea skiff in this cluster. A keeper begs you to free one. "It is still alive. It is still afraid. It would fly with you."</text>
 		<choice text="Break it out.">
-			<outcome><text>You hit the impound yard.</text><fight squad="mecha-light-attack" preys="yes" then="AZURETHEA_SKIFF_FREED"/></outcome>
+			<outcome><text>You hit the impound yard.</text><fight squad="mecha-expansion" preys="yes" then="AZURETHEA_SKIFF_FREED"/></outcome>
 		</choice>
 		<choice text="Cloak and slip it out." requires="system:cloaking">
 			<outcome><text>You cloak, cut the skiff's chains and drift out with it. Nobody notices until it's gone.</text><ship design="moth-skiff"/></outcome>
@@ -237,7 +237,7 @@
 
 "There is room for you in the lane. Or there is room for you beside us."</text>
 		<choice text="Hold the lane beside them.">
-			<outcome><text>You turn to face the raiders.</text><fight squad="terran-pirates" then="TENTAURI_LANE_HELD"/></outcome>
+			<outcome><text>You turn to face the raiders.</text><fight squad="terran-raiders" then="TENTAURI_LANE_HELD"/></outcome>
 		</choice>
 		<choice text="Take your place in the lane.">
 			<outcome><text>You go through with the others. The shields hold, behind you.</text></outcome>
@@ -261,7 +261,7 @@
 
 "Break their shield and we'll pay you well."</text>
 		<choice text="Break the shield.">
-			<outcome><text>The Tentauri don't attack. They defend, and they're very good at it.</text><mawjig size="low"/><fight squad="tentauri-passage" preys="yes"/></outcome>
+			<outcome><text>The Tentauri don't attack. They defend, and they're very good at it.</text><mawjig size="low"/><fight squad="tentauri-trespassers" preys="yes"/></outcome>
 		</choice>
 		<choice text="Refuse.">
 			<outcome><text>The Tentauri heard. Two voices thank you, and send their charts of the lanes beyond.</text><reveal/></outcome>
@@ -312,7 +312,7 @@
 	<event id="TENTAURI_OCCUPIED_FAULTY_SHIELDS" title="Faulty Shields" kind="hostile" races="mecha" owners="tentauri" states="Occupied" weight="1.2">
 		<text>The Tentauri make shields for the Mecha here, and some of those shields have been made badly, on purpose. A Tentauri hails you, two voices whispering. "That patrol's shields will fail when they are hit just so. We will tell you where."</text>
 		<choice text="Hit the patrol.">
-			<outcome><text>You hit them just so. The patrol's shields fail.</text><fight squad="mecha-light-attack" first_strike="squad" preys="yes" then="TENTAURI_FAULTY_DONE"/></outcome>
+			<outcome><text>You hit them just so. The patrol's shields fail.</text><fight squad="mecha-expansion" first_strike="squad" preys="yes" then="TENTAURI_FAULTY_DONE"/></outcome>
 		</choice>
 		<choice text="Refuse.">
 			<outcome><text>"We understand. Please forget we spoke."</text></outcome>
@@ -329,7 +329,7 @@
 	<event id="TENTAURI_OCCUPIED_SEPARATED" title="Separated" kind="distress" races="mecha" owners="tentauri" states="Occupied" weight="1">
 		<text>The Mecha have separated a Tentauri pair. They keep one of them at a yard to make the other work. The one outside hails you alone, and doesn't sound like a Tentauri should.</text>
 		<choice text="Get the other one out.">
-			<outcome><text>You hit the yard.</text><fight squad="mecha-light-attack" preys="yes" then="TENTAURI_REUNITED"/></outcome>
+			<outcome><text>You hit the yard.</text><fight squad="mecha-expansion" preys="yes" then="TENTAURI_REUNITED"/></outcome>
 		</choice>
 		<choice text="Buy the other one's release." requires="mawjig:4.84">
 			<outcome><text>The yard boss takes the Mawjig. "Business is business." The pair are together again, and they both come aboard.</text><mawjig amount="-4.84"/><crew race="tentauri"/><crew race="tentauri"/></outcome>

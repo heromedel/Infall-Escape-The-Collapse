@@ -48,7 +48,7 @@
 	<event id="MALPHEN_DOOMED_SWARM" title="The Swarm" kind="hostile" races="malphen" states="Doomed" weight="1.5">
 		<text>The Malphen mass here has stopped growing and started launching. A cloud of small growths peels away from it at once and come straight for your squad.</text>
 		<choice text="Stand and fight.">
-			<outcome><text>They hit you all at once.</text><fight squad="malphen-growth"/></outcome>
+			<outcome><text>They hit you all at once.</text><fight squad="malphen-hunger"/></outcome>
 		</choice>
 		<choice text="Run before they arrive.">
 			<outcome><text>You jump with the swarm right behind you. A few of them reach your hull before the jump does.</text><hull amount="-5"/></outcome>
@@ -61,7 +61,7 @@
 	<event id="MALPHEN_DOOMED_THE_STRONGEST" title="The Strongest" kind="neutral" races="malphen" states="Doomed" weight="1">
 		<text>One Malphen growth has absorbed all the others in this cluster. It is vast now, too swollen to move, and it is dying anyway. Pieces of it slough away into the dark.</text>
 		<choice text="Finish it.">
-			<outcome><text>It still has enough left to fight.</text><fight squad="malphen-growth" then="MALPHEN_STRONGEST_FALLEN"/></outcome>
+			<outcome><text>It still has enough left to fight.</text><fight squad="malphen-hunger" then="MALPHEN_STRONGEST_FALLEN"/></outcome>
 		</choice>
 		<choice text="Collect what it sheds.">
 			<outcome><text>The pieces it sheds convert into Mawjig. Nobody aboard wants to know what they were.</text><mawjig size="low"/></outcome>
@@ -89,7 +89,7 @@
 			<outcome><text>Your sensors trace every tendril back to one thick root. You burn it. The tendrils go grey all at once. The miners pay you in ore, and one of them asks to join you.</text><mawjig size="medium"/><crew race="region"/></outcome>
 		</choice>
 		<choice text="Burn the growth out at its edge.">
-			<outcome><text>The edge burns, and the mass behind it notices.</text><fight squad="malphen-growth" then="MALPHEN_ROOTS_BURNED"/></outcome>
+			<outcome><text>The edge burns, and the mass behind it notices.</text><fight squad="malphen-overgrowth" then="MALPHEN_ROOTS_BURNED"/></outcome>
 		</choice>
 		<choice text="Leave."/>
 	</event>
@@ -106,7 +106,7 @@
 
 "Our ships are living. If we go in there, it spreads into us faster than into you. Something in there must die before it reaches our people. Will you go in where we cannot?"</text>
 		<choice text="Go in for them.">
-			<outcome><text>You go in. The growth comes out to meet you.</text><fight squad="malphen-growth" then="MALPHEN_TISSUE_THANKS"/></outcome>
+			<outcome><text>You go in. The growth comes out to meet you.</text><fight squad="malphen-overgrowth" then="MALPHEN_TISSUE_THANKS"/></outcome>
 		</choice>
 		<choice text="Let {crew} cover you both with a Supershield." requires="crew_with:tentauri:supershield">
 			<outcome><text>{crew} wraps your ship in a Supershield, and the Tentauri go in beside you behind it. Nothing reaches either ship. Afterwards, they give you a weapon of their own.</text><weapon tier="mid" race="tentauri"/></outcome>
@@ -155,7 +155,7 @@
 	<event id="MALPHEN_OCCUPIED_SAMPLE" title="A Live Sample" kind="neutral" races="mecha" owners="malphen" states="Occupied" weight="1.2">
 		<text>A Mecha weapons designer hails you, very excited. "Malphen growth. Live. I want a piece for my workshop. Imagine a weapon that eats the ship it hits! I'll pay anything. Well, a lot."</text>
 		<choice text="Go and cut a sample.">
-			<outcome><text>You cut a piece out of the nearest growth. It wants it back.</text><fight squad="malphen-growth" then="MALPHEN_SAMPLE_PAID"/></outcome>
+			<outcome><text>You cut a piece out of the nearest growth. It wants it back.</text><fight squad="malphen-overgrowth" then="MALPHEN_SAMPLE_PAID"/></outcome>
 		</choice>
 		<choice text="Sell them a piece of your Growth Organ." requires="system:growth-organ">
 			<outcome><text>Your ship doesn't like it, and a system aboard suffers for it. The designer pays very well.</text><mawjig size="high"/><system_damage amount="1"/></outcome>
@@ -175,7 +175,7 @@
 	<event id="MALPHEN_OCCUPIED_SWALLOWED_FRAME" title="A Swallowed Frame" kind="distress" races="mecha" owners="malphen" states="Occupied" weight="1">
 		<text>A Mecha frame has been swallowed by the growth, and its pilot is still alive inside it. Their squad-mate hails you. "Get them out and I'll owe you. A Mecha always pays a debt. Eventually."</text>
 		<choice text="Cut them out.">
-			<outcome><text>The growth holds on.</text><fight squad="malphen-growth" then="MALPHEN_FRAME_FREED"/></outcome>
+			<outcome><text>The growth holds on.</text><fight squad="malphen-overgrowth" then="MALPHEN_FRAME_FREED"/></outcome>
 		</choice>
 		<choice text="Let {crew} drive the frame out from inside." requires="crew:mecha">
 			<outcome><text>{crew} reaches the frame's controls through the growth, integrates with it, and drives it out under its own power. The pilot is so impressed they join your squad.</text><crew race="mecha"/></outcome>
@@ -209,7 +209,7 @@
 		</choice>
 		<choice text="Harvest the pods for Mawjig.">
 			<outcome weight="2"><text>The pods convert into a great deal of Mawjig.</text><mawjig size="medium"/></outcome>
-			<outcome weight="1"><text>One of the pods wasn't waiting any more.</text><mawjig size="low"/><fight squad="malphen-growth"/></outcome>
+			<outcome weight="1"><text>One of the pods wasn't waiting any more.</text><mawjig size="low"/><fight squad="malphen-lone-polyp"/></outcome>
 		</choice>
 		<choice text="Fly through without touching them."/>
 	</event>
@@ -256,7 +256,7 @@
 
 "Galaxy's ending! Might as well have fun! There's a GATOS convoy coming, fat and slow."</text>
 		<choice text="Join the raid.">
-			<outcome><text>The convoy's guards fight back harder than the pack expected.</text><fight squad="gatos-checkpoint" then="LYKARIO_PARTY_SHARE"/></outcome>
+			<outcome><text>The convoy's guards fight back harder than the pack expected.</text><fight squad="gatos-mercenaries" then="LYKARIO_PARTY_SHARE"/></outcome>
 		</choice>
 		<choice text="Defend the convoy.">
 			<outcome><text>"Party pooper!" The pack comes for you instead.</text><fight squad="lykario-pack" then="LYKARIO_CONVOY_THANKS"/></outcome>
@@ -308,7 +308,7 @@
 			<outcome><text>The patrol goes the wrong way. A little later the pack finds you, grinning. "Heard what you did." One of its hunters crosses to your ship.</text><crew race="lykario"/></outcome>
 		</choice>
 		<choice text="Join the patrol's hunt.">
-			<outcome><text>You find the pack. It finds you first.</text><fight squad="lykario-pack" then="LYKARIO_PAYBACK_PAID"/></outcome>
+			<outcome><text>You find the pack. It finds you first.</text><fight squad="lykario-border-pack" then="LYKARIO_PAYBACK_PAID"/></outcome>
 		</choice>
 		<choice text="Stay out of it."/>
 	</event>
@@ -349,7 +349,7 @@
 	<event id="LYKARIO_REFUGEE_THE_RUN" title="The Run" kind="hostile" races="lykario" states="Refugee" weight="1">
 		<text>A Lykario pack is chasing a convoy of {refugees} for sport. They aren't trying very hard to catch it. They're enjoying the run.</text>
 		<choice text="Get in the pack's way.">
-			<outcome><text>"Now this is a run!" They turn on you, delighted.</text><fight squad="lykario-pack" then="LYKARIO_CONVOY_SAVED"/></outcome>
+			<outcome><text>"Now this is a run!" They turn on you, delighted.</text><fight squad="lykario-stalkers" then="LYKARIO_CONVOY_SAVED"/></outcome>
 		</choice>
 		<choice text="Challenge the pack to chase you instead.">
 			<outcome><text>The pack can't resist. They chase you all the way across the cluster and lose interest at the edge. The convoy is long gone, and safe.</text><hull amount="-3"/><xp skill="piloting" amount="25"/></outcome>
@@ -362,7 +362,7 @@
 		<text>The Lykario here haven't stopped fighting the Mecha. They've just stopped doing it openly. A saboteur hails you on a hidden channel. "Got a crate of charges for a Mecha yard. Need a ship nobody watches."</text>
 		<choice text="Carry the charges in.">
 			<outcome weight="2"><text>You drop the charges and leave. The yard goes up behind you. The saboteurs send a share of what they took in the confusion.</text><mawjig size="medium"/></outcome>
-			<outcome weight="1"><text>The yard's guards scan your hold on the way in.</text><fight squad="mecha-light-attack"/></outcome>
+			<outcome weight="1"><text>The yard's guards scan your hold on the way in.</text><fight squad="mecha-expansion"/></outcome>
 		</choice>
 		<choice text="Cloak and carry them in." requires="system:cloaking">
 			<outcome><text>Nobody sees you come or go. The yard goes up behind you. The saboteurs send a share of what they took, and a hunter who wants to fly with you.</text><mawjig size="medium"/><crew race="lykario"/></outcome>
@@ -374,7 +374,7 @@
 		<text>The Mecha here make their Lykario prisoners fly as hounds, chasing down anyone the Mecha want caught. One of the hounds pulls alongside you, its pilot whispering. "I'm sick of hunting for them. Get me out."</text>
 		<choice text="Take them aboard.">
 			<outcome weight="2"><text>They jump across, and their ship drifts off empty. The Mecha don't notice for a while.</text><crew race="lykario"/></outcome>
-			<outcome weight="1"><text>The Mecha notice right away.</text><crew race="lykario"/><fight squad="mecha-light-attack"/></outcome>
+			<outcome weight="1"><text>The Mecha notice right away.</text><crew race="lykario"/><fight squad="mecha-expansion"/></outcome>
 		</choice>
 		<choice text="Cut their ship loose from the Mecha's control." requires="system:hacking">
 			<outcome><text>You reach into the hound's ship and cut every Mecha line out of it. The pilot keeps their ship, and flies it with your squad.</text><ship design="packrunner" hull="6"/></outcome>
