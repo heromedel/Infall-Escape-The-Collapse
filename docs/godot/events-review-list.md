@@ -18,7 +18,9 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
 8. `events-states-5.xml` to `events-states-8.xml`: a second round of state events, two more per race and state,
    lowest-count races first (Malphen and Lykario, then Azurethea and Tentauri, then Senti and GATOS, then Mecha).
 
-That makes 309 events, counting the short follow-up messages. Each state event has at least one choice that changes
+9. `events-convoys.xml`: 8 convoy events for the new unarmed convoy squads. Attacking a convoy pays nothing.
+
+That makes 317 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you
@@ -52,6 +54,13 @@ something (GDD 9E), and most have a choice for a race's crew or a system.
    Azurethea or Malphen ships for hire, 7G needs changing first.
 10. **Quest chains.** Production's list says chains wait until you say what a quest chain is in Infall. The three
     I wrote (a cryo sleeper, a bounty, a poisoned ship) are short stories inside one visit, as a first guess.
+
+11. **Rewards.** Eco found too few big rewards, and I lifted the 13 risky outcomes it named. Godot then measured
+    that tonight's events pay too often (expert runs end with far more Mawjig, and crew and weapons come much more
+    often than before). I held the rest of Eco's resizing and added no more crew or weapon rewards, until Eco sets a
+    target for how often events should pay.
+12. **New squads.** 84 fights now name the new squads where the text fits, such as the Malphen Overgrowth at
+    borders and in abandoned clusters, or the Lykario Stalkers that follow refugee convoys.
 
 ## Suggestions that go a little beyond the docs
 
