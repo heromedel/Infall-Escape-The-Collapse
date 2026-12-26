@@ -380,25 +380,52 @@ static func crew_for_sale(run: RunState, slot: int) -> CrewMember:
 
 ## What the cluster's store sells, worked out once from the cluster's seed. Stock depends on the cluster's race and
 ## state (GDD 2R: doomed and refugee stores run short).
+## What a store carries by its cluster's states (Infall: Eco, finding F21, Ai-Generated-Proposal; GDD 2R): how many
+## weapons, systems and crew. Prices never change by state. With several states at once the smallest of each counts.
+const STOCK_BY_STATE := {
+	"Doing Fine": [3, 3, 2], "Core": [4, 3, 2], "Struggling": [2, 2, 1], "Doomed": [1, 1, 2], "Border": [3, 2, 1],
+	"At War": [3, 1, 1], "Refugee": [2, 1, 3], "Occupied": [2, 2, 1],
+}
+const NO_SHIP_STATES := ["Doomed", "At War", "Occupied"]
+
+
 static func ensure_stock(run: RunState) -> void:
 	var cluster := run.cluster()
 	if not cluster.store_stock.is_empty():
 		return
 	var rng := RandomNumberGenerator.new()
 	rng.seed = int(cluster.seed) + 77
+	var states: Array = cluster.states
+	# Whose goods: the occupier's in an occupied cluster, the fleeing race's where refugees are, else the cluster's own
 	var race: String = cluster.race if cluster.race != "" else "terran"
-	var short: bool = cluster.states.has("Doomed") or cluster.states.has("Refugee") or cluster.states.has("Occupied")
+	if states.has("Occupied") and String(cluster.get("occupier", "")) != "":
+		race = cluster.occupier
+	elif states.has("Refugee") and String(cluster.get("refugees", "")) != "":
+		race = cluster.refugees
+	var counts := [99, 99, 99]
+	for state in states:
+		if STOCK_BY_STATE.has(state):
+			for column in 3:
+				counts[column] = mini(counts[column], STOCK_BY_STATE[state][column])
+	if counts[0] == 99:
+		counts = [3, 3, 2]
+	# From band 4 a store that is doing well carries one more weapon or system (Eco's late sinks, F15)
+	var doing_well: bool = states.has("Doing Fine") and not states.any(func(state): return state in ["Struggling", "Doomed", "At War", "Refugee", "Occupied"])
+	if int(cluster.band) >= 4 and doing_well:
+		counts[rng.randi_range(0, 1)] += 1
 	var stock := {"weapons": [], "systems": [], "crew": [], "ship": "", "sold": []}
 	var weapon_pool: Array = []
 	for def in Library.weapons.values():
 		if def.type == "suit" or def.id.ends_with("-stolen"):
 			continue
-		var weight := 3 if def.race == race else 1
+		var weight := (4 if states.has("Core") else 3) if def.race == race else 1
+		if states.has("At War") and def.race != race and def.race != String(cluster.get("enemy", "")):
+			weight = 0      # at war a store sells its own side's arms, and now and then the enemy's
 		if def.price > 1200 + run.band() * 280:
 			continue
 		for copy in weight:
 			weapon_pool.append(def.id)
-	for count in (2 if short else 3):
+	for count in counts[0]:
 		if weapon_pool.is_empty():
 			break
 		var pick: String = weapon_pool[rng.randi_range(0, weapon_pool.size() - 1)]
@@ -418,13 +445,23 @@ static func ensure_stock(run: RunState) -> void:
 		var swap = systems[index]
 		systems[index] = systems[other]
 		systems[other] = swap
-	for index in mini(2 if short else 3, systems.size()):
+	for index in mini(counts[1], systems.size()):
 		stock.systems.append(RACE_OWN.get(race, {}).get(systems[index], systems[index]))
 	var crew_races := [race, "terran"] if race != "malphen" else ["terran"]
-	for count in (1 if short else 2):
+	if states.has("Refugee") and race != "malphen":
+		crew_races = [race]      # the people on the road are who is looking for a berth
+	for count in counts[2]:
 		stock.crew.append(crew_races[rng.randi_range(0, crew_races.size() - 1)])
-	var late: bool = int(cluster.band) >= 4 and rng.randf() < 0.35      # from band 4 on, more stores have a ship to sell (Infall: Eco, 2026-11-14)
-	if (cluster.race == "terran" and cluster.rank != "border" and rng.randf() < 0.45) or (cluster.states.has("Refugee") and rng.randf() < 0.5) or late:
+	# A ship for sale: GATOS yards away from their borders, refugees selling theirs, and more stores from band 4
+	# (Eco, 2026-11-14); half as often where things are hard, half again as often in a core, never where a state says no
+	var ship_scale := 1.0
+	if states.has("Core"):
+		ship_scale *= 1.5
+	if states.has("Struggling") or states.has("Border"):
+		ship_scale *= 0.5
+	var late: bool = int(cluster.band) >= 4 and rng.randf() < 0.35 * ship_scale
+	var offered: bool = (cluster.race == "terran" and cluster.rank != "border" and rng.randf() < 0.45 * ship_scale) or (states.has("Refugee") and rng.randf() < 0.5) or late
+	if offered and not states.any(func(state): return state in NO_SHIP_STATES):
 		var ships := {"terran": ["patrol-cutter", "outrider"], "tentauri": ["tentauri-scout"], "azurethea": ["moth-skiff"], "lykario": ["packrunner"], "senti": ["relay-picket"], "mecha": ["light-attack-frame"]}.get(race, ["patrol-cutter"]) as Array
 		stock.ship = ships[rng.randi_range(0, ships.size() - 1)]
 	cluster.store_stock = stock

@@ -322,6 +322,7 @@ func step() -> void:
 	_tick_beams()
 	_tick_suits()
 	_tick_eva()
+	_remove_the_dead()      # again: a beam or a suit may have killed since the sweep above, and the fight may end this tick
 	_check_crews()
 	_check_outcome()
 
