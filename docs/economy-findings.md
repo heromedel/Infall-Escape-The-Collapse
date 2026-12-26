@@ -679,6 +679,8 @@ rule (`ship_value.gd`, the F13 method) with each loadout patched over its ship. 
    299.72), so the band 1–2 GATOS convoy (761) pays about 19 a fight against a usual 7–8, for little danger.
    **Suggested:** a destroyed refugee transport pays nothing (its people had already used everything aboard); the
    escorts pay as usual. Breaking the pledge (Alliance victory) is the cost, not a reward.
+   - **Approved for tonight's build** by Infall: Manager on heromedel's behalf (2026-12-26); still
+     Ai-Generated-Proposal and on heromedel's morning list. F24–F26 price convoys and the Tentauri Escort on this basis.
 2. **Malphen Hunger, band 1:** three Polyps (521) are 1.6× any other band 1 squad (240–350). Suggested: two, as the
    Malphen Growth's band 1 (350).
 3. **Tentauri Last Passage, bands 2–3:** two Pappus (611) are about twice a band 2 squad. Suggested: one in band 2,
