@@ -47,7 +47,7 @@
 	</squad>
 	<squad id="senti-mercenaries" name="Senti for Records" race="senti" faction="senti" where_races="any" where_states="Struggling,Border">
 		<tier bands="2-3"><ship design="relay-picket.watch" count="1"/></tier>
-		<tier bands="4-5"><ship design="relay-picket.lance" count="1"/></tier>
+		<tier bands="4-5"><ship design="relay-picket.lance" count="1"/><ship design="relay-picket.sounding" count="0-1"/></tier>
 		<tier bands="6"><ship design="senti-index" count="1"/></tier>
 		<tier bands="7-8"><ship design="senti-index.lexicon" count="1"/></tier>
 		<conduct surrender_chance="50" surrender_hull="0.35" escape_chance="35" escape_hull="0.3" targets="sensors,shields,weapons" hail="senti"/>

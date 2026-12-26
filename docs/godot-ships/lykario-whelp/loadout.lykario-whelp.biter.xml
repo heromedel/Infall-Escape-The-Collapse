@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <!-- Alpha loadout set (Manager, 2026-12-26: Production's goal of about 80 loadouts), Ai-Generated-Proposal (2026-12-26),
      Infall: Ship Designs, for heromedel's review. -->
-<!-- "Biter", bands 2-3: one Chase in place of the two light lasers. -->
+<!-- "Biter", band 3 (the Chase is a bands 3-8 weapon): one Chase in place of the two light lasers. -->
 <loadout id="biter" ship="lykario-whelp" name="Lykario Biter" class="Biter" inherit="patch" hull="9">
 	<reactor type="pool" level="8"/>
 	<description>A Whelp with one good bite.</description>

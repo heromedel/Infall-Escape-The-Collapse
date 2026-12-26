@@ -6,7 +6,7 @@
 	<reactor type="pool" level="15"/>
 	<description>A growth broken off the Tumour, as hungry as the rest of it.</description>
 	<system id="shields" tile="-1,-2" level="4" wall="north"/>
-	<system id="weapons" tile="1,-2" level="4" wall="north"/>
+	<system id="weapons" tile="1,-2" level="5" wall="north"/>
 	<system id="engines" tile="2,1" level="2" wall="east"/>
 	<system id="growth-organ" tile="-2,0" level="2" wall="west"/>
 	<system id="lymph-gland" tile="-2,1" level="2" wall="west"/>

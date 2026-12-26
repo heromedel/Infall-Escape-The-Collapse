@@ -68,3 +68,13 @@ Scout Frame, Survey Picket descriptive); a bomb on the Quiet Ledger (Senti "occa
     with the Terran and Mecha pirates, every race whose profile turns to crime now has them. **Mercenary ships**
     (`godot-squads/mercenaries.xml`): the ship each race hires out by band, per GDD 7G (none for Azurethea or Malphen),
     and a mercenaries squad for each hiring race.
+12. **Self-check against `ship-design-process.md`** (Manager's suggestion), by a script that merges each loadout with
+    its hull: weapon power against each weapon system's level, odd shield levels, each weapon's own `bands` against the
+    tiers that carry it, the band 1 rules (no non-vanilla weapon types, no suits) and EVB docks in band 2 (Likely).
+    Fixed: the Metastasis (weapons 4 → 5) and Tumour (Weapons B 2 → 3) were under power; the Abscess and Biter carried
+    weapons below their bands (the Abscess now has Flesh Mortar in place of the Brood Swarm; the Biter is band 3);
+    the Sounding Picket's shield-piercing laser became a breach laser for band 1; band 1 Malphen tiers no longer carry
+    infection; EVB docks are out of band 2 in my squads; two lone light ships got an optional second ship.
+    **Not changed, for your call:** Terran conduit damage on GATOS lasers (in band 1 throughout the game, so read as
+    vanilla Terran tech); the final fights' bands 1–8 tiers (met only at the end); Godot Version's own band 2 suit-dock
+    tiers (mecha-raiders).

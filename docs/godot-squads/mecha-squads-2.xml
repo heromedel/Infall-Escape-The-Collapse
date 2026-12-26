@@ -14,7 +14,8 @@
 		<description>Mecha frames hired against you. They fight well, while it pays (GDD 7G).</description>
 	</squad>
 	<squad id="mecha-fire-crew" name="Mecha Burn Crew" race="mecha" faction="mecha" where_races="mecha,any" where_states="Struggling,At War">
-		<tier bands="3-4"><ship design="light-attack-frame.firestarter" count="1"/></tier>
+		<tier bands="3"><ship design="light-attack-frame.hullbreaker" count="1"/></tier>
+		<tier bands="4"><ship design="light-attack-frame.firestarter" count="1"/><ship design="light-attack-frame.openstern" count="0-1"/></tier>
 		<tier bands="5-6"><ship design="light-attack-frame.firestarter" count="1"/><ship design="light-attack-frame" count="1"/></tier>
 		<tier bands="7-8"><ship design="assault-frame" count="1"/><ship design="light-attack-frame.firestarter" count="1"/></tier>
 		<conduct surrender_chance="35" surrender_hull="0.3" escape_chance="40" escape_hull="0.3" targets="weapons,shields" hail="mecha"/>
