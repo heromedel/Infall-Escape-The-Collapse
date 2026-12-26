@@ -1,0 +1,25 @@
+# For heromedel's morning review (2026-12-26)
+
+Infall: Ship Designs' overnight work for the Godot finish (Manager's list B1–B5). Everything below is
+**Ai-Generated-Proposal**; files are in `docs/godot-ships/` and `docs/godot-squads/`.
+
+1. **B1, Short run.** `vector-frame/loadout.vector-frame.short.xml`, the "Unfinished Vector Frame": the same rooms and drive,
+   hull 18, two shield layers, a hull missile and a light laser, no Hull Polarizer. `godot-squads/final-vector-short.xml`:
+   it meets a Short run's band 4 with one Light Attack Frame; the full frame and two escorts stay for bands 7–8.
+2. **B4, Tentauri start.** `tentauri-scout/loadout.tentauri-scout.thistledown.xml`, "Thistledown". The Burr is an enemy design
+   (hull 8, two Defense Lasers that land 1 damage a volley through one layer). Thistledown: hull 30, a Siphon (missile with
+   ion) and a Coil, the Supershield, 3 crew.
+3. **B3, starting ships.** Mecha **Scout Frame** (the battle-cross with its Hull Laser and an EVB Dock), Azurethea **Mayfly**
+   (the Vein Moth), Senti **Survey Picket** (the Relay Picket, AAA 3), Malphen **Nodule** (the Cyst with Flesh Mortar, Bone
+   Flak and a Lymph Gland). Each has hull 30 and 3 crew.
+4. **B2, squads.** `godot-squads/squads-additions.xml`: 10 squads filling the race × state gaps (its table shows what was
+   already covered), plus three gunless refugee transports. No convoy for the Mecha, Lykario or Malphen and no Tentauri
+   convoy of their own, as the race profiles say; Tentauri escort other races' convoys instead. Pirates: only the Mecha
+   (new `mecha-pirates`) and Lykario (the existing Pack) turn to crime in the profiles.
+5. **B5, Senti crew killers.** A hit hurts only the crew on the tile it lands on, and their plans aimed at the Med Bay and
+   Life Support, usually empty. Now their crew weapons aim at the room with the most enemy crew (new plan target
+   `crowded`, G33) and at the Med Bay only while crew are in it (new condition `enemyCrewInMedbay`, G34). The Census
+   Picket trades its 1B 02 V1 for the anti-bio beam; the Quiet Ledger adds a bio bomb (4 missiles).
+
+Judgment calls: hull 30 and 3 crew on every start; the start names (Thistledown, Mayfly, Nodule from the naming themes;
+Scout Frame, Survey Picket descriptive); a bomb on the Quiet Ledger (Senti "occasionally" use bombs, 2026-10-30).

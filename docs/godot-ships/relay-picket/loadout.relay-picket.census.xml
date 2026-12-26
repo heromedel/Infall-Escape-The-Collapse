@@ -1,0 +1,31 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Senti "Census Picket" (B5), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs: replaces the game's census loadout.
+     Why it killed no crew: a hit hurts only the crew on the tile it lands on (15 a point of damage), and its plan aimed
+     its fire beam at the Med Bay and Life Support, which are usually empty. Now its crew-only anti-bio beam (4B 00 X1,
+     45 to every crew member on each tile it sweeps) and its fire beam go for the room with the most enemy crew
+     (target "crowded", new: G33), and Hacking keeps the Med Bay shut so the burned can't heal. Rest as the game's
+     census loadout. -->
+<loadout id="census" ship="relay-picket" name="Senti Census Picket" class="Census Picket" inherit="patch" hull="14">
+	<reactor type="pool" level="12"/>
+	<description>It sweeps your crew with a beam that leaves the ship whole, and sets the rooms they flee into on fire. Its own crew are holograms: fire can't hurt them and they need no air.</description>
+	<system id="sensors" tile="1,-2" level="2" wall="north"/>
+	<system id="shield-projector" tile="1,1" level="2" wall="east"/>
+	<system id="aaa" tile="0,0" level="2" wall="none"/>
+	<system id="intrusion-array" tile="-1,1" level="1" wall="west"/>
+	<system id="weapons" tile="-1,-1" level="5" wall="west"/>
+	<weapons>
+		<weapon id="2b-01-f1" mount="1"/>
+		<weapon id="4b-00-x1" mount="2"/>
+	</weapons>
+	<crew>
+		<member race="senti" station="piloting"/>
+		<member race="senti" station="weapons"/>
+	</crew>
+	<ai plan="crew-kill">
+		<hack system="medbay" weight="0.9"/>
+		<target system="crowded" weapon="4B 00 X1" weight="0.95"/>
+		<target system="shields" weapon="2B 01 F1" unless="enemyShieldsDown" weight="0.8"/>
+		<target system="crowded" weapon="2B 01 F1" when="enemyShieldsDown" weight="0.85"/>
+		<target system="medbay" weapon="2B 01 F1" when="enemyCrewInMedbay" weight="0.9"/>
+	</ai>
+</loadout>
