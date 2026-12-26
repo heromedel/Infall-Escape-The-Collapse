@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A player starting ship (B3), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's morning review.
+     A patch of an enemy design, given a player's hull (30, as the Outrider and every genre starting ship) and three crew. -->
+<!-- Senti "Survey Picket": the Relay Picket sent out to record the collapse. Its AAA goes to level 3 so it hosts three
+     Senti (one per level), and the reactor gains the bar that takes. -->
+<loadout id="survey" ship="relay-picket" name="Senti Survey Picket" class="Survey Picket" inherit="patch" hull="30">
+	<reactor type="pool" level="8"/>
+	<description>A Senti picket sent out to record the collapse before it records them. Its crew don't breathe, and its array brings them back.</description>
+	<system id="aaa" tile="0,0" level="3" wall="none"/>
+	<crew>
+		<member race="senti" station="piloting"/>
+		<member race="senti" station="weapons"/>
+		<member race="senti" station="sensors"/>
+	</crew>
+</loadout>

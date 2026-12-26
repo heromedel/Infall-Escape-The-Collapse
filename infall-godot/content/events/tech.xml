@@ -26,7 +26,7 @@
 		<text>To make the crossing, one ship needs these fitted:
 
 {needs}</text>
-		<choice text="Continue..."/ requires="afford_tech:terran:1">
+		<choice text="Continue..."/>
 	</event>
 
 	<!-- One event per race, in that race's space. Weighted, not placed: a chance to get the piece in character, one
@@ -35,31 +35,31 @@
 		<text>A GATOS shipyard has an Armoured ZeroPoint Core it can't sell: far too big for any ship it makes. The yard boss hails you, half proud and half desperate.
 
 "We built it for a jump nobody's made yet. Nobody around here can afford it now. You look like people heading somewhere far."</text>
-		<choice text="Buy the core.">
+		<choice text="Buy the core." requires="afford_tech:terran:1">
 			<outcome><text>The yard crew load the core into your hold. "Make it count," the yard boss says.</text><mawjig tech="terran" share="1"/><tech race="terran"/></outcome>
 		</choice>
 		<choice text="Let {crew} tell them where you're going." requires="crew:terran" also="afford_tech:terran:0.5">
 			<outcome><text>{crew} tells them about The Colony Ship and the rim. The yard boss is quiet for a long time, then halves the price. "For the ones who actually might make it."</text><mawjig tech="terran" share="0.5"/><tech race="terran"/></outcome>
 		</choice>
-		<choice text="Not now."/ requires="afford_tech:azurethea:0.25">
+		<choice text="Not now."/>
 	</event>
 
 	<event id="TECH_AZURETHEA" title="Grown, Not Built" kind="neutral" races="azurethea" bands="6-8" weight="2" unique="yes" after_collapse="yes">
 		<text>An Azurethea outpost is tending a set of engines in its hold, still half grown, their veins pulsing slowly. Its keeper hails you.
 
 "Once we would never have shared these. The collapse has changed what even we will trade. Our refugees need passage more than we need secrets. Pay for it, and the engines are yours."</text>
-		<choice text="Pay for their refugees' passage.">
+		<choice text="Pay for their refugees' passage." requires="afford_tech:azurethea:0.25">
 			<outcome><text>Your Mawjig buys passage for a whole convoy of Azurethea refugees. The keeper seals the engines into your hold. "Fly them gently. They remember."</text><mawjig tech="azurethea" share="0.25"/><tech race="azurethea"/></outcome>
 		</choice>
 		<choice text="Let {crew} speak with the keeper." requires="crew:azurethea">
 			<outcome><text>{crew} and the keeper talk until the outpost's lights dim for the night. In the morning the engines are in your hold, and nobody mentions a price.</text><tech race="azurethea"/></outcome>
 		</choice>
-		<choice text="Move on."/ requires="afford_tech:mecha:1">
+		<choice text="Move on."/>
 	</event>
 
 	<event id="TECH_MECHA" title="A Good Deal" kind="neutral" races="mecha" states="Doing Fine,Core,Struggling,Border" bands="6-8" weight="2" unique="yes" after_collapse="yes">
 		<text>A Mecha yard boss hails you, already smiling. "We heard you want our hull reinforcement. Everyone wants it. Nobody gets it for free. Make us a good offer."</text>
-		<choice text="Pay their price.">
+		<choice text="Pay their price." requires="afford_tech:mecha:1">
 			<outcome><text>"Pleasure doing business." The reinforcement is loaded aboard, and the yard boss is still laughing when you jump.</text><mawjig tech="mecha" share="1"/><tech race="mecha"/></outcome>
 		</choice>
 		<choice text="Let {crew} make the offer." requires="crew:mecha" also="afford_tech:mecha:0.6">
@@ -95,12 +95,12 @@
 		<choice text="Let {crew} carry the records." requires="crew:senti">
 			<outcome><text>{crew} links with the station and comes back with the array's records already copied into your own systems. "I will keep them safe," they say.</text><tech race="senti"/></outcome>
 		</choice>
-		<choice text="Not now."/ requires="afford_tech:lykario:0.25">
+		<choice text="Not now."/>
 	</event>
 
 	<event id="TECH_LYKARIO" title="Stolen Goods" kind="neutral" races="lykario" bands="6-8" weight="2" unique="yes" after_collapse="yes">
 		<text>A Lykario trader grins over the channel. "The best autopilot in the galaxy. Flies your ship while you're off hunting. Stolen, of course, so it's cheap."</text>
-		<choice text="Buy it.">
+		<choice text="Buy it." requires="afford_tech:lykario:0.25">
 			<outcome><text>"Pleasure! Don't ask who it was stolen from." The autopilot goes into your hold.</text><mawjig tech="lykario" share="0.25"/><tech race="lykario"/></outcome>
 		</choice>
 		<choice text="Let {crew} offer a joint hunt for it." requires="crew:lykario">

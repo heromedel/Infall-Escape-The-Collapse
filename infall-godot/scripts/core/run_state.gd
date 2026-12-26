@@ -48,6 +48,9 @@ var pending_fight: String = ""      # the squad being fought, if the run was sav
 var log_book: LogBook
 
 
+const START_HULL := 30      # the genre's player hull
+
+
 static func start(seed_number: int, ship_id: String) -> RunState:
 	var run := RunState.new()
 	run.seed_value = seed_number
@@ -59,6 +62,10 @@ static func start(seed_number: int, ship_id: String) -> RunState:
 	run.galaxy.clusters[run.current].visited = true
 	run.mawjig = Mawjig.amount(START_MAWJIG + (6.03 if run.difficulty == "Easy" else 0.0))
 	var ship := Ship.from_design(Library.ship(ship_id), 0, run.rng, Settings.get_value("terran_conduits", false))
+	# A starting ship has a player's hull, whatever the design it is taken from carries as an enemy (Infall: Eco, F20:
+	# the Patrol Cutter start, an enemy design of 13 hull, ran short of Mawjig three times as often as the Outrider)
+	ship.max_hull = maxi(ship.max_hull, START_HULL)
+	ship.hull = ship.max_hull
 	run.squad.append(ship)
 	run.log_book = LogBook.open_for_run(seed_number)
 	run.log_book.write("run_started", {"seed": seed_number, "ship": ship_id, "bands": band_count}, "A new run begins with the %s. Seed %d." % [ship.name, seed_number])

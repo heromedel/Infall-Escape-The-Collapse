@@ -13,6 +13,7 @@ func _ready() -> void:
 	_check_docks()
 	_check_species_words()
 	_check_events()
+	_check_xml_form()
 	get_tree().quit()
 
 
@@ -126,3 +127,15 @@ func _xml_files(dir: String) -> Array[String]:
 	for sub in DirAccess.get_directories_at(dir):
 		found.append_array(_xml_files(dir + "/" + sub))
 	return found
+
+
+## The game's XML reader forgives what a strict one would not. An attribute written after a tag's closing slash is
+## read as nothing at all, so a requirement put there is silently lost (found by Infall: Lori, 2026-12-26).
+func _check_xml_form() -> void:
+	var stray := RegEx.new()
+	stray.compile("\"/\\s+[A-Za-z_]+=")
+	for path in _xml_files("res://content"):
+		var text := FileAccess.get_file_as_string(path)
+		for found in stray.search_all(text):
+			var line := text.left(found.get_start()).count("\n") + 1
+			print("PROBLEM: %s line %d: an attribute after a tag's closing slash" % [path, line])

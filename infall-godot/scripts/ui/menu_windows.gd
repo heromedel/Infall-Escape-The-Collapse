@@ -165,8 +165,12 @@ static func ship_select(on_pick: Callable, on_back: Callable) -> Overlay:
 	var starts := [
 		["outrider", "Always available. A GATOS scout cruiser with good sensors, a three-shot laser and a light missile. Its power runs through a conduit wheel around an armoured core.", ""],
 		["patrol-cutter", "A tidy GATOS patrol cutter: four crew, twin lasers, a missile and a medbay.", "reach_band_3"],
-		["tentauri-scout", "Two Tentauri, two rooms, two defense lasers and a Supershield. It gets in, survives and gets out.", "reach_band_5"],
+		["vein-moth.mayfly", "A winged Azurethea explorer, partly grown: a Stinger that gets through shields every volley, and a Lantern for once a layer is down.", "reach_band_3"],
+		["tentauri-scout.thistledown", "Three Tentauri, two rooms and a Supershield. Its Siphon knocks a shield layer out so the Coil can land.", "reach_band_5"],
+		["light-attack-frame.scout-frame", "A Mecha battle-cross fitted out to range ahead: a Hull Laser that guts ships, and a battlesuit to pop their shields first.", "reach_band_5"],
 		["packrunner", "A Lykario raider with a teleporter and four hunters who would rather board than shoot.", "win"],
+		["relay-picket.survey", "A Senti picket sent out to record the collapse. Its crew don't breathe, and its array brings them back.", "win"],
+		["spawnling.nodule", "A small Malphen growth that broke away from the mass: a Flesh Mortar, Bone Flak, and glands that mend its crew on every jump.", "win"],
 	]
 	var unlocked := Profile.unlocked()
 	for start in starts:

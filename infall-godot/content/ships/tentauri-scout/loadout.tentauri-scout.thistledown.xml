@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Tentauri "Thistledown", the Tentauri starting ship: a patch of the Burr (tentauri-scout). Ai-Generated-Proposal
+     (2026-12-26), Infall: Ship Designs, for heromedel's morning review. In 12 games the Burr as a start never passed band
+     3: as an enemy design it has hull 8 and two Defense Lasers, which only land 1 damage a volley against one shield
+     layer, and none at all while they guard against missiles. A player ship carries a player's hull (30, as the
+     Outrider and every genre starting ship) and a gun that gets through shields: the Siphon (a missile with ion,
+     ignoring shields) knocks a shield layer out while the Coil lands. It keeps the Supershield and the two rooms.
+     Ship names are seeds (race profile, Proposed): thistledown drifts far, a scout's name. -->
+<loadout id="thistledown" ship="tentauri-scout" name="Tentauri Thistledown" class="Scout" inherit="patch" hull="30" missiles="8">
+	<description>Two rooms of mother-of-pearl, a Supershield and three Tentauri who each run several systems at once. Its Siphon knocks a shield out so the Coil can land.</description>
+	<weapons>
+		<weapon id="siphon" mount="3" system="A"/>
+		<weapon id="coil" mount="4" system="B"/>
+	</weapons>
+	<crew>
+		<member race="tentauri" station="piloting"/>
+		<member race="tentauri" station="shields"/>
+		<member race="tentauri" station="weapons"/>
+	</crew>
+</loadout>
