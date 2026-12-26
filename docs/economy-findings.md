@@ -837,3 +837,59 @@ F24. All Ai-Generated-Proposal.
   420, which is fine for a choice of starts.
 - **Neutral convoys (2):** with gunless transports paying nothing (F27), the escorts are Free Traders 377, 377–683,
   493 and 615, and Exodus 305, 389, 464 and 562 by band, all near the game's scale (0.9–1.6×).
+
+## F32. The reward mix in Lori's 140 new events (E3) (2026-12-26, for heromedel's review)
+
+`docs/godot/events-states-1.xml` to `-4.xml` and `events-hazards-chains.xml` on `Cloud-C-Lori`. Target, among
+sized rewards: the genre's split, about 28% low, 45% medium and 27% high (tiny and huge as extras). All
+Ai-Generated-Proposal.
+
+| | Low | Medium | High | Tiny |
+|---|:-:|:-:|:-:|:-:|
+| Lori's new events | 46 (48%) | 46 (48%) | 3 (3%) | 3 |
+| Events already built | 24 (44%) | 22 (41%) | 8 (15%) | 5 |
+| Target for Lori's 95 | 27 | 43 | 25 | as now |
+
+- **High rewards are almost missing.** A sized reward event pays about 18% less than the target mix (band 1: 2.97
+  against 3.64, from Godot's reward rows), and the rare big win that makes an event memorable never comes.
+- **Correction:** move about 19 lows up to medium and about 22 mediums up to high. Lift first where the player took a
+  risk: the 10 lows that come with a fight or a hazard (Azurethea Abandoned Husks, GATOS Abandoned Hub, Hazard
+  Asteroid Hollow and Asteroid Miners, Malphen Abandoned Dead Mass and Refugee Absorbed, Mecha Abandoned Yard and
+  Border Hideout Taken, Tentauri Abandoned Shell and Border Forcing Through) and the 3 mediums that do (GATOS Doomed
+  Last Shuttles, Hazard Sun Skimming, Mecha Struggling Partners) go up a size; then chain endings, paid choices and
+  crew risks. Safe, free choices stay low.
+- **The 48 fixed costs** (1.21 to 7.26, i.e. 5 to 30 scrap) are genre-sized and fine, as long as each event keeps a
+  choice that doesn't pay.
+- The built events would reach the target with about 4 lows up to medium and 7 mediums up to high.
+
+## F33. Bands 7–8 rewards, the difficulty levels, and per-start balance (2026-12-26, for heromedel's review)
+
+For Infall: Production's gap list (E4) through Infall: Manager. All Ai-Generated-Proposal.
+
+**Bands 7–8 rewards (F4):** suggested settled as built, no change. Wrecks pay 2.5% of value × 1.6 and × 1.7 (GDD 8I),
+events follow the genre curve's last two rows (Godot's reward rows: low 7.26 and 8.11, medium 12.83 and 14.41, high
+17.54 and 19.61). F4's worry was that late rewards fall behind costs; the bots instead end runs with Mawjig unspent
+(F15), and F22 found late squads worth about half F13's budgets. If heromedel picks F13's scale (F22), late fights
+pay about twice as much without any reward change, so the reward rule needn't change either way.
+
+**The difficulty levels, as built** (`Difficulty: Normal > Easy > Hard`):
+
+| | Easy | Normal | Hard |
+|---|:-:|:-:|:-:|
+| Starting Mawjig | 18.14 (12.11 + 6.03) | 12.11 | 12.11 |
+| Enemy hull | × 0.8 | × 1 | × 1.25 |
+| Enemy captains follow their plans | half as often | as written | 10 points more often |
+| Enemies avoid firing on their own boarders | 50% | 75% | 100% |
+| A store's ship price | 0.5 × value | 0.75 × value | 1.0 × value |
+| Rewards, wrecks and events | same | same | same |
+
+- Measured (`build-report-2026-11-14.md`): Expert wins 6 of 20 on Normal and 2 of 12 on Hard. Hard is clearly
+  harder already, so rewards needn't change by difficulty. The genre does pay less on Hard (hard-coded; not
+  measured here), so `Hard rewards: × 0.85` is an option if Hard plays too easily, not a need.
+- Not yet measured: Easy. Suggested Godot run it once, since its starting Mawjig and 0.8 hull are guesses.
+
+**Per-start balance (E4):** asked of Godot Version's playtester bots, 12 games for each of the seven starts as a
+watcher and as an expert, reporting wins, the band reached, Waits for want of Mawjig, and Mawjig unspent at the end.
+- **Aim:** every start within about ±10 points of the Outrider's win rate, and no more than about 1.5× its Waits.
+- **Fix in this order:** a start that loses early fights gets a better gun; one that runs short of Mawjig gets a
+  cheaper-to-fire weapon or more hull, never more starting Mawjig (GDD 8K, the same for all).
