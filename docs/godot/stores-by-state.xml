@@ -1,0 +1,218 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: store texts by race and cluster state (Infall: Production's
+     gap list L20), written to match Infall: Eco's store stock table (economy-findings.md F21 on Cloud-C-Economy):
+     Core best stocked, Struggling thin, Doomed nearly empty with crew wanting out, Border and At War short (At War
+     sells weapons first), Refugee short but with crew to hire, the fleeing race's goods. Prices never change by
+     state (F21), so no text here promises a better or worse price. Every text is Ai-Generated-Proposal (2026-12-26),
+     for heromedel's review.
+     They add to the store texts in content/events/stores.xml, one for each race and state that had none. The
+     Azurethea, Lykario and Senti Doomed stores have none here, because a store_guard always fits them
+     (events-states-1.xml). The Malphen don't speak and keep almost no stores (Malphen 1, 7), so their two are other
+     people's stores in Malphen space. -->
+<events>
+	<!-- GATOS -->
+	<event id="STORE_TERRAN_CORE" title="A GATOS Core Exchange" kind="store" races="terran" states="Core">
+		<text>This is one of the great GATOS exchanges, a ring of docks so long that its far side is lost in the haze. Every lane into it is patrolled, and every shelf in it is full.
+
+"Welcome to the heart of it all," the exchange's guide announces. "If it's built anywhere in GATOS space, somebody here sells it."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_TERRAN_BORDER" title="A Border Depot" kind="store" races="terran" states="Border">
+		<text>A GATOS supply depot sits on the border behind a single tired patrol. It sells to the patrols first and to everyone else second, and the shelves show it.
+
+"We're open," the depot keeper says. "Mostly. Take what we've got."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_TERRAN_WAR" title="A War Market" kind="store" races="terran" states="At War">
+		<text>Every dock at this GATOS hub has been turned over to the war. The crates stacked along the arms are full of weapons, and very little else.
+
+"Fighting or fleeing?" the dockmaster asks. "Either way, we can arm you."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_TERRAN_REFUGEE" title="A Hub Full of Strangers" kind="store" races="terran" states="Refugee">
+		<text>The hub is still trading, but most of the people in its docks aren't GATOS. They're {refugees}, selling what they carried here so they can afford to keep going. Some of them are selling themselves as crew.
+
+"We said we'd take anyone in," the hub manager says. "Help us keep the promise. Hire a few."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+
+	<!-- Mecha -->
+	<event id="STORE_MECHA_CORE" title="A Great Yard" kind="store" races="mecha" states="Core">
+		<text>The yard is vast. Whole battleships hang half finished in cradles the size of moons, and swarms of frames weld in the purple light. The yard boss answers your hail before you've finished sending it.
+
+"Biggest yard you'll ever see. Best stock too. Buy something, or get out of the way of someone who will."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_MECHA_STRUGGLING" title="A Yard Making Deals" kind="store" races="mecha" states="Struggling">
+		<text>Half the cradles in this Mecha yard are empty, and the yard boss sounds eager to talk, which is new.
+
+"Stock's thin, but we deal. Everyone's dealing these days. What have you got?"</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_MECHA_DOOMED" title="A Yard Stripped Bare" kind="store" races="mecha" states="Doomed">
+		<text>Most of this yard's frames have gone raiding and haven't come back. What's left on the shelves wouldn't fill one cradle. The pilots still here keep asking about your ships.
+
+"Need crew? We can fly. We can fight. We just need a ship that's leaving."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_MECHA_BORDER" title="A Front Line Yard" kind="store" races="mecha" states="Border">
+		<text>This yard sits right on the Mecha border, and its frames go straight from the cradles into the fighting. What doesn't go to the front goes on the shelves.
+
+"Leftovers," the yard boss says. "Good leftovers. Buy fast. We're busy."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_MECHA_WAR" title="A War Yard" kind="store" races="mecha" states="At War">
+		<text>The yard is building nothing but weapons. Its cradles are full of them, racked like trophies, and the yard boss is in a very good mood.
+
+"A war! Finally, a real contest. Want a piece of it? Everything here shoots."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_MECHA_REFUGEE" title="Selling to the Desperate" kind="store" races="mecha" states="Refugee">
+		<text>The Mecha here have opened their yard to the {refugees} passing through, and are buying everything the refugees will sell. Some of the refugees are hiring themselves out, to anyone who'll get them away from the Mecha.
+
+"Business is great," the yard boss says. "Terrible times. Great business."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+
+	<!-- Tentauri -->
+	<event id="STORE_TENTAURI_CORE" title="The Inner Shells" kind="store" races="tentauri" states="Core">
+		<text>Layer after layer of shields surrounds the oldest Tentauri habitats here. You're let through each one in turn, slowly, until you reach an exchange as calm as any you have seen. Two voices greet you.
+
+"Few outsiders come this far in. You are welcome. We have much to offer."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_TENTAURI_STRUGGLING" title="A Thin Exchange" kind="store" races="tentauri" states="Struggling">
+		<text>The Tentauri exchange is open, though some of its shields have been taken down to save power. Two voices hail you together.
+
+"We are short of most things. We will share what we have, and we would welcome a joint venture, if you are offering one."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_TENTAURI_DOOMED" title="The Last Exchange" kind="store" races="tentauri" states="Doomed">
+		<text>The exchange is almost empty. Its keepers are packing what's left into their seedpods. Two voices, very calm.
+
+"We will fly with any fleet that is leaving. Some of us would fly with yours, if you have room. What little is left on the shelves, you may buy."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_TENTAURI_BORDER" title="A Shielded Outpost" kind="store" races="tentauri" states="Border">
+		<text>A small Tentauri outpost sits behind a wall of shields on the border, so quiet that your sensors nearly miss it. Two voices answer your hail.
+
+"We do not have much. We do not let in many. You may come in."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_TENTAURI_WAR" title="An Exchange Under Fire" kind="store" races="tentauri" states="At War">
+		<text>The Tentauri exchange has every shield up, and something is firing at the outermost one. Inside, the keepers trade as calmly as ever, though the shelves have been cleared for weapons.
+
+"We do not wish to destroy anyone," two voices say. "But we will not be moved. Take what will help you."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_TENTAURI_REFUGEE" title="The Escort Station" kind="store" races="tentauri" states="Refugee">
+		<text>This Tentauri station has become a stop for convoys of {refugees}. The Tentauri escort them onward, but they won't take them in, and some of the refugees are looking for ships of their own to join.
+
+"We cannot give them room," two voices say. "Perhaps you can."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+
+	<!-- Azurethea -->
+	<event id="STORE_AZURETHEA_CORE" title="The Grown City" kind="store" races="azurethea" states="Core">
+		<text>An Azurethea city grows across the face of a moon, its wings catching the light of three stars. Its traders let you dock at the outer ring, as always, but the outer ring of this city is larger than most stations.
+
+"Welcome," says a gentle voice. "We keep the best of what we make for ourselves. What we keep, here, is a great deal."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_AZURETHEA_BORDER" title="A Watchful Garden" kind="store" races="azurethea" states="Border">
+		<text>An Azurethea outpost on the border trades with outsiders through a single wing, and keeps every other wing closed. Wardens drift beside it, watching.
+
+"You may trade. Please keep your weapons cold while you are here."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_AZURETHEA_WAR" title="A Garden at War" kind="store" races="azurethea" states="At War">
+		<text>The Azurethea here have grown weapons in place of gardens. Their traders are no less gentle about it, but nobody here mistakes gentle for weak.
+
+"We did not want this fight," the trader says. "We will finish it. If you will help us finish it, take what you need."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_AZURETHEA_REFUGEE" title="A Crowded Ring" kind="store" races="azurethea" states="Refugee">
+		<text>The Azurethea have let a crowd of {refugees} dock along their outer ring. No further. The refugees are trading whatever they carried, and some are asking every ship that docks for a place aboard.
+
+"We cannot take them in," the Azurethea trader says quietly. "But they are welcome to trade here. So are you."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+
+	<!-- Senti -->
+	<event id="STORE_SENTI_CORE" title="The Great Archive" kind="store" races="senti" states="Core">
+		<text>The Senti archive here is a forest of relay towers, every one of them lit. Avatars flicker between them faster than you can follow. A hologram resolves on your screen.
+
+"We, The Senti-, welcome you to the oldest of our storage facilities. Everything we have ever been offered is kept here. Some of it is for sale."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_SENTI_STRUGGLING" title="A Dimmed Facility" kind="store" races="senti" states="Struggling">
+		<text>Half the light lines on this Senti relay are dark. The hologram that greets you flickers.
+
+"We, The Senti-, welcome you to look around our storage facilities. Our stores are reduced. We will also accept records as payment, if you have them."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_SENTI_BORDER" title="A Picket Store" kind="store" races="senti" states="Border">
+		<text>A Senti border picket keeps a small storage facility, and scans your squad from bow to stern before it lets you near.
+
+"Scan complete. Recorded. We, The Senti-, welcome you to look around our storage facilities."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_SENTI_WAR" title="An Armoury of Records" kind="store" races="senti" states="At War">
+		<text>The Senti relay has moved everything but its weapons into deep storage. What is left on offer is meant for fighting.
+
+"We, The Senti-, are at war. Logically, we are selling what wins wars. Logically, you should buy it."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_SENTI_REFUGEE" title="Recorded, Not Housed" kind="store" races="senti" states="Refugee">
+		<text>A crowd of {refugees} fills the docks of this Senti facility. The Senti have recorded every one of them, but can't give them air, and many are looking for any ship that can.
+
+"We, The Senti-, welcome you to look around our storage facilities. These people would welcome you too."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+
+	<!-- Lykario -->
+	<event id="STORE_LYKARIO_FINE" title="The Den Market" kind="store" races="lykario" states="Doing Fine,Core">
+		<text>The Lykario den market is loud, crowded and cheerful. Goods from a dozen races are piled in its stalls, most still wearing their owners' markings, and packs are bragging about how they got them.
+
+"Best hunting in years," the trader grins. "You want some of it? You pay."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_LYKARIO_STRUGGLING" title="Everything's Fine Here" kind="store" races="lykario" states="Struggling">
+		<text>The Lykario trading post is half empty. Its trader insists that everything is fine.
+
+"Slow week. Just a slow week. The hunts will pick up. Buy something, and while you're here, want to join a pack?"</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_LYKARIO_BORDER" title="A Raiders' Post" kind="store" races="lykario" states="Border">
+		<text>This Lykario post on the border sells whatever its packs took from the other side of it last week. It doesn't have much, and none of it was bought.
+
+"Fresh off the hunt," the trader says. "Quick, before the owners come for it."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_LYKARIO_WAR" title="The Pack's Armoury" kind="store" races="lykario" states="At War">
+		<text>The Lykario here are at war. They love it. Every stall in the market has been cleared for weapons, and the packs are howling over them like prizes.
+
+"A war! Everyone's prey!" the trader laughs. "Grab something sharp."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_LYKARIO_REFUGEE" title="Useful or Prey" kind="store" races="lykario" states="Refugee">
+		<text>The Lykario market is full of {refugees}, and the packs are sorting them. The ones who can fight are being offered places on hunts. The ones who can't are selling what they have to anyone who'll take them away.
+
+"The useful ones, we keep," the trader says. "The rest, you can have."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+
+	<!-- In Malphen space: other people's stores (the Malphen keep almost none, Malphen 7). -->
+	<event id="STORE_MALPHEN_SCAVENGERS" title="Traders at the Edge" kind="store" races="malphen" weight="0.6">
+		<text>A crew of scavengers is working the edge of the Malphen growth, cutting out whatever the growth hasn't digested yet. They keep their engines hot the whole time, and they sell what they cut out to anyone passing.
+
+"Don't stay long," their captain says. "We never do."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+	<event id="STORE_MALPHEN_QUARANTINE" title="The Quarantine Post" kind="store" races="malphen" weight="0.6">
+		<text>Someone has built a quarantine post at the edge of Malphen space, to scan every ship coming out of it. Its keepers sell supplies to the ships that pass the scan.
+
+"Hold still," a voice says. A scan rolls over your squad. "Clean. You can trade. Next time, don't fly that close to it."</text>
+		<choice text="Continue..."><outcome><store/></outcome></choice>
+	</event>
+</events>
