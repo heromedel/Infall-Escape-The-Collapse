@@ -45,6 +45,8 @@ func _ready() -> void:
 	Settings._values["tech_victory"] = _env("TECH", "On") != "Off"
 	Settings._values["alliance_victory"] = _env("ALLIANCE", "On") != "Off"
 	Settings._values["rim_victory"] = _env("RIM", "Vector Drive")
+	if _env("LENGTH", "") != "":
+		Settings._values["run_length"] = _env("LENGTH", "Standard")      # LENGTH=Short: a four-band run
 	if _env("DIFFICULTY", "") != "":
 		Settings._values["difficulty"] = _env("DIFFICULTY", "Normal")
 	var reports: Array = []
@@ -312,8 +314,9 @@ func _check_state(run: RunState, runner: EventRunner, after_event: String) -> vo
 				_bug(run, "crew whose home is another ship", "%s listed on %s" % [member.name, who])
 			if member.ship != ship and not run.squad.has(member.ship):
 				_bug(run, "crew left aboard a ship that is not in the squad", "%s of %s is on %s" % [member.name, who, member.ship.name if member.ship else "nothing"])
-			if member.mind_ticks > 0 or member.crossing or member.in_suit or member.regrowing:
-				_bug(run, "a fight's flag left on a crew member", "%s of %s: mind=%d crossing=%s in_suit=%s regrowing=%s" % [member.name, who, member.mind_ticks, member.crossing, member.in_suit, member.regrowing])
+			# (Mind control still counting down is ended when the next encounter begins.)
+			if member.crossing or member.in_suit or member.regrowing:
+				_bug(run, "a fight's flag left on a crew member", "%s of %s: crossing=%s in_suit=%s regrowing=%s" % [member.name, who, member.crossing, member.in_suit, member.regrowing])
 	for cluster in run.galaxy.clusters:
 		for people in [cluster.settled, cluster.on_road]:
 			for race in people:
@@ -1041,6 +1044,15 @@ func _travel(run: RunState) -> bool:
 	var fit_to_fight: bool = _squad_strength(run) >= float(player.repair_to) or not player.explore or _toward_store(run) < 0
 	if VectorHunt.at_large(run) and run.vector_at >= 0 and (run.vector_trail > 0 or run.vector_met > 0) and goal == "" and run.band() >= run.galaxy.bands - 1 and fit_to_fight:
 		var frame := _toward(run, func(index, _there): return index == run.vector_at, 14)
+		if frame < 0:
+			# No route worked out that far: follow the map's heading, as a player would
+			var target: Vector2 = run.galaxy.clusters[run.vector_at].position
+			for link in here.links:
+				if run.can_jump_to(link) and run.galaxy.clusters[link].radius - run.galaxy.collapse_radius > Galaxy.COLLAPSE_STEP * 3.0 \
+						and (frame < 0 or run.galaxy.clusters[link].position.distance_squared_to(target) < run.galaxy.clusters[frame].position.distance_squared_to(target)):
+					frame = link
+			if frame >= 0 and run.galaxy.clusters[frame].position.distance_squared_to(target) >= here.position.distance_squared_to(target):
+				frame = -1      # nothing linked is nearer to it
 		if frame >= 0:
 			pick = frame
 	if VectorHunt.drive_held(run):

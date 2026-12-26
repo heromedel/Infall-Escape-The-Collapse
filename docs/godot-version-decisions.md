@@ -145,8 +145,9 @@ anything Claude added tagged Ai-Generated-Proposal.
       half its hull, then come in. Before this the contest won the fight four times in five in the playtests and
       was the only choice worth taking.
   - **Ai-Generated-Proposal, all of the following:**
-    - *Where it is.* It takes a place on the rim, two to four jumps along it from where the squad would arrive,
-      when the squad enters the last band or finds a trail. With a trail the map gives its heading; with two, or
+    - *Where it is.* It takes a place on the rim, two to four jumps along it from where the squad arrives, when
+      the squad reaches the rim or finds a trail (changed 2026-12-26: it used to take its place when the squad
+      entered the last band, and a squad that wandered there could reach the rim too far from it). With a trail the map gives its heading; with two, or
       once it has been met, the cluster's name. A squad that reaches the rim elsewhere finds its wake there.
     - *How it gets away.* Under a quarter of its hull it charges a fold for 12 seconds and is gone, to a cluster
       close by. A damaged, hacked or ionised drive loses the charge, so hitting the drive stops it, at the risk of

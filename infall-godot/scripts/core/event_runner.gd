@@ -21,8 +21,9 @@ func _init(owner: RunState) -> void:
 func event_for_arrival() -> EventDef:
 	var cluster := run.cluster()
 	hard_fight = false
-	# The Vector Frame takes its place once the squad is in the last band or at the rim (GV 2H)
-	if VectorHunt.at_large(run) and (run.band() >= run.galaxy.bands or cluster.kind == "final"):
+	# The Vector Frame takes its place when the squad reaches the rim, a few jumps along from there, unless a trail
+	# has placed it already (GV 2H). Not sooner: a squad that wandered the last band would arrive far from it.
+	if VectorHunt.at_large(run) and cluster.kind == "final":
 		VectorHunt.place(run)
 	if cluster.kind == "final":
 		return final_event()
