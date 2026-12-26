@@ -50,8 +50,10 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
 23. `events-states-21.xml`: 12 Mecha events for Doing Fine and Core (and 3 follow-ups), all with owners="mecha"
     so they happen only in the Mecha's own space: territory, greed, contests and their core yards. Three pay
     Mawjig, one gives crew.
+24. `events-states-22.xml`: a third round of 12 Malphen events, for Doomed, Unclaimed, Abandoned, Border and
+    Core, and 2 follow-ups. Infected debris shows its risk to the player. Three pay Mawjig, one gives crew.
 
-That makes 519 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 532 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you
