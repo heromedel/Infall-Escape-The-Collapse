@@ -179,3 +179,9 @@ builds from; Eco prices every Ship Designs batch before it goes in.
 2. Which races get starting ships at alpha, and whether the Mecha and Malphen do (S10).
 3. The Alliance and Vector Drive intent (section 5) before Eco tunes them.
 4. GDD 11C and 11D saves (section 2.6).
+
+**Routing (Manager, 2026-12-26, approving for heromedel tonight):** Godot Version's own asks to Lori, Ship Designs and
+Eco were already out, grouped by cluster state across races; the Manager added S1 and E1 and told Ship Designs to do
+loadouts by band range one race at a time, Terran first. For tonight, quest chains are built as linked events and
+the four new starting ships as Ai-Generated-Proposals for heromedel's morning review. Alliance and Vector Drive
+tuning and GDD 11C and 11D wait for heromedel.
