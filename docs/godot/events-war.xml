@@ -1,0 +1,325 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: At War events, three for each race, written from the side
+     that holds the cluster (Infall: Production's gap list: At War had one event per race). Every text and every
+     design choice is Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     How the game makes war (galaxy.gd _wars_and_fronts): a cluster is At War beside a cluster held by another race
+     when either of them is the Mecha, the Lykario or the Malphen. So the peaceful races' enemy is always one of
+     those three, and the texts here never name it. Fights here name no squad, so the game picks one that fits,
+     with the enemy side's ships more likely (event_runner.gd _pick_squad).
+     Lore followed: the Azurethea try to avoid war but are decisive once in one (Azurethea 5). The Tentauri avoid
+     wars (Tentauri 5). The Senti preserve records first (Senti 2, 3). The GATOS are a loose alliance of gangs
+     (Terrans 1). The Lykario raid for fun (Lykario 2). The Mecha are territorial, greedy and enjoy victory, and
+     their borders are in constant battle (Mecha 2, 7). The Malphen never speak.
+     Rewards follow Infall: Eco's F36: of these twenty one events, six pay Mawjig, two give crew and one gives a
+     weapon. -->
+<events>
+	<!-- The Azurethea -->
+	<event id="WAR_AZURETHEA_DECIDED" title="Decided" kind="neutral" races="azurethea" states="At War" weight="1">
+		<text>An Azurethea squadron hangs at the edge of the cluster, wings folded back for battle. They did everything they could to avoid this war. Now they are in it, and their commander hails you without any of the usual courtesies.
+
+"Will you fight beside us? Yes or no."</text>
+		<choice text="Yes.">
+			<outcome><text>"Good." The squadron turns as one, and you go in with them.</text><fight then="WAR_AZURETHEA_AFTER"/></outcome>
+		</choice>
+		<choice text="No.">
+			<outcome><text>"Then go." They don't say anything else. They don't need to.</text></outcome>
+		</choice>
+		<choice text="Let {crew} speak with them." requires="crew:azurethea">
+			<outcome><text>{crew} speaks with the commander, softly, for a long time. The commander still goes to war. First they send you their charts of every lane the enemy hasn't reached.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_AZURETHEA_AFTER" title="After" kind="message">
+		<text>The enemy has pulled back. The Azurethea commander folds their wings at last. "We did not want this. Thank you for making it shorter." Their tenders send you something from their own stores.</text>
+		<choice text="Continue...">
+			<outcome><weapon tier="mid" race="azurethea"/></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_AZURETHEA_GARDEN" title="The Burning Garden" kind="distress" races="azurethea" states="At War" weight="1">
+		<text>An Azurethea garden ship is on fire. The enemy hit it on its way past, and its keepers can't put the fire out. They are carrying the young ships out one by one, as fast as their wings will go.</text>
+		<choice text="Help carry them out.">
+			<outcome><text>Your squad helps tow the young ships clear. It is slow, and it hurts your hulls, but none of them are lost. The keepers can't thank you enough.</text><hull amount="-3"/><reveal/></outcome>
+		</choice>
+		<choice text="Fight the fire." requires="system:medbay">
+			<outcome><text>Your medics go aboard and fight the fire room by room beside the keepers. They lose part of the garden. They save the rest. One of the keepers asks to come with you.</text><crew_hurt amount="10"/><crew race="azurethea"/></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<event id="WAR_AZURETHEA_SURRENDER" title="Offered Surrender" kind="neutral" races="azurethea" states="At War" weight="1">
+		<text>Even at war, the Azurethea would rather accept surrender than fight. A squadron hails you by mistake, thinking you are the enemy. "We offer you surrender. Lay down your weapons and go home."</text>
+		<choice text="Tell them who you are.">
+			<outcome><text>A pause. "Forgive us. Everyone looks like the enemy now." They send their charts as an apology.</text><reveal/></outcome>
+		</choice>
+		<choice text="Play along, and see what they offer.">
+			<outcome weight="1"><text>They offer quite a lot to make you go home. You take it, and go.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>They see through it almost at once, and they are not amused.</text><fight/></outcome>
+		</choice>
+		<choice text="Fly on before they make up their minds."/>
+	</event>
+
+	<!-- The Tentauri -->
+	<event id="WAR_TENTAURI_NOT_OUR_WAR" title="Not Our War" kind="neutral" races="tentauri" states="At War" weight="1">
+		<text>A Tentauri pair hails you, in step, as calmly as ever. "We did not want this war. We would like to leave it. Will you cover us while we take our seedpods out?"</text>
+		<choice text="Cover them.">
+			<outcome weight="2"><text>The seedpods slip away under your guns without a shot fired. The pair tune your shields in thanks, the way they tune their own.</text><upgrade/></outcome>
+			<outcome weight="1"><text>Shots are fired.</text><fight/></outcome>
+		</choice>
+		<choice text="Lend them your Shield Projector's layers." requires="system:shield-projector">
+			<outcome><text>Your layers and theirs together are more than the enemy can get through. Every seedpod makes it out. The pair send you every chart they have.</text><reveal/></outcome>
+		</choice>
+		<choice text="Tell them it's their war now.">
+			<outcome><text>"No. It is not." They go anyway, slowly, under their own shields.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_TENTAURI_THE_WALL" title="The Wall" kind="neutral" races="tentauri" states="At War" weight="1">
+		<text>The Tentauri have closed this cluster with a wall of shields. Nothing gets through. Two voices hail you, in step.
+
+"You may pass, but only if you hold the wall with us for a while. We have more shields than ships to hold them."</text>
+		<choice text="Hold the wall.">
+			<outcome weight="2"><text>The enemy tests the wall and finds it holds. Your crews learn more about shields in an hour than in the whole run before it.</text><xp skill="shields" amount="25"/></outcome>
+			<outcome weight="1"><text>The enemy tests the wall where you are holding it.</text><fight/></outcome>
+		</choice>
+		<choice text="Let {crew} hold a station for them." requires="crew:tentauri">
+			<outcome><text>{crew} works four of the wall's stations at once. The Tentauri let you through, and send you their charts of every lane behind the wall.</text><reveal/></outcome>
+		</choice>
+		<choice text="Go the long way round.">
+			<outcome><text>The long way round runs straight through the fighting. You get through, but not cleanly.</text><hull amount="-3"/></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_TENTAURI_ESCORT" title="Two Ships in a War" kind="distress" races="tentauri" states="At War" weight="1">
+		<text>A single Tentauri Burr is trying to carry a GATOS family through the fighting. Its pair hail you, in step. "We are too slow with them aboard. Will you fly beside us?"</text>
+		<choice text="Fly beside them.">
+			<outcome><text>You don't get far before the enemy notices.</text><fight then="WAR_TENTAURI_ESCORTED"/></outcome>
+		</choice>
+		<choice text="Take the family aboard your own ship.">
+			<outcome><text>The family crosses over, and the Burr slips away, fast now that it's empty. You drop the family at the next station. They have nothing to pay you with but their thanks.</text></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<event id="WAR_TENTAURI_ESCORTED" title="Through" kind="message">
+		<text>You are through the fighting. The Burr's pair hail you, in step. "Thank you. The family wishes to thank you as well." The family's eldest has a pilot's licence, and asks to fly for you.</text>
+		<choice text="Continue...">
+			<outcome><crew race="terran"/></outcome>
+		</choice>
+	</event>
+
+	<!-- The Senti -->
+	<event id="WAR_SENTI_RECORD_IT" title="Record It" kind="neutral" races="senti" states="At War" weight="1">
+		<text>A Senti relay is recording the war around it, every shot, from every side. Its avatar hails you. "We, The Senti-, would like a closer view. Our ships are not built for the front. Yours are."</text>
+		<choice text="Fly in with their sensors aboard.">
+			<outcome><text>You fly into the thick of it.</text><fight then="WAR_SENTI_RECORDED"/></outcome>
+		</choice>
+		<choice text="Record it from the edge." requires="system:sensors">
+			<outcome><text>Your sensors record enough from the edge of the fighting. The relay pays exactly what it was worth.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Logical. The front is dangerous." The avatar records that, too.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_SENTI_RECORDED" title="Every Shot" kind="message">
+		<text>The relay's avatar watches the record of your fight three times without a word. Then it pays you, to the last decimal. "A complete record. Thank you."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="high"/></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_SENTI_ARCHIVE_FIRST" title="The Archive First" kind="neutral" races="senti" states="At War" weight="1">
+		<text>The war has reached a Senti archive station. Its keepers aren't trying to save the station. They are trying to save its records, and they need somewhere to put them.</text>
+		<choice text="Carry the records out." requires="system:aaa">
+			<outcome><text>Your array takes as much as it can hold. You carry it out of the war to the nearest relay. The keepers tune your array to theirs in thanks.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Hold off the enemy while they copy.">
+			<outcome><text>You hold the line while the keepers copy.</text><fight/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="WAR_SENTI_BOTH_SIDES" title="Both Sides of It" kind="neutral" races="senti" states="At War" weight="1">
+		<text>A Senti avatar flickers onto your bridge. "Question. Your squad is not on either side of this war. What is it like, from outside? We have records of everything, except that."</text>
+		<choice text="Tell them.">
+			<outcome><text>You tell them about running from the collapse, past wars that will be gone before they are won. The avatar records every word, and sends you the relay's charts in return.</text><reveal/></outcome>
+		</choice>
+		<choice text="Tell them it looks pointless.">
+			<outcome><text>"Noted. We had reached the same conclusion." It fades.</text></outcome>
+		</choice>
+	</event>
+
+	<!-- The GATOS -->
+	<event id="WAR_GATOS_CALLED_UP" title="Called Up" kind="neutral" races="terran" states="At War" weight="1">
+		<text>The GATOS gangs of this cluster have stopped fighting each other to fight the enemy. One of their captains hails you. "Every gun counts. You in? We pay at the end, if there is one."</text>
+		<choice text="You're in.">
+			<outcome><text>"Knew it." The gangs go in together, for once.</text><fight then="WAR_GATOS_PAY_DAY"/></outcome>
+		</choice>
+		<choice text="You're just passing through.">
+			<outcome weight="2"><text>"Fair. Not your war." The captain lets you go.</text></outcome>
+			<outcome weight="1"><text>"Nobody's just passing through anymore." A gang that doesn't take no for an answer comes after you.</text><fight squad="gatos-mercenaries"/></outcome>
+		</choice>
+		<choice text="Give them your spare plating instead.">
+			<outcome><text>The captain takes every plate you can strip off your hulls. In return they send you the enemy's last known positions.</text><hull amount="-2"/><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_GATOS_PAY_DAY" title="Pay Day" kind="message">
+		<text>The enemy has pulled back, for now. The captain pays out, as promised, and laughs on an open channel. "Told you there'd be an end. This time, anyway."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_GATOS_FIELD_HOSPITAL" title="Field Hospital" kind="distress" races="terran" states="At War" weight="1">
+		<text>A GATOS hauler has been turned into a field hospital behind the lines. It has more wounded than medics. Its doctor hails you. "Anybody who can hold a bandage. Please."</text>
+		<choice text="Send your crews to help.">
+			<outcome><text>Your crews work all day. They come back exhausted and much better at patching each other up.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="Lend them your Medbay." requires="system:medbay">
+			<outcome><text>You take the worst of the wounded into your Medbay and save every one. The doctor watches your medics work, then tunes your Medbay to work faster.</text><upgrade/></outcome>
+		</choice>
+		<choice text="You can't spare anyone."/>
+	</event>
+
+	<event id="WAR_GATOS_LOOTERS" title="Looters" kind="neutral" races="terran" states="At War" weight="1">
+		<text>While the war goes on, a gang of looters is stripping a GATOS colony nobody is defending. Its people hail anyone who will listen.</text>
+		<choice text="Drive the looters off.">
+			<outcome><text>The looters don't want a real fight. They get one anyway.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Call the nearest GATOS patrol.">
+			<outcome weight="1"><text>The patrol comes, eventually. The colony sends you their charts in thanks.</text><reveal/></outcome>
+			<outcome weight="1"><text>Nobody comes. Every patrol is at the front.</text></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<!-- The Lykario -->
+	<event id="WAR_LYKARIO_BEST_HUNT" title="The Best Hunt" kind="neutral" races="lykario" states="At War" weight="1">
+		<text>The Lykario packs of this cluster are at war, and they are having the time of their lives. A packleader hails you, delighted. "Best hunt in years! Come and see!"</text>
+		<choice text="Go and see.">
+			<outcome><text>"There's the prey! Go!"</text><fight then="WAR_LYKARIO_SPOILS"/></outcome>
+		</choice>
+		<choice text="Let {crew} go with them." requires="crew:lykario">
+			<outcome><text>{crew} goes out with the packs for an hour and comes back grinning, with a sharper eye for a fight.</text><xp skill="combat" amount="25"/></outcome>
+		</choice>
+		<choice text="Stay out of it.">
+			<outcome><text>"Prey!" The packleader runs off, laughing.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_LYKARIO_SPOILS" title="Spoils" kind="message">
+		<text>The enemy has run. The packleader howls on every channel and splits the spoils down the middle. "Equal shares! You hunted, you eat."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_LYKARIO_NOT_FUN" title="Not Fun Anymore" kind="neutral" races="lykario" states="At War" weight="1">
+		<text>A young Lykario hunter hails you, alone. Their pack went to the front and didn't come back. "It was supposed to be fun," they say. They aren't laughing.</text>
+		<choice text="Tell them to come with you.">
+			<outcome weight="1"><text>They think about it, and say no. "My den will need me." They send you their charts before they go.</text><reveal/></outcome>
+			<outcome weight="1"><text>They come with you as far as the next jump point. There they howl once, and turn for home.</text></outcome>
+		</choice>
+		<choice text="Let {crew} talk to them." requires="crew:lykario">
+			<outcome><text>{crew} talks to the young hunter for a long time, in the way only one Lykario can talk to another. At the end, the hunter howls once, and goes home to their den.</text></outcome>
+		</choice>
+		<choice text="Leave them."/>
+	</event>
+
+	<event id="WAR_LYKARIO_BOARDERS" title="Mistaken Prey" kind="hostile" races="lykario" states="At War" weight="1">
+		<text>A Lykario boarding party teleports onto your ship in the confusion of the war, weapons out. Then they look around. "Wait. You're not them."</text>
+		<choice text="Throw them off.">
+			<outcome><text>They don't go quietly.</text><crew_hurt amount="10"/></outcome>
+		</choice>
+		<choice text="Tell them who you are.">
+			<outcome weight="2"><text>"Sorry! Easy mistake!" They teleport out again, laughing.</text></outcome>
+			<outcome weight="1"><text>"Don't care. You'll do." Their ship decloaks right beside you.</text><fight first_strike="squad"/></outcome>
+		</choice>
+	</event>
+
+	<!-- The Mecha -->
+	<event id="WAR_MECHA_THE_FRONT" title="The Front" kind="neutral" races="mecha" states="At War" weight="1">
+		<text>A Mecha commander hails your squad from the front line. "You are in a war zone. Fight for us and take a share of what we take, or leave. Those are the only choices."</text>
+		<choice text="Fight for them.">
+			<outcome><text>"Good. Profit awaits."</text><fight then="WAR_MECHA_SHARE"/></outcome>
+		</choice>
+		<choice text="Leave.">
+			<outcome><text>"Wise." The commander turns back to the war.</text></outcome>
+		</choice>
+		<choice text="Ask for a better share first.">
+			<outcome weight="1"><text>The commander laughs, for the first time. "Greedy. I respect that." They raise your share.</text><fight then="WAR_MECHA_SHARE"/></outcome>
+			<outcome weight="1"><text>"No." The commander's patience is gone, and so is the offer. You leave.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_MECHA_SHARE" title="A Share" kind="message">
+		<text>The enemy's line has broken. The Mecha commander pays out your share, exactly as agreed, and seems to enjoy every moment of the victory.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="high"/></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_MECHA_SUITS" title="Suits in the Dark" kind="hostile" races="mecha" states="At War" weight="1">
+		<text>A swarm of Mecha battle suits is sweeping the cluster for enemy ships. One of them lands on your hull and starts cutting before its pilot checks who you are.</text>
+		<choice text="Shoot it off.">
+			<outcome><text>The suit's friends come to see what happened.</text><fight/></outcome>
+		</choice>
+		<choice text="Hail its pilot." requires="system:eva-dock,evb-dock">
+			<outcome><text>Your own suit pilot hails the Mecha one, suit to suit. The Mecha pilot stops cutting. "Not the enemy. My mistake." It flies off without apologising.</text><hull amount="-1"/></outcome>
+		</choice>
+		<choice text="Let it cut, and run.">
+			<outcome><text>You run. The suit lets go before you jump, and takes a piece of your hull with it.</text><hull amount="-3"/></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_MECHA_WRECKS" title="Picked Clean" kind="neutral" races="mecha" states="At War" weight="1">
+		<text>Behind the Mecha lines, their salvage crews are stripping the enemy's wrecks before the fighting has even moved on. One wreck sits alone, not yet claimed.</text>
+		<choice text="Strip it before they reach it.">
+			<outcome weight="1"><text>You get there first.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The salvage crew gets there at the same time, and they don't share.</text><fight/></outcome>
+		</choice>
+		<choice text="Leave it to the Mecha.">
+			<outcome><text>The Mecha salvage crew notices. "You know what is ours. Good." They let you pass without the usual inspection.</text></outcome>
+		</choice>
+	</event>
+
+	<!-- The Malphen: the holder never speaks; others meet it at its front -->
+	<event id="WAR_MALPHEN_THE_FRONT" title="The Growing Front" kind="neutral" races="malphen" states="At War" weight="1">
+		<text>The Malphen mass is pushing into the next cluster. The next cluster is fighting back. Ships of the other side burn the growth back, and it grows again. Nobody is winning.</text>
+		<choice text="Help burn it back.">
+			<outcome><text>You join the line of ships. The mass turns some of its attention to you.</text><fight squad="malphen-overgrowth"/></outcome>
+		</choice>
+		<choice text="Slip through while they're busy.">
+			<outcome weight="2"><text>The mass is too busy with the front to notice you.</text></outcome>
+			<outcome weight="1"><text>A tendril brushes one of your ships on its way to the front.</text><hull amount="-2"/></outcome>
+		</choice>
+		<choice text="Let {crew} find the gap." requires="crew:lykario">
+			<outcome><text>{crew}'s Animal Senses find the place where the mass's Life Signs are thinnest. You slip through there, unseen.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="WAR_MALPHEN_DEFENDERS" title="The Defenders" kind="distress" races="malphen" states="At War" weight="1">
+		<text>A defending ship has been caught by the Malphen mass. Growth is spreading over its hull. Its crew hail you, very fast. "It's in the engines. Cut us loose. Please."</text>
+		<choice text="Cut them loose.">
+			<outcome><text>You burn the growth off their hull. The mass doesn't like it.</text><fight squad="malphen-lone-polyp"/></outcome>
+		</choice>
+		<choice text="Pull them out with your Crew Teleporter." requires="system:crew-teleporter">
+			<outcome><text>You pull the crew out before the growth reaches them. Their ship is lost. They thank you all the way to the next station.</text><reveal/></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<event id="WAR_MALPHEN_LEFTOVERS" title="Half Eaten" kind="items" races="malphen" states="At War" weight="1">
+		<text>Where the front has moved on, wrecks lie half eaten by growth that has gone quiet. Some of their holds are still sealed.</text>
+		<choice text="Search the holds.">
+			<outcome weight="2"><text>Most holds are empty, but one isn't.</text><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>The growth isn't as quiet as it looked.</text><fight squad="malphen-lone-polyp"/></outcome>
+		</choice>
+		<choice text="Scan for live growth first." requires="system:sensors">
+			<outcome><text>Your sensors find which wrecks are safe. You search those and nothing else.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Leave them."/>
+	</event>
+</events>

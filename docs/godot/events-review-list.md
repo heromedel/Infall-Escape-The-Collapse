@@ -31,8 +31,11 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
 15. `events-states-14.xml`: 12 GATOS events for Doing Fine and Core (and a follow-up): patrols, gangs arguing over
     turf, a bounty board, a station with room for every race, a core that won't believe in the collapse. Three pay
     Mawjig, one gives crew.
+16. `events-war.xml`: 21 At War events, three for each race (and 6 follow-ups), from the side that holds the
+    cluster. The enemy is never named and its fights name no squad, so the game sends the other side's ships.
+    Six pay Mawjig, two give crew, one gives a weapon.
 
-That makes 397 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 424 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you
