@@ -55,8 +55,10 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
 25. `events-states-23.xml`: a third round of Lykario events, 11 for Unclaimed, Border, Core and Doing Fine, and 3
     follow-ups. Three pay Mawjig, one gives crew, one gives a weapon. In `events-states-16.xml` an abandoned den that
     was too close to an older one became a den still cloaked.
+26. `events-states-24.xml`: a third round of Tentauri events, 11 for Border, Refugee, Core, Doing Fine and
+    Unclaimed, and a follow-up. Three pay Mawjig, one gives crew.
 
-That makes 546 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 558 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you

@@ -1,0 +1,163 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: a third round of Tentauri events, for Border, Refugee,
+     Core, Doing Fine and Unclaimed (Infall: Production's gap list). Every text and every design choice is
+     Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Tentauri 1, 2, 5, 6, 8 and 9): two to a ship, possibly mates, speaking in step.
+     Quiet and diplomatic, but they force their way into any place they want to go without looking to destroy
+     anyone. They rarely take refugees aboard, having little room, but readily escort refugee convoys. Shields and
+     defence; ships named after seeds. They spread by starting small regions far apart. They can work four
+     stations at once.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, three pay Mawjig, one gives crew and none gives
+     a weapon. -->
+<events>
+	<!-- Border -->
+	<event id="TENTAURI_BORDER_KEEP_THEM_TALKING" title="Keep Them Talking" kind="neutral" races="tentauri" states="Border" weight="1">
+		<text>Two Tentauri want to go into the neighbours' cluster, and the neighbours have said no. The pair hail you, in step, perfectly calm. "We are going in anyway. Would you keep their patrol talking while we do? It would be easier for everyone."</text>
+		<choice text="Keep the patrol talking.">
+			<outcome weight="2"><text>You talk to the patrol about nothing for half an hour. Somewhere behind them, a prismatic seedpod slips past. Later the pair send you their charts, in thanks.</text><reveal/></outcome>
+			<outcome weight="1"><text>The patrol notices the seedpod, and decides you were part of it.</text><fight/></outcome>
+		</choice>
+		<choice text="Tell them to respect the border.">
+			<outcome><text>"We do respect it. We are going through it." They go anyway.</text></outcome>
+		</choice>
+		<choice text="Let {crew} talk to the patrol." requires="crew:senti">
+			<outcome><text>{crew} asks the patrol so many questions for the record that they forget to watch the border at all. The Tentauri send you their charts.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_BORDER_SHIELD_SEEDS" title="Shield Seeds" kind="neutral" races="tentauri" states="Border" weight="1">
+		<text>The Tentauri have been planting shield seeds along the border, to grow a wall. Raiders keep stealing the seeds to sell. Two envoys hail you, in step. "We would like them back. We would rather not hurt anyone. You might not mind."</text>
+		<choice text="Get the seeds back.">
+			<outcome><text>The raiders aren't hard to find. They have the seeds in their hold, and they won't give them up.</text><fight squad="terran-raiders" then="TENTAURI_BORDER_SEEDS_RETURNED"/></outcome>
+		</choice>
+		<choice text="Buy the seeds back from the raiders." requires="mawjig:2.42">
+			<outcome><text>The raiders are happy to sell. The envoys plant the seeds, and send you their charts. "Thank you. That was very kind and very expensive."</text><mawjig amount="-2.42"/><reveal/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="TENTAURI_BORDER_SEEDS_RETURNED" title="Planted Again" kind="message">
+		<text>The envoys plant the seeds along the border, in step. The raiders had other things in their hold besides seeds. "Those are yours," the envoys say. "We only wanted the seeds."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_BORDER_NOT_FINISHED" title="Not Finished Yet" kind="neutral" races="tentauri" states="Border" weight="1">
+		<text>A neighbour patrol has cornered a Tentauri seedpod on the wrong side of the border. The patrol wants it gone. The pair inside hail everyone, in step. "We will leave when we have finished. We have not finished."</text>
+		<choice text="Ask what they're finishing.">
+			<outcome><text>"Measuring that star." They show you. You help them take the last readings, and they leave at once, as promised. Your pilots learn a lot from holding position so precisely.</text><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Side with the patrol.">
+			<outcome><text>The pair raise their shields. "Then we will finish anyway."</text><fight squad="tentauri-trespassers"/></outcome>
+		</choice>
+		<choice text="Let {crew} speak for them." requires="crew:tentauri">
+			<outcome><text>{crew} talks with the patrol in step with the pair, so that four voices say the same thing at once. The patrol gives up. The pair finish, and send you their charts.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<!-- Refugee: other people passing through Tentauri space -->
+	<event id="TENTAURI_REFUGEE_STRETCHED_SHIELD" title="Stretched" kind="neutral" races="tentauri" states="Refugee" weight="1">
+		<text>The Tentauri have stretched their region's shield out over a {refugees} convoy passing through. It is thin and flickering at the edges. Two envoys hail you, in step. "It needs more power than we have. Can you help?"</text>
+		<choice text="Lend them your Backup Battery." requires="system:backup-battery">
+			<outcome><text>Your battery feeds the shield until the convoy is through. The envoys tune your battery in thanks, the way they tune their own systems.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Give them matter for the shield." requires="mawjig:1.81">
+			<outcome><text>The shield thickens over the convoy. The convoy passes safely, and sends you their charts.</text><mawjig amount="-1.81"/><reveal/></outcome>
+		</choice>
+		<choice text="You can't help."/>
+	</event>
+
+	<event id="TENTAURI_REFUGEE_TWO_AT_A_TIME" title="Two at a Time" kind="neutral" races="tentauri" states="Refugee" weight="1">
+		<text>The Tentauri are ferrying a {refugees} convoy's people through a dangerous lane, two at a time, in seedpods built for two. It is taking forever. The envoys hail you, in step. "Your ships are larger. Would you carry some?"</text>
+		<choice text="Carry as many as you can.">
+			<outcome><text>Your ships carry more in one trip than the seedpods could in a day. At the far side, a GATOS pilot who had been flying with the {refugees} asks to stay aboard. "I have nowhere else."</text><crew race="terran"/></outcome>
+		</choice>
+		<choice text="Fly escort for the seedpods instead.">
+			<outcome weight="2"><text>You fly beside the seedpods trip after trip. Nothing attacks them. Your pilots will never want to fly that slowly again.</text><xp skill="piloting" amount="25"/></outcome>
+			<outcome weight="1"><text>Something attacks them.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="TENTAURI_REFUGEE_NO_STOPPING" title="No Stopping" kind="neutral" races="tentauri" states="Refugee" weight="1">
+		<text>The Tentauri let refugees pass through their region, but not stop. A {refugees} ship has broken down inside the shield. Two envoys hail it, in step, very politely. "You cannot stop here. Please continue." The ship can't.</text>
+		<choice text="Repair the refugee ship.">
+			<outcome><text>Your engineers get its drive running again. The envoys thank you, in step, and the ship continues. Your engineers learned a lot from its odd drive.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="Tow it through the region.">
+			<outcome><text>You tow it all the way to the far side of the shield. It scrapes your hull more than once. The refugees send you their charts.</text><hull amount="-2"/><reveal/></outcome>
+		</choice>
+		<choice text="Tell the envoys to leave it alone.">
+			<outcome><text>"We will not hurt it. We will move it." The envoys raise their shields to push it out, and you are in the way.</text><fight squad="tentauri-envoys"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Core -->
+	<event id="TENTAURI_CORE_A_NEW_PAIR" title="A New Pair" kind="neutral" races="tentauri" states="Core" weight="1">
+		<text>Two young Tentauri are becoming a pair, and the whole region has gone quiet for it. An envoy hails you, very softly, in step with nobody. "Please keep your engines quiet. It will not take long."</text>
+		<choice text="Keep your engines quiet.">
+			<outcome><text>You drift in silence while two voices, then one voice in step, speak across the region. Afterwards the envoy sends you their charts. "Thank you for listening."</text><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} go and listen." requires="crew:tentauri">
+			<outcome><text>{crew} goes to the ceremony, and comes back very quiet. For days afterwards they are better at everything they do.</text><xp skill="shields" amount="25"/></outcome>
+		</choice>
+		<choice text="Fly on, engines and all.">
+			<outcome><text>A long, cold silence follows you out of the region.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_CORE_ENVOY_SCHOOL" title="Practice Envoys" kind="neutral" races="tentauri" states="Core" weight="1">
+		<text>Two very young Tentauri envoys hail you, in step, very earnest. "We are practising. May we negotiate with you? About anything. We need the practice."</text>
+		<choice text="Let them negotiate a trade.">
+			<outcome><text>They negotiate very hard and very politely. By accident, they give away far too much. Their teacher apologises, and lets you keep it.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Let them negotiate your repairs.">
+			<outcome><text>They negotiate you a repair at the region's yard, and get you a better deal than you'd have got yourself.</text><repair amount="4"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"That is also an outcome," they say, in step, and write it down.</text></outcome>
+		</choice>
+	</event>
+
+	<!-- Doing Fine -->
+	<event id="TENTAURI_FINE_FORCED_THEIR_WAY" title="Forced Their Way In" kind="neutral" races="tentauri" states="Doing Fine" weight="1">
+		<text>A Tentauri pair has forced their way into a GATOS trade hub to buy one rare part. The hub's guards are furious. The pair are perfectly calm. The hub master hails you. "Help me get them out. Please."</text>
+		<choice text="Help throw them out.">
+			<outcome><text>The pair raise their shields. "We will leave when we have the part."</text><fight squad="tentauri-envoys"/></outcome>
+		</choice>
+		<choice text="Buy the part for them." requires="mawjig:2.42">
+			<outcome><text>You buy the part and hand it over. The pair leave at once, as promised. Before they go they tune your shields in thanks.</text><mawjig amount="-2.42"/><upgrade/></outcome>
+		</choice>
+		<choice text="Stay out of it.">
+			<outcome><text>The pair get their part in the end. They always do.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_FINE_NAME_IT" title="Name It" kind="neutral" races="tentauri" states="Doing Fine,Core" weight="1">
+		<text>A Tentauri pair has grown a new seedpod, and they want a new seed's name for it. "Every name we know has been used. Do you know any seeds?"</text>
+		<choice text="Suggest a seed from home.">
+			<outcome><text>They are delighted with it. They pay you for the name, which is very fair of them, since you only said one word.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Suggest something that isn't a seed.">
+			<outcome><text>A long silence. "No." They go and ask someone else.</text></outcome>
+		</choice>
+		<choice text="Let {crew} suggest one." requires="crew:tentauri">
+			<outcome><text>{crew} and the pair argue about it for an hour, in step. In the end they choose {crew}'s name. The pair send you their charts in thanks.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<!-- Unclaimed -->
+	<event id="TENTAURI_UNCLAIMED_TOO_FAR" title="Further Than Anyone" kind="neutral" races="tentauri,any" states="Unclaimed" weight="1">
+		<text>A Tentauri pair is flying out to start a new region much further away than any Tentauri has gone before. Their seedpod isn't built for it. They hail you, in step. "We have run short of fuel. We have not run short of reasons."</text>
+		<choice text="Give them fuel." requires="mawjig:1.21">
+			<outcome><text>They take it with thanks, and tune your shields before they go, the way they tune their own.</text><mawjig amount="-1.21"/><upgrade/></outcome>
+		</choice>
+		<choice text="Tell them to turn back.">
+			<outcome><text>"No." They drift on, slowly, toward nowhere in particular.</text></outcome>
+		</choice>
+		<choice text="Give them your charts of what's ahead.">
+			<outcome><text>They study them for a long time. "Then we will stop there." They point at a cluster you'd never noticed. They send you their own charts in return.</text><reveal/></outcome>
+		</choice>
+	</event>
+</events>
