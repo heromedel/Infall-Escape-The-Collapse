@@ -779,5 +779,7 @@ Ship Designs' S6 on `Cloud-C-ShipDesign`, checked as in F24. All Ai-Generated-Pr
 - **Traders:** their transports carry cargo, not refugees. Counting only the escorts they fit (286, 289, 341, 797).
   **Suggested:** F22's rule covers every gunless transport, refugee or trader, so attacking civilians is never a
   Mawjig farm. The GATOS trade convoy (F24) was already priced that way.
+  **Approved for tonight's build** by Infall: Manager on heromedel's behalf (2026-12-26); still
+  Ai-Generated-Proposal and on heromedel's morning list.
 - **Lone Moth is light** from band 4: one Dragonfly (341) in bands 4–6 and one Hawkmoth (456) in bands 7–8.
   Suggested: the Hawkmoth in bands 4–6 and the Emperor (554) in bands 7–8, as for the other lone squads.
