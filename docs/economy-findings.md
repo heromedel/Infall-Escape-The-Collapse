@@ -585,3 +585,33 @@ Asked by Infall: Godot Version for heromedel's GDD 8S and the Vector Drive victo
    system (9.08).
 4. heromedel (2026-11-14) doesn't think Mawjig is too tight; his change for fights a jump is structural (GDD 9D:
    events compiled from the situation). No price change; recheck fights a jump once that runs.
+
+## F20. Overnight push, 2026-12-26: Patrol Cutter start and the Short run (for heromedel's review)
+
+Asked by Infall: Godot Version through Infall: Manager, from the playtests in `docs/handoffs/build-report-2026-11-14.md`
+on `Cloud-C-Godot-Version`. All Ai-Generated-Proposal; no Decided point changed.
+
+**C1. The Patrol Cutter start waits for want of Mawjig about three times as often as the Outrider (about 9 a game
+against 3).** It isn't a price: as a starting ship the Cutter is the enemy design, with 13 hull against the
+Outrider's 30, and a twin laser (Gat 2.1, 2 shots) against the Outrider's triple (Gat 3.1, 3 shots). Weaker fire
+means longer fights, more hull lost and more fights left unpaid; 13 hull means repairing after almost every fight.
+- **Suggested:** every starting ship gets the genre's player hull of 30 (every genre player ship starts with 30;
+  `ftl-baseline.md`, Player ships), while the enemy version keeps its own. For the Cutter that adds 17 hull, about
+  41 of value (2.42 a point), close to the Outrider (420 against about 409).
+- If it still waits much more after that, fit its spare weapon power (Weapons level 3, one bar unused) with a
+  second light laser, rather than giving it more Mawjig. The 12.11 start (GDD 8K) stays the same for every ship.
+
+**C3. A Short run (four bands)** was never won against the Vector Frame (0 of 16), because the final squad is the
+full run's, met by a squad half as built.
+- **Rewards:** keep bands 1–4 of the normal curve (F13; adjustment × 1.0 to × 1.3). Doubling them would make the
+  early game, already the loose part (F13), looser still.
+- **Last fight:** size it to a band 5 encounter for the squad a player has after four bands: about 2 ships (F4), so
+  a squad value budget of about 850 (F13: band 5, about 428 a player ship). The full run's band 8 final is about
+  1,930. In practice: the Vector Frame alone, no escorts, and one part short by default (its shields a level
+  lower, as the `<vector_part/>` events already do), with each part event taking off one more.
+- The Short run with the Last Fleet (3 of 16 won) shows a smaller final is enough.
+
+**C2. Tonight's new squads, starting loadouts, the Short-run Vector Frame squad, the Tentauri Scout start and
+Lori's "store behind a fight" events:** priced as they arrive, by the existing rules: ship values from
+`system-prices.md` and F13; starting ships with 30 hull (C1); a store behind a fight sells at the usual store
+prices, and the fight pays its wrecks as usual (GDD 8I).
