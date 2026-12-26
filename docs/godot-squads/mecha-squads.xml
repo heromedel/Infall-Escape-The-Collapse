@@ -9,8 +9,8 @@
 	<squad id="mecha-territory" name="Mecha Territorial Patrol" race="mecha" faction="mecha" where_races="mecha" where_states="Doing Fine,Core">
 		<tier bands="1"><ship design="light-attack-frame.openstern" count="1"/></tier>
 		<tier bands="2"><ship design="light-attack-frame.openstern" count="1"/></tier>
-		<tier bands="3-4"><ship design="light-attack-frame" count="1-2"/></tier>
-		<tier bands="5-6"><ship design="assault-frame" count="1"/><ship design="light-attack-frame.suitdock" count="0-1"/></tier>
+		<tier bands="3-4"><ship design="light-attack-frame" count="2"/></tier>
+		<tier bands="5-6"><ship design="assault-frame" count="1"/><ship design="light-attack-frame.suitdock" count="1"/></tier>
 		<tier bands="7-8"><ship design="assault-frame.siege" count="1"/><ship design="light-attack-frame.wingman" count="2"/></tier>
 		<conduct surrender_chance="20" surrender_hull="0.25" escape_chance="40" escape_hull="0.3" targets="weapons,shields" hail="mecha"/>
 		<description>Mecha frames guarding their space. They tell you once to leave.</description>
@@ -25,8 +25,8 @@
 	</squad>
 	<squad id="mecha-last-stand" name="Mecha Joint Defence" race="mecha" faction="mecha" where_races="mecha" where_states="Doomed,Collapsing">
 		<tier bands="3"><ship design="light-attack-frame.breacher" count="1"/></tier>
-		<tier bands="4"><ship design="light-attack-frame.breacher" count="1"/><ship design="light-attack-frame" count="0-1"/></tier>
-		<tier bands="5-6"><ship design="assault-frame" count="1"/><ship design="light-attack-frame.breacher" count="0-1"/></tier>
+		<tier bands="4"><ship design="light-attack-frame.breacher" count="1"/><ship design="light-attack-frame" count="1"/></tier>
+		<tier bands="5-6"><ship design="assault-frame" count="1"/><ship design="light-attack-frame.breacher" count="1"/></tier>
 		<tier bands="7-8"><ship design="assault-frame.lancer" count="1"/><ship design="assault-frame" count="1"/></tier>
 		<conduct surrender_chance="25" surrender_hull="0.3" escape_chance="25" escape_hull="0.2" targets="shields,weapons" hail="mecha"/>
 		<description>Mecha groups who never cooperate, fighting together because the collapse leaves no choice.</description>
@@ -34,7 +34,7 @@
 	<squad id="mecha-expansion" name="Mecha Expansion Group" race="mecha" faction="mecha" where_races="any" where_states="Occupied,Border,At War">
 		<tier bands="2-3"><ship design="light-attack-frame" count="1"/></tier>
 		<tier bands="4"><ship design="light-attack-frame.hullbreaker" count="1"/><ship design="light-attack-frame.openstern" count="1"/></tier>
-		<tier bands="5-6"><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="0-1"/></tier>
+		<tier bands="5-6"><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="1"/></tier>
 		<tier bands="7-8"><ship design="assault-frame.siege" count="1"/><ship design="assault-frame" count="1"/></tier>
 		<conduct surrender_chance="15" surrender_hull="0.2" escape_chance="30" escape_hull="0.25" targets="shields,weapons" hail="mecha"/>
 		<description>Mecha pushing into someone else's space, the way that gives least resistance. You are in the way.</description>
@@ -48,8 +48,8 @@
 	</squad>
 	<squad id="mecha-desperate-raiders" name="Mecha Desperate Raiders" race="mecha" faction="pirate" where_races="any" where_states="Refugee,Doomed">
 		<tier bands="1-2"><ship design="light-attack-frame.openstern" count="1"/></tier>
-		<tier bands="3-4"><ship design="light-attack-frame.hullbreaker" count="1"/><ship design="light-attack-frame.openstern" count="0-1"/></tier>
-		<tier bands="5-6"><ship design="light-attack-frame.breacher" count="1-2"/></tier>
+		<tier bands="3-4"><ship design="light-attack-frame.hullbreaker" count="1"/><ship design="light-attack-frame.openstern" count="1"/></tier>
+		<tier bands="5-6"><ship design="light-attack-frame.breacher" count="2"/></tier>
 		<tier bands="7-8"><ship design="assault-frame" count="1"/><ship design="light-attack-frame.wingman" count="1"/><ship design="light-attack-frame.breacher" count="1"/></tier>
 		<conduct surrender_chance="30" surrender_hull="0.3" escape_chance="40" escape_hull="0.3" targets="weapons,oxygen" hail="mecha"/>
 		<description>Mecha who lost their region and won't be refugees: they raid the convoys instead.</description>
