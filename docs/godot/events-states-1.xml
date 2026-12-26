@@ -22,7 +22,7 @@
 			<outcome><text>It takes hours. When your turn comes, the share is small, but it's fair.</text><mawjig size="tiny"/></outcome>
 		</choice>
 		<choice text="Give some of yours to the ships at the back." requires="mawjig:2.42">
-			<outcome><text>The dock master reads your transfer out on every channel. Before you leave, a pilot from the back of the line asks to fly with you instead.</text><mawjig amount="-2.42"/><crew race="terran"/></outcome>
+			<outcome><text>The dock master reads your transfer out on every channel. Before you leave, the ships at the back send you their charts of the lanes ahead.</text><mawjig amount="-2.42"/><reveal/></outcome>
 		</choice>
 		<choice text="Power the hub's converter from your AZC." requires="system:azc">
 			<outcome><text>You run a conduit across to the hub. Your ZeroPoint Core carries its converter until the engineers have it patched, and the line starts moving again. The dock master gives your squad a double share.</text><mawjig size="medium"/></outcome>
@@ -69,7 +69,7 @@
 	<event id="GATOS_DOOMED_LAST_SHUTTLES" title="The Last Shuttles" kind="distress" races="terran" states="Doomed" weight="1.2">
 		<text>The last shuttles are leaving a GATOS world, and a hub boss is selling the seats. A crowd that can't pay is pressed against the dock. The boss's guards are watching it.</text>
 		<choice text="Carry who you can.">
-			<outcome><text>Your holds fill with families. It costs you a jump's worth of Mawjig to lift them, and one of them, a mechanic, stays on as crew.</text><mawjig amount="-1.21"/><crew race="terran"/></outcome>
+			<outcome><text>Your holds fill with families. It costs you a jump's worth of Mawjig to lift them. Before they leave, a mechanic among them patches your hulls.</text><mawjig amount="-1.21"/><repair amount="3"/></outcome>
 		</choice>
 		<choice text="Buy seats for the crowd." requires="mawjig:4.84">
 			<outcome><text>The boss counts your Mawjig and opens the gates. The shuttles leave full. Someone in the crowd sends you their old charts as thanks.</text><mawjig amount="-4.84"/><reveal/></outcome>
@@ -90,7 +90,7 @@
 			<outcome><text>You go in together. The gang sees you coming.</text><fight squad="terran-pirates"/></outcome>
 		</choice>
 		<choice text="Let {crew} find where the miners are held." requires="crew:lykario">
-			<outcome><text>{crew}'s Animal Senses pick out the miners' Life Signs deep in the rocks, with the gang's beside them. You strike first. Afterwards, one of the miners asks to join your squad.</text><crew race="terran"/><fight squad="terran-pirates" first_strike="squad"/></outcome>
+			<outcome><text>{crew}'s Animal Senses pick out the miners' Life Signs deep in the rocks, with the gang's beside them. You strike first.</text><fight squad="terran-pirates" first_strike="squad"/></outcome>
 		</choice>
 		<choice text="Decline."/>
 	</event>
@@ -106,8 +106,8 @@
 		<choice text="Scan the route before you take the job." requires="system:sensors">
 			<outcome><text>Your sensors find the raiders waiting halfway across. You take the long way round, and the gang pays in full for a freighter brought in whole.</text><mawjig size="medium"/></outcome>
 		</choice>
-		<choice text="Buy from their back room instead." requires="mawjig:3.63">
-			<outcome><text>The back room has a weapon nobody asks about.</text><mawjig amount="-3.63"/><weapon tier="mid"/></outcome>
+		<choice text="Buy from their back room instead." requires="mawjig:7.26">
+			<outcome><text>The back room has a weapon nobody asks about.</text><mawjig amount="-7.26"/><weapon tier="mid"/></outcome>
 		</choice>
 		<choice text="Move on."/>
 	</event>
@@ -119,13 +119,13 @@
 
 "We said we'd take anyone. We meant it. But we need help to keep that promise."</text>
 		<choice text="Ferry a shipload to the next hub.">
-			<outcome><text>You carry as many as your squad can hold. At the next hub one of them asks to stay aboard, and the manager's thanks come with a little Mawjig.</text><mawjig size="low"/><crew race="refugees"/></outcome>
+			<outcome><text>You carry as many as your squad can hold. At the next hub the manager thanks you on every channel.</text></outcome>
 		</choice>
 		<choice text="Give Mawjig for the hub's air." requires="mawjig:2.42">
 			<outcome><text>The manager opens the hub's own stores to you as thanks.</text><mawjig amount="-2.42"/><store/></outcome>
 		</choice>
 		<choice text="Let {crew} go aboard and freshen the air." requires="crew:azurethea">
-			<outcome><text>{crew} walks the hub's most crowded decks, and the air turns sweet wherever they stand. The manager pays well. One of the refugees follows {crew} back to your ship.</text><mawjig size="low"/><crew race="refugees"/></outcome>
+			<outcome><text>{crew} walks the hub's most crowded decks, and the air turns sweet wherever they stand. The manager has the hub's engineers patch your hulls in thanks.</text><repair amount="3"/></outcome>
 		</choice>
 		<choice text="Move on."/>
 	</event>
@@ -136,10 +136,10 @@
 			<outcome><text>The convoy turns back. The colony pays you for your trouble, and nobody on either side thanks you.</text><mawjig size="low"/></outcome>
 		</choice>
 		<choice text="Escort the convoy through.">
-			<outcome><text>You put your squad between the convoy and the colony's line. One of the refugees joins your crew before the colony's gang opens fire.</text><crew race="refugees"/><fight squad="gatos-checkpoint"/></outcome>
+			<outcome><text>You put your squad between the convoy and the colony's line. The colony's gang opens fire.</text><fight squad="gatos-checkpoint"/></outcome>
 		</choice>
 		<choice text="Let {crew} shield the convoy while it passes." requires="crew_with:tentauri:supershield">
-			<outcome><text>{crew} wraps the convoy in a Supershield and flies it through the colony's line. Nobody fires at a shield that big. On the far side, one of the refugees asks to join you.</text><crew race="refugees"/></outcome>
+			<outcome><text>{crew} wraps the convoy in a Supershield and flies it through the colony's line. Nobody fires at a shield that big. On the far side, the refugees send you their charts.</text><reveal/></outcome>
 		</choice>
 		<choice text="Stay out of it."/>
 	</event>
@@ -180,9 +180,6 @@
 		<choice text="Give them enough to jump." requires="mawjig:1.21">
 			<outcome><text>They jump the moment the Mawjig lands. What they leave behind is everything they had: charts of every cluster they ever flew through.</text><mawjig amount="-1.21"/><reveal/></outcome>
 		</choice>
-		<choice text="Offer one of them a place in your crew.">
-			<outcome><text>The eldest stays with you so the others can sell their share of the cutter. It's enough for them to jump.</text><crew race="terran"/></outcome>
-		</choice>
 		<choice text="Ignore them."/>
 	</event>
 
@@ -192,7 +189,7 @@
 		<text>A GATOS trade hub hangs empty, its lights still on and its docks still open. Everyone left in a hurry.</text>
 		<choice text="Strip the hub.">
 			<outcome weight="2"><text>You strip what's left and convert it.</text><mawjig size="medium"/></outcome>
-			<outcome weight="1"><text>You aren't the first scavengers here. The others want you gone.</text><mawjig size="medium"/><fight squad="terran-scavengers"/></outcome>
+			<outcome weight="1"><text>You aren't the first scavengers here. The others want you gone.</text><mawjig size="high"/><fight squad="terran-scavengers"/></outcome>
 		</choice>
 		<choice text="Search the hub's records.">
 			<outcome><text>The hub's traffic logs show every lane its traders still used.</text><reveal/></outcome>
@@ -204,12 +201,12 @@
 
 	<event id="GATOS_ABANDONED_HOLDOUT" title="The Holdout" kind="neutral" races="terran" states="Abandoned" weight="1">
 		<text>One person is still living in this abandoned GATOS colony: an old mechanic who refused to leave with the others, and who hails you mostly to complain about the quiet.</text>
-		<choice text="Talk them into coming with you.">
-			<outcome weight="2"><text>It takes a long time. In the end the mechanic packs one bag of tools and comes aboard.</text><crew race="terran"/></outcome>
-			<outcome weight="1"><text>"I'm staying," the mechanic says, and means it. They send you off with what they've been hoarding.</text><mawjig size="low"/></outcome>
+		<choice text="Keep them company for a while.">
+			<outcome weight="2"><text>It takes a long time. The mechanic complains about everything, and in between tells your engineers everything they know about GATOS engines.</text><xp skill="engines" amount="25"/></outcome>
+			<outcome weight="1"><text>"Nice to hear another voice," the mechanic says, and sends you off with a story about every ship they ever fixed.</text></outcome>
 		</choice>
 		<choice text="Trade for their stock." requires="mawjig:2.42">
-			<outcome><text>The mechanic has been salvaging the colony for months. They sell you a weapon and patch your hulls while you wait.</text><mawjig amount="-2.42"/><weapon tier="low"/><hull amount="5"/></outcome>
+			<outcome><text>The mechanic has been salvaging the colony for months. They patch your hulls with the best of it while you wait.</text><mawjig amount="-2.42"/><hull amount="5"/></outcome>
 		</choice>
 		<choice text="Leave them to the quiet."/>
 	</event>
@@ -303,7 +300,7 @@
 			<outcome><text>The wardens close their wings around the market and open fire.</text><fight squad="azurethea-vengeance" preys="yes" then="AZURETHEA_GUARDED_STORE_TAKEN"/></outcome>
 		</choice>
 		<choice text="Let {crew} speak to the wardens." requires="crew:azurethea">
-			<outcome><text>{crew} speaks with the wardens in the quiet way of their people. The wardens part, and the traders give your squad something of their own to take with you.</text><weapon tier="low" race="azurethea"/><store/></outcome>
+			<outcome><text>{crew} speaks with the wardens in the quiet way of their people. The wardens part, and the traders open their doors.</text><store/></outcome>
 		</choice>
 		<choice text="Leave."/>
 	</event>

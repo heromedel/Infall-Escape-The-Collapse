@@ -14,7 +14,7 @@
 			<outcome><text>The small growths turn on you together.</text><fight squad="malphen-growth" then="MALPHEN_HERD_BROKEN"/></outcome>
 		</choice>
 		<choice text="Throw the herd something else to chase." requires="mawjig:2.42">
-			<outcome><text>You jettison a crate of Mawjig across the growths' path. They turn after it and the freighter runs. Its pilot doesn't stop running until they reach your squad, and they ask to stay.</text><mawjig amount="-2.42"/><crew race="region"/></outcome>
+			<outcome><text>You jettison a crate of Mawjig across the growths' path. They turn after it and the freighter runs. Its pilot hails you from a safe distance, and sends you their charts.</text><mawjig amount="-2.42"/><reveal/></outcome>
 		</choice>
 		<choice text="Let {crew} find which growth leads." requires="crew:lykario">
 			<outcome><text>{crew}'s Animal Senses pick one growth out of the three. You hit it first, and the others scatter.</text><fight squad="malphen-growth" first_strike="squad" then="MALPHEN_HERD_BROKEN"/></outcome>
@@ -23,9 +23,9 @@
 	</event>
 
 	<event id="MALPHEN_HERD_BROKEN" title="Free" kind="message">
-		<text>The freighter's pilot hails you, still shaking. "I thought it was over. I don't have much. Take it, and take me with you."</text>
+		<text>The freighter's pilot hails you, still shaking. "I thought it was over. I don't have much. Take it."</text>
 		<choice text="Continue...">
-			<outcome><mawjig size="low"/><crew race="region"/></outcome>
+			<outcome><mawjig size="medium"/></outcome>
 		</choice>
 	</event>
 
@@ -33,7 +33,7 @@
 		<text>A wounded Malphen growth sees your squad and stops. Then it opens, and pushes a cloud of debris out toward you: chunks of hull, cargo, something that might once have been an engine. It backs away and waits.</text>
 		<choice text="Take the debris.">
 			<outcome weight="2"><text>It converts well. The growth drifts off.</text><mawjig size="medium"/></outcome>
-			<outcome weight="1"><text>It converts well, but something in it was infected. Your crew spend the next jump scraping it out of a system.</text><mawjig size="medium"/><system_damage amount="1"/></outcome>
+			<outcome weight="1"><text>It converts well, but something in it was infected. Your crew spend the next jump scraping it out of a system.</text><mawjig size="high"/><system_damage amount="1"/></outcome>
 		</choice>
 		<choice text="Scan the debris before you take it." requires="system:sensors">
 			<outcome><text>Your sensors light up the infected pieces. You take only the clean ones.</text><mawjig size="medium"/></outcome>
@@ -83,10 +83,10 @@
 
 "Is there a root? There has to be a root."</text>
 		<choice text="Cut the tendrils from outside.">
-			<outcome><text>You cut until the tendrils pull back. It costs your hulls. The miners pay you in ore.</text><hull amount="-3"/><mawjig size="medium"/></outcome>
+			<outcome><text>You cut until the tendrils pull back. It costs your hulls. The miners pay you in ore.</text><hull amount="-3"/><mawjig size="high"/></outcome>
 		</choice>
 		<choice text="Find the root with your sensors." requires="system:sensors">
-			<outcome><text>Your sensors trace every tendril back to one thick root. You burn it. The tendrils go grey all at once. The miners pay you in ore, and one of them asks to join you.</text><mawjig size="medium"/><crew race="region"/></outcome>
+			<outcome><text>Your sensors trace every tendril back to one thick root. You burn it. The tendrils go grey all at once. The miners pay you in ore.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Burn the growth out at its edge.">
 			<outcome><text>The edge burns, and the mass behind it notices.</text><fight squad="malphen-overgrowth" then="MALPHEN_ROOTS_BURNED"/></outcome>
@@ -109,7 +109,7 @@
 			<outcome><text>You go in. The growth comes out to meet you.</text><fight squad="malphen-overgrowth" then="MALPHEN_TISSUE_THANKS"/></outcome>
 		</choice>
 		<choice text="Let {crew} cover you both with a Supershield." requires="crew_with:tentauri:supershield">
-			<outcome><text>{crew} wraps your ship in a Supershield, and the Tentauri go in beside you behind it. Nothing reaches either ship. Afterwards, they give you a weapon of their own.</text><weapon tier="mid" race="tentauri"/></outcome>
+			<outcome><text>{crew} wraps your ship in a Supershield, and the Tentauri go in beside you behind it. Nothing reaches either ship. Afterwards, they send you their charts.</text><reveal/></outcome>
 		</choice>
 		<choice text="Decline."/>
 	</event>
@@ -117,7 +117,7 @@
 	<event id="MALPHEN_TISSUE_THANKS" title="It Is Done" kind="message">
 		<text>The two Tentauri watch your squad come back out of the growth. "You went where we could not. Take this, and take our thanks with it."</text>
 		<choice text="Continue...">
-			<outcome><weapon tier="mid" race="tentauri"/></outcome>
+			<outcome><mawjig size="medium"/></outcome>
 		</choice>
 	</event>
 
@@ -125,14 +125,14 @@
 	<event id="MALPHEN_REFUGEE_CARRYING_IT" title="Carrying It" kind="distress" races="malphen" states="Refugee" weight="1.2">
 		<text>A ship of {refugees} made it out of Malphen space, but not cleanly. Pale growth is spreading through its hold. Its crew beg to come aboard your ships before it reaches them.</text>
 		<choice text="Take them aboard.">
-			<outcome weight="2"><text>They come across clean. One of them stays on as crew.</text><crew race="refugees"/></outcome>
-			<outcome weight="1"><text>They come across, and so does a little of the growth. Your crew catch it in one system.</text><crew race="refugees"/><system_damage amount="1"/></outcome>
+			<outcome weight="2"><text>They come across clean, and you carry them clear of the growth.</text></outcome>
+			<outcome weight="1"><text>They come across, and so does a little of the growth. Your crew catch it in one system.</text><system_damage amount="1"/></outcome>
 		</choice>
 		<choice text="Take them through your Medbay first." requires="system:medbay">
-			<outcome><text>Every one of them goes through your Medbay before they go anywhere else. Nothing comes across with them. One of them stays on as crew.</text><crew race="refugees"/></outcome>
+			<outcome><text>Every one of them goes through your Medbay before they go anywhere else. Nothing comes across with them, and they send you their charts in thanks.</text><reveal/></outcome>
 		</choice>
 		<choice text="Burn the growth out of their ship.">
-			<outcome><text>You burn their hold clean from outside. It costs them most of what they carried, but their ship flies on. They send you what they have left.</text><mawjig size="tiny"/></outcome>
+			<outcome><text>You burn their hold clean from outside. It costs them most of what they carried, but their ship flies on.</text></outcome>
 		</choice>
 		<choice text="Leave them."/>
 	</event>
@@ -140,13 +140,13 @@
 	<event id="MALPHEN_REFUGEE_FEEDING_IT" title="Feeding It" kind="neutral" races="malphen" states="Refugee" weight="1">
 		<text>A convoy of {refugees} is crossing a corner of Malphen space the only way that works: by throwing the growth something to eat. They're stripping their own ships, piece by piece, to keep it busy. They're running out of pieces.</text>
 		<choice text="Give the growth some of your plating.">
-			<outcome><text>Your crews strip plating off your hulls and throw it out. The growth stops to feed, and the convoy crosses. One of the refugees asks to stay with you.</text><hull amount="-4"/><crew race="refugees"/></outcome>
+			<outcome><text>Your crews strip plating off your hulls and throw it out. The growth stops to feed, and the convoy crosses. Its captains send you their charts.</text><hull amount="-4"/><reveal/></outcome>
 		</choice>
 		<choice text="Give the growth Mawjig." requires="mawjig:2.42">
 			<outcome><text>The growth folds around the Mawjig, and the convoy crosses. Its leader sends you their charts.</text><mawjig amount="-2.42"/><reveal/></outcome>
 		</choice>
 		<choice text="Turn the growth away with your gland." requires="system:pheromone-gland,lymph-gland">
-			<outcome><text>Your gland's scent reaches the growth. It turns away, and the convoy crosses with nothing more lost. One of the refugees asks to stay with you.</text><crew race="refugees"/></outcome>
+			<outcome><text>Your gland's scent reaches the growth. It turns away, and the convoy crosses with nothing more lost. Its captains send you their charts.</text><reveal/></outcome>
 		</choice>
 		<choice text="Leave them to it."/>
 	</event>
@@ -178,7 +178,7 @@
 			<outcome><text>The growth holds on.</text><fight squad="malphen-overgrowth" then="MALPHEN_FRAME_FREED"/></outcome>
 		</choice>
 		<choice text="Let {crew} drive the frame out from inside." requires="crew:mecha">
-			<outcome><text>{crew} reaches the frame's controls through the growth, integrates with it, and drives it out under its own power. The pilot is so impressed they join your squad.</text><crew race="mecha"/></outcome>
+			<outcome><text>{crew} reaches the frame's controls through the growth, integrates with it, and drives it out under its own power. The pilot is so impressed they spend the rest of the day showing your crews how they fight in a suit.</text><xp skill="combat" amount="25"/></outcome>
 		</choice>
 		<choice text="Leave them."/>
 	</event>
@@ -186,7 +186,7 @@
 	<event id="MALPHEN_FRAME_FREED" title="Debt Paid" kind="message">
 		<text>The pilot climbs out of the wreck of their frame, filthy and furious. Their squad-mate pays your squad on the spot. "Told you. Mecha pay their debts."</text>
 		<choice text="Continue...">
-			<outcome><mawjig size="medium"/></outcome>
+			<outcome><mawjig size="high"/></outcome>
 		</choice>
 	</event>
 
@@ -194,10 +194,10 @@
 	<event id="MALPHEN_ABANDONED_HUSK" title="The Husk" kind="items" races="malphen" states="Abandoned" weight="1.2">
 		<text>A Malphen growth died here long ago and hardened into a shell as hard as stone. There is a ship inside it, perfectly kept.</text>
 		<choice text="Cut your way in.">
-			<outcome><text>It takes hours to cut through. The ship inside is untouched, and so is its hold.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
+			<outcome><text>It takes hours to cut through. The ship inside is untouched, and so is its hold.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Let {crew} check that it's really dead." requires="crew:lykario">
-			<outcome><text>{crew} goes very still, then says it isn't. You cut in carefully, from the side it isn't watching, and take everything.</text><mawjig size="medium"/><weapon tier="mid"/></outcome>
+			<outcome><text>{crew} goes very still, then says it isn't. You cut in carefully, from the side it isn't watching, and take everything.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Leave it."/>
 	</event>
@@ -275,9 +275,9 @@
 	</event>
 
 	<event id="LYKARIO_CONVOY_THANKS" title="The Convoy" kind="message">
-		<text>The GATOS convoy's captain hails you once the pack is gone. "We're all in this together. Thank you." One of the convoy's crew asks to fly with you.</text>
+		<text>The GATOS convoy's captain hails you once the pack is gone. "We're all in this together. Thank you."</text>
 		<choice text="Continue...">
-			<outcome><crew race="terran"/><mawjig size="low"/></outcome>
+			<outcome><mawjig size="medium"/></outcome>
 		</choice>
 	</event>
 
@@ -285,15 +285,13 @@
 		<text>A very young Lykario is flying a very old skiff, alone. Their pack ran on without them. They hail you, trying hard to sound tough.
 
 "I'm not lost. I'm hunting. On my own. Do you need a hunter?"</text>
-		<choice text="Take them aboard.">
-			<outcome><text>"Knew you'd need me." They're asleep in a corner of your bridge within an hour.</text><crew race="lykario"/></outcome>
-		</choice>
+		<choice text="Wish them good hunting."/>
 		<choice text="Help them find their pack.">
 			<outcome weight="2"><text>You find the pack two jumps on. The packleader is so relieved they give you a share of everything they took.</text><mawjig size="medium"/></outcome>
 			<outcome weight="1"><text>You find the pack two jumps on. They think you took the cub.</text><fight squad="lykario-pack"/></outcome>
 		</choice>
 		<choice text="Let {crew} talk to them." requires="crew:lykario">
-			<outcome><text>{crew} and the cub talk for a long time. In the end the cub comes aboard, and so does everything they hoarded.</text><crew race="lykario"/><mawjig size="low"/></outcome>
+			<outcome><text>{crew} and the cub talk for a long time. In the end the cub admits where their pack was going. You take them there, and the whole pack howls its thanks.</text></outcome>
 		</choice>
 	</event>
 
@@ -305,7 +303,7 @@
 			<outcome><text>The patrol pays you and goes hunting.</text><mawjig size="low"/></outcome>
 		</choice>
 		<choice text="Send them the wrong way.">
-			<outcome><text>The patrol goes the wrong way. A little later the pack finds you, grinning. "Heard what you did." One of its hunters crosses to your ship.</text><crew race="lykario"/></outcome>
+			<outcome><text>The patrol goes the wrong way. A little later the pack finds you, grinning. "Heard what you did." They send you their charts of the border.</text><reveal/></outcome>
 		</choice>
 		<choice text="Join the patrol's hunt.">
 			<outcome><text>You find the pack. It finds you first.</text><fight squad="lykario-border-pack" then="LYKARIO_PAYBACK_PAID"/></outcome>
@@ -316,7 +314,7 @@
 	<event id="LYKARIO_PAYBACK_PAID" title="Paid Back" kind="message">
 		<text>The patrol's captain pays you in full, and gives you what the pack stole from them that they don't want back.</text>
 		<choice text="Continue...">
-			<outcome><mawjig size="medium"/><weapon tier="low"/></outcome>
+			<outcome><mawjig size="high"/></outcome>
 		</choice>
 	</event>
 
@@ -338,10 +336,10 @@
 
 "They're pack now. Pack eats. Can you spare anything?"</text>
 		<choice text="Give them Mawjig." requires="mawjig:2.42">
-			<outcome><text>"You're good people. For prey." The pack sends its charts across, and one of the refugees asks to come with you.</text><mawjig amount="-2.42"/><reveal/><crew race="refugees"/></outcome>
+			<outcome><text>"You're good people. For prey." The pack sends its charts across.</text><mawjig amount="-2.42"/><reveal/></outcome>
 		</choice>
 		<choice text="Take some of the refugees off their hands.">
-			<outcome><text>The pack is sad to see them go, but glad of the room. One of them joins your crew.</text><crew race="refugees"/></outcome>
+			<outcome><text>The pack is sad to see them go, but glad of the room. You drop the refugees at the next hub.</text></outcome>
 		</choice>
 		<choice text="Leave them to it."/>
 	</event>
@@ -365,17 +363,13 @@
 			<outcome weight="1"><text>The yard's guards scan your hold on the way in.</text><fight squad="mecha-expansion"/></outcome>
 		</choice>
 		<choice text="Cloak and carry them in." requires="system:cloaking">
-			<outcome><text>Nobody sees you come or go. The yard goes up behind you. The saboteurs send a share of what they took, and a hunter who wants to fly with you.</text><mawjig size="medium"/><crew race="lykario"/></outcome>
+			<outcome><text>Nobody sees you come or go. The yard goes up behind you. The saboteurs send a share of what they took.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Refuse."/>
 	</event>
 
 	<event id="LYKARIO_OCCUPIED_HOUNDS" title="Hounds" kind="neutral" races="mecha" owners="lykario" states="Occupied" weight="1">
 		<text>The Mecha here make their Lykario prisoners fly as hounds, chasing down anyone the Mecha want caught. One of the hounds pulls alongside you, its pilot whispering. "I'm sick of hunting for them. Get me out."</text>
-		<choice text="Take them aboard.">
-			<outcome weight="2"><text>They jump across, and their ship drifts off empty. The Mecha don't notice for a while.</text><crew race="lykario"/></outcome>
-			<outcome weight="1"><text>The Mecha notice right away.</text><crew race="lykario"/><fight squad="mecha-expansion"/></outcome>
-		</choice>
 		<choice text="Cut their ship loose from the Mecha's control." requires="system:hacking">
 			<outcome><text>You reach into the hound's ship and cut every Mecha line out of it. The pilot keeps their ship, and flies it with your squad.</text><ship design="packrunner" hull="6"/></outcome>
 		</choice>
@@ -393,7 +387,7 @@
 			<outcome><text>Your sensors find most of the traps. You find the rest by being careful.</text><mawjig size="medium"/></outcome>
 		</choice>
 		<choice text="Let {crew} lead you through." requires="crew:lykario">
-			<outcome><text>{crew} knows exactly where a Lykario would hide a trap. You take everything the old hunting grounds caught.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
+			<outcome><text>{crew} knows exactly where a Lykario would hide a trap. You take everything the old hunting grounds caught.</text><mawjig size="medium"/></outcome>
 		</choice>
 	</event>
 
