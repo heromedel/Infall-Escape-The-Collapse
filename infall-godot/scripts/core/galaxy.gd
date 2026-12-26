@@ -53,6 +53,8 @@ static func generate(seed_number: int, band_count: int, home: String = "terran")
 	galaxy._assign_contents(rng)
 	Populations.seed_galaxy(galaxy)
 	galaxy.update_states(0)
+	galaxy._spread_occupation()      # where the Mecha already hold a neighbour's cluster as the run begins
+	galaxy.update_states(0)
 	return galaxy
 
 
@@ -329,7 +331,8 @@ func _assign_contents(rng: RandomNumberGenerator) -> void:
 			cluster.kind = "open"
 
 
-## Recomputes every cluster's states from the collapse and the regions (GDD 2R). Called after every jump.
+## Recomputes every cluster's states from the collapse and the regions (GDD 2R). It changes nothing that is saved:
+## calling it again, or after loading, gives the same states.
 func update_states(jumps: int) -> void:
 	for index in clusters.size():
 		var cluster: Dictionary = clusters[index]
@@ -370,7 +373,6 @@ func update_states(jumps: int) -> void:
 			if cluster.kind == "store":
 				cluster.kind = "open"
 	_wars_and_fronts()
-	_spread_occupation()
 
 
 ## The Mecha flow into the weakest neighbouring clusters (race profiles, Mecha 8): a struggling border cluster
@@ -396,8 +398,11 @@ func advance_collapse(jumps: int) -> void:
 		collapse_radius = FIRST_COLLAPSE
 	else:
 		collapse_radius += COLLAPSE_STEP
+	# The states are worked out from what is saved (the collapse, who occupies what, where people are), so a loaded
+	# run sees the galaxy exactly as it was. What moves the galaxy on happens here, once a jump, and nowhere else.
 	update_states(jumps)
 	Populations.step(self, jumps)      # people leave ahead of the collapse, and those on the road move on
+	_spread_occupation()               # the Mecha take one more step into their weakest neighbours
 	update_states(jumps)
 
 

@@ -122,6 +122,7 @@ func _summary(reports: Array) -> void:
 	var earned_keys := _earned.keys()
 	earned_keys.sort()
 	print("Mawjig earned a game: %s." % ", ".join(earned_keys.map(func(key): return "%s %.2f" % [key, _earned[key] / 100.0 / games])))
+	print("Findings (games showing each): %s" % ("none" if _bugs.is_empty() else str(_bugs)))
 	print("\nband squad                 fights  lost  left  hull lost  crew lost  shots  paid  shots/paid")
 	var keys := _fights.keys()
 	keys.sort()
@@ -131,6 +132,8 @@ func _summary(reports: Array) -> void:
 
 
 func _play_one(seed_number: int, ship_id: String) -> Dictionary:
+	_bugs_this_game = {}
+	_checked_at = -1
 	var run := RunState.start(seed_number, ship_id)
 	var runner := EventRunner.new(run)
 	var report := {"seed": seed_number, "result": "LOST", "band": 1, "jumps": 0, "fights": 0, "won": 0, "fled": 0, "stalemates": 0, "ships": 1, "most_ships": 1, "mawjig": 0, "ended_by": "ran out of jumps", "tech": 0, "held": 0, "pledges": 0, "lacked": [], "goal": false, "victory": "", "tech_how": {}, "rival": 0, "vector": 0}
@@ -212,6 +215,7 @@ func _play_one(seed_number: int, ship_id: String) -> Dictionary:
 				_tally(-_repairs_paid, "store repairs", "store")
 				_tally(run.mawjig - before_shop + _repairs_paid, "store purchases", "store")
 		run.clear_lost_ships()
+		_check_state(run, runner, event.id if event else "")
 		if VectorHunt.drive_held(run) and _fit_the_drive(run):
 			report.result = "WON"
 			report.victory = run.victory
@@ -241,6 +245,121 @@ func _play_one(seed_number: int, ship_id: String) -> Dictionary:
 			report.ended_by = "swallowed by the collapse"
 			return _close(report, run)
 	return _close(report, run)
+
+
+# --- Looking for bugs --------------------------------------------------------------------------------------------
+# After every cluster the run's state is checked for things that should never be true, and every tenth jump the run
+# is saved, loaded and saved again: the two saves must be the same. Each kind of finding is printed once a game, as
+# "BUG seed <n> jump <j>: ...", and counted for the summary.
+
+var _bugs: Dictionary = {}          # finding -> how many games showed it
+var _bugs_this_game: Dictionary = {}
+var _checked_at := -1
+
+func _bug(run: RunState, kind: String, detail: String) -> void:
+	if _bugs_this_game.has(kind):
+		return
+	_bugs_this_game[kind] = true
+	_bugs[kind] = int(_bugs.get(kind, 0)) + 1
+	print("BUG seed %d jump %d band %d at %s: %s: %s" % [run.seed_value, run.jumps, run.band(), run.cluster().name, kind, detail])
+
+
+func _check_state(run: RunState, runner: EventRunner, after_event: String) -> void:
+	if run.mawjig < 0:
+		_bug(run, "Mawjig below zero", "%d after %s" % [run.mawjig, after_event])
+	if run.living_ships().size() > EventRunner.MAX_SQUAD:
+		_bug(run, "squad over its limit", "%d ships after %s" % [run.living_ships().size(), after_event])
+	if run.galaxy.is_swallowed(run.current) and run.living_ships().size() > 0 and run.collapse_distance() < -Galaxy.COLLAPSE_STEP * 2.0:
+		_bug(run, "squad sitting inside the collapse", "%.0f inside" % -run.collapse_distance())
+	for ship in run.squad:
+		var who := "%s (%s)" % [ship.name, ship.design.id]
+		if ship.is_gone():
+			_bug(run, "a gone ship still in the squad", "%s destroyed=%s escaped=%s crew_dead=%s after %s" % [who, ship.destroyed, ship.escaped, ship.crew_dead, after_event])
+			continue
+		if ship.hull <= 0 or ship.hull > ship.max_hull:
+			_bug(run, "hull out of range", "%s %d/%d after %s" % [who, ship.hull, ship.max_hull, after_event])
+		if ship.surrendered or ship.held_back or ship.late_ticks > 0 or ship.charging_escape:
+			_bug(run, "a fight's flag left on a ship", "%s surrendered=%s held_back=%s late=%d charging_escape=%s" % [who, ship.surrendered, ship.held_back, ship.late_ticks, ship.charging_escape])
+		if ship.living_crew_count() > EventRunner.MAX_CREW_PER_SHIP:
+			_bug(run, "more crew than a ship holds", "%s has %d after %s" % [who, ship.living_crew_count(), after_event])
+		if ship.living_crew_count() == 0:
+			_bug(run, "a ship with no crew in the squad", "%s after %s" % [who, after_event])
+		var kinds := {}
+		for system in ship.systems:
+			if system.level < 1 or system.level > system.def.max_level:
+				_bug(run, "system level out of range", "%s %s level %d of %d" % [who, system.def.id, system.level, system.def.max_level])
+			if system.damage < 0 or system.damage > system.level:
+				_bug(run, "system damage out of range", "%s %s damage %d level %d" % [who, system.def.id, system.damage, system.level])
+			if system.room < 0 or system.room >= ship.rooms.size():
+				_bug(run, "system in no room", "%s %s room %d" % [who, system.def.id, system.room])
+			if system.behaviour != "weapons":
+				if kinds.has(system.behaviour):
+					_bug(run, "two systems of one kind", "%s has %s and %s" % [who, kinds[system.behaviour], system.def.id])
+				kinds[system.behaviour] = system.def.id
+		var mounts := {}
+		for slot in ship.weapons:
+			if mounts.has(slot.mount_id):
+				_bug(run, "two weapons on one mount", "%s mount %d: %s and %s" % [who, slot.mount_id, mounts[slot.mount_id], slot.def.id])
+			mounts[slot.mount_id] = slot.def.id
+		if ship.weapons.size() > ship.design.mounts.size():
+			_bug(run, "more weapons than mounts", "%s has %d on %d mounts" % [who, ship.weapons.size(), ship.design.mounts.size()])
+		for member in ship.crew:
+			if member.dead:
+				continue
+			if is_nan(member.health) or member.health <= 0.0 or member.health > member.max_health + 0.01:
+				_bug(run, "crew health out of range", "%s on %s: %.1f of %.1f after %s" % [member.name, who, member.health, member.max_health, after_event])
+			if member.home != ship:
+				_bug(run, "crew whose home is another ship", "%s listed on %s" % [member.name, who])
+			if member.ship != ship and not run.squad.has(member.ship):
+				_bug(run, "crew left aboard a ship that is not in the squad", "%s of %s is on %s" % [member.name, who, member.ship.name if member.ship else "nothing"])
+			if member.mind_ticks > 0 or member.crossing or member.in_suit or member.regrowing:
+				_bug(run, "a fight's flag left on a crew member", "%s of %s: mind=%d crossing=%s in_suit=%s regrowing=%s" % [member.name, who, member.mind_ticks, member.crossing, member.in_suit, member.regrowing])
+	for cluster in run.galaxy.clusters:
+		for people in [cluster.settled, cluster.on_road]:
+			for race in people:
+				if float(people[race]) < 0.0 or is_nan(float(people[race])):
+					_bug(run, "people below zero", "%s: %s %s" % [cluster.name, race, str(people[race])])
+	if run.vector_at >= 0 and VectorHunt.at_large(run) and run.galaxy.is_swallowed(run.vector_at):
+		_bug(run, "the Vector Frame waits in a swallowed cluster", run.galaxy.clusters[run.vector_at].name)
+	if run.has_all_tech() and not run.tech_goal:
+		_bug(run, "all tech aboard without the search", "")
+	# Save, load and save again: the same run
+	if run.jumps % 10 == 0 and run.jumps != _checked_at and not run.living_ships().is_empty():
+		_checked_at = run.jumps
+		var first := JSON.stringify(run.to_save(), "", true)
+		var again := RunState.from_data(JSON.parse_string(first))
+		var second := JSON.stringify(again.to_save(), "", true)
+		if first != second:
+			_bug(run, "a save does not load back the same", _first_difference(JSON.parse_string(first), JSON.parse_string(second), "save"))
+		# and the loaded run meets the same thing next
+		if again.rng.state != run.rng.state:
+			_bug(run, "the loaded run's dice differ", "state %d saved, %d loaded" % [run.rng.state, again.rng.state])
+
+
+## Where two saves first differ, as a path into them.
+func _first_difference(a: Variant, b: Variant, path: String) -> String:
+	if typeof(a) != typeof(b):
+		return "%s: %s against %s" % [path, str(a).left(60), str(b).left(60)]
+	if a is Dictionary:
+		for key in a:
+			if not b.has(key):
+				return "%s.%s is missing after loading" % [path, key]
+			var inner := _first_difference(a[key], b[key], "%s.%s" % [path, key])
+			if inner != "":
+				return inner
+		for key in b:
+			if not a.has(key):
+				return "%s.%s appears after loading" % [path, key]
+		return ""
+	if a is Array:
+		if a.size() != b.size():
+			return "%s: %d entries against %d" % [path, a.size(), b.size()]
+		for index in a.size():
+			var inner := _first_difference(a[index], b[index], "%s[%d]" % [path, index])
+			if inner != "":
+				return inner
+		return ""
+	return "" if a == b else "%s: %s against %s" % [path, str(a).left(60), str(b).left(60)]
 
 
 ## With the drive in the hold: fitted to The Colony Ship at a refit yard by a player who has the Mawjig for it and

@@ -407,7 +407,7 @@ func to_save() -> Dictionary:
 	return {
 		"game": "Infall: Escape The Collapse", "version": 2, "seed": seed_value, "current": current, "jumps": jumps,
 		"mawjig": mawjig, "cargo": cargo.duplicate(), "tech": tech.duplicate(), "tech_goal": tech_goal, "alliance_goal": alliance_goal, "pledges": pledges.duplicate(), "vector": vector_to_save(), "preyed": preyed.duplicate(), "used_events": used_events.duplicate(), "stats": stats.duplicate(),
-		"difficulty": difficulty, "pending_fight": pending_fight, "next_contract_id": next_contract_id, "squad": ships, "galaxy": galaxy.to_save(), "rng_state": rng.state,
+		"difficulty": difficulty, "pending_fight": pending_fight, "next_contract_id": next_contract_id, "squad": ships, "galaxy": galaxy.to_save(), "rng_state": str(rng.state),      # as text: a save's numbers can't hold all 64 bits of it
 	}
 
 
@@ -455,7 +455,7 @@ static func from_data(data: Dictionary) -> RunState:
 	var run := RunState.new()
 	run.seed_value = int(data.seed)
 	run.rng.seed = run.seed_value
-	run.rng.state = int(data.get("rng_state", 0))
+	run.rng.state = String(data.get("rng_state", "0")).to_int() if data.get("rng_state", 0) is String else int(data.get("rng_state", 0))
 	run.current = int(data.current)
 	run.jumps = int(data.jumps)
 	run.mawjig = int(data.mawjig)
