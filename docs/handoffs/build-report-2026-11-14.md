@@ -350,9 +350,10 @@ save side by side, fights included, and fails if they ever differ.
 Compile, content, galaxy, mercenary, ship value, crew fight (15 checks now), fight, Vector Drive, the new save
 lockstep test and the new quit-mid-jump test pass. Input 27 of 27, co-op 22 of 22, the LAN run test passes.
 
-The chaos test was run on eight new seeds. It found the freeze above. Its other report was its own mistake: it
-counted a ship's whole weapon load against its first weapon system, where a ship may carry several (GDD 8L). That
-check is corrected.
+The chaos test was run on ten new seeds. It found the freeze above. Two other reports were its own mistakes, both
+corrected: it counted a ship's whole weapon load against its first weapon system, where a ship may carry several
+(GDD 8L); and its mouse wheel action could leave a wheel button held for good, after which no click reached any
+window.
 
 ## Not fixed
 
