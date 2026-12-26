@@ -33,3 +33,17 @@ Scout Frame, Survey Picket descriptive); a bomb on the Quiet Ledger (Senti "occa
    Struggling, Doomed, Border, Refugee, Occupied), giving who surrenders, who flees, who fights to the death (only doomed
    Senti) and how each opens a hail (a new `mood`). Each row cites its race profile point; Border, Refugee and Occupied
    are extrapolated where the profiles are silent.
+8. **S2–S9, every race by band range and cluster state** (Manager approved for tonight). Each race has a range table in
+   `godot-ships/<race>-band-ranges.md` (bands 1–3, 4–6, 6–8, GDD 5J, or the reason a hull stays in one range) and a
+   squads file in `godot-squads/<race>-squads.xml`:
+   - **Terran:** Outrider Picket and Long Patrol, Scrapper Junker, Sellsword Hireling and Veteran; 9 squads (15 with
+     the existing).
+   - **Mecha:** Wingman Frame, Lancer Frame; 6 squads.
+   - **Tentauri:** Bramble, Seedling, Thicket; 4 squads (one escorts other races' refugees).
+   - **Azurethea:** Dragonfly, Emperor Moth, Hive Carrier; 4 squads.
+   - **Senti:** Sounding Picket (lets the Senti appear from band 1), Curator; 4 squads.
+   - **Lykario:** two **new hulls**, the Whelp (bands 1–3) and the Den Ship (bands 6–8), no art yet; 4 squads.
+   - **Malphen:** Callus (a thick Polyp for bands 3–6); 4 squads.
+
+   Judgment calls: which states get which squad, and the Border, Occupied and Refugee behaviour where the race profiles
+   are silent. Names follow the naming themes (seeds, flying insects, growths) where a race has one.
