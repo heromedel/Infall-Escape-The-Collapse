@@ -66,18 +66,18 @@ Per race, measured against `production-goals.md` section 2 (the per-race set). S
 and squads; Lori for events; Eco prices each batch. Batches of one race at a time, Terran first since the player
 starts there.
 
-| Race | Ships now | Loadouts now | Wanted | Events now (about) | Wanted |
+| Race | Ships now | Loadouts now | Wanted | Events gated to the race | Wanted |
 |---|---|---|---|---|---|
-| Terran (GATOS) | 6 | 9 | 3 to 4 hulls with bands 1–3, 4–6, 6–8 loadouts each | 50 | 93 |
-| Mecha | 3 | 5 | same | 20 | 93 |
-| Tentauri | 3 | 4 | same | 12 | 93 |
-| Azurethea | 4 | 4 | same | 12 | 93 |
-| Senti-GPH | 2 | 2 | same | 15 | 93 |
-| Lykario | 1 | 2 | 2 more hulls | 10 | 93 |
-| Malphen | 3 | 4 | same | 12 | 93 |
+| Terran (GATOS) | 6 | 9 | 3 to 4 hulls with bands 1–3, 4–6, 6–8 loadouts each | 16 | 93 |
+| Mecha | 3 | 5 | same | 14 | 93 |
+| Senti-GPH | 2 | 2 | same | 10 | 93 |
+| Tentauri | 3 | 4 | same | 8 | 93 |
+| Azurethea | 4 | 4 | same | 8 | 93 |
+| Lykario | 1 | 2 | 2 more hulls | 7 | 93 |
+| Malphen | 3 | 4 | same | 5 | 93 |
 
-Event counts per race are read from the files' `races=` gating and are approximate; the shared pool (hazards,
-distress, items, neutral, core) is 57 of the 120 wanted. The per-race set also asks for 15 squads a race; the
+Event counts are the files' `races=` gating: 68 events name a race (18 of them "any" as well), 92 name none and
+serve as the shared pool, against 120 wanted there. So the race pools are the thinner side: about 70 of 650. The per-race set also asks for 15 squads a race; the
 build's one scaling squad per faction can stand until the state conduct of 3.3 exists, then each state gets its
 own squad rows.
 
