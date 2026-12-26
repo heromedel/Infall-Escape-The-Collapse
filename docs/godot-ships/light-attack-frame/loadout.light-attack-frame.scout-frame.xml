@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- A player starting ship (B3), Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's morning review.
+     A patch of an enemy design, given a player's hull (30, as the Outrider and every genre starting ship) and three crew. -->
+<!-- Mecha "Scout Frame": the battle-cross with its Hull Laser, plus an EVB Dock in the spare bay beside its airlock
+     (as the Breacher) and a laser battlesuit that pops the shield the Hull Laser needs gone. -->
+<loadout id="scout-frame" ship="light-attack-frame" name="Mecha Scout Frame" class="Scout Frame" inherit="patch" hull="30">
+	<description>A Mecha battle-cross fitted out to range ahead: a Hull Laser that guts ships, and a battlesuit to pop their shields first.</description>
+	<system id="evb-dock" tile="-2,-1" level="2" own_power="2" wall="north"/>
+	<suits>
+		<suit id="laser-battlesuit"/>
+	</suits>
+	<crew>
+		<member race="mecha" station="piloting"/>
+		<member race="mecha" station="weapons"/>
+		<member race="mecha" station="evb_dock"/>
+	</crew>
+</loadout>
