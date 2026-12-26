@@ -15,7 +15,7 @@ balance, onboarding and settings rows; sound, key art and event art stay out, as
 | Ships | 22 hulls, 30 loadouts (Terran 6, Azurethea 4, Malphen 3, Mecha 3, Tentauri 3, Senti 2, Lykario 1) | about 25 hulls, 80 loadouts |
 | Squads | 16, one scaling squad per faction plus pirates, scrappers, checkpoint, census, hunt and four finals | about 105, several per race and state |
 | Weapons | 57 (Terran 16, Senti 11, Mecha 8, Azurethea 6, Tentauri 6, Lykario 5, Malphen 5) | 64 |
-| Systems | 27, every GDD 8 system in play but the Senti battery (Backup Battery exists) | all |
+| Systems | 27, every GDD 8 system in play; the Senti battery is the Backup Battery | all |
 | Events | 159 in 13 files, 121 blue choices | about 770 |
 | Victories | the rim and the Last Fleet, Tech (one of each pair, a rival), Alliance (all seven), Vector Drive | Tech in full; the others heromedel keeps |
 | Multiplayer | server and clients, LAN by IP, split screen to six, assignments remembered | every section 4 setting |
@@ -39,7 +39,7 @@ it is; "Godot" alone means no other session is needed. Help rows go through the 
 
 1. **Weapon slots by system level and one system per mount** (GDD 8M; README, Not in this build yet). Godot;
    Ship Designs rechecks each ship's mounts once the rule is in.
-2. **The Senti system battery** (GDD 8; README). Godot; Eco prices it.
+2. ~~The Senti system battery~~ Corrected by Godot Version 2026-12-26: built as the Backup Battery system, on Senti ships since 2026-11-14. The README's "Not in this build yet" line is stale.
 3. **Vote and lock-in settings and player profiles** (GDD 4L, 4M; GV 4G; README). Godot.
 4. **Admiral transfer when the host quits** (GDD 4N, 4O; GV road map). Godot.
 5. **Turn Mode** (GDD 4I): not seen in the scripts. Godot, after 3.
@@ -185,3 +185,9 @@ Eco were already out, grouped by cluster state across races; the Manager added S
 loadouts by band range one race at a time, Terran first. For tonight, quest chains are built as linked events and
 the four new starting ships as Ai-Generated-Proposals for heromedel's morning review. Alliance and Vector Drive
 tuning and GDD 11C and 11D wait for heromedel.
+
+**Progress (Godot Version via the Manager, 2026-12-26 01:35 MST):** done tonight so far: the store held against the
+squad (doomed Senti store first, 2.7), hazards in the situation's roll, weapon slots by system level with mounts per
+system (2.1), Ship Designs' four new starting ships and the Thistledown, Eco's 30-hull minimum for starting ships.
+Next: Growth Organ on Continue (1.1), vote and lock-in (2.3), enemy captains using the newer systems (3.2), Eco's
+store stock table (E1).
