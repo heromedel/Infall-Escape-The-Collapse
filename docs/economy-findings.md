@@ -824,3 +824,16 @@ in the game, the bands 3–6 pairs are 1.3–1.9× and the three-ship late tiers
 light from band 4. Suggested order: Godot measures the set as it is; if bands 3–6 come out harder than now, make the
 pairs' second ship optional (count 0–1); the lone-squad swaps above (F24–F30) can go in now, since they only bring
 light tiers up to the game's scale.
+
+## F31. Revised starts and the neutral convoys (2026-12-26, for heromedel's review)
+
+Ship Designs applied F22–F30's suggestions (lone-ship swaps, Malphen Hunger, Tentauri Last Passage, the Junker in
+bands 2–3); the mid-band pairs wait for Godot's measurements. New on `Cloud-C-ShipDesign`, checked as in F22 and
+F24. All Ai-Generated-Proposal.
+
+- **Revised starts** (value / store price at 0.75×): Mecha Scout Frame 455.44 / 341.58 (Weapon Pod 3 and a TS-ST
+  Light Laser; now the dearest start); Azurethea Mayfly 349.04 / 261.78 (4 crew, Doors 1); Senti Survey Picket
+  378.41 / 283.81 (the 1L 02 P1). The other starts are as in F22. The spread is now 349–455 around the Outrider's
+  420, which is fine for a choice of starts.
+- **Neutral convoys (2):** with gunless transports paying nothing (F27), the escorts are Free Traders 377, 377–683,
+  493 and 615, and Exodus 305, 389, 464 and 562 by band, all near the game's scale (0.9–1.6×).
