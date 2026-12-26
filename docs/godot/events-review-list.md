@@ -47,8 +47,11 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
     Abandoned, and a follow-up. Three pay Mawjig, one gives crew (with an AAA), one gives a weapon.
 22. `events-states-20.xml`: 12 more GATOS events, for Struggling (hopeful), Doomed (blame and black paint),
     Border and Unclaimed. Three pay Mawjig, one gives crew.
+23. `events-states-21.xml`: 12 Mecha events for Doing Fine and Core (and 3 follow-ups), all with owners="mecha"
+    so they happen only in the Mecha's own space: territory, greed, contests and their core yards. Three pay
+    Mawjig, one gives crew.
 
-That makes 505 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 519 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you
