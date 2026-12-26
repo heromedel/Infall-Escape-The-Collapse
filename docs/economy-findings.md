@@ -463,7 +463,11 @@ what they find.
   against 1 in 16 for the older ones. Godot's reading: the older squads are too soft to matter to a good player;
   tonight's are about right for one and too hard early for an ordinary one; F39 would help the ordinary player and
   cost the good one nothing. It is a difficulty change, and heromedel judges difficulty by playing, so it waits for
-  him. F13 is changed to match whatever he decides.
+  him.
+- **Decided (heromedel, 2026-12-26, relayed by Infall: Manager):** an expert winning about a fifth of runs "is
+  decent"; the weaker bots may just play badly. Normal and Hard keep tonight's squads as they are, and **F13's scale
+  stands**: the older squads were the soft ones. F39's trim is not used on Normal or Hard; it marks which ships are
+  optional for Easy (F41 point 5).
 
 ## F14. Growing the squad, and prices Godot Version needed (2026-11-14)
 
@@ -1075,7 +1079,7 @@ expected of the mid-band pairs, and Waits rose because fights there cost more hu
 the genre than always losing at the end, but a quarter won is below the third Production aims for. The 59.0 left is
 from runs that died mid-run with Mawjig unspent, so the Abandoned weights stay.
 
-**Not merged, waiting for heromedel (Godot Version's ruling; bridge note at F13). The trim is on `Cloud-C-ShipDesign` (ed14ce6).**
+**Not used on Normal or Hard (heromedel, 2026-12-26; bridge note at F13). Kept to mark the optional ships for Easy (F41 point 5). The trim is on `Cloud-C-ShipDesign` (ed14ce6).**
 **Suggested (Ai-Generated-Proposal):** in bands 3–6, every fighting tier over about 1.6× the game's scale (transports
 not counted) makes its cheaper second ship optional (count 0–1). That keeps the pairs but meets half of them as a
 lone ship, about 1.3× on average:
@@ -1150,6 +1154,8 @@ hull, never with more starting Mawjig). All Ai-Generated-Proposal:
    Suggested: on Easy, a squad's optional ships are always left out. It is one rule, works whatever Godot rules on
    F39, and the more optional ships the squads have, the more Easy does. A setting: `Easy squads: Lone escorts >
    As Normal`.
+   **Proposed (heromedel, 2026-12-26: "maybe it should have the squad cut"), Easy only:** the ships F39's trim marks
+   as optional are left out on Easy. Recorded only; Godot builds it when heromedel says go.
 6. **The two squad scales** (being measured for the F13 bridge note): so far tonight's squads cost about twice the
    hull and crew a fight of the older ones in bands 1–6. Godot's ruling follows the full run.
 - **Revised starts, priced (2026-12-26):** Ship Designs applied point 4 with guns, crew and systems, no extra Mawjig.
