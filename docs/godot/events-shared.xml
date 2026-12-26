@@ -1,0 +1,301 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: the shared pool (Infall: Production's gap list L17 and L18,
+     measured against production-goals.md section 3): generic items, unclaimed clusters, generic abandoned clusters,
+     generic distress, and mercenaries met in Azurethea and Malphen space. Every text and every design choice is
+     Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     Mercenaries: GDD 7G's table says the Azurethea and the Malphen do not work as mercenaries, so none of these four
+     hires out an Azurethea or a Malphen ship. They are other mercenaries met in Azurethea and Malphen space, and the
+     Malphen ones are without words from the Malphen. Hiring uses the same pattern as content/events/neutral.xml. -->
+<events>
+	<!-- Generic items: derelicts, wrecks to convert to Mawjig, refuelling stations (section 3). -->
+	<event id="ITEMS_FUEL_DEPOT" title="An Unmanned Depot" kind="items" weight="1">
+		<text>An automated fuel depot is still running here, long after whoever built it stopped coming. Its converters are full of Mawjig, and its defence turret is still awake.</text>
+		<choice text="Take the Mawjig and outrun the turret.">
+			<outcome weight="2"><text>The turret tracks you the whole way in and the whole way out, but it misses. Your converters are full.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The turret doesn't miss.</text><hull amount="-5"/><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Shut the turret down first." requires="system:hacking">
+			<outcome><text>The turret goes to sleep. You take your time.</text><mawjig size="medium"/><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Leave it running."/>
+	</event>
+
+	<event id="ITEMS_TWO_WRECKS" title="Two Wrecks" kind="items" weight="1">
+		<text>Two ships destroyed each other here, not long ago. Neither crew lived to salvage the other.</text>
+		<choice text="Salvage both.">
+			<outcome><text>It takes a while, but between them the wrecks hold a weapon and plenty to convert.</text><weapon tier="low"/><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Read their logs first.">
+			<outcome><text>Their logs show what they were fighting over: a lane neither of them lived to use. You can use it now.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="ITEMS_SPACE_JUNK" title="Somebody's Junk" kind="items" weight="1.2">
+		<text>A cloud of junk drifts here, dumped by a passing freighter that had no more room for it. Most of it is worthless. Some of it isn't.</text>
+		<choice text="Sort through it.">
+			<outcome weight="3"><text>Your converters chew through the junk. It isn't much, but it's free.</text><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>Under the junk is a crate of spare plating, still sealed.</text><hull amount="6"/></outcome>
+		</choice>
+		<choice text="Let {crew} pick out the good parts." requires="crew:mecha">
+			<outcome><text>{crew} knows exactly what everything is and what it's worth. The good parts are worth an upgrade.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="ITEMS_DEAD_STATION" title="A Dead Station" kind="items" weight="1">
+		<text>A research station hangs in the dark, every light out. Its crew left it in good order: the airlocks shut, the systems powered down, a note on the main console.
+
+"Help yourself. We won't need it."</text>
+		<choice text="Help yourself.">
+			<outcome><text>You strip the station from end to end and convert it.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Search its labs.">
+			<outcome weight="2"><text>The labs hold a working weapon prototype.</text><weapon tier="mid"/></outcome>
+			<outcome weight="1"><text>The labs hold nothing but notes. Some of them are charts.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="ITEMS_LOST_CARGO" title="Lost Cargo" kind="items" weight="1">
+		<text>A cargo pod drifts alone, its beacon still calling for the ship that lost it. Nobody is coming.</text>
+		<choice text="Open it.">
+			<outcome weight="2"><text>Supplies. You convert what you can't use.</text><mawjig size="low"/><hull amount="3"/></outcome>
+			<outcome weight="1"><text>Someone else heard the beacon too.</text><mawjig size="low"/><fight/></outcome>
+		</choice>
+		<choice text="Scan the area before you go in." requires="system:sensors">
+			<outcome><text>Your sensors find a raider waiting near the pod, engines cold. You wait it out, then take the pod.</text><mawjig size="low"/><hull amount="3"/></outcome>
+		</choice>
+	</event>
+
+	<event id="ITEMS_COMET" title="A Rich Comet" kind="items" weight="0.8">
+		<text>A comet is passing through the cluster, its tail glittering with ice and dust. Your converters could make a lot of Mawjig from it, if you can keep pace with it.</text>
+		<choice text="Chase the comet.">
+			<outcome><text>Your engines strain to keep up, but your converters fill.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Let {crew} fly the chase." requires="crew:lykario">
+			<outcome><text>{crew} flies straight into the tail and stays there, laughing, until every converter in the squad is full.</text><mawjig size="high"/></outcome>
+		</choice>
+		<choice text="Let it pass."/>
+	</event>
+
+	<event id="ITEMS_MAWJIG_BUOY" title="A Fuel Buoy" kind="items" weight="0.8">
+		<text>An old fuel buoy, the kind patrols used to leave for stranded ships, is still holding a little Mawjig. A sign on it asks you to take only what you need.</text>
+		<choice text="Take only what you need.">
+			<outcome><text>You take enough for a jump and leave the rest.</text><mawjig size="tiny"/></outcome>
+		</choice>
+		<choice text="Take all of it.">
+			<outcome><text>You drain the buoy. Nobody will find anything here now.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Leave some of yours." requires="mawjig:1.21">
+			<outcome><text>You top up the buoy for whoever comes next. As you leave, a patrol that saw you do it sends its charts across.</text><mawjig amount="-1.21"/><reveal/></outcome>
+		</choice>
+	</event>
+
+	<!-- Neutral and unclaimed clusters, between regions (GDD 2K). -->
+	<event id="UNCLAIMED_SQUATTERS" title="Squatters" kind="neutral" states="Unclaimed" weight="1">
+		<text>A handful of families from no race in particular have settled a rock in this unclaimed cluster. They have no patrols and no friends. They hail you, hopeful.
+
+"Trade? Please? We don't get many visitors who don't shoot."</text>
+		<choice text="Trade with them." requires="mawjig:1.81">
+			<outcome><text>They don't have much, but they make it last. They patch your hulls and fill you in on the lanes nearby.</text><mawjig amount="-1.81"/><hull amount="6"/><reveal/></outcome>
+		</choice>
+		<choice text="Leave them some Mawjig." requires="mawjig:1.21">
+			<outcome><text>They try to refuse, then don't. One of their young ones asks to go with you and see the galaxy.</text><mawjig amount="-1.21"/><crew race="region"/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="UNCLAIMED_NO_ONES_LANE" title="No One's Lane" kind="neutral" states="Unclaimed" weight="1">
+		<text>No race claims this cluster, so no race patrols it. The lanes through it are quiet, and quiet in the wrong way. A beacon here warns, in every language it knows, that ships have gone missing.</text>
+		<choice text="Fly straight through.">
+			<outcome weight="2"><text>Nothing happens. You almost wish it had.</text></outcome>
+			<outcome weight="1"><text>Something was waiting.</text><fight/></outcome>
+		</choice>
+		<choice text="Search for the missing ships.">
+			<outcome weight="1"><text>You find them, stripped. Whoever did it left their own wreck behind too.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>You find them. You also find whoever took them.</text><fight then="UNCLAIMED_MISSING_FOUND"/></outcome>
+		</choice>
+		<choice text="Let {crew} sense what's out there." requires="crew:lykario">
+			<outcome><text>{crew}'s Animal Senses find Life Signs where nothing should be, and you know where not to go. On the way past, you find the missing ships, already stripped of everything but their charts.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="UNCLAIMED_MISSING_FOUND" title="The Missing Ships" kind="message">
+		<text>The raiders are gone. Their hideout is full of everything they took from the ships that went missing here.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/><weapon tier="low"/></outcome>
+		</choice>
+	</event>
+
+	<event id="UNCLAIMED_SURVEYOR" title="The Surveyor" kind="neutral" states="Unclaimed" weight="0.8">
+		<text>A lone surveyor is mapping this unclaimed cluster, hoping to sell the charts to whichever race claims it next. They hail you, delighted to have company.
+
+"Nobody comes out here. Want to buy the first copy?"</text>
+		<choice text="Buy the charts." requires="mawjig:1.81">
+			<outcome><text>The charts are good. Very good.</text><mawjig amount="-1.81"/><reveal/></outcome>
+		</choice>
+		<choice text="Trade your own charts for theirs.">
+			<outcome><text>They're thrilled. Charts for charts, and they throw in a little Mawjig for the ones they didn't have.</text><reveal/><mawjig size="tiny"/></outcome>
+		</choice>
+		<choice text="Wish them luck."/>
+	</event>
+
+	<event id="UNCLAIMED_BETWEEN" title="Between Borders" kind="items" states="Unclaimed" weight="0.8">
+		<text>Two races once fought over this cluster, and both gave up on it. The wreckage of their old war is still here, untouched, because neither side will admit it was theirs.</text>
+		<choice text="Salvage the old war.">
+			<outcome weight="2"><text>Old wrecks, but good ones.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
+			<outcome weight="1"><text>An old mine field wakes up as you go in.</text><hull amount="-5"/><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Scan for mines first." requires="system:sensors">
+			<outcome><text>Your sensors map the old mines. You salvage around them.</text><mawjig size="medium"/><weapon tier="low"/></outcome>
+		</choice>
+		<choice text="Leave the old war alone."/>
+	</event>
+
+	<!-- Generic abandoned clusters: derelicts, scavengers, pirates, Malphen moving in (GDD 2R). -->
+	<event id="ABANDONED_GROWTH_ARRIVING" title="Something Moving In" kind="items" states="Abandoned" weight="1">
+		<text>The colony here was abandoned, and something is moving into it. Pale growth is spreading across the empty docks, slowly, from one end of the station to the other.</text>
+		<choice text="Salvage the end it hasn't reached.">
+			<outcome weight="2"><text>You strip the clean end of the station before the growth gets there.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The growth reaches you first.</text><mawjig size="low"/><fight squad="malphen-growth"/></outcome>
+		</choice>
+		<choice text="Burn the growth out.">
+			<outcome><text>It fights back.</text><fight squad="malphen-growth" then="ABANDONED_GROWTH_BURNED"/></outcome>
+		</choice>
+		<choice text="Leave it to the growth."/>
+	</event>
+
+	<event id="ABANDONED_GROWTH_BURNED" title="Burned Out" kind="message">
+		<text>The growth is ash. The station is still yours to strip.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="ABANDONED_SCAVENGER_KING" title="The Scavenger King" kind="neutral" states="Abandoned" weight="1">
+		<text>A scavenger has claimed this whole abandoned cluster and calls themselves its king. Their kingdom is a field of wrecks and one very well armed ship.
+
+"Tribute, travellers. Or trade. The king is generous to those who trade."</text>
+		<choice text="Trade with the king." requires="mawjig:3.63">
+			<outcome><text>The king sells you the best thing in the kingdom.</text><mawjig amount="-3.63"/><weapon tier="mid"/></outcome>
+		</choice>
+		<choice text="Pay tribute." requires="mawjig:1.21">
+			<outcome><text>The king is pleased, and lets you salvage one wreck of your choice.</text><mawjig amount="-1.21"/><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Overthrow the king.">
+			<outcome><text>"Treason!"</text><fight squad="terran-scrappers" then="ABANDONED_KINGDOM_TAKEN"/></outcome>
+		</choice>
+	</event>
+
+	<event id="ABANDONED_KINGDOM_TAKEN" title="The Kingdom" kind="message">
+		<text>The king is gone. The kingdom is yours, for as long as you're here. You salvage as much of it as you can carry.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/><weapon tier="low"/></outcome>
+		</choice>
+	</event>
+
+	<event id="ABANDONED_LIGHTS_LEFT_ON" title="A Light Left On" kind="distress" states="Abandoned" weight="0.8">
+		<text>One window in an abandoned city is still lit. Someone stayed behind. When you hail, a very old voice answers.
+
+"They said I'd slow them down. They were right. Are you leaving? Could I come?"</text>
+		<choice text="Bring them aboard.">
+			<outcome><text>They come aboard slowly, with one bag. They turn out to know a great deal about ships.</text><crew race="region"/></outcome>
+		</choice>
+		<choice text="Leave them supplies." requires="mawjig:1.21">
+			<outcome><text>"Thank you. I'll be fine here." They send you their family's old charts.</text><mawjig amount="-1.21"/><reveal/></outcome>
+		</choice>
+		<choice text="Leave."/>
+	</event>
+
+	<!-- Generic distress: neutral or refugee ships of any race, traps (section 3). -->
+	<event id="DISTRESS_BURNING_LINER" title="A Burning Liner" kind="distress" weight="1">
+		<text>A passenger liner is on fire, and its lifepods won't launch. Its captain hails everyone in range. "Anyone! We need anyone!"</text>
+		<choice text="Dock and take passengers off.">
+			<outcome><text>The fire reaches your docking arm before you're done, but you get them out. One of them, a pilot, stays aboard.</text><hull amount="-4"/><crew race="region"/></outcome>
+		</choice>
+		<choice text="Teleport passengers off." requires="system:crew-teleporter">
+			<outcome><text>You pull them off a few at a time, until the liner's captain comes across last. They join your crew.</text><crew race="region"/></outcome>
+		</choice>
+		<choice text="Let {crew} smother the fire." requires="crew:azurethea">
+			<outcome><text>{crew} goes across and starves the fire of the air it needs, room by room. The liner is saved, and its captain pays everything they have.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="You can't risk it."/>
+	</event>
+
+	<event id="DISTRESS_TOO_GOOD" title="Too Good to Be True" kind="distress" weight="0.8">
+		<text>A distress call: a freighter, engines dead, hold full, crew begging anyone to take the cargo off their hands before raiders come for it.</text>
+		<choice text="Take the cargo.">
+			<outcome weight="1"><text>It's real. They're grateful, and the cargo is good.</text><mawjig size="medium"/></outcome>
+			<outcome weight="2"><text>It isn't. The freighter's engines come to life, and so do its guns.</text><fight squad="terran-pirates"/></outcome>
+		</choice>
+		<choice text="Scan the freighter first." requires="system:sensors">
+			<outcome><text>Its engines aren't dead. Its guns are warm. You pull back before the trap can close.</text></outcome>
+		</choice>
+		<choice text="Let {crew} sense its crew." requires="crew:lykario">
+			<outcome><text>{crew} says there are far more Life Signs aboard than a freighter needs. You hit them before they hit you.</text><fight squad="terran-pirates" first_strike="squad"/></outcome>
+		</choice>
+		<choice text="Ignore it."/>
+	</event>
+
+	<!-- Mercenaries met in Azurethea and Malphen space (GDD 7G: neither race hires out). -->
+	<event id="MERCENARY_GARDEN_GUARD" title="The Garden's Guard" kind="neutral" races="azurethea" states="Struggling,Doomed,Border" bands="2-8" weight="0.8" unique="yes">
+		<text>The Azurethea here have hired a Lykario pack to guard their lanes, because they will not hire themselves out to anyone. The pack is bored. Its captain hails you.
+
+"These butterflies pay, but they never let us hunt. You'd let us hunt. Pay us more and we're yours."</text>
+		<choice text="Hire them away." requires="hire:9.66">
+			<outcome><text>The pack leaves its post with a happy howl. The Azurethea say nothing, but you can feel them watching.</text><mawjig amount="-9.66" by_band="yes"/><ship design="packrunner" contract="3" pay="9.66" by_band="yes"/></outcome>
+		</choice>
+		<choice text="Tell them to keep their word.">
+			<outcome><text>"Hunters keep their word," the captain grumbles. The Azurethea hear it, and send you something for it.</text><weapon tier="low" race="azurethea"/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="MERCENARY_WARDEN_HIRED" title="Hired Against You" kind="hostile" races="azurethea" states="Doomed,At War" bands="2-8" weight="0.8">
+		<text>A mercenary frame drops out of a jump in Azurethea space and hails you, cheerful. "Nothing personal. The Azurethea hired me to keep armed ships out, and you're armed."</text>
+		<choice text="Fight it.">
+			<outcome><text>"Thought so."</text><fight squad="mecha-light-attack"/></outcome>
+		</choice>
+		<choice text="Outbid the Azurethea." requires="hire:12.11">
+			<outcome><text>"Now that's personal." The frame switches sides and falls in with your squad. Somewhere, an Azurethea warden is very disappointed.</text><mawjig amount="-12.11" by_band="yes"/><ship design="light-attack-frame" contract="3" pay="12.11" by_band="yes"/></outcome>
+		</choice>
+		<choice text="Power down your weapons.">
+			<outcome><text>"Huh. Not armed any more, then." The frame lets you pass, and logs it as a win.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="MERCENARY_BURNERS" title="The Burners" kind="neutral" races="malphen" bands="2-8" weight="0.8" unique="yes">
+		<text>A mercenary crew is working its way along the Malphen edge, burning growth for a bounty paid by the clusters next door. Their captain hails you, tired and scorched.
+
+"It never stops growing. We could use another ship. You could use the bounty."</text>
+		<choice text="Hire them to fly with you." requires="hire:6.05">
+			<outcome><text>They're glad to be done with the edge for a while. Their scrapper falls in at the back of your squad.</text><mawjig amount="-6.05" by_band="yes"/><ship design="pirate-scrapper" contract="4" pay="6.05" by_band="yes"/></outcome>
+		</choice>
+		<choice text="Burn growth with them for the bounty.">
+			<outcome><text>The growth doesn't burn quietly.</text><fight squad="malphen-growth" then="MERCENARY_BURNERS_PAID"/></outcome>
+		</choice>
+		<choice text="Leave them to it."/>
+	</event>
+
+	<event id="MERCENARY_BURNERS_PAID" title="The Bounty" kind="message">
+		<text>The burners split the bounty with you, fair and square, and wish you luck. "Don't come back to the edge if you can help it."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<event id="MERCENARY_THE_FOLLOWER" title="Followed" kind="neutral" races="malphen" bands="3-8" weight="0.6" unique="yes">
+		<text>A small Malphen growth has been following your squad since you entered its space. It keeps its distance. Every time you leave a wreck behind, it stops to feed, then catches up again.
+
+A mercenary who's flown here before hails you. "It'll follow you out if you let it. Some crews say it fights for whoever feeds it. I wouldn't."</text>
+		<choice text="Burn it before it grows.">
+			<outcome><text>It doesn't run.</text><fight squad="malphen-growth"/></outcome>
+		</choice>
+		<choice text="Hire the mercenary to deal with it." requires="hire:6.05">
+			<outcome><text>"Done, and I'll stay on for a while if you're paying." The mercenary burns the growth and falls in with your squad.</text><mawjig amount="-6.05" by_band="yes"/><ship design="pirate-scrapper" contract="3" pay="6.05" by_band="yes"/></outcome>
+		</choice>
+		<choice text="Turn it away with your gland." requires="system:pheromone-gland,lymph-gland">
+			<outcome><text>Your gland's scent reaches the growth. It stops, turns, and drifts back into the dark.</text></outcome>
+		</choice>
+		<choice text="Leave it be."/>
+	</event>
+</events>
