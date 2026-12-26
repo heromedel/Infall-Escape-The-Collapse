@@ -88,8 +88,9 @@ Specific holes before the counts:
 2. **Blue choices for every race's crew and tech** (Goal C): 121 exist; a pass so each race's trait and each
    race system appears in at least three events. Lori with Ship Designs' system list.
 3. **Convoys and neutral squads** (Goal B): none. Ship Designs.
-4. **Mercenary events for every race** (GDD 7G): Lykario, Mecha, Tentauri, Senti and Terran exist; Azurethea and
-   Malphen do not. Lori.
+4. ~~Mercenary events for every race~~ Corrected by Lori 2026-12-26: GDD 7G's table says the Azurethea and Malphen
+   are not hireable, so the five mercenary races are complete. Lori's four new mercenary events are other races'
+   mercenaries met in Azurethea and Malphen space, flagged for heromedel.
 5. **Items needing a second opinion**, still open: two weapon systems on the Hijacker and Burr (now possible under
    8L), the Polyp's growth organ growing crew, ship values from parts, the growth organ's placeholder price, 15 crew
    damage a hull point, mercenary prices, and the event reward mix (Eco: 17 low, 6 medium, 2 high, 4 tiny against
@@ -148,7 +149,7 @@ builds from; Eco prices every Ship Designs batch before it goes in.
 | L6–L15 | Tentauri, Azurethea, Senti-GPH, Lykario, Malphen: two batches each, Doing Fine then the other states | 12 each |
 | L16 | Shared pool: hazards to 2 per hazard (6 more), the 8 collapse distance texts (2B), nothing texts to 6 | 12 |
 | L17 | Shared pool: generic distress and items to the section 3 counts | 12 |
-| L18 | Shared pool: neutral and unclaimed clusters, generic abandoned, Azurethea and Malphen mercenaries | 12 |
+| L18 | Shared pool: neutral and unclaimed clusters, generic abandoned; mercenaries met in Azurethea and Malphen space are other races' (7G) | 12 |
 | L19 | Quest chains: 6 generic chains (section 3) and 3 per race, once heromedel says what a quest chain is in Infall (not in the GDD yet; Godot Version's list names them) | 6 chains first |
 | L20 | Store texts: 4 per race per state where the stock changes (with Eco's E1) | as E1 needs |
 
@@ -191,3 +192,8 @@ squad (doomed Senti store first, 2.7), hazards in the situation's roll, weapon s
 system (2.1), Ship Designs' four new starting ships and the Thistledown, Eco's 30-hull minimum for starting ships.
 Next: Growth Organ on Continue (1.1), vote and lock-in (2.3), enemy captains using the newer systems (3.2), Eco's
 store stock table (E1).
+
+**Progress (Manager, 2026-12-26, about 01:50 MST):** Lori 140 state, hazard and chain events, 32 store texts, 23 blue
+choices and 24 shared events (`docs/godot/events-shared.xml` on Cloud-C-Lori); Ship Designs loadouts and squads by
+state for all seven races, neutral convoys and start unlocks; Eco findings F20 to F33. If those land, the event count
+goes from 159 to about 320 and the squads past 105 in one night.
