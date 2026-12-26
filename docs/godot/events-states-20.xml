@@ -1,0 +1,160 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: more GATOS events, for Struggling, Doomed, Border and
+     Unclaimed (Infall: Production's gap list). Every text and every design choice is Ai-Generated-Proposal
+     (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Terrans 1, 3, 4, 5, 7 and 8): a loose alliance of gangs and mercenaries.
+     Struggling, they stay hopeful and believe in coming together. Doomed, they turn aggressive and xenophobic,
+     blame others, and turn to theft, hijacking, stolen technology and piracy, and their ships take on darker
+     colours and scarier emblems. Their colony arms reach out from their core and are thinly patrolled.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, three pay Mawjig, one gives crew and none gives
+     a weapon. -->
+<events>
+	<!-- Struggling: hopeful, coming together -->
+	<event id="GATOS_STRUGGLING_PASS_THE_HAT" title="Pass the Hat" kind="neutral" races="terran" states="Struggling" weight="1.2">
+		<text>A struggling GATOS colony is pooling everything it has to fix its shield generator. Every ship that passes is asked to chip in. The colony's mayor hails you, cheerful. "Every little bit. We'll get there."</text>
+		<choice text="Chip in." requires="mawjig:1.21">
+			<outcome><text>The mayor reads your name out on the colony channel with everyone else's. The shield comes back on that evening. They send you their charts.</text><mawjig amount="-1.21"/><reveal/></outcome>
+		</choice>
+		<choice text="Lend them your engineers.">
+			<outcome><text>Your engineers spend a day inside the generator with theirs. It works when they're done, and they come back knowing it inside out.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="Wish them luck.">
+			<outcome><text>"Thanks! We'll get there." You think they might.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_STRUGGLING_THE_RALLY" title="The Rally" kind="neutral" races="terran" states="Struggling" weight="1">
+		<text>A GATOS captain is broadcasting on every channel, calling ships together into one big convoy. "Alone we're prey. Together we're a fleet! Who's in?" A crowd of battered haulers has already answered.</text>
+		<choice text="Join the convoy for a while.">
+			<outcome weight="2"><text>Nobody attacks a convoy this big. At the far side the captain pays every ship that came, you included.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>Somebody attacks a convoy this big.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Lead the convoy's guns.">
+			<outcome><text>The captain gives you the front. You keep the haulers in line all the way across. Your crews learn a lot about flying with others.</text><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Go on alone.">
+			<outcome><text>"Suit yourself! Door's always open."</text></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_STRUGGLING_GOOD_NEWS" title="Good News Only" kind="neutral" races="terran" states="Struggling" weight="1">
+		<text>A small GATOS station broadcasts nothing but good news to the colony arm, to keep spirits up. Its host hails you. "Got any good news? Anything at all. People need it."</text>
+		<choice text="Tell them something true and good.">
+			<outcome><text>You find something. The host broadcasts it twice. Listeners all down the arm send in thanks, and some of them send charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Make something up.">
+			<outcome><text>The host broadcasts it gladly. You feel a little worse about it than you expected.</text></outcome>
+		</choice>
+		<choice text="Let {crew} send a record." requires="crew:senti">
+			<outcome><text>{crew} sends the station a record of every kind thing your squad has seen on the road. The host reads it all, and the station sends you charts from its listeners.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<!-- Doomed: blame, theft, darker colours -->
+	<event id="GATOS_DOOMED_BLAME" title="Blame" kind="neutral" races="terran" states="Doomed" weight="1">
+		<text>A doomed GATOS patrol, painted black, stops your squad. Its captain has decided the aliens are to blame for everything. "You've got aliens aboard. Hand them over, or we take them."</text>
+		<choice text="Refuse.">
+			<outcome><text>"Then we take them."</text><fight squad="gatos-holdouts"/></outcome>
+		</choice>
+		<choice text="Pay them to look the other way." requires="mawjig:2.42">
+			<outcome><text>The captain takes the Mawjig and looks the other way, as if nothing was ever said.</text><mawjig amount="-2.42"/></outcome>
+		</choice>
+		<choice text="Change your crew records." requires="system:hacking">
+			<outcome><text>The patrol scans you and finds a crew made entirely of GATOS. The captain waves you on, disappointed.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_DOOMED_NEW_EMBLEM" title="A Scarier Emblem" kind="neutral" races="terran" states="Doomed" weight="1">
+		<text>A GATOS hauler crew have just painted their ship black, with a skull on the side. They hail you, trying very hard to sound frightening. "This is a robbery! Hand over your... your everything!"</text>
+		<choice text="Laugh at them.">
+			<outcome weight="1"><text>They go quiet. Then they laugh too, a bit. "Yeah. Sorry. It's been a bad year." They send you their charts and go home.</text><reveal/></outcome>
+			<outcome weight="1"><text>They don't like being laughed at.</text><fight squad="terran-pirates"/></outcome>
+		</choice>
+		<choice text="Fight them.">
+			<outcome><text>They really are new at this.</text><fight squad="terran-pirates"/></outcome>
+		</choice>
+		<choice text="Give them a little something." requires="mawjig:1.21">
+			<outcome><text>They take it and leave, ashamed and grateful at once.</text><mawjig amount="-1.21"/></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_DOOMED_STOLEN_PARTS" title="Patched With Stolen Parts" kind="distress" races="terran" states="Doomed" weight="1">
+		<text>A doomed GATOS ship is falling apart. It was patched with parts stolen from three different races, and none of them fit. Its engineer hails you, tired of everything. "Help. Please. I just want something that works."</text>
+		<choice text="Help them fix it.">
+			<outcome><text>Your engineers pull the stolen parts out and patch the ship the old way. It holds. The engineer looks at your crews for a long time, then asks to come with you. "I'm done stealing."</text><crew race="terran"/></outcome>
+		</choice>
+		<choice text="Take the stolen parts off their hands.">
+			<outcome><text>The parts don't fit them. They fit you, after some work.</text><repair amount="4"/></outcome>
+		</choice>
+		<choice text="Leave them."/>
+	</event>
+
+	<!-- Border -->
+	<event id="GATOS_BORDER_MARKET" title="Both Sides of the Line" kind="neutral" races="terran" states="Border" weight="1">
+		<text>A GATOS trader has set up on the border and sells to both sides, cheerfully. "Business is business. What are you buying? What are you selling?"</text>
+		<choice text="Buy news of the other side." requires="mawjig:1.21">
+			<outcome><text>The trader knows a great deal about what's over the border, and tells you all of it.</text><mawjig amount="-1.21"/><reveal/></outcome>
+		</choice>
+		<choice text="Sell them your spare plating.">
+			<outcome><text>Your crews strip some plating off your hulls. The trader pays well for it. "Both sides want armour. Always."</text><hull amount="-2"/><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="GATOS_BORDER_NEIGHBOURS_WRECK" title="The Neighbour's Wreck" kind="distress" races="terran" states="Border" weight="1">
+		<text>A ship from over the border has crashed on the GATOS side. A GATOS patrol is on its way to strip it. Its survivors hail you, frightened. They know what the patrol will do with them.</text>
+		<choice text="Get the survivors out before the patrol arrives.">
+			<outcome weight="2"><text>You get them out and across the border with time to spare. In thanks, their engineers show yours a trick from their own technology.</text><upgrade/></outcome>
+			<outcome weight="1"><text>The patrol arrives early.</text><fight squad="gatos-border"/></outcome>
+		</choice>
+		<choice text="Talk the patrol out of it.">
+			<outcome weight="1"><text>The patrol captain listens, grumbles and lets the survivors go. They send you their charts.</text><reveal/></outcome>
+			<outcome weight="1"><text>"Whose side are you on?"</text><fight squad="gatos-border"/></outcome>
+		</choice>
+		<choice text="It's not your business."/>
+	</event>
+
+	<event id="GATOS_BORDER_WATCHTOWER" title="The Watchtower" kind="neutral" races="terran" states="Border" weight="1">
+		<text>A GATOS watchtower on the border has been short of crew for weeks. Its captain hails you, red-eyed. "Lend me a few hands for one shift? I haven't slept in three days."</text>
+		<choice text="Take a shift.">
+			<outcome weight="2"><text>The shift is quiet. Your crews learn how to watch a border, and the captain sleeps for the first time in days.</text><xp skill="combat" amount="25"/></outcome>
+			<outcome weight="1"><text>The shift isn't quiet.</text><fight/></outcome>
+		</choice>
+		<choice text="Let {crew} watch for them." requires="crew:lykario">
+			<outcome><text>{crew}'s Animal Senses pick up every Life Sign along the border. Nothing gets past them. The captain sleeps, and wakes up very grateful. They send you their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="You can't spare anyone."/>
+	</event>
+
+	<!-- Unclaimed: out past the colony arms -->
+	<event id="GATOS_UNCLAIMED_PROSPECTOR" title="The Claim" kind="neutral" races="terran,any" states="Unclaimed" weight="1">
+		<text>A GATOS prospector has staked a claim on a rich rock in this empty cluster. They hail you, proud. "Mine, fair and square. Want to witness it? Makes it official."</text>
+		<choice text="Witness the claim.">
+			<outcome weight="2"><text>You put your name on the claim. The prospector is delighted, and sends you their survey of the cluster.</text><reveal/></outcome>
+			<outcome weight="1"><text>Claim jumpers arrive just as you finish.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Jump the claim yourself.">
+			<outcome weight="1"><text>The prospector can't stop you. You strip the rock and leave them nothing.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The prospector has friends.</text><fight squad="gatos-mercenaries"/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="GATOS_UNCLAIMED_FRESH_START" title="A Fresh Start" kind="neutral" races="terran,any" states="Unclaimed" weight="1">
+		<text>A GATOS colony ship is heading out past the end of the colony arm, into empty space, to start again. Its captain hails you, cheerful. "Somewhere the collapse won't get to for a while. Any idea where that is?"</text>
+		<choice text="Give them your charts.">
+			<outcome><text>The captain studies them for a long time. "That way, then." Before they go, they share their own charts of the arm.</text><reveal/></outcome>
+		</choice>
+		<choice text="Tell them there's nowhere.">
+			<outcome><text>"Then we'll find somewhere for a while." They go anyway.</text></outcome>
+		</choice>
+		<choice text="Escort them to the edge of the cluster.">
+			<outcome weight="2"><text>Nothing bothers you. At the edge, the colony ship's crew wave you off. Your pilots learned a lot from flying beside something so slow.</text><xp skill="piloting" amount="25"/></outcome>
+			<outcome weight="1"><text>Something bothers you.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+	</event>
+
+	<event id="NOTHING_GATOS_UNCLAIMED" title="Pirate Radio" kind="nothing" races="terran,any" states="Unclaimed" weight="0.6">
+		<text>Out past the end of the colony arm, there is nothing but rocks and a pirate radio station playing old GATOS songs to nobody. Your crews hum along for a while.</text>
+	</event>
+</events>
