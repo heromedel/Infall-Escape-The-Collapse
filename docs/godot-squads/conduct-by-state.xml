@@ -1,0 +1,70 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- S1, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's morning review: squad conduct by race and
+     cluster state (GDD 2R), one table the game reads for every squad. A squad of that race, met in a cluster in that
+     state, uses this row instead of its own <conduct> numbers; its targets stay the squad's own. Fixed fights (the Last
+     Fleet, the Metastasis, the Vector Frame) keep their own conduct.
+     surrender_chance: % chance, once its hull falls to surrender_hull, that it offers to surrender.
+     escape_chance / escape_hull: the same for jumping away.
+     to_the_death: yes = never surrenders and never flees.
+     hail: the squad's hail set; mood: how it opens a hail (calm, wary, hostile, pleading, bargaining, curious, cold,
+     silent; new, for Infall: Lori's hail texts).
+     Each row's note gives its source in race-profiles.md (point numbers); Border, Refugee and Occupied rows
+     are extrapolated where the profile is silent. -->
+<conduct_by_state>
+	<race id="terran" hail="checkpoint">
+		<state name="Doing Fine" surrender_chance="45" surrender_hull="0.35" escape_chance="30" escape_hull="0.3" to_the_death="no" mood="calm"/>   <!-- they come together easily and keep their word (Lori's check; profile 1) -->
+		<state name="Struggling" surrender_chance="45" surrender_hull="0.35" escape_chance="30" escape_hull="0.3" to_the_death="no" mood="wary"/>   <!-- still come together easily (Lori's check) -->
+		<state name="Doomed" surrender_chance="15" surrender_hull="0.2" escape_chance="15" escape_hull="0.15" to_the_death="no" mood="hostile"/>   <!-- turn on outsiders; darker colours, scarier emblems (profile 1, Decided) -->
+		<state name="Border" surrender_chance="35" surrender_hull="0.3" escape_chance="20" escape_hull="0.2" to_the_death="no" mood="wary"/>   <!-- a front line: they hold -->
+		<state name="Refugee" surrender_chance="70" surrender_hull="0.5" escape_chance="60" escape_hull="0.5" to_the_death="no" mood="pleading"/>   <!-- fleeing; they surrender or run to save the transports -->
+		<state name="Occupied" surrender_chance="25" surrender_hull="0.3" escape_chance="30" escape_hull="0.25" to_the_death="no" mood="hostile"/>   <!-- as occupiers, sure of themselves; as resistance, desperate -->
+	</race>
+	<race id="mecha" hail="mecha">
+		<state name="Doing Fine" surrender_chance="20" surrender_hull="0.25" escape_chance="40" escape_hull="0.3" to_the_death="no" mood="hostile"/>   <!-- territorial and aggressive; accept surrender only if they profit and are hurt (profile 2) -->
+		<state name="Struggling" surrender_chance="35" surrender_hull="0.3" escape_chance="40" escape_hull="0.3" to_the_death="no" mood="bargaining"/>   <!-- more likely to agree to trades or surrenders they profit from (profile 3) -->
+		<state name="Doomed" surrender_chance="25" surrender_hull="0.3" escape_chance="30" escape_hull="0.25" to_the_death="no" mood="bargaining"/>   <!-- still want the appearance of an advantage; teamwork when survival depends on it (profile 4) -->
+		<state name="Border" surrender_chance="15" surrender_hull="0.2" escape_chance="30" escape_hull="0.25" to_the_death="no" mood="hostile"/>   <!-- border territories are in constant battle (profile 7) -->
+		<state name="Refugee" surrender_chance="40" surrender_hull="0.35" escape_chance="50" escape_hull="0.4" to_the_death="no" mood="bargaining"/>   <!-- not likely refugees unless desperate; then more likely raiders (profile 5) -->
+		<state name="Occupied" surrender_chance="15" surrender_hull="0.2" escape_chance="25" escape_hull="0.2" to_the_death="no" mood="hostile"/>   <!-- expanding into the path of least resistance (profile 8) -->
+	</race>
+	<race id="tentauri" hail="tentauri">
+		<state name="Doing Fine" surrender_chance="60" surrender_hull="0.4" escape_chance="70" escape_hull="0.4" to_the_death="no" mood="calm"/>   <!-- quiet and diplomatic; force their way in, not looking to destroy (profile 2) -->
+		<state name="Struggling" surrender_chance="65" surrender_hull="0.4" escape_chance="65" escape_hull="0.4" to_the_death="no" mood="calm"/>   <!-- willing to ally, joint operations (profile 3) -->
+		<state name="Doomed" surrender_chance="75" surrender_hull="0.45" escape_chance="60" escape_hull="0.4" to_the_death="no" mood="pleading"/>   <!-- highly cooperative, even with aggressive races (profile 4) -->
+		<state name="Border" surrender_chance="55" surrender_hull="0.4" escape_chance="70" escape_hull="0.4" to_the_death="no" mood="wary"/>   <!-- they trespass but avoid wars (profile 5) -->
+		<state name="Refugee" surrender_chance="70" surrender_hull="0.5" escape_chance="70" escape_hull="0.5" to_the_death="no" mood="calm"/>   <!-- escorting a convoy: they protect it, then leave (profile 5) -->
+		<state name="Occupied" surrender_chance="60" surrender_hull="0.4" escape_chance="70" escape_hull="0.4" to_the_death="no" mood="wary"/>   <!-- passing through -->
+	</race>
+	<race id="azurethea" hail="azurethea">
+		<state name="Doing Fine" surrender_chance="85" surrender_hull="0.6" escape_chance="50" escape_hull="0.4" to_the_death="no" mood="calm"/>   <!-- nearly pacifist; highly likely to accept or offer surrender (profile 2) -->
+		<state name="Struggling" surrender_chance="70" surrender_hull="0.5" escape_chance="45" escape_hull="0.4" to_the_death="no" mood="calm"/>   <!-- more cooperative, more interested in trade (profile 3) -->
+		<state name="Doomed" surrender_chance="40" surrender_hull="0.3" escape_chance="25" escape_hull="0.25" to_the_death="no" mood="hostile"/>   <!-- optimistic but aggressively defensive; vengeful against violent enemies (profile 4) -->
+		<state name="Border" surrender_chance="60" surrender_hull="0.45" escape_chance="40" escape_hull="0.35" to_the_death="no" mood="wary"/>   <!-- defending their veins -->
+		<state name="Refugee" surrender_chance="80" surrender_hull="0.55" escape_chance="60" escape_hull="0.5" to_the_death="no" mood="pleading"/>   <!-- become refugees willingly; decisive once in a war (profile 5) -->
+		<state name="Occupied" surrender_chance="50" surrender_hull="0.4" escape_chance="40" escape_hull="0.35" to_the_death="no" mood="hostile"/>   <!-- resisting an occupier -->
+	</race>
+	<race id="senti" hail="senti">
+		<state name="Doing Fine" surrender_chance="45" surrender_hull="0.35" escape_chance="30" escape_hull="0.3" to_the_death="no" mood="curious"/>   <!-- curious and logical; collecting knowledge (profile 2) -->
+		<state name="Struggling" surrender_chance="50" surrender_hull="0.35" escape_chance="35" escape_hull="0.3" to_the_death="no" mood="bargaining"/>   <!-- preserving data first; trade for records (profile 3) -->
+		<state name="Doomed" surrender_chance="0" surrender_hull="0.0" escape_chance="20" escape_hull="0.2" to_the_death="yes" mood="cold"/>   <!-- no qualms about killing living people (profile 4): they never surrender, and stored Senti come back -->
+		<state name="Border" surrender_chance="40" surrender_hull="0.3" escape_chance="30" escape_hull="0.25" to_the_death="no" mood="curious"/>   <!-- guarding relay stations (profile 7) -->
+		<state name="Refugee" surrender_chance="45" surrender_hull="0.35" escape_chance="50" escape_hull="0.35" to_the_death="no" mood="bargaining"/>   <!-- saving the archive before the people (profile 5) -->
+		<state name="Occupied" surrender_chance="30" surrender_hull="0.3" escape_chance="30" escape_hull="0.25" to_the_death="no" mood="cold"/>   <!-- resisting, or holding a station -->
+	</race>
+	<race id="lykario" hail="lykario">
+		<state name="Doing Fine" surrender_chance="20" surrender_hull="0.25" escape_chance="35" escape_hull="0.25" to_the_death="no" mood="hostile"/>   <!-- raid and attack seemingly for fun (profile 2) -->
+		<state name="Struggling" surrender_chance="30" surrender_hull="0.3" escape_chance="35" escape_hull="0.25" to_the_death="no" mood="bargaining"/>   <!-- in denial, but more willing to trade or join up (profile 3) -->
+		<state name="Doomed" surrender_chance="15" surrender_hull="0.2" escape_chance="25" escape_hull="0.2" to_the_death="no" mood="hostile"/>   <!-- oddly vicious but optimistic; they keep going (profile 4) -->
+		<state name="Border" surrender_chance="20" surrender_hull="0.25" escape_chance="35" escape_hull="0.25" to_the_death="no" mood="hostile"/>   <!-- small, independent clusters that even attack each other (profile 8) -->
+		<state name="Refugee" surrender_chance="15" surrender_hull="0.2" escape_chance="35" escape_hull="0.25" to_the_death="no" mood="hostile"/>   <!-- they don't flee: doomed bands follow refugee convoys (profile 5) -->
+		<state name="Occupied" surrender_chance="20" surrender_hull="0.25" escape_chance="40" escape_hull="0.3" to_the_death="no" mood="hostile"/>   <!-- hunting in someone else's space -->
+	</race>
+	<race id="malphen" hail="malphen">
+		<state name="Doing Fine" surrender_chance="40" surrender_hull="0.35" escape_chance="30" escape_hull="0.25" to_the_death="no" mood="silent"/>   <!-- patient; rarely attack ships that keep their distance; can be paid in matter (profile 2) -->
+		<state name="Struggling" surrender_chance="30" surrender_hull="0.3" escape_chance="25" escape_hull="0.2" to_the_death="no" mood="silent"/>   <!-- hungry: accept surrender only as matter (profile 3) -->
+		<state name="Doomed" surrender_chance="20" surrender_hull="0.25" escape_chance="20" escape_hull="0.2" to_the_death="no" mood="silent"/>   <!-- launch crew at ships they can take; jettison debris when cornered (profile 4) -->
+		<state name="Border" surrender_chance="30" surrender_hull="0.3" escape_chance="25" escape_hull="0.2" to_the_death="no" mood="silent"/>   <!-- growing into neighbouring clusters (profile 8) -->
+		<state name="Refugee" surrender_chance="20" surrender_hull="0.25" escape_chance="25" escape_hull="0.2" to_the_death="no" mood="silent"/>   <!-- they never become refugees; a growth following a convoy to eat it (profile 5) -->
+		<state name="Occupied" surrender_chance="25" surrender_hull="0.3" escape_chance="25" escape_hull="0.2" to_the_death="no" mood="silent"/>   <!-- overgrowing an Abandoned or occupied cluster -->
+	</race>
+</conduct_by_state>
