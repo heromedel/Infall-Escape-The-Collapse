@@ -268,6 +268,18 @@ func event_text(def: EventDef) -> String:
 	return def.text
 
 
+## The race of the people an event means by "the region's": the cluster's own, except that the Malphen don't speak
+## and no crew takes one in (race profiles, Malphen 1 and 5), so in their space it is whoever is on the road there,
+## else Terrans.
+func _people_here() -> String:
+	var cluster := run.cluster()
+	var race: String = cluster.race if cluster.race != "" else "terran"
+	if race == "malphen":
+		var passing := String(cluster.get("refugees", ""))
+		race = passing if passing != "" and passing != "malphen" else "terran"
+	return race
+
+
 ## The text with placeholders filled: {crew} a crew member who fits the choice, {race} the cluster's race.
 func fill_text(text: String, crew_name: String = "") -> String:
 	var cluster := run.cluster()
@@ -487,7 +499,7 @@ func _apply(tag: String, attrs: Dictionary, result: Dictionary) -> void:
 			if race_id == "refugees":      # one of the people on the road here
 				race_id = String(run.cluster().get("refugees", ""))
 			if race_id == "" or race_id == "region":
-				race_id = run.cluster().race if run.cluster().race != "" else "terran"
+				race_id = _people_here()
 			for copy in int(attrs.get("count", "1")):
 				var ship := _ship_with_room(Library.race(race_id))
 				if ship == null:

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: Azurethea events for Doing Fine and Core (Infall:
+     Production's gap list). Every text and every design choice is Ai-Generated-Proposal (2026-12-26), for
+     heromedel's review.
+     Lore followed (race profiles, Azurethea 1, 2, 6, 7, 8 and 9): butterfly-like and nearly pacifist when doing
+     fine, quick to offer or accept surrender, and mainly interested in exploration. A little isolationist about
+     their technology and about letting others aboard. Thin veins of clusters with exploration outposts at the tips.
+     They make breathable air wherever they are, are fragile, and can survive briefly outside a ship without a suit,
+     but can't use EVA suits.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, three pay Mawjig, one gives crew and none gives
+     a weapon. -->
+<events>
+	<event id="AZURETHEA_FINE_NOT_ABOARD" title="Not Aboard" kind="neutral" races="azurethea" states="Doing Fine,Core" weight="1.2">
+		<text>An Azurethea outpost answers your hail politely, and refuses to let you dock. Instead, one of them opens a hatch and steps straight out into space, wings spread, no suit at all, to talk to you through your window.</text>
+		<choice text="Talk through the window.">
+			<outcome><text>They can't stay out long. In the time they have, they tell you which lanes nearby are safe, and go back in shivering.</text><reveal/></outcome>
+		</choice>
+		<choice text="Send someone out in a suit to meet them." requires="system:eva-dock,evb-dock">
+			<outcome><text>Your crew member and the Azurethea talk for a while, floating between the two ships. The Azurethea is so charmed that the outpost lets your crews rest beside it while you repair.</text><repair amount="4"/></outcome>
+		</choice>
+		<choice text="Invite them aboard your ship instead.">
+			<outcome weight="1"><text>They come aboard, curious, and fill your bridge with fresh air while they look at everything. They leave you their charts.</text><reveal/></outcome>
+			<outcome weight="1"><text>"Thank you, no." They go back inside, and the outpost stays shut.</text></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="AZURETHEA_FINE_TIP_OF_THE_VEIN" title="The Tip of the Vein" kind="neutral" races="azurethea" states="Doing Fine" weight="1">
+		<text>At the tip of an Azurethea vein, an exploration outpost is about to send its explorers into the next cluster, which nobody has charted. Its keeper hails you.
+
+"You have guns. We do not like to use ours. Would you look first?"</text>
+		<choice text="Scout the cluster for them.">
+			<outcome weight="2"><text>The cluster is empty and beautiful. The keeper thanks you, and pays you for the first charts of it.</text><mawjig size="low"/><reveal/></outcome>
+			<outcome weight="1"><text>The cluster isn't empty.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Scan it from here." requires="system:sensors">
+			<outcome><text>Your sensors chart the next cluster without your squad going near it. The keeper is delighted, and pays for the charts.</text><mawjig size="low"/><reveal/></outcome>
+		</choice>
+		<choice text="Tell them to go and look themselves.">
+			<outcome><text>"Yes. That is what explorers do." They go, a little hurt.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_FINE_GROWN_NOT_SOLD" title="Grown, Not Sold" kind="neutral" races="azurethea" states="Doing Fine,Core" weight="1">
+		<text>An Azurethea yard is growing a new system inside a ship's living hull. It is like nothing you've seen. When you ask about it, the grower folds their wings.
+
+"We do not share how it is done. Forgive us."</text>
+		<choice text="Ask anyway.">
+			<outcome><text>"Forgive us." They say it again, kindly, and nothing else.</text></outcome>
+		</choice>
+		<choice text="Offer your own designs in exchange.">
+			<outcome weight="1"><text>The grower thinks about it for a long time. Then they tune one of your systems, a little, without saying how.</text><upgrade/></outcome>
+			<outcome weight="1"><text>"Your designs are very interesting. No." They send you their charts as an apology.</text><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} ask, one of their own." requires="crew:azurethea">
+			<outcome><text>{crew} and the grower talk softly for a long time. Afterwards the grower tunes one of your systems the way only the Azurethea can.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Leave them to their work."/>
+	</event>
+
+	<event id="AZURETHEA_FINE_LONE_MOTH" title="Curious" kind="neutral" races="azurethea" states="Doing Fine" weight="1">
+		<text>A lone Azurethea explorer has been circling your squad for an hour, its wings catching the light. When you finally hail it, it answers at once.
+
+"I have never seen ships like yours. May I look?"</text>
+		<choice text="Let them look.">
+			<outcome><text>The explorer flies slowly around every ship in your squad, then hails again. "Your hulls are hurt. May I?" Their tenders patch what they can.</text><repair amount="3"/></outcome>
+		</choice>
+		<choice text="Tell them to keep their distance.">
+			<outcome><text>"Of course. Forgive me." The explorer flies off at once, and doesn't look back.</text></outcome>
+		</choice>
+		<choice text="Let {crew} show them around." requires="crew:azurethea">
+			<outcome><text>{crew} shows the explorer everything, ship by ship. Before it leaves, the explorer gives you every chart it carries.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_FINE_AIR_FOR_SALE" title="Fresh Air" kind="neutral" races="azurethea" states="Doing Fine,Core" weight="1">
+		<text>An Azurethea outpost sells fresh air to passing ships. A battered GATOS hauler is docked beside it, its life support failing, and its captain is trying to haggle with nothing to haggle with.</text>
+		<choice text="Pay for the hauler's air." requires="mawjig:1.21">
+			<outcome><text>The Azurethea fill the hauler with air, and its captain can't stop thanking you. They send you their charts before they go.</text><mawjig amount="-1.21"/><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} go across and make it for them." requires="crew:azurethea">
+			<outcome><text>{crew} crosses to the hauler and stands in each room until the air is sweet. The outpost's keepers watch without a word. The hauler's captain sends you their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="It's not your problem."/>
+	</event>
+
+	<event id="AZURETHEA_FINE_EASY_PREY" title="Easy Prey" kind="distress" races="azurethea" states="Doing Fine" weight="1">
+		<text>Raiders know the Azurethea surrender easily. One raider ship has an Azurethea explorer pinned against a rock, and the explorer has already surrendered. The raiders are taking their time looting it.</text>
+		<choice text="Drive the raiders off.">
+			<outcome><text>The raiders didn't expect anyone to fight for it.</text><fight squad="terran-raiders" then="AZURETHEA_FINE_EXPLORER_FREED"/></outcome>
+		</choice>
+		<choice text="Pay the raiders to leave it alone." requires="mawjig:2.42">
+			<outcome><text>The raiders take the Mawjig and go. The explorer sends you their charts, shaking.</text><mawjig amount="-2.42"/><reveal/></outcome>
+		</choice>
+		<choice text="Leave them to it."/>
+	</event>
+
+	<event id="AZURETHEA_FINE_EXPLORER_FREED" title="Someone Fought for Me" kind="message">
+		<text>The raiders are gone. The explorer hails you, voice small.
+
+"Nobody has ever fought for me. I surrendered so fast. I would like to see how it is done. Will you take me with you?"</text>
+		<choice text="Continue...">
+			<outcome><crew race="azurethea"/></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_CORE_HATCHING" title="Hatching" kind="neutral" races="azurethea" states="Core" weight="1">
+		<text>Deep in Azurethea space, a garden ship is growing new ships, and one is hatching. Its wings unfold slowly, wet and bright. The garden's keepers ask you, very politely, not to come any closer.</text>
+		<choice text="Keep your distance and watch.">
+			<outcome><text>It takes hours. When the new ship flies at last, the keepers thank you for your patience, and send their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Fly a little closer.">
+			<outcome weight="1"><text>The newborn ship sees you first, and decides you are its mother. It follows you for most of the cluster before your pilots manage to lead it home.</text><xp skill="piloting" amount="25"/></outcome>
+			<outcome weight="1"><text>The keepers fold their wings and ask you to leave. You do.</text></outcome>
+		</choice>
+		<choice text="Leave them in peace."/>
+	</event>
+
+	<event id="AZURETHEA_FINE_SPORE_TEST" title="The Spore Test" kind="neutral" races="azurethea" states="Doing Fine,Core" weight="1">
+		<text>Azurethea growers have a new spore weapon. It doesn't damage anything. It only puts systems to sleep for a while. They need to test it on a willing ship, and they will pay.</text>
+		<choice text="Let them test it on you.">
+			<outcome weight="2"><text>Your systems go quiet one by one, then wake up an hour later, a little confused. The growers pay well.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The spores put a few of your crew to sleep as well. They wake up with headaches. The growers pay well, and apologise more.</text><crew_hurt amount="10"/><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Let them test it on a sealed room." requires="system:medbay">
+			<outcome><text>You seal your Medbay and let them fill it. The spores do exactly what they promised, and your medics watch every moment of it. The growers pay well.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Of course. It is a strange thing to ask." They wait for the next ship.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_FINE_OUTSIDE" title="Outside" kind="distress" races="azurethea" states="Doing Fine" weight="1">
+		<text>Two Azurethea skiffs collided and are drifting apart. One of the pilots is floating between them, wings spread, no suit. The Azurethea can live outside a ship for a little while. Not for long.</text>
+		<choice text="Send a suited crew member out to catch them." requires="system:eva-dock,evb-dock">
+			<outcome><text>Your crew member catches the pilot and brings them aboard, cold but alive. Both skiffs send you their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Teleport them aboard." requires="system:crew-teleporter">
+			<outcome><text>The pilot appears on your bridge, shivering, and fills it with fresh air out of sheer relief. Both skiffs send you their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Nudge one of the skiffs back toward them.">
+			<outcome weight="2"><text>Your pilot nudges the nearest skiff into reach, very gently. The pilot climbs back in. Both skiffs send you their charts.</text><reveal/></outcome>
+			<outcome weight="1"><text>The nudge is not quite gentle enough. The pilot gets back in, but the skiff scrapes your hull on the way.</text><hull amount="-2"/></outcome>
+		</choice>
+		<choice text="There's nothing you can do."/>
+	</event>
+
+	<event id="AZURETHEA_FINE_A_MISTAKE" title="A Mistake" kind="neutral" races="azurethea" states="Doing Fine" weight="1">
+		<text>A lone Azurethea moth fires a stinger at your squad, hits one of your hulls, and immediately hails you, horrified.
+
+"Forgive us! We thought you were raiders. We surrender. Please, take this for your hull."</text>
+		<choice text="Accept their apology, and the payment.">
+			<outcome><text>They send the Mawjig across and fly off as fast as their wings will carry them.</text><hull amount="-2"/><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Accept their apology, and nothing else.">
+			<outcome><text>"You are kind." Before they go, their tenders patch your hull better than it was before they shot it.</text><repair amount="3"/></outcome>
+		</choice>
+		<choice text="Refuse their surrender.">
+			<outcome><text>They have nowhere to run.</text><hull amount="-2"/><fight squad="azurethea-lone-moth"/></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_FINE_HAVENT_HEARD" title="They Haven't Heard" kind="neutral" races="azurethea" states="Doing Fine" weight="1">
+		<text>A group of Azurethea explorers hails you, cheerful. They have been out at the tips of the veins so long that they ask you for news. They haven't heard about the collapse.</text>
+		<choice text="Tell them.">
+			<outcome><text>They go very quiet. Then they thank you and turn for home. They send you every chart they made on the way out. "We will not need them now."</text><reveal/></outcome>
+		</choice>
+		<choice text="Tell them nothing has changed.">
+			<outcome><text>"Wonderful!" They fly on, deeper into the dark, happy. You watch them go.</text></outcome>
+		</choice>
+		<choice text="Let {crew} tell them gently." requires="crew:azurethea">
+			<outcome><text>{crew} tells them gently, one of their own. They stay on the channel together until the explorers are ready to turn for home. They send their charts, and their thanks.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="NOTHING_AZURETHEA_CORE" title="Blue on Blue" kind="nothing" races="azurethea" states="Core" weight="0.6" after_collapse="yes">
+		<text>Along the heart of the Azurethea vein, ships hang in long rows with their lights on, blue on blue, wings slowly opening and closing. Nobody is going anywhere. Nobody is afraid yet. It is the quietest place you have ever flown through.</text>
+	</event>
+</events>

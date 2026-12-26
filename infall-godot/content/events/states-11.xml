@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: Tentauri events for Doing Fine and Core (Infall: Production's
+     gap list). Every text and every design choice is Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Tentauri 1, 2, 6, 7, 8 and 9): two to a ship, speaking in step. Doing fine, they
+     are quiet and diplomatic, but force their way into any place they want to go without looking to destroy anyone.
+     Their regions are few, far apart, heavily shielded and calm. They specialise in shields and defence, their ships
+     are prismatic and named after seeds, and each of them can work multiple stations at once.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, two pay Mawjig, one gives crew and none gives a
+     weapon. -->
+<events>
+	<event id="TENTAURI_CORE_INSIDE_THE_SHIELD" title="Inside the Shield" kind="neutral" races="tentauri" states="Core" weight="1.2">
+		<text>The Tentauri region's great shield lets you in and closes behind you. Inside, everything is calm. A pair of Tentauri envoys pulls alongside, and two voices hail you, in step.
+
+"Welcome. Why are you here?"</text>
+		<choice text="Tell them the truth.">
+			<outcome><text>They listen to all of it. "Then rest here, a while, before you go on." Nothing touches your ships while you do.</text><repair amount="4"/></outcome>
+		</choice>
+		<choice text="Tell them you're only passing through.">
+			<outcome weight="2"><text>"Then pass." They escort you to the far side of the shield, politely, and no further.</text></outcome>
+			<outcome weight="1"><text>"You are not only passing through." They don't say how they know. They see you out of the region, firmly, and one of your hulls scrapes the shield on the way.</text><hull amount="-2"/></outcome>
+		</choice>
+		<choice text="Let {crew} answer for you." requires="crew:tentauri">
+			<outcome><text>{crew} speaks with the envoys in step, the way only Tentauri can. The envoys tune your shields before you leave, the way they tune their own.</text><upgrade/></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_FINE_FAR_APART" title="Far Apart" kind="neutral" races="tentauri" states="Doing Fine" weight="1">
+		<text>Two Tentauri are setting out to start a new region, far from this one, as the Tentauri always have. They hail you, in step.
+
+"We are going further than anyone has gone from here. Do you have charts of the far lanes?"</text>
+		<choice text="Sell them your charts.">
+			<outcome><text>They copy every chart you have and pay for each one. "We will name a cluster after you," they say, and you can't tell whether they are joking.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Give them your charts.">
+			<outcome><text>"Then take ours. We will not need them where we are going." Their charts cover every lane this side of the region.</text><reveal/></outcome>
+		</choice>
+		<choice text="Wish them well.">
+			<outcome><text>"We will be well. We always are." Their seedpod drifts out of the shield, slowly, toward nowhere in particular.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_FINE_EXCUSE_US" title="Excuse Us" kind="neutral" races="tentauri" states="Doing Fine,Core" weight="1">
+		<text>Your squad is holding position in a narrow lane. A line of Tentauri ships comes up behind you, and two voices hail you, in step.
+
+"Excuse us. We would like to pass. We would like to pass now."</text>
+		<choice text="Move aside.">
+			<outcome><text>"Thank you." They pass you one by one, their prismatic hulls catching the light. Not one of them looks back.</text></outcome>
+		</choice>
+		<choice text="Tell them to go around.">
+			<outcome weight="1"><text>They go around, slowly, pointedly, and take most of an hour about it.</text></outcome>
+			<outcome weight="1"><text>"No." They raise their shields and come through anyway.</text><fight squad="tentauri-envoys"/></outcome>
+		</choice>
+		<choice text="Let {crew} ask where they're going." requires="crew:tentauri">
+			<outcome><text>{crew} asks, in step with them. The answer is long and complicated. At the end of it, they send you their charts, and pass.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_FINE_FIRST_FLIGHT" title="First Flight" kind="neutral" races="tentauri" states="Doing Fine" weight="1">
+		<text>A brand new Tentauri seedpod is making its first flight outside the shield. Its pair hail you, in step, and a little too fast.
+
+"We have never been outside. Will you fly beside us, as far as the next cluster?"</text>
+		<choice text="Fly beside them.">
+			<outcome weight="2"><text>The flight is quiet. The pair spend most of it showing your crews how they hold their shield. It is a good shield.</text><xp skill="shields" amount="25"/></outcome>
+			<outcome weight="1"><text>The flight is not quiet.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Tell them to go back inside.">
+			<outcome><text>"Yes. Perhaps. Not yet." They go on alone, slowly.</text></outcome>
+		</choice>
+		<choice text="Let {crew} fly with them." requires="crew:tentauri">
+			<outcome><text>{crew} crosses to the seedpod for the flight, and the three of them speak in step the whole way. {crew} comes back better at holding a shield.</text><xp skill="shields" amount="25"/></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_FINE_TWO_THINGS" title="Two Things at Once" kind="neutral" races="tentauri" states="Doing Fine,Core" weight="1">
+		<text>A Tentauri pair runs a school for other races' crews, teaching them to work two stations at once. "It is not easy for you," they admit, in step. "But you can learn a little."</text>
+		<choice text="Pay for lessons." requires="mawjig:1.81">
+			<outcome><text>Your crews come back a day later with headaches and better hands on their engines.</text><mawjig amount="-1.81"/><xp skill="engines" amount="25"/></outcome>
+		</choice>
+		<choice text="Send {crew} to help teach." requires="crew:tentauri">
+			<outcome><text>{crew} teaches all day, working four stations at once to show how. The school sends your crews home with free lessons in return.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="TENTAURI_FINE_SHIELD_TEST" title="The Shield Test" kind="neutral" races="tentauri" states="Doing Fine,Core" weight="1">
+		<text>Tentauri engineers have grown a new shield and want to test it against real weapons fire. They hail you, in step.
+
+"Please shoot at us. As hard as you can. We will pay you for it."</text>
+		<choice text="Fire everything you have.">
+			<outcome weight="2"><text>The shield holds against everything. The engineers are delighted, and pay you exactly what they promised.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The shield doesn't hold, but nobody is hurt. "Useful," the engineers say, in step. They pay you anyway.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Test it against your Shield Projector." requires="system:shield-projector">
+			<outcome><text>Your layers and their shield grind against each other for an hour. Both sides learn a great deal, and the engineers tune your projector before you leave.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Understandable. Shooting at people is rude." They wait for the next ship.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_FINE_TOO_FAR" title="Too Far" kind="distress" races="tentauri" states="Doing Fine" weight="1">
+		<text>A Tentauri Pappus scout rode further than its drive could bring it back, and now it drifts with a dead drive in a quiet corner of the cluster. Two voices are calling, in step, very faintly. Raiders have heard them too.</text>
+		<choice text="Get there before the raiders do.">
+			<outcome><text>You get there at the same time as the raiders.</text><fight squad="terran-raiders" then="TENTAURI_FINE_PAPPUS_SAVED"/></outcome>
+		</choice>
+		<choice text="Restart its drive from your Backup Battery." requires="system:backup-battery">
+			<outcome><text>You dump your battery's charge into the scout's drive before the raiders arrive. It lights. The Pappus floats home, and its pair send you their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave them to it."/>
+	</event>
+
+	<event id="TENTAURI_FINE_PAPPUS_SAVED" title="Two Voices" kind="message">
+		<text>The raiders are gone. The Pappus's drive is beyond saving. Its pair hail you, in step, and calmer now.
+
+"Our ship has carried us as far as it can. Will you carry us further? We can work four stations each."</text>
+		<choice text="Continue...">
+			<outcome><crew race="tentauri"/><crew race="tentauri"/></outcome>
+		</choice>
+	</event>
+
+	<event id="NOTHING_TENTAURI_CORE" title="The Calm" kind="nothing" races="tentauri" states="Core" weight="0.6" after_collapse="yes">
+		<text>Inside the Tentauri region nothing moves fast. Prismatic ships drift between calm rocks, two by two, under a shield that glows faintly against the dark. Nobody hails you. Nobody needs to. For a little while your crews forget what is coming.</text>
+	</event>
+
+	<event id="TENTAURI_FINE_WITNESS" title="Witness" kind="neutral" races="tentauri" states="Doing Fine" weight="1">
+		<text>A Tentauri pair is talking two other patrols out of a fight over a rock neither of them needs. They hail you, in step. "Please stay and watch. People behave better when someone is watching."</text>
+		<choice text="Stay and watch.">
+			<outcome weight="2"><text>It takes a long time, but it works. Both patrols leave, sulking. The Tentauri send you their charts for your patience.</text><reveal/></outcome>
+			<outcome weight="1"><text>It doesn't work. One of the patrols decides you're on the other side.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Let {crew} record every word." requires="crew:senti">
+			<outcome><text>{crew} announces that everything said is being recorded. Both patrols suddenly become very reasonable. The Tentauri thank you in step, and send their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave them to it.">
+			<outcome><text>"Of course." They go back to talking. You hear later that it worked anyway.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_FINE_MOTHER_OF_PEARL" title="Mother of Pearl" kind="neutral" races="tentauri" states="Doing Fine,Core" weight="1">
+		<text>Your pilot swerves at the last moment. A Tentauri seedpod was right in front of you, its hull mottled exactly like the nebula behind it. Two voices hail you, in step, very offended.</text>
+		<choice text="Apologise.">
+			<outcome><text>"Accepted. You could not have seen us. Most people can't." They send their charts so it won't happen again.</text><reveal/></outcome>
+		</choice>
+		<choice text="Tell them to make their ship easier to see.">
+			<outcome><text>A long silence. "No." They drift off, and blend into the nebula again almost at once.</text></outcome>
+		</choice>
+		<choice text="Ask how they do it.">
+			<outcome weight="1"><text>"We don't know. It grows that way." They seem pleased that you asked.</text></outcome>
+			<outcome weight="1"><text>You lean in too close to look. The seedpod shifts, and one of your hulls scrapes it. Nobody is pleased now.</text><hull amount="-2"/></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_CORE_THE_QUIET_ASK" title="The Quiet Ask" kind="neutral" races="tentauri" states="Core" weight="1">
+		<text>Two Tentauri envoys meet you inside the region and ask, in step, very politely, that you leave by the far lane and not the near one. They don't say why.</text>
+		<choice text="Leave by the far lane.">
+			<outcome><text>"Thank you." The far lane is long. The envoys send their charts of it, to make the trip shorter.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave by the near lane anyway.">
+			<outcome><text>The envoys don't argue. They raise their shields across the lane instead, and wait for you to change your mind.</text><fight squad="tentauri-envoys"/></outcome>
+		</choice>
+		<choice text="Cloak and see what's down the near lane." requires="system:cloaking">
+			<outcome><text>Down the near lane, a new seedpod vault is growing, still soft and unshielded. You leave it alone and go out the far way. Nobody ever knows you saw it.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="TENTAURI_FINE_ONE_VOICE" title="One Voice" kind="distress" races="tentauri" states="Doing Fine,Core" weight="1">
+		<text>A single voice hails you from a Tentauri seedpod. Not two in step. One.
+
+"My other is gone. I cannot fly this ship alone the way we flew it together. Please help me get home."</text>
+		<choice text="Escort them home.">
+			<outcome weight="2"><text>You fly beside them all the way to their region. At the shield they thank you, alone, and send you every chart they and their other ever made.</text><reveal/></outcome>
+			<outcome weight="1"><text>Raiders find a slow seedpod and an escort.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Let {crew} fly the seedpod with them." requires="crew:tentauri">
+			<outcome><text>{crew} crosses to the seedpod and speaks with them, in step, all the way home. At the shield they part. {crew} comes back very quiet, and better at everything they do.</text><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+</events>

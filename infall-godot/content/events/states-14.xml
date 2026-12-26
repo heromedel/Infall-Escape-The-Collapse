@@ -1,0 +1,167 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: GATOS events for Doing Fine and Core (Infall: Production's
+     gap list). Every text and every design choice is Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Terrans 1, 2, 5, 6, 7 and 9): the GATOS are a loose alliance of gangs and
+     mercenaries, not a federation. Doing fine, they are accepted by others and interested in trade and other
+     cultures. They take in refugees of any race. Their core worlds are busy trade hubs with patrols that keep
+     pirates down. Ships look rugged and lived-in. Weapons carry a designation and a nickname. Terrans learn fast.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, three pay Mawjig, one gives crew and none gives
+     a weapon. -->
+<events>
+	<event id="GATOS_FINE_ROUTINE_PATROL" title="Routine Patrol" kind="neutral" races="terran" states="Doing Fine,Core" weight="1.2">
+		<text>A GATOS patrol pulls alongside. Its captain sounds bored. "Routine check. Who are you, where are you going and are you planning to cause any trouble?"</text>
+		<choice text="Answer honestly.">
+			<outcome><text>"Running from the collapse. Join the club." The captain waves you through, and sends you the patrol's notes on which lanes nearby have pirates in them.</text><reveal/></outcome>
+		</choice>
+		<choice text="Tell them it's none of their business.">
+			<outcome weight="2"><text>"Fair enough. Everyone's got something." The captain lets you go.</text></outcome>
+			<outcome weight="1"><text>"Wrong answer." The patrol's guns come up.</text><fight squad="gatos-patrol"/></outcome>
+		</choice>
+		<choice text="Run.">
+			<outcome><text>Nothing makes a bored patrol more interested than a ship that runs.</text><fight squad="gatos-patrol"/></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_FINE_WHOSE_TURF" title="Whose Turf" kind="neutral" races="terran" states="Doing Fine" weight="1">
+		<text>Two GATOS mercenary gangs are arguing on an open channel about which of them gets to escort traders through this cluster. Both of them see you at once. "You! Who's the better crew?"</text>
+		<choice text="Pick the louder gang.">
+			<outcome weight="2"><text>The louder gang cheers. Their gunners show yours a trick or two for holding a shield under fire. The other gang leaves, muttering.</text><xp skill="shields" amount="25"/></outcome>
+			<outcome weight="1"><text>The other gang doesn't leave.</text><fight squad="gatos-mercenaries"/></outcome>
+		</choice>
+		<choice text="Pick the quieter gang.">
+			<outcome><text>The quieter gang is surprised and pleased. They send you their charts of the cluster, as quietly as they do everything else.</text><reveal/></outcome>
+		</choice>
+		<choice text="Tell them to split it.">
+			<outcome><text>A long silence. "That's... actually fair." They split the cluster down the middle, and both gangs ignore you after that.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_FINE_BOUNTY_BOARD" title="The Bounty Board" kind="neutral" races="terran" states="Doing Fine,Core" weight="1">
+		<text>A GATOS trade hub has a bounty board, and one name is at the top of it in red: a pirate crew that has been picking off haulers in the colony arm. The hub's master hails you. "You look like you can shoot. Interested?"</text>
+		<choice text="Take the bounty.">
+			<outcome><text>The pirates are exactly where the board said they would be.</text><fight squad="terran-pirates" then="GATOS_FINE_BOUNTY_PAID"/></outcome>
+		</choice>
+		<choice text="Ask where the pirates were last seen." requires="system:sensors">
+			<outcome><text>The hub master sends you everything they have. Your sensors pick out the pirates' hiding place, and a few other things worth knowing.</text><reveal/></outcome>
+		</choice>
+		<choice text="Not interested."/>
+	</event>
+
+	<event id="GATOS_FINE_BOUNTY_PAID" title="Paid in Full" kind="message">
+		<text>The hub master crosses the pirates' name off the board in front of you, and pays out. "Pleasure doing business. Come back when there's a new name."</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="high"/></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_FINE_ROOM_FOR_EVERYONE" title="Room for Everyone" kind="neutral" races="terran" states="Doing Fine,Core" weight="1">
+		<text>A GATOS station is taking in refugees of every race that comes. It has more people than food. Its keeper hails you, tired but cheerful.
+
+"We'll manage. We always do. If you've got anything to spare, though."</text>
+		<choice text="Give them what you can spare." requires="mawjig:1.81">
+			<outcome><text>The keeper thanks you on an open channel. One of the refugees, a Lykario who has been pacing the docks for days, asks to come with you. "I can't sit still here. Let me hunt with you."</text><mawjig amount="-1.81"/><crew race="lykario"/></outcome>
+		</choice>
+		<choice text="Help them with repairs instead.">
+			<outcome><text>Your crews spend a day fixing the station's life support. They come back tired, and a little better at it.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="You can't spare anything."/>
+	</event>
+
+	<event id="GATOS_FINE_NICKNAME" title="What's It Called" kind="neutral" races="terran" states="Doing Fine" weight="1">
+		<text>A GATOS gunsmith has built a new gun and can't think of a nickname for it. Every GATOS gun needs one. "Gat 4.2 is just the designation. Nobody calls a gun Gat 4.2. Help me out."</text>
+		<choice text="Let your gunners name it.">
+			<outcome><text>Your gunners argue about it for an hour, then fire it at a rock to decide. They settle on a name nobody can say in polite company. The gunsmith loves it, and your gunners come away knowing it inside out.</text><xp skill="weapons" amount="25"/></outcome>
+		</choice>
+		<choice text="Let {crew} give it a Lykario name." requires="crew:lykario">
+			<outcome><text>"Bite," {crew} says at once. The gunsmith thinks it's perfect, and tunes one of your weapons in thanks.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Tell them you're no good with names.">
+			<outcome><text>"Nobody is. That's the problem." The gunsmith waves you off.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_FINE_THE_FAIR" title="The Fair" kind="neutral" races="terran" states="Doing Fine,Core" weight="1">
+		<text>A GATOS hub is holding a fair. Every race that trades here has a stall: Senti selling records, Azurethea selling air, Lykario selling things they probably stole. The music is loud. Nobody is talking about the collapse.</text>
+		<choice text="Buy your crews a good meal." requires="mawjig:1.21">
+			<outcome><text>For one evening, your crews forget everything. They come back rested.</text><mawjig amount="-1.21"/><repair amount="3"/></outcome>
+		</choice>
+		<choice text="Let {crew} trade stories at the Senti stall." requires="crew:senti">
+			<outcome><text>{crew} trades your squad's story for a stack of records. Most of them are charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Walk around and listen.">
+			<outcome><text>Your crews pick up rumours at every stall. One or two of them might even be true.</text><reveal/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="GATOS_FINE_EASY_MONEY" title="Easy Money" kind="neutral" races="terran" states="Doing Fine" weight="1">
+		<text>A GATOS hauler captain hails you. "My escort quit. I need guns along for one run, two clusters over. Easy money. Probably."</text>
+		<choice text="Take the job.">
+			<outcome weight="2"><text>Nothing happens all the way there. The captain pays you, cheerfully. "Told you. Easy."</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>Not easy.</text><fight squad="terran-raiders" first_strike="squad"/></outcome>
+		</choice>
+		<choice text="Ask why the escort quit.">
+			<outcome><text>"No reason." A long pause. "Pirates. Big ones." You decline. The captain sighs, and sends you the pirates' last position as a kind of apology.</text><reveal/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<event id="GATOS_FINE_FLIGHT_SCHOOL" title="Quick Study" kind="neutral" races="terran" states="Doing Fine,Core" weight="1">
+		<text>A GATOS flight school is running drills through an asteroid field. The GATOS learn fast, and their instructors push hard. One of them hails you. "Want to run the course? Your pilots look like they need it."</text>
+		<choice text="Run the course.">
+			<outcome weight="2"><text>Your pilots finish the course with the instructors yelling at them the whole way. They come out much better.</text><xp skill="piloting" amount="25"/></outcome>
+			<outcome weight="1"><text>Your pilots finish the course. Your hull doesn't, quite. They come out much better anyway.</text><hull amount="-2"/><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Watch the students instead.">
+			<outcome><text>You watch for an hour. One of the students hits a rock on every pass. Your pilots feel much better about themselves.</text></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Suit yourself. Collapse won't wait for you to get good."</text></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_CORE_CLEAN_PAPERS" title="Clean Papers" kind="neutral" races="terran" states="Core" weight="1">
+		<text>To reach the heart of the GATOS core you have to pass a customs station. It wants to scan your squad and charge you a docking fee. The queue is long.</text>
+		<choice text="Pay the fee and wait in the queue." requires="mawjig:1.21">
+			<outcome><text>It takes hours, but your papers come back clean. The customs officer even recommends a good repair yard on the far side.</text><mawjig amount="-1.21"/><repair amount="4"/></outcome>
+		</choice>
+		<choice text="Make your papers say you've already paid." requires="system:hacking">
+			<outcome weight="2"><text>The customs station waves you straight through. Nobody notices a thing.</text></outcome>
+			<outcome weight="1"><text>Somebody notices.</text><fight squad="gatos-patrol"/></outcome>
+		</choice>
+		<choice text="Go around the station.">
+			<outcome><text>The long way round is through an old debris field. It scrapes your hulls the whole way.</text><hull amount="-3"/></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_FINE_SALVAGE_RIGHTS" title="Salvage Rights" kind="items" races="terran" states="Doing Fine" weight="1">
+		<text>You find a wreck at the same time as a GATOS salvage crew. Their captain hails you, friendly but firm. "Salvage rights are ours by GATOS law. You're welcome to help, though. Fair share for fair work."</text>
+		<choice text="Help them strip it.">
+			<outcome><text>It's honest work. The captain splits the haul exactly as promised.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Claim it yourself.">
+			<outcome><text>"Wrong answer." The salvage crew has friends.</text><fight squad="gatos-mercenaries"/></outcome>
+		</choice>
+		<choice text="Leave it to them.">
+			<outcome><text>"Decent of you." The captain sends you the location of a second wreck they won't have time for.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_CORE_NOT_HERE" title="Not Here" kind="neutral" races="terran" states="Core" weight="1">
+		<text>In the GATOS core, life goes on as if the collapse were somebody else's problem. A trader laughs when you mention it. "Out at the rim, maybe. Not here. The core's always been here."</text>
+		<choice text="Show them your charts of the collapse.">
+			<outcome weight="1"><text>The trader goes quiet. Then they start packing. Before they go, they give you every chart of the core they have. "I won't be needing them."</text><reveal/></outcome>
+			<outcome weight="1"><text>"Doctored," the trader says, and laughs again. Nothing you say changes their mind.</text></outcome>
+		</choice>
+		<choice text="Let them believe it.">
+			<outcome><text>It's a nice thing to believe. You let them have it.</text></outcome>
+		</choice>
+		<choice text="Warn the hub's patrol instead.">
+			<outcome><text>The patrol captain listens to all of it. "I'll pass it up the line." You can tell that nobody will.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="NOTHING_GATOS_CORE" title="The Hub" kind="nothing" races="terran" states="Core" weight="0.6" after_collapse="yes">
+		<text>The GATOS core is as busy as it has ever been. Haulers queue at the trade hubs. Patrols drift lazily between them. Every ship is a little different from the last, patched and painted by whichever gang flies it. Nobody here looks worried.</text>
+	</event>
+</events>

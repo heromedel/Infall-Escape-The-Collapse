@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: Lykario events for Doing Fine and Core (Infall: Production's
+     gap list). Every text and every design choice is Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Lykario 2, 5, 6, 8 and 9): doing fine, the Lykario raid others seemingly for fun
+     and join anyone for a joint hunt. They live in small, independent dens that even attack each other, take in
+     anyone who proves useful on a hunt, and use stolen tech, crew teleporters and cloaking, leaving their ships on
+     autopilot while they board. Animal Senses sense Life Signs and are never explained.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, three pay Mawjig, one gives a crew member and
+     none gives a weapon. -->
+<events>
+	<event id="LYKARIO_FINE_TAG" title="Tag" kind="neutral" races="lykario" states="Doing Fine,Core" weight="1.2">
+		<text>Three Lykario teleport onto your bridge, grab the nearest thing that isn't bolted down and teleport out again, howling with laughter. Their ship hails you a moment later.
+
+"Tag! Come and get it back!"</text>
+		<choice text="Chase them.">
+			<outcome weight="2"><text>You catch them three rocks over. They give it back the moment your guns come on, still laughing. "Fast! Again some time?"</text><xp skill="piloting" amount="25"/></outcome>
+			<outcome weight="1"><text>You catch them, and they decide the game isn't over.</text><fight squad="lykario-den-pack"/></outcome>
+		</choice>
+		<choice text="Let {crew} work out where they'll go next." requires="crew:lykario">
+			<outcome><text>{crew}'s Animal Senses pick their Life Signs out among the rocks. You are waiting for them when they get there. They are delighted, and give everything back.</text></outcome>
+		</choice>
+		<choice text="Let them keep it.">
+			<outcome><text>"Boring!" They jump away with it. It turns out it was worth something.</text><mawjig amount="-1.21"/></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_FINE_DEN_AGAINST_DEN" title="Den Against Den" kind="neutral" races="lykario" states="Doing Fine" weight="1">
+		<text>A Lykario packleader hails you, grinning. "The den two rocks over took our best trophy last week. We're taking it back, and whatever else they've got. Hunt with us. Equal shares."</text>
+		<choice text="Hunt with them.">
+			<outcome><text>The pack goes in first and fast. You follow.</text><fight squad="lykario-den-pack" then="LYKARIO_FINE_SHARES"/></outcome>
+		</choice>
+		<choice text="Warn the other den.">
+			<outcome weight="1"><text>The other den laughs at you. "We know. We took it so they'd come." They send you their charts for the warning anyway.</text><reveal/></outcome>
+			<outcome weight="1"><text>The first den hears about it.</text><fight squad="lykario-joint-hunt"/></outcome>
+		</choice>
+		<choice text="Stay out of it.">
+			<outcome><text>"Your loss!" The pack runs off to do it without you.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_FINE_SHARES" title="Equal Shares" kind="message">
+		<text>The other den surrenders, laughing as hard as the winners. The packleader splits the haul down the middle, exactly as promised, and howls about the hunt on every channel.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="high"/></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_FINE_ON_AUTOPILOT" title="On Autopilot" kind="neutral" races="lykario" states="Doing Fine,Core" weight="1">
+		<text>A Lykario ship is cruising past on autopilot, with nobody aboard. Its whole crew has teleported across to board somebody else's ship, two jumps over, and left theirs to fly itself.</text>
+		<choice text="Help yourself to its hold.">
+			<outcome weight="2"><text>The hold is full of what they stole last time. Now you've stolen it.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The crew teleport back while you're still in the hold.</text><fight squad="lykario-den-pack"/></outcome>
+		</choice>
+		<choice text="Switch its autopilot off." requires="system:hacking">
+			<outcome><text>You reach into the ship and turn its autopilot off. Two jumps over, a pack of boarders finds its ride has stopped coming. You hear them howling from here.</text></outcome>
+		</choice>
+		<choice text="Leave it alone.">
+			<outcome><text>Your crew watch it go. Nobody wants to be aboard when its owners come back for it.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_FINE_FANG" title="Fang" kind="neutral" races="lykario" states="Doing Fine" weight="1">
+		<text>A young Lykario hunter hails you, very proud. "I built a weapon. My own, not stolen. I'm calling it Fang. I need to try it on something that fights back."</text>
+		<choice text="Let them try it on you.">
+			<outcome><text>"Here it comes!"</text><fight squad="lykario-lone-whelp"/></outcome>
+		</choice>
+		<choice text="Let them fire it at your shields.">
+			<outcome><text>Fang turns out to be very good. Your shields hold, mostly, and your crews learn a lot about holding them.</text><hull amount="-2"/><xp skill="shields" amount="25"/></outcome>
+		</choice>
+		<choice text="Let {crew} test it with them." requires="crew:lykario">
+			<outcome><text>{crew} and the young hunter spend an hour firing Fang at rocks and arguing about the name. Your gunners learn a few things from watching.</text><xp skill="weapons" amount="25"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Prey," the hunter mutters, and goes to find someone braver.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_FINE_THE_JUDGE" title="The Judge" kind="neutral" races="lykario" states="Doing Fine,Core" weight="1">
+		<text>Two Lykario packs hail you at once. Both of them hunted the same freighter, from opposite sides, and both say the kill was theirs. "You saw it. You judge."
+
+You didn't see it.</text>
+		<choice text="Pick the bigger pack.">
+			<outcome weight="2"><text>The bigger pack howls in triumph and pays you for your good sense. The smaller one sulks off.</text><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>The smaller pack doesn't sulk off.</text><fight squad="lykario-lone-whelp"/></outcome>
+		</choice>
+		<choice text="Pick the smaller pack.">
+			<outcome weight="1"><text>The smaller pack can't believe its luck. The bigger one is too surprised to argue.</text><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>The bigger pack argues.</text><fight squad="lykario-den-pack"/></outcome>
+		</choice>
+		<choice text="Let {crew} sense who got there first." requires="crew:lykario">
+			<outcome><text>{crew}'s Animal Senses find which pack's Life Signs are still on the freighter. Nobody can argue with that, and nobody does. Both packs pay you for settling it.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Say you didn't see it.">
+			<outcome><text>"Useless!" Both packs agree on that, at least, and go back to arguing.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_FINE_HUNTED_FOR_FUN" title="Just Playing" kind="distress" races="lykario" states="Doing Fine" weight="1">
+		<text>A GATOS trader came to Lykario space to sell. Now a pack is hunting it for fun. The pack isn't trying to kill it. The trader doesn't know that, and its ship is coming apart anyway.</text>
+		<choice text="Claim the trader as your own prey.">
+			<outcome weight="2"><text>"Fair. You saw it first." The pack runs off to find something else. The trader sends you their charts, still shaking.</text><reveal/></outcome>
+			<outcome weight="1"><text>"Then fight us for it!"</text><fight squad="lykario-joint-hunt"/></outcome>
+		</choice>
+		<choice text="Drive the pack off.">
+			<outcome><text>The pack decides you're more fun.</text><fight squad="lykario-joint-hunt"/></outcome>
+		</choice>
+		<choice text="Let {crew} tell them the trader is useful." requires="crew:lykario">
+			<outcome><text>{crew} tells the pack the trader sells the best parts this side of the rim. The pack stops at once, and starts shopping. The trader sends you their charts in thanks.</text><reveal/></outcome>
+		</choice>
+		<choice text="It's not your fight."/>
+	</event>
+
+	<event id="NOTHING_LYKARIO_CORE" title="Every Den at Once" kind="nothing" races="lykario" states="Core" weight="0.6" after_collapse="yes">
+		<text>The middle of Lykario space is loud. Every den has its own channel, and every channel is somebody boasting about a hunt. Half the ships you pass are patched together from parts of the other half. Nobody here attacks you. They are all too busy attacking each other.</text>
+	</event>
+
+	<event id="LYKARIO_CORE_THE_FEAST" title="The Feast" kind="neutral" races="lykario" states="Core" weight="1">
+		<text>A Lykario den is holding a feast after the biggest hunt of the year. They hail everyone in range. "Come one, come all! Bring a story or bring something to eat. Bring both if you're clever."</text>
+		<choice text="Bring something to share." requires="mawjig:1.81">
+			<outcome><text>The den eats everything you brought and tells you the best stories you've ever heard. Before you leave, their engineers fit one of your systems with something they stole and improved.</text><mawjig amount="-1.81"/><upgrade/></outcome>
+		</choice>
+		<choice text="Let {crew} tell the story of your last hunt." requires="crew:lykario">
+			<outcome><text>{crew} tells it with every claw and jaw in the right place, and a few that weren't there. The den howls. They send you away with their charts of every hunting ground nearby.</text><reveal/></outcome>
+		</choice>
+		<choice text="Just listen.">
+			<outcome><text>It's a long night. Your crews come back with sore ears and a few tricks about boarding.</text><xp skill="combat" amount="25"/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="LYKARIO_FINE_IN_THE_DARK" title="Something in the Dark" kind="neutral" races="lykario" states="Doing Fine" weight="1">
+		<text>Your sensors show nothing, but something is following you. Every so often a rock moves when nothing should have touched it.</text>
+		<choice text="Fire where it should be.">
+			<outcome weight="1"><text>You hit something. It decloaks, very annoyed.</text><fight squad="lykario-lone-whelp" first_strike="squad"/></outcome>
+			<outcome weight="1"><text>You miss. Somewhere nearby, someone laughs on an open channel.</text></outcome>
+		</choice>
+		<choice text="Hail it.">
+			<outcome><text>A cloaked Lykario ship drops its cloak, grinning. "You're good! Want to hunt something together?" It doesn't wait for an answer. The raiders it was stalking are just ahead.</text><fight squad="terran-raiders" first_strike="squad"/></outcome>
+		</choice>
+		<choice text="Let {crew} find it." requires="crew:lykario">
+			<outcome><text>{crew} points at an empty patch of space. "There." The Lykario ship decloaks right where they pointed, impressed, and sends its charts to make up for the scare.</text><reveal/></outcome>
+		</choice>
+		<choice text="Ignore it.">
+			<outcome><text>It follows you to the jump point and then it's gone. You never see what it was.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_FINE_STRANDED" title="Left Behind" kind="distress" races="lykario" states="Doing Fine,Core" weight="1">
+		<text>A Lykario boarding party hails you from a drifting wreck. They boarded it, won, and then found their own ship had flown off on autopilot without them.
+
+"Embarrassing. Don't tell anyone. Can you catch it for us?"</text>
+		<choice text="Go after their ship.">
+			<outcome><text>Their ship hasn't got far, but raiders have found it first.</text><fight squad="terran-raiders" then="LYKARIO_FINE_CAUGHT_UP"/></outcome>
+		</choice>
+		<choice text="Tow the wreck to their ship instead.">
+			<outcome><text>It's slow. The wreck scrapes your hull the whole way. The party jumps back aboard their own ship, laughing at themselves, and sends you their charts.</text><hull amount="-2"/><reveal/></outcome>
+		</choice>
+		<choice text="Tell them you won't tell anyone, and leave.">
+			<outcome><text>"You're a good hunter. Bad friend, good hunter."</text></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_FINE_CAUGHT_UP" title="Caught Up" kind="message">
+		<text>The raiders are gone and the ship is back with its crew. Their packleader hails you, still a little embarrassed. One of the boarding party asks to come with you instead.
+
+"You hunt well. Better than our autopilot."</text>
+		<choice text="Continue...">
+			<outcome><crew race="lykario"/></outcome>
+		</choice>
+	</event>
+
+	<event id="LYKARIO_FINE_PATCHWORK" title="Patchwork" kind="neutral" races="lykario" states="Doing Fine,Core" weight="1">
+		<text>A Lykario yard is patching ships with parts stolen from every race in the galaxy. Its boss hails you. "Fix anything. Cheap. Might not match."</text>
+		<choice text="Pay for a proper job." requires="mawjig:2.42">
+			<outcome><text>They patch your hulls with plating from three different races. It holds.</text><mawjig amount="-2.42"/><repair/></outcome>
+		</choice>
+		<choice text="Let them patch you with whatever's lying around.">
+			<outcome weight="2"><text>Nothing matches, but everything holds.</text><repair amount="4"/></outcome>
+			<outcome weight="1"><text>Something they bolted on falls off again before you've left the yard, and takes part of a system with it.</text><repair amount="4"/><system_damage amount="1"/></outcome>
+		</choice>
+		<choice text="Move on."/>
+	</event>
+
+	<event id="LYKARIO_CORE_PRACTICE" title="Practice" kind="neutral" races="lykario" states="Core" weight="1">
+		<text>A pack of young Lykario teleports onto your ship, weapons out, and immediately trips over each other. Their teacher hails you from a nearby ship, sounding tired. "Boarding practice. Sorry. Do you mind?"</text>
+		<choice text="Play along.">
+			<outcome weight="2"><text>Your crews let the young ones chase them around the ship for an hour. Everyone learns something.</text><xp skill="combat" amount="25"/></outcome>
+			<outcome weight="1"><text>One of the young ones gets a little too keen.</text><crew_hurt amount="10"/><xp skill="combat" amount="25"/></outcome>
+		</choice>
+		<choice text="Throw them off your ship.">
+			<outcome><text>The teacher sighs. "Fine. Practice on them instead, then." The young ones' ship turns its guns on you.</text><fight squad="lykario-lone-whelp"/></outcome>
+		</choice>
+		<choice text="Let {crew} teach them properly." requires="crew:lykario">
+			<outcome><text>{crew} drills the young ones until they move like a real pack. The teacher sends you their charts in thanks, and asks you to come back next year.</text><reveal/></outcome>
+		</choice>
+	</event>
+</events>

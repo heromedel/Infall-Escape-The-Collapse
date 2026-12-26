@@ -129,7 +129,7 @@ After a quick exchange of data, {crew} transmits the records. The station's paym
 		<choice text="Move along."/>
 	</event>
 
-	<event id="NEUTRAL_BEGGARS" title="Beggars" kind="neutral" states="Occupied,Doomed,Refugee" weight="1.5">
+	<event id="NEUTRAL_BEGGARS" owners="terran,azurethea,mecha,tentauri,senti,lykario" title="Beggars" kind="neutral" states="Occupied,Doomed,Refugee" weight="1.5">
 		<text>A battered little shuttle drifts up, its crew of {race} broadcasting a plea for anything at all: Mawjig, parts, a place aboard. Their cluster has nothing left to give them.</text>
 		<choice text="Give them what you can." requires="mawjig:0.61">
 			<outcome><text>They thank you over and over. One of them asks whether you have room for a crew member who can work.</text><mawjig amount="-0.61"/><crew race="region"/></outcome>

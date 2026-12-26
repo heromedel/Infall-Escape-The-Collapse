@@ -26,7 +26,7 @@
 		</choice>
 	</event>
 
-	<event id="WAR_WOUNDED" title="Left Behind" kind="distress" states="At War,Border" bands="2-8" weight="1.5">
+	<event id="WAR_WOUNDED" owners="terran,azurethea,mecha,tentauri,senti,lykario" title="Left Behind" kind="distress" states="At War,Border" bands="2-8" weight="1.5">
 		<text>A crippled {race} warship drifts at the edge of the fighting, left behind when its side pulled back. Its captain hails you, out of breath.
 
 "We've got wounded and no medbay left. Take them, and you can take whatever we've got left in the hold."</text>

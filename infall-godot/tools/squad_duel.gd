@@ -15,6 +15,7 @@ func _ready() -> void:
 	var hull_lost := 0.0
 	var seconds := 0.0
 	var volleys := {}
+	var crossed := {}          # the squad's crew who were ever aboard one of the other side's ships
 	for index in fights:
 		var rng := RandomNumberGenerator.new()
 		rng.seed = 100 + index
@@ -53,6 +54,11 @@ func _ready() -> void:
 				if note.get("kind", "") == "volley" and note.get("ship") in theirs:
 					var weapon: WeaponDef = note.get("weapon")
 					volleys[weapon.id] = int(volleys.get(weapon.id, 0)) + 1
+			if ticks % 20 == 0:
+				for ship in theirs:
+					for member in ship.crew:
+						if member.ship in ours:
+							crossed["%d %s" % [index, member.name]] = true
 			ticks += 1
 		seconds += ticks / 20.0
 		won += 1 if encounter.outcome in ["won", "surrendered", "enemy_fled"] else 0
@@ -69,8 +75,9 @@ func _ready() -> void:
 		crew_dead += crew_before - crew_after
 		crew_hurt += (health_before - health_after) / maxf(1.0, health_before)
 		hull_lost += float(hull_before - hull_after) / maxf(1.0, hull_before)
-	print("%s against %s, %d fights: squad won %d, lost %d, unfinished %d; %.0f s a fight" % [",".join(enemy_ids), ",".join(player_ids), fights, won, lost, fights - won - lost, seconds / fights])
+	print("%s against %s, %d fights: the other side won %d, lost %d, unfinished %d; %.0f s a fight" % [",".join(enemy_ids), ",".join(player_ids), fights, won, lost, fights - won - lost, seconds / fights])
 	print("  squad crew killed a fight %.2f; crew health lost %.0f%%; hull lost %.0f%%" % [float(crew_dead) / fights, 100.0 * crew_hurt / fights, 100.0 * hull_lost / fights])
+	print("  squad crew who boarded, a fight %.2f" % (float(crossed.size()) / fights))
 	var names := volleys.keys()
 	names.sort()
 	for name in names:

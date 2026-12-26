@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Packrunner "Leaper", Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs, for heromedel's review. Bands 3-5.
+     The first design with an EVA Dock (GDD 8R; Godot Version's captains use it: up to two crew suit up and cross,
+     only on a ship with no teleporter). A pack that couldn't steal a teleporter stole an EVA Dock instead (race
+     profile 6: a mix of stolen tech, crew teleporters, boarding others). It sits in the engine room beside the east
+     airlock (GDD 5D: a dock sits at an airlock, the airlock tile kept free), at level 2 (40 s of air) so a crossing
+     reaches the back of a formation. Five crew, so two can be out while three fly and fight the ship. The old
+     teleporter room is a kennel for the boarders to wait in. Not before band 3: a slow, risky boarding is a
+     "complicated thing" (ship-design-process.md, Likely) and the Lykario board from band 2 by teleporter already.
+     Shield check: the EVA boarders ignore shields (only a Supershield stops a crossing); Fang and Snarl as the
+     Packrunner's, so its guns take bands 3-5 shields as the base Packrunner does. -->
+<loadout id="leaper" ship="packrunner" name="Lykario Leaper" class="Leaper" inherit="patch" hull="10">
+	<description>A Packrunner with no teleporter, only a stolen EVA Dock by the engine-room airlock. Its hunters jump the gap in suits.</description>
+	<reactor type="pool" level="10"/>
+	<system id="crew-teleporter" removed="yes"/>
+	<system id="eva-dock" tile="1,2" level="2" wall="east"/>
+	<crew>
+		<member race="lykario" station="piloting"/>
+		<member race="lykario" station="weapons"/>
+		<member race="lykario" station="shields"/>
+		<member race="lykario" count="2"/>
+	</crew>
+	<ai plan="crew-kill">
+		<target system="weapons" weapon="Fang" weight="0.85"/>
+		<target system="shields" weapon="Snarl" weight="0.8"/>
+		<board system="weapons" weight="0.85"/>
+		<board system="shields" weight="0.75"/>
+	</ai>
+</loadout>

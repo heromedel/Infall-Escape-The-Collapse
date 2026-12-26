@@ -182,7 +182,7 @@
 	</event>
 
 	<!-- (d) A cluster's state shown -->
-	<event id="OCCUPIED_RESISTANCE" title="The Resistance" kind="neutral" states="Occupied" bands="3-6" weight="1.5">
+	<event id="OCCUPIED_RESISTANCE" owners="terran,azurethea,mecha,tentauri,senti,lykario" title="The Resistance" kind="neutral" states="Occupied" bands="3-6" weight="1.5">
 		<text>A shuttle of {race} fighters hails you on a hidden channel. Their cluster has been taken, but they haven't given up on it.
 
 "The occupiers scan every ship that leaves. Yours, they don't know. Carry a few of us past their patrols, and we'll make it worth your while."</text>

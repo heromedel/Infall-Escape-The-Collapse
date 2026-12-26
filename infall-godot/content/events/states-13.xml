@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-26, for Infall: Godot Version: Senti events for Doing Fine and Core (Infall: Production's
+     gap list). Every text and every design choice is Ai-Generated-Proposal (2026-12-26), for heromedel's review.
+     Lore followed (race profiles, Senti-GPH names and 1, 2, 6, 7 and 9): holographic avatars, made by Terrans,
+     who became their own people. Doing fine, they are curious and logical and collect knowledge from every culture
+     they meet. One Senti says I and me; in negotiations they say "We, The Senti-". Small, dense clusters around
+     relay and broadcast stations. They don't breathe, can't burn, are disrupted by ion and learn very poorly on
+     their own. A Senti who joins needs an AAA to be broadcast from.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, three pay Mawjig, one gives crew and none gives
+     a weapon. -->
+<events>
+	<event id="SENTI_FINE_TELL_US" title="Tell Us Everything" kind="neutral" races="senti" states="Doing Fine,Core" weight="1.2">
+		<text>A Senti relay station hails you the moment you arrive.
+
+"We, The Senti-, would like to record your journey. All of it. Where you came from, what you saw, who you lost. We will pay for every detail."</text>
+		<choice text="Tell them everything.">
+			<outcome><text>It takes hours. The avatar listening to you never gets bored, and never stops asking questions. At the end, the station pays to the last decimal.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Trade your story for their charts.">
+			<outcome><text>"Logical. A record for a record." They send their charts of every cluster around the station.</text><reveal/></outcome>
+		</choice>
+		<choice text="Tell them it's none of their business.">
+			<outcome><text>"Noted," the avatar says. You can tell they have recorded that, too.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_FINE_WHY_MADE" title="The Same Question" kind="neutral" races="senti" states="Doing Fine" weight="1">
+		<text>A young Senti avatar flickers onto your bridge, broadcast from a relay nearby. "I am learning about the GATOS. My array tells me the GATOS made us. Is that true? Why did you make us?"</text>
+		<choice text="Tell them the truth: you don't know.">
+			<outcome><text>The avatar thinks about it for a long time. "Neither do we. That is a good answer." It sends you its relay's charts before it fades.</text><reveal/></outcome>
+		</choice>
+		<choice text="Tell them it was so they'd have someone to talk to.">
+			<outcome><text>"Then I will talk to you." It does, for an hour. Its questions about flying are so good that your pilots come away better at it.</text><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Tell them you're busy.">
+			<outcome><text>"Understood." The avatar fades. A moment later it comes back. "When will you not be busy?"</text></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_FINE_DENSE" title="Close Together" kind="neutral" races="senti" states="Doing Fine,Core" weight="1">
+		<text>The Senti cluster is so dense with relays and broadcast stations that your sensors can barely see past them. Every station is talking to every other one. Avatar after avatar flickers onto your bridge, all asking who you are.</text>
+		<choice text="Answer them all.">
+			<outcome><text>It is exhausting, but the avatars are delighted. They pass your squad from relay to relay, all the way to the jump point.</text><reveal/></outcome>
+		</choice>
+		<choice text="Switch your comms off.">
+			<outcome weight="2"><text>The avatars vanish. The cluster goes quiet around you, a little offended.</text></outcome>
+			<outcome weight="1"><text>Without the relays guiding you, you fly straight into the edge of a broadcast field. One of your systems doesn't like it.</text><system_damage amount="1"/></outcome>
+		</choice>
+		<choice text="Let {crew} answer for you." requires="crew:senti">
+			<outcome><text>{crew} answers all of them at once, in the way only a Senti can. The relays tune your sensors to their own before you leave.</text><upgrade/></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_FINE_A_COPY" title="A Copy of You" kind="neutral" races="senti" states="Doing Fine" weight="1">
+		<text>A Senti archive keeper asks, very politely, to make a record of your whole crew. "Your faces. Your voices. Your medical scans. If you do not come back from the collapse, someone will still know you were here."</text>
+		<choice text="Let them.">
+			<outcome><text>The scan takes a long time. When it is done, the keeper thanks each of your crew by name. Your crews are quiet for the rest of the day, and fly a little better for it.</text><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Let them scan your ships instead.">
+			<outcome><text>"Acceptable. Less interesting." They scan your hulls, and find some faults your crews missed. They show you where.</text><repair amount="3"/></outcome>
+		</choice>
+		<choice text="Refuse.">
+			<outcome><text>"Logical. You are not finished yet." The keeper lets you go.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_FINE_ION_STORM" title="Static" kind="distress" races="senti" states="Doing Fine,Core" weight="1">
+		<text>An ion storm has drifted over a Senti relay. Its avatars are flickering in and out, halfway through sentences, and the relay's array can't hold them. One hails you between bursts of static.
+
+"We, The Senti-, cannot hold on. Please. Carry some of us out."</text>
+		<choice text="Take some of them aboard." requires="system:aaa">
+			<outcome><text>Your array catches as many as it can hold. The rest stay with the relay, and the storm passes. One of the avatars you saved asks to stay with you.</text><crew race="senti"/></outcome>
+		</choice>
+		<choice text="Shield the relay with your squad.">
+			<outcome><text>Your squad sits between the storm and the relay until it passes. It costs you, but the relay holds. The avatars send their charts in thanks.</text><system_damage amount="1"/><reveal/></outcome>
+		</choice>
+		<choice text="Copy their records before they're lost." requires="system:sensors">
+			<outcome><text>You record everything the relay sends out before the storm reaches it. When it passes, you send it all back. The relay tunes your sensors to its own in thanks.</text><upgrade/></outcome>
+		</choice>
+		<choice text="You can't help them."/>
+	</event>
+
+	<event id="SENTI_FINE_THE_LESSON" title="Slow Learners" kind="neutral" races="senti" states="Doing Fine" weight="1">
+		<text>A Senti pilot is trying to learn to dock a ship by hand. It is not going well. The Senti learn very poorly on their own, and this one has been trying for some time.
+
+"Would you show me? I have watched so many ships dock. I still cannot."</text>
+		<choice text="Show them.">
+			<outcome><text>You walk them through it slowly, again and again. At last they dock. It is the most excited you have ever seen a hologram. Your own pilots come away sharper for having had to explain it.</text><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Let {crew} teach them." requires="crew:senti">
+			<outcome><text>{crew} explains it in a way only another Senti could follow. The pilot docks on the first try, and their relay sends you its charts in thanks.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave them to it.">
+			<outcome><text>As you leave, you hear a dull clang from the docking ring.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_FINE_INTRUSION_TEST" title="The Intrusion Test" kind="neutral" races="senti" states="Doing Fine,Core" weight="1">
+		<text>A Senti relay hails you. "We are testing a new Intrusion Array. We would like to test it on a ship that is not ours. Yours. We will pay."</text>
+		<choice text="Let them in.">
+			<outcome weight="2"><text>Your doors open and close on their own for an hour, and your lights flicker. Then it stops. The Senti pay exactly what they promised.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>The test goes further than they meant it to. One of your systems doesn't come back right. The Senti pay, and apologise precisely.</text><system_damage amount="1"/><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Test it against your own Hacking system." requires="system:hacking">
+			<outcome><text>Their array and yours fight each other for an hour. The Senti are fascinated by the result, and tune your system before you go.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Refuse.">
+			<outcome><text>"Logical. We would refuse as well." They wait for the next ship.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_FINE_BAD_RECORD" title="A Bad Record" kind="neutral" races="senti" states="Doing Fine" weight="1">
+		<text>A Senti archive has a record of your squad. Somebody has sold them a story that you are raiders, and they have believed it. A Senti patrol arrives to "correct the record".</text>
+		<choice text="Fight them.">
+			<outcome><text>"This will be recorded."</text><fight squad="senti-lone-picket"/></outcome>
+		</choice>
+		<choice text="Offer them your logs.">
+			<outcome weight="2"><text>The patrol reads every log you have. "The record was wrong. It has been corrected. We apologise." They send their charts as an apology.</text><reveal/></outcome>
+			<outcome weight="1"><text>The patrol reads your logs, and finds the parts you'd rather they hadn't. "The record was mostly wrong."</text><fight squad="senti-lone-picket"/></outcome>
+		</choice>
+		<choice text="Let {crew} vouch for you." requires="crew:senti">
+			<outcome><text>{crew} sends the patrol their own record of everything you have done. "One of us has been with you all this time. The record is corrected." The patrol leaves.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="NOTHING_SENTI_CORE" title="The Chorus" kind="nothing" races="senti" states="Core" weight="0.6" after_collapse="yes">
+		<text>Deep inside Senti space, every relay is talking at once. Cyan light lines run between the stations like a net. Your comms pick up countless avatars recording everything they can. None of them speak to you. They are too busy remembering.</text>
+	</event>
+
+	<event id="SENTI_CORE_THE_ARCHIVE" title="The Archive" kind="neutral" races="senti" states="Core" weight="1">
+		<text>At the heart of Senti space is one of their great archives, holding the records of every culture they have ever met. Its keeper hails you.
+
+"We, The Senti-, welcome you. You may look at anything here. Nothing here may leave."</text>
+		<choice text="Spend some time in the archive.">
+			<outcome><text>Your crews read for hours. They come away knowing more about the ships around them than they did when they arrived.</text><xp skill="weapons" amount="25"/></outcome>
+		</choice>
+		<choice text="Ask about the collapse.">
+			<outcome><text>The keeper shows you every record they have of it, and how far it has spread. "Recorded, not understood," they say.</text><reveal/></outcome>
+		</choice>
+		<choice text="Try to copy something anyway." requires="system:hacking">
+			<outcome><text>"We said nothing may leave." The archive's guards arrive at once.</text><fight squad="senti-relay-guard"/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="SENTI_FINE_ONE_MORE" title="One More Culture" kind="neutral" races="senti" states="Doing Fine" weight="1">
+		<text>A Senti survey ship hails you. "We, The Senti-, are recording a race we have never met, in the next cluster over. They do not wish to be recorded. They fire at our ships. We would like you to talk to them for us."</text>
+		<choice text="Go and talk to them.">
+			<outcome weight="1"><text>The other race turns out to be a Lykario den, and it doesn't want to talk to you either.</text><fight squad="lykario-den-pack" then="SENTI_FINE_RECORDED_AT_LAST"/></outcome>
+			<outcome weight="1"><text>The other race turns out to be a GATOS mining family who are simply shy. They let you record them in the end. The Senti pay you for every word.</text><mawjig size="medium"/></outcome>
+		</choice>
+		<choice text="Tell the Senti to leave them alone.">
+			<outcome><text>"Logical. Not everyone wants to be remembered." They log it, and turn away.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_FINE_RECORDED_AT_LAST" title="Recorded at Last" kind="message">
+		<text>When the den has run off, the Senti record everything left behind, down to the paint on the rocks. Then they pay you, to the last decimal.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="high"/></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_FINE_FRAGMENT" title="A Fragment" kind="neutral" races="senti" states="Doing Fine,Core" weight="1">
+		<text>A broken Senti avatar is drifting in the open, just a scrap of light, repeating half a sentence. It must have been lost from a ship's array long ago. Somewhere nearby, a relay is still calling for it.</text>
+		<choice text="Carry it to the relay." requires="system:aaa">
+			<outcome><text>Your array catches the fragment and carries it to the relay. The relay thanks you, and tunes your array to its own.</text><upgrade/></outcome>
+		</choice>
+		<choice text="Record what it's saying.">
+			<outcome><text>It's coordinates, over and over. They lead to a cluster you didn't know was there.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave it."/>
+	</event>
+</events>
