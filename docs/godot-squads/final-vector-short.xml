@@ -1,10 +1,8 @@
-<!-- B1, Ai-Generated-Proposal (2026-12-26), Infall: Ship Designs: tiers for the Vector Drive victory's last squad
-     (final-vector in content/squads/squads.xml) so a Short run's band 4 meets a fight it can win. Replace the three
-     bands="1-8" tiers with these; conduct unchanged. Band 4's squad budget is 466 (two player ships):
-     the unfinished frame plus one light escort. -->
-		<tier bands="1-4"><ship design="vector-frame.short" count="1"/><ship design="light-attack-frame" count="1"/></tier>
-		<tier bands="1-4"><ship design="vector-frame.short" count="1"/><ship design="light-attack-frame.suitdock" count="1"/></tier>
-		<tier bands="5-6"><ship design="vector-frame.short" count="1"/><ship design="assault-frame" count="1"/></tier>
-		<tier bands="7-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="2"/></tier>
-		<tier bands="7-8"><ship design="vector-frame" count="1"/><ship design="assault-frame.siege" count="1"/><ship design="light-attack-frame.breacher" count="1"/></tier>
-		<tier bands="7-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="2"/></tier>
+<!-- B1, revised (2026-12-26), Ai-Generated-Proposal, Infall: Ship Designs: the Vector Drive victory's last squad for a
+     Short (four-band) run. Godot Version's Expert playtests: a Short-run squad reaches the rim with 3-4 ships, so the
+     two-ship budget is too kind. Target: about a third of Expert Short runs won at this fight (Production's goal for a
+     whole Expert run; Infall: Eco, F20). Today's two lines won 12 of 24, so each gets one more light escort (Eco's
+     suggestion). My earlier lighter frame (loadout vector-frame.short) is withdrawn: it lost almost always. Replace
+     final-vector's bands="1-4" tiers with these; bands 5-8 unchanged. -->
+		<tier bands="1-4"><ship design="vector-frame" count="1"/><ship design="light-attack-frame" count="1"/><ship design="light-attack-frame.suitdock" count="1"/></tier>
+		<tier bands="1-4"><ship design="vector-frame.fitting-out" count="1"/><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="2"/></tier>
