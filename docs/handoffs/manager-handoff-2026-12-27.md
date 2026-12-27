@@ -15,7 +15,7 @@ For the project coordinator of "Taking Over Infall". The reader is assumed to kn
 | Init Coding | `init-coding-handoff-2026-12-27.md` | `Cloud-C-Init-Coding` dd9288b |
 | Doc Brown | `doc-brown-handoff-2026-12-27.md` | `design-docs` b769e26 |
 | Reviewer | `reviewer-handoff-2026-12-27.md` | `design-docs` 43ecbc0 |
-| Deck Collapse | `deck-collapse-handoff-2026-12-27.md` (if present) | `claude/lucid-maxwell-l3wlt6` |
+| Deck Collapse | `deck-collapse-handoff-2026-12-27.md` | `claude/lucid-maxwell-l3wlt6` ab62775 |
 
 Arty Fired was not asked for a handoff (heromedel's choice).
 
@@ -117,7 +117,7 @@ Copies here are as each session pushed them on 2026-12-27; the session's own bra
 
 ## 7. Open items
 
-1. Collect the other sessions' handoffs into `docs/handoffs/` (requested 2026-12-27).
+1. Handoffs collected here on 2026-12-27 (see section 0).
 2. A merge round of every branch into `Cloud-C-Merge-Manager`, then heromedel's word before `design-docs`.
 3. For heromedel's review:
    - Ai-Generated-Proposals from the night, in `docs/godot-ships/morning-review-2026-12-26.md` (Ship Designs),
