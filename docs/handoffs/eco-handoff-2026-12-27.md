@@ -55,13 +55,13 @@ The built game's economy code is on `Cloud-C-Godot-Version`:
 
 When the code and a doc differ, report it rather than picking one.
 
-Eco's calculators lived in its session scratchpad and are **not** in the repo. They were:
+Eco's calculators are in `tools/economy/` on `Cloud-C-Economy`. Its `README.md` says what each does, its inputs
+and how to run it:
 
-- a ship value calculator that reproduces `ship_value.gd` (it gives the Outrider 420.11);
-- a squad valuer, which compares tiers with F13 and with the game's own scale;
-- an event gift counter, which counts how often events give Mawjig, crew or weapons.
-
-Rebuild them from `ship_value.gd` and the counting method in F36.
+- `value.py`: a ship's value, reproducing `ship_value.gd` (it gives the Outrider 420.11);
+- `squads.py`: each squad tier's value against F13's budget for its band;
+- `scale.py`: squad tiers against the game's own scale;
+- `gifts.py`: how often events give Mawjig, crew or weapons, by F36's counting method.
 
 ## 3. Current state
 
