@@ -108,3 +108,11 @@ Scout Frame, Survey Picket descriptive); a bomb on the Quiet Ledger (Senti "occa
     guard (399.86), Survey Picket hull 40 (425.67); Eco's prices. **For you:** hull 40 breaks Eco's F20 rule that
     starts have hull 30, as in the genre. If they win, Eco suggests a shield level for the same strength at the same
     value, which would bring them back to hull 30.
+18. **Starts, round 3 results** (Godot Version, 12 expert games each, seeds 4600–4611); the last round, per Manager:
+    - Survey Picket: 1 expert win, so it meets the aim.
+    - Mayfly: 0 wins, but it gets much further (3 games reached band 8), and crew-killed endings fell from 5 to 2.
+    - Prowler: 0 wins, no better. 6 of 12 ended with the crew killed, mostly by pirates; its own boarders leave three to
+      defend against about four in duels.
+    The Mayfly and Prowler go to you as hard starts the playtesters didn't win. **For you:** if you want the Prowler
+    winnable, its likely fix is fewer of its crew sent across (a captain or playtester matter) or a crew that survives
+    boarding, not more systems.
