@@ -11,7 +11,7 @@ For the project coordinator of "Taking Over Infall". The reader is assumed to kn
 | Production | `production-handoff-2026-12-27.md` | `Cloud-C-Production-Flow` 1746be9 |
 | Lori | `lori-handoff-2026-12-27.md`; tool `lori-tools/check_events.py` | `Cloud-C-Lori` 1f18022 |
 | Ship Designs | `ship-designs-handoff-2026-12-27.md`; tools `ship-designs-tools/` | `Cloud-C-ShipDesign` 5d1addf |
-| Eco | `eco-handoff-2026-12-27.md` | `Cloud-C-Economy` 93df644 |
+| Eco | `eco-handoff-2026-12-27.md` | `Cloud-C-Economy` 83ccd73 |
 | Init Coding | `init-coding-handoff-2026-12-27.md` | `Cloud-C-Init-Coding` dd9288b |
 | Doc Brown | `doc-brown-handoff-2026-12-27.md` | `design-docs` b769e26 |
 | Reviewer | `reviewer-handoff-2026-12-27.md` | `design-docs` 43ecbc0 |

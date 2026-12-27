@@ -201,12 +201,12 @@ files (CLAUDE.md, "Checking another session's feedback").
 ## 7. Open items
 
 **Questions for heromedel:**
-0. Q3 in Godot's build report: leave Normal as it is (1 in 8 expert wins on the full squads), or use F39's trim
+1. Q3 in Godot's build report: leave Normal as it is (1 in 8 expert wins on the full squads), or use F39's trim
    on Normal after all.
-1. Hull 40 on the Mayfly and Survey Picket (round 3) breaks F20's hull-30 rule for starts. If they win in Godot's
+2. Hull 40 on the Mayfly and Survey Picket (round 3) breaks F20's hull-30 rule for starts. If they win in Godot's
    re-run, should a shield level give that strength instead, to keep hull 30?
-2. The Thistledown's guns and the Nodule's third mount (F41 points 2 and 3): go ahead?
-3. Build Easy's squad cut (F41 point 5): it is Proposed, but Godot builds only when he says go.
+3. The Thistledown's guns and the Nodule's third mount (F41 points 2 and 3): go ahead?
+4. Build Easy's squad cut (F41 point 5): it is Proposed, but Godot builds only when he says go.
 
 **Ai-Generated-Proposal items to review:**
 - F20–F41 as a set, chiefly:
