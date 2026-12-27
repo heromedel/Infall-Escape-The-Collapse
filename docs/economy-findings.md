@@ -1180,3 +1180,8 @@ hull, never with more starting Mawjig). All Ai-Generated-Proposal:
   games reaching band 8 rose from 1 to 7, where the Vector Frame, a fifth less hull on Easy, beats them. So the cut
   works mid-game. Suggested, if heromedel wants Easy to ease the final too: on Easy the Vector Frame also starts with
   one weapon fewer powered. Both questions are with heromedel; recorded only.
+- **Next round (Infall: Manager, heromedel having left both to it, 2026-12-27; Ai-Generated-Proposal for
+  heromedel's review):** (1) on Easy the Vector Frame starts with one weapon fewer powered; Godot builds it and
+  re-runs Easy against Normal. (2) One more round on the starts: Ship Designs follows the ideas above (against
+  boarders for the Prowler and Mayfly, a shield level for the Survey Picket), Eco prices them against 400–430, and
+  Godot re-runs them aiming for at least 1 expert win in 12 each.
