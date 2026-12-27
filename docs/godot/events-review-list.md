@@ -64,8 +64,17 @@ Ai-Generated-Proposal (2026-12-26). This list gives the decisions made without y
 28. `events-hire.xml`: 12 hire events for Godot's hire hook, two for each race that hires out (GATOS, Mecha,
     Tentauri, Lykario, Senti) and a hiring board for whoever holds the cluster. The texts never describe the ship,
     since it changes with the band. None for the Azurethea or the Malphen (GDD 7G).
+29. `events-states-25.xml`: Azurethea, round three (13 events): Refugee, Doomed, Core, Doing Fine, Border and
+    Abandoned. Refugees who are happy to leave and won't let violent people in, a doomed vengeance hunt joined only
+    by peaceful ships, the elders arguing over whether to share their growing, and a yearly night bloom.
+30. `events-states-26.xml`: Senti, round three (12 events): Refugee, Unclaimed, Abandoned, Doomed and Core. An
+    ark offering to keep refugees' records but not to house them, a picket guarding a relay that is already dark,
+    a census that scans your crews' biological data, and a keeper asking why the GATOS made them.
+31. `events-states-27.xml`: GATOS, round three (12 events): Unclaimed, Refugee, Abandoned and Core. Prospectors
+    out past the colony arm, two refugee gangs arguing over whose fault it is, a gang summit at the core and two
+    gangs fighting over a gun's nickname.
 
-That makes 570 events, counting the short follow-up messages. Each state event has at least one choice that changes
+That makes 607 events, counting the short follow-up messages. Each state event has at least one choice that changes
 something (GDD 9E), and most have a choice for a race's crew or a system.
 
 ## Decisions made without you

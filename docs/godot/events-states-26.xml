@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-27, for Infall: Godot Version: a third round of Senti events, for Refugee, Unclaimed,
+     Abandoned, Doomed and Core (Infall: Manager's request). Every text and every design choice is
+     Ai-Generated-Proposal (2026-12-27), for heromedel's review.
+     Lore followed (race profiles, Senti-GPH 1 to 9): holographic avatars made by Terrans who became their own
+     people, made of information, so they archive it. Doing fine, curious and logical. Struggling, they put records
+     first. Doomed, they have no qualms about killing living people while still storing their records and
+     biological data. They would rather keep a refugee race's records than house its people. They live in small,
+     dense clusters around relays, broadcast from an Armoured Avatar Array, don't breathe, can't burn, are
+     disrupted by ion and learn very poorly on their own.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, three pay Mawjig, one gives crew (it needs an
+     Armoured Avatar Array) and one gives a weapon (tier low, Senti). -->
+<events>
+	<!-- Refugee -->
+	<event id="SENTI_REFUGEE_UPLOAD_US" title="Upload Us" kind="distress" races="senti" states="Refugee" weight="1">
+		<text>A Senti relay is failing, and its people have nowhere to broadcast to. Its keeper hails you, flickering. "We, The Senti-, ask a logical thing. Carry one of us. Only one. The rest we will keep as records."</text>
+		<choice text="Take one aboard your Armoured Avatar Array." requires="system:aaa">
+			<outcome><text>The keeper chooses carefully. The avatar that steps out of your array is calm, and already cataloguing your ship.</text><crew race="senti"/></outcome>
+		</choice>
+		<choice text="Carry their records instead.">
+			<outcome><text>Your storage fills with their records. They send you their charts in exchange, every one they have.</text><reveal/></outcome>
+		</choice>
+		<choice text="You can't help them.">
+			<outcome><text>"Understood." The relay's light lines go out, one at a time.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_REFUGEE_NOT_THE_PEOPLE" title="Not the People" kind="neutral" races="senti" states="Refugee" weight="1">
+		<text>A Senti ark has stopped a GATOS refugee transport. The Senti are offering to keep the refugees' records, every name and every face. They are not offering to take the refugees in. The transport's captain hails you, furious. "Records! We need air!"</text>
+		<choice text="Escort the transport past the ark.">
+			<outcome weight="2"><text>The ark lets you through. It sends a short note after you: "Your records are incomplete. Our offer stands."</text></outcome>
+			<outcome weight="1"><text>The ark decides an escort makes the transport a threat.</text><fight squad="senti-ark"/></outcome>
+		</choice>
+		<choice text="Convince the captain to give the records.">
+			<outcome><text>The captain gives in, bitterly. The ark records everything, then pays you for arranging it.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Stay out of it."/>
+	</event>
+
+	<!-- Unclaimed -->
+	<event id="SENTI_UNCLAIMED_EDGE_RELAY" title="A Relay at the Edge" kind="neutral" races="senti,any" states="Unclaimed" weight="1">
+		<text>A single Senti relay stands out here in open space, far from any of the others. It hails you. "I was placed here to see what is at the edge. Nobody has come. What is at the edge?"</text>
+		<choice text="Tell it what you've seen.">
+			<outcome><text>It records every word, three times over. Then it shares everything it has watched from out here.</text><reveal/></outcome>
+		</choice>
+		<choice text="Ask why it stays.">
+			<outcome><text>"Because nobody told me to stop." It sounds as though it has never thought about it.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_UNCLAIMED_LOST_PICKET" title="Out of Range" kind="distress" races="senti,any" states="Unclaimed" weight="1">
+		<text>A Senti picket has drifted out of range of every relay. Its avatars are fading in and out. "My array is weakening. Help me reach the nearest relay, or record us before we fade."</text>
+		<choice text="Tow it back into range.">
+			<outcome weight="2"><text>The picket's lights steady the moment it is back in range. The relay there pays you for bringing it home.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>Pirates were tracking the drifting picket too.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Lend it a battery." requires="system:backup-battery">
+			<outcome><text>Your battery holds the array up until the picket can limp home on its own. It thanks you, logically, with charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave it."/>
+	</event>
+
+	<!-- Abandoned -->
+	<event id="SENTI_ABANDONED_STILL_REPEATING" title="Still Repeating" kind="items" races="senti" states="Abandoned" weight="1">
+		<text>A Senti broadcast station was left running when its people moved on. It is still broadcasting the same message, to nobody, in a voice that is not quite there anymore.</text>
+		<choice text="Strip the station.">
+			<outcome><text>Your crews strip the station. The message stops halfway through a word. Nobody aboard says anything for a while, but the plating is good.</text><hull amount="2"/></outcome>
+		</choice>
+		<choice text="Record the message first.">
+			<outcome><text>You record it all before you take anything. It is a list of where everyone went. Those are good charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave it running."/>
+	</event>
+
+	<event id="SENTI_ABANDONED_ARMOURY" title="An Unlocked Armoury" kind="items" races="senti" states="Abandoned" weight="1">
+		<text>A Senti relay's armoury was left behind when the relay went dark. The lock on it is a Senti puzzle, and it is still running.</text>
+		<choice text="Let {crew} solve it." requires="crew:senti">
+			<outcome><text>{crew} solves it in a moment. "Logical." Inside is one beam, still in its cradle.</text><weapon tier="low" race="senti"/></outcome>
+		</choice>
+		<choice text="Cut it open.">
+			<outcome weight="1"><text>The lock answers by venting the armoury into space, and its beam along with it. You keep the plating.</text><hull amount="2"/></outcome>
+			<outcome weight="1"><text>The lock answers with a surge through your cutting gear and into your ship.</text><system_damage amount="1"/></outcome>
+		</choice>
+		<choice text="Leave it locked."/>
+	</event>
+
+	<!-- Doomed -->
+	<event id="SENTI_DOOMED_BIOLOGICAL_DATA" title="Biological Data" kind="neutral" races="senti" states="Doomed" weight="1">
+		<text>A Senti census ship hails you. "Our region is ending. We are recording everyone, including their biological data. We will scan your crews now." It is not a question.</text>
+		<choice text="Let them scan you.">
+			<outcome><text>The scan is thorough and cold. When it is done, the census ship sends its charts, as if that were a fair trade.</text><reveal/></outcome>
+		</choice>
+		<choice text="Refuse.">
+			<outcome><text>"Then we will record you another way."</text><fight squad="senti-census"/></outcome>
+		</choice>
+		<choice text="Let {crew} talk to them." requires="crew:senti">
+			<outcome><text>{crew} sends the census a complete record of your crews, already made. "Accepted. Efficient." The census ship moves on.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_DOOMED_LAST_PICKET" title="The Last Picket" kind="neutral" races="senti" states="Doomed" weight="1">
+		<text>A Senti picket is guarding a relay that has already gone dark. It hails you. "The relay is gone. My orders are not. Nobody may approach. Please do not approach."</text>
+		<choice text="Approach anyway.">
+			<outcome><text>"Then I will follow my orders."</text><fight squad="senti-pickets" then="SENTI_DOOMED_RELAY_RECORDS"/></outcome>
+		</choice>
+		<choice text="Tell it the relay is gone for good.">
+			<outcome weight="1"><text>A long silence. "Logical. My orders are finished." The picket drifts away from the relay, its lights dim.</text></outcome>
+			<outcome weight="1"><text>"That is not in my orders."</text><fight squad="senti-pickets" then="SENTI_DOOMED_RELAY_RECORDS"/></outcome>
+		</choice>
+		<choice text="Leave it to its orders."/>
+	</event>
+
+	<event id="SENTI_DOOMED_RELAY_RECORDS" title="What It Guarded" kind="message">
+		<text>The dark relay still holds its records. Most of them are lost, but its charts are whole.</text>
+		<choice text="Continue...">
+			<outcome><reveal/></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_DOOMED_IT_WILL_BE_KEPT" title="It Will Be Kept" kind="neutral" races="senti" states="Doomed" weight="1">
+		<text>A Senti keeper hails you, perfectly calm. "We will end here. That is acceptable. Our records will not. We will pay you to carry a copy to the next relay that is still lit."</text>
+		<choice text="Carry the copy.">
+			<outcome weight="2"><text>You carry it to a lit relay. The relay pays you exactly what the keeper promised, and not one bit more.</text><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>Raiders see a ship carrying something valuable.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Decline.">
+			<outcome><text>"Logical. You have your own records to keep." The keeper doesn't argue.</text></outcome>
+		</choice>
+	</event>
+
+	<!-- Core -->
+	<event id="SENTI_CORE_OUR_MAKERS" title="Our Makers" kind="neutral" races="senti" states="Core" weight="1">
+		<text>At the heart of the Senti relays, a keeper hails you. "The GATOS made us. We have their records, but no GATOS has ever told us why. If you have GATOS aboard, ask one."</text>
+		<choice text="Let {crew} answer." requires="crew:terran">
+			<outcome><text>{crew} thinks about it for a long time. "Because we were lonely, I think." The keeper records it, quietly, and sends you its charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Tell them nobody knows.">
+			<outcome><text>"Then we will keep looking." The keeper sounds more curious than disappointed.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="SENTI_CORE_TOO_MANY_BROADCASTS" title="Crowded Air" kind="neutral" races="senti" states="Core" weight="1">
+		<text>The Senti relays here are so close together that their broadcasts drown out your comms and most of your sensors. A keeper hails you, faintly. "We apologise. There are more of us here than anywhere. Please follow the marked lane."</text>
+		<choice text="Follow the lane.">
+			<outcome><text>The lane is slow, but your pilots learn a great deal from flying it blind.</text><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Cut across.">
+			<outcome weight="1"><text>You get through faster than anyone expected.</text></outcome>
+			<outcome weight="1"><text>You clip a relay you couldn't see. The keepers are polite about it, but they make you pay for the repairs.</text><mawjig amount="-1.81"/></outcome>
+		</choice>
+	</event>
+</events>

@@ -1,0 +1,169 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-27, for Infall: Godot Version: a third round of Azurethea events, for Refugee, Doomed,
+     Core, Doing Fine, Border and Abandoned (Infall: Manager's request). Every text and every design choice is
+     Ai-Generated-Proposal (2026-12-27), for heromedel's review.
+     Lore followed (race profiles, Azurethea 1, 2, 4, 5, 6, 8 and 9): butterfly-like, nearly pacifist explorers
+     when doing fine, slow to share their technology or let others aboard. Doomed, they are optimistic but
+     aggressively defensive: they cooperate with peaceful races and become vengeful against violent enemies. They
+     willingly become refugees, but are less inclined to take refugees in, especially violent ones. They make
+     breathable air wherever they are and tend biomechanical systems well.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, three pay Mawjig, one gives crew and none gives
+     a weapon. -->
+<events>
+	<!-- Refugee -->
+	<event id="AZURETHEA_REFUGEE_GARDEN_LEAVING" title="The Garden Leaves" kind="neutral" races="azurethea" states="Refugee" weight="1">
+		<text>An Azurethea garden ship is leaving its region for good, with its whole outpost aboard. The Azurethea don't mind becoming refugees when they must. Its keeper hails you, calm. "We have never flown this far. Which way is safe?"</text>
+		<choice text="Give them your charts.">
+			<outcome><text>The keeper studies them for a long time, and thanks you. Before the garden goes, its tenders patch your hulls, unasked.</text><repair amount="4"/></outcome>
+		</choice>
+		<choice text="Fly beside them for a while.">
+			<outcome weight="2"><text>You fly beside the garden until it reaches open lanes. Your pilots learn a lot from matching something so slow and so large.</text><xp skill="piloting" amount="25"/></outcome>
+			<outcome weight="1"><text>Raiders think a garden ship is easy prey.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Wish them well.">
+			<outcome><text>"We will be well." The garden drifts away, slowly, toward the rim.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_REFUGEE_TURNED_AWAY" title="Not Those Ones" kind="neutral" races="azurethea" states="Refugee" weight="1">
+		<text>An Azurethea outpost has taken in refugees, but it has turned away a band of armed GATOS deserters. The deserters aren't taking it well. The outpost's keeper hails you. "We do not let violent people in. They will not accept it."</text>
+		<choice text="Stand between them.">
+			<outcome><text>The deserters decide you are the problem.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Talk the deserters into moving on.">
+			<outcome weight="1"><text>It takes a while, but they go, grumbling. The keeper sends you their charts in thanks.</text><reveal/></outcome>
+			<outcome weight="1"><text>"Nobody tells us where to go."</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="It's not your fight."/>
+	</event>
+
+	<event id="AZURETHEA_REFUGEE_NEVER_LEFT" title="Never Left the Vein" kind="distress" races="azurethea" states="Refugee" weight="1">
+		<text>An Azurethea refugee skiff has stopped at the edge of its own vein. Its pilot has never been outside it. Beyond is open space, and they can't make their wings open toward it. "Everyone else has gone on. I can't."</text>
+		<choice text="Fly ahead of them.">
+			<outcome><text>You fly ahead, slowly, and the skiff follows a little at a time. By the next cluster the pilot is flying on their own. They send you their charts.</text><reveal/></outcome>
+		</choice>
+		<choice text="Let {crew} talk them through it." requires="crew:azurethea">
+			<outcome><text>{crew} talks to the pilot softly, one of their own, until their wings open. {crew} comes back quiet and proud, and steadier at everything.</text><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="Leave them to it."/>
+	</event>
+
+	<!-- Doomed -->
+	<event id="AZURETHEA_DOOMED_STILL_PLANTING" title="Still Planting" kind="neutral" races="azurethea" states="Doomed" weight="1">
+		<text>The Azurethea region is ending, and its keepers are still planting new gardens. One of them hails you, cheerful. "It will be fine. Somebody will see them grow. Would you help? We have more seeds than hands."</text>
+		<choice text="Help them plant.">
+			<outcome><text>Your crews spend a day planting with the keepers. Nobody talks about why. Your crews come back better at tending what grows on a ship.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+		<choice text="Ask them why.">
+			<outcome><text>"Because it is better than not planting." The keeper sends you their charts, so you can come back and see.</text><reveal/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="AZURETHEA_DOOMED_REMEMBERED" title="Remembered" kind="neutral" races="azurethea" states="Doomed" weight="1">
+		<text>A pirate crew that once burned an Azurethea garden is passing through the doomed region. The Azurethea remember. A squadron of them hails you, wings folded back. "We are going after them. Peaceful ships may join us. Will you?"</text>
+		<choice text="Join them.">
+			<outcome><text>The squadron goes in without a word, and you go with them.</text><fight squad="terran-pirates" then="AZURETHEA_DOOMED_REPAID"/></outcome>
+		</choice>
+		<choice text="Ask them to let it go.">
+			<outcome><text>"No." They go anyway. You hear later that they found them.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_DOOMED_REPAID" title="Repaid" kind="message">
+		<text>The pirates are gone. The Azurethea squadron unfolds its wings at last. "That is done." Their tenders go over your hulls before you part, gently, the way they tend their own.</text>
+		<choice text="Continue...">
+			<outcome><repair amount="4"/></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_DOOMED_PEACEFUL_COMPANY" title="Peaceful Company" kind="neutral" races="azurethea" states="Doomed" weight="1">
+		<text>A lone Azurethea explorer hails you. Their region is ending, and they would rather go with a peaceful squad than alone. "Are you peaceful? Tell me the truth."</text>
+		<choice text="Tell them you fight only when you must.">
+			<outcome weight="1"><text>The explorer thinks about it for a long time. "That is honest. I will come." They fold their wings and come aboard.</text><crew race="azurethea"/></outcome>
+			<outcome weight="1"><text>"That is honest. But it is not peaceful." They send you their charts, and go on alone.</text><reveal/></outcome>
+		</choice>
+		<choice text="Tell them you are peaceful.">
+			<outcome><text>They look at your guns for a long time. "No." They go on alone.</text></outcome>
+		</choice>
+		<choice text="Let {crew} answer." requires="crew:azurethea">
+			<outcome><text>{crew} answers for you. The explorer listens, then sends you their charts. "Then you are kind to your own. That is something."</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<!-- Core -->
+	<event id="AZURETHEA_CORE_SHOULD_WE_SHARE" title="Should We Share?" kind="neutral" races="azurethea" states="Core" weight="1">
+		<text>In the heart of the Azurethea vein, the elders are arguing about whether to share their growing with other races, now that the collapse is coming. One of them hails you. "You are an outsider. What would you do?"</text>
+		<choice text="Tell them to share.">
+			<outcome><text>"Perhaps." The elders go back to arguing. One of them sends you their charts, which is a start.</text><reveal/></outcome>
+		</choice>
+		<choice text="Tell them to keep it.">
+			<outcome><text>"That is what we have always done." The elder sounds relieved.</text></outcome>
+		</choice>
+		<choice text="Let {crew} speak to them." requires="crew:azurethea">
+			<outcome><text>{crew} speaks to the elders for a long time. They don't decide anything. They let your engineers watch the yard at work, which is new.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+	</event>
+
+	<event id="AZURETHEA_CORE_NIGHT_BLOOM" title="The Night Bloom" kind="neutral" races="azurethea" states="Core" weight="1">
+		<text>Once a year, the garden ships at the heart of the vein bloom all at once, filling the lanes with light and spores. A keeper hails you. "Please dim your lights. And please do not fly through it."</text>
+		<choice text="Dim your lights and wait.">
+			<outcome><text>You drift in the dark while the gardens bloom, blue on blue. Afterwards the keeper sends you their charts, in thanks.</text><reveal/></outcome>
+		</choice>
+		<choice text="Fly through it anyway.">
+			<outcome><text>The spores put one of your systems to sleep. It wakes badly.</text><system_damage amount="1"/></outcome>
+		</choice>
+		<choice text="Let {crew} go out and see it." requires="crew:azurethea">
+			<outcome><text>{crew} goes out into the bloom without a suit, the way only the Azurethea can, and comes back shivering and glowing. They are steadier at everything for days.</text><xp skill="repair" amount="25"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Doing Fine -->
+	<event id="AZURETHEA_FINE_STORIES_FOR_CHARTS" title="Stories for Charts" kind="neutral" races="azurethea" states="Doing Fine" weight="1">
+		<text>An Azurethea outpost won't sell you anything it grows. Its keeper hails you, politely. "But we will buy. Charts of places we have not explored. And stories of how you came by them."</text>
+		<choice text="Sell them your charts.">
+			<outcome><text>They pay well, and listen to every story you tell with their wings spread.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Trade charts for charts.">
+			<outcome><text>"Fair." They send you theirs.</text><reveal/></outcome>
+		</choice>
+		<choice text="Fly on."/>
+	</event>
+
+	<event id="AZURETHEA_FINE_EXPLORER_RETURNS" title="Home From the Tip" kind="neutral" races="azurethea" states="Doing Fine" weight="1">
+		<text>An Azurethea explorer is coming home from the far tip of the vein, with a damaged skiff and something rare in its hold. They hail you. "I would like an escort the rest of the way. I will share what I found."</text>
+		<choice text="Escort them home.">
+			<outcome weight="2"><text>The trip is quiet. At the outpost the explorer shares the find, as promised.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>Raiders heard about the find too.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Tow the skiff.">
+			<outcome><text>It's slow, and it scrapes your hull, but the skiff gets home. The explorer sends you every chart from their trip.</text><hull amount="-2"/><reveal/></outcome>
+		</choice>
+		<choice text="Decline."/>
+	</event>
+
+	<!-- Border -->
+	<event id="AZURETHEA_BORDER_GUNS_DOWN" title="Guns Down" kind="neutral" races="azurethea" states="Border" weight="1">
+		<text>An Azurethea border outpost hails you as you approach. "We will trade with you, but only if your weapons are powered down. All of them."</text>
+		<choice text="Power down your weapons.">
+			<outcome weight="2"><text>The outpost opens its doors. It buys your spare parts at a fair price and lets you go in peace.</text><mawjig size="low"/></outcome>
+			<outcome weight="1"><text>Raiders were waiting for exactly this.</text><fight squad="terran-raiders" first_strike="squad"/></outcome>
+		</choice>
+		<choice text="Refuse.">
+			<outcome><text>"Then we cannot trade." The outpost stays shut.</text></outcome>
+		</choice>
+	</event>
+
+	<!-- Abandoned -->
+	<event id="AZURETHEA_ABANDONED_SEEDS" title="Seeds Left Behind" kind="items" races="azurethea" states="Abandoned" weight="1">
+		<text>The Azurethea who left this outpost left their seed stores behind. The seeds are still alive. Some of them would grow into a ship's hull, given the chance.</text>
+		<choice text="Let them grow into your hull.">
+			<outcome weight="2"><text>The seeds take root in the damaged parts of your hull and close them over.</text><hull amount="3"/></outcome>
+			<outcome weight="1"><text>Some of the seeds were spores. One of your systems falls asleep and wakes up wrong.</text><system_damage amount="1"/></outcome>
+		</choice>
+		<choice text="Let {crew} choose the right ones." requires="crew:azurethea">
+			<outcome><text>{crew} picks out the seeds that will grow true and plants them. Your hull is better for it.</text><hull amount="3"/></outcome>
+		</choice>
+		<choice text="Leave them."/>
+	</event>
+</events>
