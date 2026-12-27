@@ -71,6 +71,9 @@ else is Ai-Generated-Proposal until he reviews it; see `docs/tag-styles.md`.
 - **F13, squad budgets, and the bridge note under it:** F13's budgets run about 1.5–2.5× the older squads in bands
   3–6. **Decided (2026-12-26):** Normal and Hard keep tonight's squads, built to F13, so F13's scale stands. The
   older squads were the soft ones. heromedel's words: an expert winning about a fifth of runs "is decent".
+  **Reopened (2026-12-27):** Godot found the F39 trim had been in the game's squads when that decision's numbers were
+  measured. On the full squads, Normal is 3 of 24 expert wins (1 in 8), against the 7 of 32 he called decent. It is
+  Q3 in Godot's build report: leave Normal, or use the F39 trim on Normal after all. See the correction under F13.
 - **F14, growing the squad:** store ship price is 0.75 × value (Easy 0.5, Hard 1.0). There is about one free ship
   offer every two bands. Godot measured 1–2.5 ship offers a run, close to that.
 - **F20, every start has hull 30, as the genre's starts do:** built. Round 3 of the starts breaks it, so see open
@@ -198,6 +201,8 @@ files (CLAUDE.md, "Checking another session's feedback").
 ## 7. Open items
 
 **Questions for heromedel:**
+0. Q3 in Godot's build report: leave Normal as it is (1 in 8 expert wins on the full squads), or use F39's trim
+   on Normal after all.
 1. Hull 40 on the Mayfly and Survey Picket (round 3) breaks F20's hull-30 rule for starts. If they win in Godot's
    re-run, should a shield level give that strength instead, to keep hull 30?
 2. The Thistledown's guns and the Nodule's third mount (F41 points 2 and 3): go ahead?

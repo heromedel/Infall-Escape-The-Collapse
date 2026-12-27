@@ -468,6 +468,13 @@ what they find.
   decent"; the weaker bots may just play badly. Normal and Hard keep tonight's squads as they are, and **F13's scale
   stands**: the older squads were the soft ones. F39's trim is not used on Normal or Hard; it marks which ships are
   optional for Easy (F41 point 5).
+- **Correction (Godot Version, 2026-12-27, relayed by Infall: Manager; checked in git):** F39's trim was in fact in
+  the game's squad files from `1369ecc` (2026-12-26) until Godot put the full squads back at `56fd33d`, though its
+  report called it unmerged (optional ships in the squad files: 60 at `1369ecc`, 29 at `56fd33d`). So the two-scales
+  table above was measured with the trim in; F41's eight-starts table was not. On the full squads, after Lori's
+  reward trims, Normal is: expert 3 of 24 won (1 in 8), watcher 1 of 24. heromedel's "about a fifth is decent" was
+  given on the earlier 7 of 32. It is now Q3 in Godot's build report for him: leave Normal as it is, or use the F39
+  trim on Normal after all.
 
 ## F14. Growing the squad, and prices Godot Version needed (2026-11-14)
 
@@ -1079,7 +1086,7 @@ expected of the mid-band pairs, and Waits rose because fights there cost more hu
 the genre than always losing at the end, but a quarter won is below the third Production aims for. The 59.0 left is
 from runs that died mid-run with Mawjig unspent, so the Abandoned weights stay.
 
-**Not used on Normal or Hard (heromedel, 2026-12-26; bridge note at F13). Kept to mark the optional ships for Easy (F41 point 5). The trim is on `Cloud-C-ShipDesign` (ed14ce6).**
+**Not used on Normal or Hard (heromedel, 2026-12-26; reopened as Q3 in Godot's build report, see the correction in the bridge note at F13). Kept to mark the optional ships for Easy (F41 point 5). The trim is on `Cloud-C-ShipDesign` (ed14ce6).**
 **Suggested (Ai-Generated-Proposal):** in bands 3–6, every fighting tier over about 1.6× the game's scale (transports
 not counted) makes its cheaper second ship optional (count 0–1). That keeps the pairs but meets half of them as a
 lone ship, about 1.3× on average:
