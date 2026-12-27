@@ -646,6 +646,14 @@ point an Ai-Generated-Proposal for heromedel's review.
 **A correction:** the duel table of 2026-12-26 called a line "squad crew who boarded". It counted the enemy's crew
 aboard the start. The tool now counts both and names them rightly.
 
+**A second correction, which bears on difficulty:** Eco's F39 trim was in the game's squad files from the third
+helpers' merge (commit 1369ecc) until the full squads were put back (56fd33d), while the report above called it
+unmerged. The table "The two squad scales" was measured on a copy with the trim in, so its "tonight's squads" were
+the trimmed ones. The eight-starts table was measured on a copy without it. The Normal games played since, on the
+full squads and after Lori's reward trims, are the ones to go by: **the expert won 3 of 24 in the Outrider (1 in
+8), the watcher 1 of 24.** Heromedel's answer that an expert winning about a fifth "is decent" was given on the
+earlier figure of 7 of 32.
+
 **Checks on the final code:** compile clean. Content check: 766 events, 110 squads, 1,918 choices, no problems.
 Galaxy, mercenary, ship value, Vector, crew fight, fight (20 of 20) and save lockstep tests pass. Input 27 of 27,
 co-op 22 of 22, quit mid-jump 3 of 3. LAN run, LAN vote and LAN transfer pass. Chaos: two seeds of 150 s with a
@@ -658,4 +666,6 @@ Lori's last 37 events were merged, and the Easy games before the starts and thos
   the Hull Missile dark and one escort fewer. An ordinary player wins about 1 game in 8 on it, a good one 1 in 6.
   Is that the Easy you want, or should it go further?
 - **Q2.** The Mayfly and the Prowler: keep them as hard starts, or hide them until they can be won?
+- **Q3.** Normal: on the full squads the expert wins 1 game in 8, not the fifth you called decent (see the second
+  correction). Leave it, or use Eco's F39 trim on Normal after all?
 - Carried over, still open: the Alliance victory's hardness, and the Colony Ship's fitting price.
