@@ -104,3 +104,7 @@ Scout Frame, Survey Picket descriptive); a bomb on the Quiet Ledger (Senti "occa
       on Normal: when Godot Version builds it, the full counts stay for Normal and Hard.
     - Q3: the revised starts (Survey Picket, Mayfly, Lykario Prowler) are fine.
     Recording only; Godot Version builds when heromedel says go.
+17. **Starts, round 3 (2026-12-27, Manager for heromedel):** Prowler + Doors 1 (432.30), Mayfly hull 40 and a Terran
+    guard (399.86), Survey Picket hull 40 (425.67); Eco's prices. **For you:** hull 40 breaks Eco's F20 rule that
+    starts have hull 30, as in the genre. If they win, Eco suggests a shield level for the same strength at the same
+    value, which would bring them back to hull 30.
