@@ -1,0 +1,146 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Infall: Lori, 2026-12-27, for Infall: Godot Version: a third round of GATOS events, for Unclaimed, Refugee,
+     Abandoned and Core (Infall: Manager's request). Every text and every design choice is Ai-Generated-Proposal
+     (2026-12-27), for heromedel's review.
+     Lore followed (race profiles, Terrans 1 to 9): a loose alliance of gangs and mercenaries with no standard
+     emblem, in tight core areas with arms of colonies reaching out. Doing well, they trade and take in refugees of
+     any race. Struggling, they stay hopeful and believe in coming together. Doomed, they blame others, refugees
+     among them, and turn to theft, hijacking and piracy. Core worlds are busy hubs with patrols; colony arms are
+     thinly patrolled. Their weapons carry a designation and a nickname. They are quick learners.
+     Player text says "the GATOS", never "Terrans", for the GATOS Species setting.
+     Rewards follow Infall: Eco's F36: of these eleven choice events, three pay Mawjig, one gives crew and none gives
+     a weapon. -->
+<events>
+	<!-- Unclaimed -->
+	<event id="GATOS_UNCLAIMED_STAKE_A_CLAIM" title="Stake a Claim" kind="neutral" races="terran,any" states="Unclaimed" weight="1">
+		<text>A GATOS gang is planting beacons on every rock in the cluster, claiming all of it for themselves. Their boss hails you, grinning. "Ours now. Unless you want to buy a piece."</text>
+		<choice text="Buy the charts instead.">
+			<outcome><text>"Smart." The boss sells you their survey of the cluster, every rock they've claimed.</text><mawjig amount="-1.21"/><reveal/></outcome>
+		</choice>
+		<choice text="Pull up a beacon.">
+			<outcome><text>"Hey!"</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Leave them to it."/>
+	</event>
+
+	<event id="GATOS_UNCLAIMED_PROSPECTORS" title="Prospectors" kind="neutral" races="terran,any" states="Unclaimed" weight="1">
+		<text>A pair of GATOS prospectors have found a rich asteroid out here, far from any patrol. They hail you, nervous. "We'll split it with you if you stand guard while we mine. Raiders hear about finds like this."</text>
+		<choice text="Stand guard.">
+			<outcome weight="2"><text>Nobody comes. The prospectors keep their word and split the find with you.</text><mawjig size="medium"/></outcome>
+			<outcome weight="1"><text>Raiders heard about the find.</text><fight squad="terran-raiders"/></outcome>
+		</choice>
+		<choice text="Wish them luck."/>
+	</event>
+
+	<event id="GATOS_UNCLAIMED_LOST_SCOUT" title="Off the Arm" kind="distress" races="terran,any" states="Unclaimed" weight="1">
+		<text>A GATOS scout has flown too far past the end of the colony arm, and its fuel is gone. The pilot sounds young. "My gang said this would be easy. They're not answering anymore."</text>
+		<choice text="Give them fuel and directions.">
+			<outcome><text>The pilot thanks you twice, then sends you everything their scout recorded on the way out.</text><reveal/></outcome>
+		</choice>
+		<choice text="Offer them a place in your crew.">
+			<outcome weight="2"><text>"Really? I'm in." The pilot abandons the scout without looking back.</text><crew race="terran"/></outcome>
+			<outcome weight="1"><text>"No. They'll come back for me." You leave them fuel anyway.</text></outcome>
+		</choice>
+		<choice text="Leave them."/>
+	</event>
+
+	<!-- Refugee -->
+	<event id="GATOS_REFUGEE_WHOSE_FAULT" title="Whose Fault It Is" kind="neutral" races="terran" states="Refugee" weight="1">
+		<text>A GATOS refugee convoy has stopped dead in the lane. Two of its gangs are arguing over whose fault it is that they had to leave. Neither will move until the other admits it.</text>
+		<choice text="Tell them it's nobody's fault.">
+			<outcome weight="1"><text>They both turn on you. Then they laugh, and the convoy gets moving again. Their captains send you their charts.</text><reveal/></outcome>
+			<outcome weight="1"><text>They decide it's your fault.</text><fight squad="gatos-convoy"/></outcome>
+		</choice>
+		<choice text="Let {crew} sort it out." requires="crew:terran">
+			<outcome><text>{crew} knows exactly how gangs argue. In an hour both bosses are shaking hands. Your crews learn a thing or two about keeping the peace.</text><xp skill="combat" amount="25"/></outcome>
+		</choice>
+		<choice text="Go around them."/>
+	</event>
+
+	<event id="GATOS_REFUGEE_PASS_IT_ON" title="Pass It On" kind="neutral" races="terran" states="Refugee" weight="1">
+		<text>A GATOS refugee ship hails you. "We were helped by the last squad through here. They said to pass it on. You look like you could use it." They are offering you spare plating.</text>
+		<choice text="Take it, with thanks.">
+			<outcome><text>The plating is old but good. "Pass it on," the captain says again.</text><hull amount="3"/></outcome>
+		</choice>
+		<choice text="Tell them to keep it.">
+			<outcome><text>"Then we'll pass it on to someone else." They seem pleased either way.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_REFUGEE_LAST_SHIP_OUT" title="Last Ship Out" kind="distress" races="terran" states="Refugee" weight="1">
+		<text>A GATOS hauler is the last ship out of its colony. The raiders who drove everyone out are following it. Its captain hails you. "We've got everything the colony owned in our hold. It's yours if you get us clear."</text>
+		<choice text="Get them clear.">
+			<outcome><text>"Thank you!"</text><fight squad="terran-raiders" then="GATOS_REFUGEE_THE_COLONY_PAYS"/></outcome>
+		</choice>
+		<choice text="Tell them to run.">
+			<outcome><text>They run. You don't see them again.</text></outcome>
+		</choice>
+	</event>
+
+	<event id="GATOS_REFUGEE_THE_COLONY_PAYS" title="What the Colony Owned" kind="message">
+		<text>The raiders scatter. The hauler's captain keeps their word, and the colony's savings go into your hold.</text>
+		<choice text="Continue...">
+			<outcome><mawjig size="medium"/></outcome>
+		</choice>
+	</event>
+
+	<!-- Abandoned -->
+	<event id="GATOS_ABANDONED_GANG_HIDEOUT" title="An Empty Hideout" kind="items" races="terran" states="Abandoned" weight="1">
+		<text>A GATOS gang's hideout, carved into an asteroid. The gang left in a hurry. Their emblem is painted on every wall, and their traps might still be armed.</text>
+		<choice text="Search it carefully.">
+			<outcome weight="2"><text>Your crews find a stash of plating behind a false wall.</text><hull amount="3"/></outcome>
+			<outcome weight="1"><text>One of the traps is still armed.</text><crew_hurt amount="25"/></outcome>
+		</choice>
+		<choice text="Let {crew} find the traps." requires="crew:terran">
+			<outcome><text>{crew} knows how gangs think, and finds every trap before it finds them. Behind the last one is the gang's star chart.</text><reveal/></outcome>
+		</choice>
+		<choice text="Leave it."/>
+	</event>
+
+	<event id="GATOS_ABANDONED_EMPTY_HUB" title="The Last Patrol Out" kind="items" races="terran" states="Abandoned" weight="1">
+		<text>A GATOS trade hub stands empty. Its patrol left with everyone else, but its patrol depot was left unlocked.</text>
+		<choice text="Strip the depot.">
+			<outcome weight="2"><text>The depot still has spare parts. Your crews patch up everything they can reach.</text><repair amount="4"/></outcome>
+			<outcome weight="1"><text>Scavengers got here first, and they don't want to share.</text><fight squad="terran-scavengers"/></outcome>
+		</choice>
+		<choice text="Read the patrol logs.">
+			<outcome><text>The patrol's last logs show every lane it watched. Good charts.</text><reveal/></outcome>
+		</choice>
+	</event>
+
+	<!-- Core -->
+	<event id="GATOS_CORE_GANG_SUMMIT" title="The Summit" kind="neutral" races="terran" states="Core" weight="1">
+		<text>The GATOS gangs of the core are holding a summit at the biggest hub, to decide what to do about the collapse. Every boss has an opinion. One of them hails you. "Outsider! Come and tell them what it's like out there."</text>
+		<choice text="Tell them the truth.">
+			<outcome><text>The summit goes quiet as you talk. Afterwards a few bosses pay you, as thanks for not lying.</text><mawjig size="low"/></outcome>
+		</choice>
+		<choice text="Tell them it's not that bad.">
+			<outcome><text>The bosses cheer. Nobody believes you, but they like hearing it.</text></outcome>
+		</choice>
+		<choice text="Stay out of gang politics."/>
+	</event>
+
+	<event id="GATOS_CORE_TRAINING_YARD" title="The Training Yard" kind="neutral" races="terran" states="Core" weight="1">
+		<text>A GATOS patrol runs a training yard near the hub, for new pilots and gunners. Its instructor hails you. "You look like you've seen real fights. Want to show my recruits how it's done?"</text>
+		<choice text="Run the drills with them.">
+			<outcome><text>The recruits are hopeless at first, then quick, the way the GATOS always are. Your own gunners come out sharper too.</text><xp skill="weapons" amount="25"/></outcome>
+		</choice>
+		<choice text="Race them through the course.">
+			<outcome><text>You win, barely. The instructor is delighted.</text><xp skill="piloting" amount="25"/></outcome>
+		</choice>
+		<choice text="No time."/>
+	</event>
+
+	<event id="GATOS_CORE_NICKNAME_DISPUTE" title="Two Names for One Gun" kind="neutral" races="terran" states="Core" weight="1">
+		<text>Two GATOS gangs built the same gun at the same time, and now they are fighting over its nickname. Both want you to settle it. "One of them calls it the Thumper. The other calls it Old Faithful."</text>
+		<choice text="Pick the Thumper.">
+			<outcome><text>Half the hub cheers. The other half sulks, but the patrol keeps the peace.</text></outcome>
+		</choice>
+		<choice text="Pick Old Faithful.">
+			<outcome><text>Half the hub cheers. The other half sulks, but the patrol keeps the peace.</text></outcome>
+		</choice>
+		<choice text="Suggest they call it both.">
+			<outcome><text>Both gangs think about it, then agree. The gun's makers send you their charts of the core, for being clever.</text><reveal/></outcome>
+		</choice>
+	</event>
+</events>
