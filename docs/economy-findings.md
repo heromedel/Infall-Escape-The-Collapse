@@ -1185,3 +1185,8 @@ hull, never with more starting Mawjig). All Ai-Generated-Proposal:
   re-runs Easy against Normal. (2) One more round on the starts: Ship Designs follows the ideas above (against
   boarders for the Prowler and Mayfly, a shield level for the Survey Picket), Eco prices them against 400–430, and
   Godot re-runs them aiming for at least 1 expert win in 12 each.
+- **Round 3, priced (Ship Designs, 4e3d9ce):** Prowler 432.30 (Doors added), Mayfly 399.86 (hull 40 and a Terran
+  guard), Survey Picket 425.67 (hull 40). All within the target; the Prowler's 2.30 over is too small to trim, and
+  its reactor is better kept. One for heromedel: hull 40 departs from F20's rule that every start has hull 30, as
+  the genre's starts do. If these two win in Godot's re-run, the same strength can come from a shield level instead
+  (about 24 in value either way) to keep hull 30; it's his call which matters more.
