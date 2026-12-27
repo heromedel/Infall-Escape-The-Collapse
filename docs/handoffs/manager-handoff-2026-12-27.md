@@ -2,6 +2,25 @@
 
 For the project coordinator of "Taking Over Infall". The reader is assumed to know none of the earlier context.
 
+## 0. The handoffs (all in this folder)
+
+| Session | Handoff | From branch, commit |
+|---|---|---|
+| Manager | `manager-handoff-2026-12-27.md` (this file) | `Cloud-C-Merge-Manager` |
+| Godot Version | `godot-version-handoff-2026-12-27.md`; also `build-report-2026-11-14.md` | `Cloud-C-Godot-Version` f933d52 (game code at 12af4e2) |
+| Production | `production-handoff-2026-12-27.md` | `Cloud-C-Production-Flow` 1746be9 |
+| Lori | `lori-handoff-2026-12-27.md`; tool `lori-tools/check_events.py` | `Cloud-C-Lori` 1f18022 |
+| Ship Designs | `ship-designs-handoff-2026-12-27.md`; tools `ship-designs-tools/` | `Cloud-C-ShipDesign` 5d1addf |
+| Eco | `eco-handoff-2026-12-27.md` | `Cloud-C-Economy` 93df644 |
+| Init Coding | `init-coding-handoff-2026-12-27.md` | `Cloud-C-Init-Coding` dd9288b |
+| Doc Brown | `doc-brown-handoff-2026-12-27.md` | `design-docs` b769e26 |
+| Reviewer | `reviewer-handoff-2026-12-27.md` | `design-docs` 43ecbc0 |
+| Deck Collapse | `deck-collapse-handoff-2026-12-27.md` (if present) | `claude/lucid-maxwell-l3wlt6` |
+
+Arty Fired was not asked for a handoff (heromedel's choice).
+
+Copies here are as each session pushed them on 2026-12-27; the session's own branch is the home of its file.
+
 ## 1. Role
 
 - **Owned:** merging the other sessions' branches into one, doing a quick (not full) check for conflicts and
@@ -47,8 +66,15 @@ For the project coordinator of "Taking Over Infall". The reader is assumed to kn
   Classic Rules button; hire hook for mercenaries; Vector Frame escort variants; Easy's squad cut.
 - **Not yet merged into `Cloud-C-Merge-Manager`:** everything since `98a85a6` on all branches. A merge round is
   needed before anything goes to `design-docs`.
-- **In progress at handoff:** Godot's experiment of Easy with one Vector Frame escort fewer, and the re-run of
-  Ship Designs' third round of starts (Survey Picket reached a win; Mayfly and Prowler still none).
+- **Finished at handoff (Godot, 12af4e2):** Easy fields squads without the optional ships, and its Vector Frame has
+  one escort fewer and its Hull Missile dark (Ai-Generated-Proposal). Starts round 3: Survey Picket won 1 expert
+  game in 12; Mayfly and Prowler won none and stay in as hard starts.
+- **Correction heromedel must see:** the F39 trim was in the game's squad files from 1369ecc until 56fd33d, though
+  reports called it unmerged. On the full squads, Normal is expert 3 of 24 (1 in 8), watcher 1 of 24. heromedel's
+  "about a fifth is decent" was given on numbers measured with the trim in. Open as Q3 in Godot's build report.
+- **Don't merge Ship Designs' squad files over the game's:** the game marks Easy's optional ships with `easy=`
+  attributes; Ship Designs' branch carries the F39 counts instead.
+- **`design-docs` is far behind** every other branch, and the editable GDD copy was never synced (Doc Brown).
 
 ## 4. How I worked
 

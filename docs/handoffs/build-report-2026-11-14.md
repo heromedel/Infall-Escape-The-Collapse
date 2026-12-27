@@ -360,3 +360,312 @@ window.
 - A crew member still regrowing in a Growth Organ when the run is saved is whole again after a Continue.
 - A decimal read back from a save's text can differ in its sixteenth digit. No player could see it, and machines
   in a LAN game all start from the same loaded numbers.
+
+# The night of 2026-12-26: the next version
+
+heromedel: "make sure you have a backup of this version of the game … look at the plans, roadmap or game design
+document and start working on a next version that attempts to finish all missing pieces of the game, messaging
+Infall: Manager or other threads for help as needed such as checking lore, needing ship designs." Infall: Manager
+approved for him through the night; every design choice made is listed below for his review.
+
+The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-26`.
+
+## What was built
+
+| Piece | What a player sees |
+|---|---|
+| A Short run's last fight | At band 4 the Vector Frame is met with a lighter escort, or still fitting out with a heavier one. No Short run had been won |
+| Stores held against the squad (heromedel, 2026-11-14) | Some stores have keepers: the squad meets them on every arrival and the store stays shut until they are dealt with |
+| Hazards in the situation's roll (GV 2I) | A nebula or a storm can hold a patrol, a distress call or a trader, and whatever is met is met inside the hazard |
+| What a store sells follows the cluster's state (Eco F21) | A doomed store has little and no ships; an occupied one sells the occupier's goods; prices never change |
+| Conduct by state (GDD 2R) | The same race surrenders or runs sooner or later depending on the cluster it is met in |
+| Convoys and traders | Squads with unarmed ships are met through events only, and an unarmed ship pays nothing when destroyed |
+| Weapon slots by system level (GDD 8M) | A weapon system holds one weapon a level, up to six; the ship screen and the WEAPONS card show slots used and free |
+| A starting ship for every race | Eight starts on the title, each with a player's hull (30 at least) |
+| Event Choices and Pause Control (GDD 4H, 4L, 4M) | Commodores vote on an event's choices and on pausing, and everyone sees who voted for what |
+| Admiral transfer (GDD 4N, 4O) | With the setting on, an Admiral who drops out hands the role on and gets it back on returning; if the host's machine goes, another machine hosts the game from where it stood |
+| Turn Mode (GDD 4I) | With `Require "Send Commands"` the game waits at each auto pause until every player has sent their commands; `Allow Pausing Between Auto Pauses` can be switched off |
+| Captains | They store a charge weapon's volleys against shields, aim at the most crowded room or the medbay when a plan says so, and board from an EVA Dock |
+| A hacked room is seen | The room a hacking probe holds shows its crew, fires and breaches |
+| A dock with two kinds of battlesuit | It sends them out in turn |
+| Hiring by race and band (GDD 7G) | A hire event offers the ship that race sends in the current band, at that race's price and length of contract (Ship Designs' table, Eco's pay) |
+| The Vector Frame's escorts | Met again, its surviving escorts come back damaged and its lost ones are replaced from a weaker pool (Ship Designs' variants) |
+| Classic Rules (GDD 1K) | One button on the Game settings sets every rule with a classic choice to it, and back |
+| Mods (GDD 11A, 11B) | A folder dropped into `mods/` beside the game adds or replaces ships, weapons, squads and events; a sample ship comes with it |
+| Debug console | `event <ID>` opens any event |
+
+## Content from the helpers
+
+| | Before tonight | Now |
+|---|---|---|
+| Events | 159 | 766 |
+| Squads | 16 | 110 |
+| Weapons | 57 | 64 |
+| Hulls | 22 | 25 |
+| Loadouts | 29 | 82 |
+
+- **Infall: Lori:** events for every race in every state (Struggling, Doomed, Border, Refugee, Occupied,
+  Abandoned, four a state), hazards and linked chains, the shared pool, the convoy events, guarded stores, and
+  Malphen events for Doing Fine and Core. Her review list is `docs/godot/events-review-list.md` on `Cloud-C-Lori`.
+- **Infall: Ship Designs:** the Lykario Whelp and Den Ship, the Senti Index, 51 loadouts, seven weapons (Ink,
+  Lash, HB-DR Heavy Beam, Beam Battlesuit, Marrow Lance, Antenna, Pounce), squads for every race in every state,
+  conduct by state, and the Short run's tiers. Their review list is
+  `docs/godot-ships/morning-review-2026-12-26.md` on `Cloud-C-ShipDesign`.
+- **Infall: Eco:** store stock by state, the reward mix for events, the rule that civilians pay nothing, and the
+  targets the playtests below are measured against (`docs/economy-findings.md` F20 to F38 on `Cloud-C-Economy`).
+- **Infall: Production:** the gap list the order of work followed
+  (`docs/production-gap-list-2026-12-26.md` on `Cloud-C-Production-Flow`).
+
+## For heromedel's review (each an Ai-Generated-Proposal)
+
+1. **The Short run's last fight:** bands 1 to 4 meet the Vector Frame with two Light Attack Frames (one with a
+   suit dock), or the frame still fitting out (two shield layers, the hull beam only) with an Assault Frame and
+   two Light Attack Frames. Aimed at a third of expert Short runs won.
+2. **Which stores are guarded:** the doomed Senti archive, a Mecha contest at a border yard, a Lykario toll, an
+   Azurethea guarded store (Lori's events).
+3. **Store stock by state:** Eco's table (F21). The smallest count of any state the cluster is in applies.
+4. **Civilians pay nothing:** a ship with no weapons gives no Mawjig when destroyed, so convoys are never a way to
+   earn (Infall: Manager approved this for the night).
+5. **The eight starts and their unlocks:** the Thistledown in place of the Burr; the unlocks are Ship
+   Designs' `start-unlocks.md`: a deed among the start's own people (mercy to the Azurethea, a deal with the Mecha,
+   a purchase from the Senti, a Malphen growth paid off) or a fallback (reaching band 3, 4 or 5, or a win).
+6. **The Admiral's larger vote counts one and a half,** and each machine has one voice in a vote.
+7. **When the host's machine goes** (Admiral transfer on), a fight in progress starts over on the new host, as on
+   Continue.
+8. **A captain's EVA boarding:** up to two crew cross, one at a time; at least three stay aboard.
+9. **Every new event, squad, loadout, hull and weapon** is its author's proposal; the review lists above have
+   them one by one.
+10. **The reward mix for events** (Eco F36, from counting the genre's own files): about 30% of events pay Mawjig,
+    9% give a crew member, 5% give a weapon; sizes 28% low, 45% medium, 27% high.
+
+11. **Hiring by race and band:** Ship Designs' table of who hires out where, the ship each race offers in each
+    band, and Eco's pay (F35): per jump of contract the Mecha are the dearest, then the Lykario (2 jumps), Terrans
+    (3), the Senti (4, half price, and they take the log), the Tentauri (5, cheapest).
+12. **The Vector Frame's escorts at a later meeting:** survivors return damaged; each one lost is replaced from a
+    pool that is weaker each time, and at the third meeting sometimes by nothing (Ship Designs' variants). Before
+    tonight it simply brought one escort fewer after each escape.
+13. **Mods:** a folder beside the game, laid out like the game's content; an id the game has is replaced.
+14. **No Malphen joins a crew or speaks for a region:** where an event means "the people of this region" in Malphen
+    space, it is whoever is on the road there, else Terrans (race profiles, Malphen 1 and 5; found by Infall: Lori).
+
+## Bugs found and fixed
+
+| Bug | What a player would have seen |
+|---|---|
+| Four buying choices in the Tech events had their price check written where the game read nothing | "Buy the core" and three like it could be taken without the Mawjig. Found by Infall: Lori; the content check now refuses the form |
+| A crew member killed in the tick a fight ended stayed in the crew | Someone at less than no health, alive, after the last fight |
+| A battlesuit still out when the last enemy fell never docked | Its pilot stayed in the suit for good and could do nothing in later fights |
+| A loaded game could play its next fight differently from the game it was saved from | Nothing a solo player could see; a machine joining a LAN game could fall out of step. Where crew stood, a fire's half-done damage and who manned what were left over from the last fight and not in the save |
+| Someone regrowing in a Growth Organ was whole again after a Continue | (listed as not fixed in the bug hunt above) |
+
+## Not built
+
+- Player profiles (GV 4G).
+- Instant saves with their ship folders (GDD 11C, 11D): left for heromedel, as Infall: Manager asked.
+- Buying and moving mounts (GDD 8M). A Solo Run and Classic Weapon Balance (GDD 1K's examples).
+- The Collection victory by refitting The Colony Ship.
+- Alliance and Vector Drive tuning: no number of either was changed.
+- Merged since, after heromedel's answers (see the end of this section): Infall: Lori's later batches, and
+  Infall: Eco's F39 list as the Easy squad cut.
+
+## What the playtests show
+
+Playtesters: "expert" plays well, "watcher" plays like someone who watches the fight and reacts. Normal, Standard
+length, unless said. No number in the game was changed on these results.
+
+**The expert in the Outrider**, seeds 4000 to 4019: 6 of 20 won before tonight, 9 of 18 after the first merge (the
+new events gave too much), 5 of 20 after Lori's reward pass. Mawjig in hand at the end 41.8, then 74.7, then 59.0.
+The shape changed: before tonight 18 of 20 reached band 8 and lost there; now 11 of 20 are lost in bands 3 to 7 to
+ordinary squads, and 5 of the 9 that reach band 8 win.
+
+**The eight starts**, 12 games each, seeds 4600 to 4611 (won; then where the runs ended, band 1 to 8):
+
+| Start | Expert | Watcher |
+|---|---|---|
+| Outrider | 2 (0 0 1 2 1 3 1 4) | 1 (0 0 1 5 2 0 0 4) |
+| Patrol Cutter | 2 (0 1 0 0 2 5 0 4) | 0 (0 0 0 3 2 4 1 2) |
+| Thistledown | 2 (0 0 1 1 4 1 0 5) | 0 (0 1 1 2 3 1 2 2) |
+| Scout Frame | 1 (0 4 0 1 1 1 2 3) | 0 (0 2 4 1 1 1 0 3) |
+| Nodule | 0 (0 0 0 0 2 1 3 6) | 0 (0 0 1 4 1 1 0 5) |
+| Mayfly | 0 (3 1 3 1 1 1 0 2) | 0 (3 3 3 1 2 0 0 0) |
+| Packrunner | 0 (6 1 3 1 0 0 0 1) | 0 (3 7 1 0 1 0 0 0) |
+| Survey Picket | 0 (6 2 0 4 0 0 0 0) | 0 (4 4 2 1 1 0 0 0) |
+
+- The Packrunner, the Survey Picket and the Mayfly lose early with either player. Flown by captains on both sides
+  against band 1 enemies, the Packrunner loses 6 of 8 to the band 1 Malphen pair, the Survey Picket loses half its
+  hull to a Pappus, and the Mayfly loses a crew member a fight to boarders. The other five win every such duel. So it
+  is the ships; Infall: Ship Designs has the table and Infall: Eco has sent fixes (`economy-findings.md` F41).
+- The Nodule reaches band 8 more than any start and has not won: 5 runs lost to the Vector Frame with about 61
+  Mawjig unspent.
+- The watcher won 1 game in 96.
+
+**Easy** (Outrider): expert 1 of 10, watcher 1 of 10. On these few games Easy is no easier than Normal. Eco's
+suggestion (F41): on Easy, leave a squad's optional ships out.
+
+**The two squad scales** (heromedel: "Godot and his blind playtester agents and him can determine what feels
+right"). Measured with the playtesters, not with blind agents: that round was not run. The same seeds against all
+squads, only the squads from before tonight, and only tonight's:
+
+| Outrider, 12 games | All squads | Before tonight's only | Tonight's only |
+|---|---|---|---|
+| Expert won | 2 of 11 | 1 of 12 | 2 of 12 |
+| Expert Mawjig at the end | 73.3 | 42.2 | 96.0 |
+| Watcher won | 0 of 12 | 0 of 5 (cut short) | 0 of 4 (cut short) |
+
+Per fight, over every game played tonight, tonight's squads cost about twice the hull and crew of the older ones in
+bands 1 to 6 (expert, bands 3 to 4: 8% of hull a fight against 4%; bands 5 to 6: 12% against 7%), and they pay more.
+They do not lower the expert's win rate. For a watcher a band 3 to 4 fight with one of tonight's squads ends the run
+about one time in eight (12 of 88 fights), against one in sixteen for the older ones.
+
+**Reading (Ai-Generated-Proposal):** the older squads are too soft to matter to a good player (4% of hull a
+fight), tonight's are about right for one, and too hard in bands 1 to 4 for an ordinary one. Eco's F39 trim (the
+second ship optional in 31 tiers of bands 3 to 6) is not merged: on these numbers it would help the ordinary player
+and cost the good one nothing, but it is a difficulty change, and heromedel said he would judge that by playing.
+
+## Checks at the end of the night
+
+Compile clean. Content check: 556 events, 110 squads, 1,373 choices, no problems. Galaxy, mercenary, ship value,
+Vector, crew fight (all rules hold), fight (20 of 20) and save-and-load lockstep tests pass. Input 27 of 27, co-op
+22 of 22, quit mid-jump 3 of 3. LAN run, LAN vote and LAN transfer pass (the transfer test's rejoin check was
+sampling one instant and failed once the larger content made a rejoin slower; it now waits for the role). No chaos
+run was made on the final code. The Windows build exports; the mod folder beside the exe is untested on Windows.
+
+## Questions (answered 2026-12-26: Q1 Normal and Hard stay as they are; Q2 Easy gets the cut; Q3 the revised starts; Q4 it is Doomed)
+
+- **Q1.** Difficulty. An expert wins about a fifth to a quarter of games (7 of 32 in the Outrider tonight); you
+  called a third right. A watcher wins about 1 in 100. Leave it, apply Eco's F39 trim, or something else?
+- **Q2.** Easy is not easier in the playtests. Build Eco's `Easy squads: Lone escorts > As Normal`?
+- **Q3.** Three starts (Packrunner, Survey Picket, Mayfly) cannot get out of the first bands. Ship Designs has
+  fixes proposed by Eco. Until they land, hide those starts, or leave them as hard starts?
+- **Q4.** The Collapsing state is in the content's vocabulary and nothing sets it. Should clusters the collapse is
+  about to swallow get it?
+- Carried over, still open: the Alliance victory's hardness, and the Colony Ship's fitting price.
+
+## After heromedel's answers (2026-12-26, later)
+
+| Answer | Built |
+|---|---|
+| Q1: Normal and Hard keep the squads as they are | Nothing changed for them. The squad files are the full ones again, as before Eco's trim. |
+| Q2: Easy gets the squad cut | On Easy the 31 second ships of Eco's F39 list, and the Mecha Light Attack's second frame at band 3, stay home (GV 2L, Proposed). A squad file marks them `easy="0"`. |
+| Q3: the revised starts | The Survey Picket and the Mayfly as revised by Infall: Ship Designs, and the Lykario Prowler in the start list in place of the plain Packrunner, which stays as an enemy. |
+| Q4: no Collapsing state | Content that names it is read as Doomed (GV 2M); the content check refuses it as a state. |
+| Lori's waiting files | Merged with her later ones: At War events, `states-15` to `24`, 12 hire events, and Eco's reward trims (fewer free payments; upgrades given by 26 events, not 56). 729 events. |
+
+**A bug the re-runs found, fixed (Ai-Generated-Proposal for the rule):** an event could name a squad that is not
+out until later bands, and the game fielded that squad's earliest tier: a Lykario den's band 4 pair as a first
+fight. 49 events could do it. It ended 3 of 12 Prowler games on the first jump. The fight is now with that people's
+own squad of the band.
+
+**The three starts again**, 12 games each on the same seeds (won; then where the runs ended, band 1 to 8). The
+games now also have the fix above and Lori's trims, so this is not the ships alone:
+
+| Start | Expert before | Expert now | Watcher before | Watcher now |
+|---|---|---|---|---|
+| Lykario Prowler (was Packrunner) | 0 (6 1 3 1 0 0 0 1) | 0 (0 2 6 3 1 0 0 0) | 0 (3 7 1 0 1 0 0 0) | 1 (0 3 6 1 1 0 0 1) |
+| Survey Picket | 0 (6 2 0 4 0 0 0 0) | 0 (0 0 4 5 0 1 0 2) | 0 (4 4 2 1 1 0 0 0) | 0 (0 2 4 2 1 2 0 1) |
+| Mayfly | 0 (3 1 3 1 1 1 0 2) | 0 (1 3 2 2 1 0 2 1) | 0 (3 3 3 1 2 0 0 0) | 0 (0 3 6 1 0 1 0 1) |
+
+They no longer die at the start: 1 of 36 expert games ended in band 1, against 15 of 36. They still do not win:
+most games end in bands 3 to 4. The Prowler and the Mayfly lose their crews to Lykario boarders and pirates (11 of
+their 24 expert games ended with the crew dead); the Survey Picket is shot apart by pirates and Lykario packs.
+
+**Easy against Normal** (Outrider, 12 games each, the same seeds):
+
+| | Easy | Normal |
+|---|---|---|
+| Expert won | 2 | 1 |
+| Expert, fights lost in bands 3 to 6 | 3 of 200 | 5 of 145 |
+| Expert, games reaching band 8 | 6 | 5 |
+| Watcher won | 0 | 1 |
+| Watcher, fights lost in bands 3 to 6 | 2 of 126 | 7 of 123 |
+| Watcher, games reaching band 8 | 7 | 1 |
+
+The cut does what it was meant to in the middle bands: the watcher gets to band 8 in 7 games of 12, against 1. It
+then loses there, 4 of those games to the Vector Frame, which is the same on Easy but for a fifth less hull. So
+Easy is easier to cross and no easier to win.
+
+**Checks on the final code:** compile clean. Content check: 729 events, 110 squads, 1,823 choices, no problems.
+Galaxy, mercenary, ship value, Vector, crew fight, fight (20 of 20) and save lockstep tests pass. Input 27 of 27,
+co-op 22 of 22, quit mid-jump 3 of 3. LAN run, LAN vote and LAN transfer pass. Chaos: two seeds
+of 150 s with a display, no failures and no engine errors (they made one jump between them, so this is a light
+check). The Windows build exports; the mod folder beside the exe is untested on Windows.
+
+**Questions** (2026-12-27: heromedel left both to Infall: Manager; see the next section)
+
+- **Q1.** Easy: the last fight is as hard as on Normal. Should Easy ease the Vector Frame too (fewer escorts, or
+  they join later), or is a hard ending right on every difficulty?
+- **Q2.** The three revised starts still do not win with either player. Leave them as hard starts, or ask Ship
+  Designs for another round? What kills them is in the paragraph above.
+- Carried over, still open: the Alliance victory's hardness, and the Colony Ship's fitting price.
+
+## 2026-12-27: the Easy ending and the starts' last round
+
+Heromedel left yesterday's two questions to Infall: Manager ("you decide"). What it decided is built here, each
+point an Ai-Generated-Proposal for heromedel's review.
+
+| Decided | Built |
+|---|---|
+| Easy eases the ending: the Vector Frame with one weapon fewer powered (Infall: Eco, F41) | On Easy the full Vector Frame fights with its Hull Missile dark. A Short run's frame keeps its two weapons. |
+| If that is not enough, one escort fewer, should the games show it helps | It was not enough, and the games showed the escort helps the ordinary player (below). On Easy the Vector Frame brings one escort fewer in bands 5 to 8. GV 2L. |
+| One more round on the three starts, aim 1 expert win in 12 each | Ship Designs' round 3: the Prowler gets Doors 1; the Mayfly hull 40 and a Terran guard; the Survey Picket hull 40. |
+| Lori's third round, then she stops | Merged: 37 events for the Azurethea, Senti and GATOS. 766 events. |
+
+**Easy against Normal** (Outrider, 24 games a player on each: seeds 4000 to 4023 expert, 4100 to 4123 watcher):
+
+| | Normal | Easy, squad cut only (12 games) | Easy, missile dark | Easy, missile dark and one escort fewer |
+|---|---|---|---|---|
+| Expert won | 3 of 24 | 2 of 12 | 4 of 24 | 4 of 24 |
+| Watcher won | 1 of 24 | 0 of 12 | 1 of 24 | 3 of 24 |
+| Expert, fights with the Vector Frame's squad lost | 8 of 20 | 2 of 5 | 7 of 17 | 7 of 18 |
+| Watcher, fights with it lost | 3 of 7 | 4 of 8 | 6 of 12 | 4 of 9 |
+| Watcher, games reaching band 8 | 4 | 7 of 12 | 13 | 13 |
+
+- The dark missile changed no game's result: one weapon is little beside two or three escorts.
+- With one escort fewer the watcher wins 3 of 24 on Easy against 1 on Normal. The expert wins 4 against 3, which
+  is one game: for a good player Easy is still about as hard to win as Normal, though easier to cross.
+- These are small samples. The rule the Manager set (Easy wins more often than Normal for both players) is met by
+  one game for the expert.
+
+**The three starts, round 3**, 12 games each on the same seeds (won; then where the runs ended, band 1 to 8):
+
+| Start | Expert, round 2 | Expert, round 3 | Watcher, round 2 | Watcher, round 3 |
+|---|---|---|---|---|
+| Survey Picket | 0 (0 0 4 5 0 1 0 2) | 1 (0 0 3 5 1 0 1 2) | 0 (0 2 4 2 1 2 0 1) | 0 (0 2 3 4 1 0 0 2) |
+| Mayfly | 0 (1 3 2 2 1 0 2 1) | 0 (0 0 0 3 2 3 1 3) | 0 (0 3 6 1 0 1 0 1) | 0 (0 0 3 3 3 1 1 1) |
+| Lykario Prowler | 0 (0 2 6 3 1 0 0 0) | 0 (1 4 4 1 0 1 0 1) | 1 (0 3 6 1 1 0 0 1) | 0 (1 1 6 3 0 0 0 1) |
+
+- The Survey Picket meets the aim. The Mayfly gets much further (3 expert games reached band 8; crews lost in 2
+  games, were 5) and did not win. The Prowler is no better: half its expert games end with the crew dead.
+- Duels, the start as built against the squads that ended its games (8 fights each, captains on both sides): all
+  three beat a lone Scrap-Hound without losing crew. Against the Lykario pair of bands 3 to 4 (a Chaser and a
+  Scrap-Hound, four boarders) the Prowler and the Mayfly lose every fight with the whole crew dead and the hull
+  barely touched; the Survey Picket wins none and loses 3 of 8.
+- As the Manager set it, this was the last round: **the Mayfly and the Prowler stay in as hard starts that the
+  playtesters did not win in 12 games.**
+
+**A correction:** the duel table of 2026-12-26 called a line "squad crew who boarded". It counted the enemy's crew
+aboard the start. The tool now counts both and names them rightly.
+
+**A second correction, which bears on difficulty:** Eco's F39 trim was in the game's squad files from the third
+helpers' merge (commit 1369ecc) until the full squads were put back (56fd33d), while the report above called it
+unmerged. The table "The two squad scales" was measured on a copy with the trim in, so its "tonight's squads" were
+the trimmed ones. The eight-starts table was measured on a copy without it. The Normal games played since, on the
+full squads and after Lori's reward trims, are the ones to go by: **the expert won 3 of 24 in the Outrider (1 in
+8), the watcher 1 of 24.** Heromedel's answer that an expert winning about a fifth "is decent" was given on the
+earlier figure of 7 of 32.
+
+**Checks on the final code:** compile clean. Content check: 766 events, 110 squads, 1,918 choices, no problems.
+Galaxy, mercenary, ship value, Vector, crew fight, fight (20 of 20) and save lockstep tests pass. Input 27 of 27,
+co-op 22 of 22, quit mid-jump 3 of 3. LAN run, LAN vote and LAN transfer pass. Chaos: two seeds of 150 s with a
+display, no failures (two jumps and a purchase between them: a light check). The starts' games were played before
+Lori's last 37 events were merged, and the Easy games before the starts and those events were.
+
+**Questions**
+
+- **Q1.** Easy now: a fifth less enemy hull, the second ships of the mid-band squads left out, and at the end
+  the Hull Missile dark and one escort fewer. An ordinary player wins about 1 game in 8 on it, a good one 1 in 6.
+  Is that the Easy you want, or should it go further?
+- **Q2.** The Mayfly and the Prowler: keep them as hard starts, or hide them until they can be won?
+- **Q3.** Normal: on the full squads the expert wins 1 game in 8, not the fifth you called decent (see the second
+  correction). Leave it, or use Eco's F39 trim on Normal after all?
+- Carried over, still open: the Alliance victory's hardness, and the Colony Ship's fitting price.
