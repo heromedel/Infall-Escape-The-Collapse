@@ -7,8 +7,10 @@
      a band 1 shield): the 1B 02 V1 beam becomes the 1L 02 P1 laser, which gets the layer down for the 2B 01 V1.
      Revised again (2026-12-26) after Godot Version's duels (it lost to the Pappus, 48% hull, and 6 of 12 expert runs
      ended in band 1): Engines 1 to 2, so the Pappus's two Coils miss more; the beam becomes the 2L 01 B1 breach laser
-     (weapons 4), whose two shots strip the layer while the 1L 02 P1 pierces it anyway. Reactor 8 to 10. -->
-<loadout id="survey" ship="relay-picket" name="Senti Survey Picket" class="Survey Picket" inherit="patch" hull="30">
+     (weapons 4), whose two shots strip the layer while the 1L 02 P1 pierces it anyway. Reactor 8 to 10.
+     Round 3 (2026-12-27, Manager for heromedel) after Godot Version's re-run (no wins; shot apart by pirates and Lykario
+     packs in bands 3-4): hull 40, 10 points at 2.42. -->
+<loadout id="survey" ship="relay-picket" name="Senti Survey Picket" class="Survey Picket" inherit="patch" hull="40">
 	<reactor type="pool" level="10"/>
 	<description>A Senti picket sent out to record the collapse before it records them. Its crew don't breathe, and its array brings them back.</description>
 	<system id="aaa" tile="0,0" level="3" wall="none"/>
