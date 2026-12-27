@@ -860,8 +860,29 @@ func build_enemy_ships(squad: SquadDef) -> Array[Ship]:
 			ship.hull = clampi(int(round(ship.max_hull * float(hull_left[index]))), 1, ship.max_hull)
 		if design.base_id == VectorHunt.FRAME:
 			_scar_the_vector_frame(ship)
+			if run.difficulty == "Easy":
+				ease_the_vector_frame(ship)
 		ships.append(ship)
 	return ships
+
+
+## On Easy the Vector Frame fights with one weapon dark, on top of its fifth less hull (Infall: Manager for heromedel,
+## 2026-12-27, from Infall: Eco's F41; Ai-Generated-Proposal). The weapon is the last one fitted to the weapon system
+## that carries the most, and that system loses the power the weapon drew, so it stays dark for the whole fight. A
+## frame with fewer than three weapons (a Short run's, still fitting out) keeps them all.
+func ease_the_vector_frame(ship: Ship) -> void:
+	if ship.weapons.size() < 3:
+		return
+	var fullest: ShipSystem = null
+	for slot in ship.weapons:
+		var system := ship.weapon_system_of(slot)
+		if system and (fullest == null or ship.weapons_on(system).size() > ship.weapons_on(fullest).size()):
+			fullest = system
+	if fullest == null or ship.weapons_on(fullest).size() < 2:
+		return
+	var dark: WeaponSlot = ship.weapons_on(fullest).back()
+	ship.set_weapon_powered(dark, false)
+	fullest.own_power = maxi(0, fullest.own_power - dark.def.power)
 
 
 ## The Vector Frame as the squad's hunt has left it (GV 2H): the hull it had when it last got away and a little

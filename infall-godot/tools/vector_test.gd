@@ -126,6 +126,7 @@ func _ready() -> void:
 	_check(Alliance.talk_event("senti", {"states": ["Doomed", "Border"]}) == "ALLIANCE_SENTI_DOOMED", "doomed Senti fight first")
 	_check(Alliance.talk_event("senti", {"states": ["Doing Fine"]}) == "ALLIANCE_SENTI", "Senti doing fine talk")
 	_check(not runner.can_take(Library.events["ALLIANCE_MALPHEN"].choices[0]), "the Malphen can't be reached without a gland")
+	_check_the_easy_ending()
 	print("PASS" if failures == 0 else "FAIL: %d" % failures)
 	get_tree().quit()
 
@@ -161,3 +162,37 @@ func _check(ok: bool, what: String) -> void:
 	print("%s  %s" % ["ok  " if ok else "FAIL", what])
 	if not ok:
 		failures += 1
+
+
+
+## On Easy the full Vector Frame fights with one weapon dark; Normal's has all three; a Short run's keeps its two.
+func _check_the_easy_ending() -> void:
+	var counts := {}
+	for difficulty in ["Normal", "Easy"]:
+		Settings._values["difficulty"] = difficulty
+		var run := RunState.start(7, "outrider")
+		var runner := EventRunner.new(run)
+		run.current = _first(run, func(cluster): return cluster.kind == "final")      # the rim, band 8: the full frame
+		var frame: Ship = null
+		for ship in runner.build_enemy_ships(Library.squads[VectorHunt.SQUAD]):
+			if ship.design.base_id == VectorHunt.FRAME:
+				frame = ship
+		for system in frame.systems:
+			system.integration_bar = system.behaviour == "weapons"      # its Mecha gunners at their consoles
+		var lit := 0
+		for slot in frame.weapons:
+			lit += 1 if frame.set_weapon_powered(slot, true) else 0
+		counts[difficulty] = lit
+		if difficulty == "Easy":
+			var names: Array = frame.weapons.filter(func(slot): return not slot.powered).map(func(slot): return slot.def.name)
+			_check(names == ["HM-ST Hull Missile"], "the weapon left dark is the Hull Missile: %s" % str(names))
+			var short_frame := Ship.from_design(Library.ship("vector-frame.fitting-out"), 1, run.rng)
+			var before := short_frame.weapons.size()
+			runner.ease_the_vector_frame(short_frame)
+			var short_lit := 0
+			for slot in short_frame.weapons:
+				short_lit += 1 if short_frame.set_weapon_powered(slot, true) else 0
+			_check(short_lit == before, "a Short run's frame keeps its %d weapons on Easy (%d)" % [before, short_lit])
+	Settings._values["difficulty"] = "Normal"
+	_check(counts.Normal == 3, "on Normal the Vector Frame can power its three weapons (%d)" % counts.Normal)
+	_check(counts.Easy == 2, "on Easy it can power two (%d)" % counts.Easy)

@@ -253,6 +253,10 @@ anything Claude added tagged Ai-Generated-Proposal.
   bands 3 to 6 stays home: the 31 ships Infall: Eco's finding F39 picked, plus the Mecha Light Attack's second
   frame at band 3. A squad file marks them with `easy="0"` (or `easy="1"` where two of a ship become one) on the
   ship's line.
+  - **Built (2026-12-27), Ai-Generated-Proposal (Infall: Manager deciding for heromedel, from Infall: Eco's
+    F41):** Easy eases the ending too. On Easy the Vector Frame fights with one weapon dark, on top of its fifth
+    less hull: the Hull Missile, the last weapon on its larger weapon pod, which loses the power the missile drew.
+    It keeps its Hull Beam and Light Laser. A Short run's frame, still fitting out with two weapons, keeps both.
   - **Built (2026-12-26), Ai-Generated-Proposal:** an event may name a squad that is not out yet in the band the
     event is met in (a Lykario den's pack in band 1). The fight is then with a squad of the same people that is
     out in that band. Before, the named squad's earliest tier was fielded, so a band 4 pair could be a first fight.
