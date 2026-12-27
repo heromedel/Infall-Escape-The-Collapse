@@ -141,9 +141,9 @@
 		     (Infall: Ship Designs, B1 revised from playtests, Ai-Generated-Proposal, 2026-12-26: aimed at a third of expert Short runs won). -->
 		<tier bands="1-4"><ship design="vector-frame" count="1"/><ship design="light-attack-frame" count="1"/><ship design="light-attack-frame.suitdock" count="1"/></tier>
 		<tier bands="1-4"><ship design="vector-frame.fitting-out" count="1"/><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="2"/></tier>
-		<tier bands="5-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="2"/></tier>
-		<tier bands="5-8"><ship design="vector-frame" count="1"/><ship design="assault-frame.siege" count="1"/><ship design="light-attack-frame.breacher" count="1"/></tier>
-		<tier bands="5-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="2"/></tier>
+		<tier bands="5-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="2" easy="1"/></tier>
+		<tier bands="5-8"><ship design="vector-frame" count="1"/><ship design="assault-frame.siege" count="1"/><ship design="light-attack-frame.breacher" count="1" easy="0"/></tier>
+		<tier bands="5-8"><ship design="vector-frame" count="1"/><ship design="assault-frame" count="1"/><ship design="light-attack-frame" count="2" easy="1"/></tier>
 		<conduct surrender_chance="0" escape_chance="0" breaks_off_at="0.25" break_off_design="vector-frame" break_off_needs="vector-drive" augment="Mawjig Vector Drive" targets="weapons,shields,piloting" hail="vector"/>
 		<description>The best frame the Mecha ever built, and the drive that could take one ship out of this galaxy. They were hoping for a contest before they leave.</description>
 	</squad>

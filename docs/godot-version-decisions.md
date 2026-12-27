@@ -257,6 +257,10 @@ anything Claude added tagged Ai-Generated-Proposal.
     F41):** Easy eases the ending too. On Easy the Vector Frame fights with one weapon dark, on top of its fifth
     less hull: the Hull Missile, the last weapon on its larger weapon pod, which loses the power the missile drew.
     It keeps its Hull Beam and Light Laser. A Short run's frame, still fitting out with two weapons, keeps both.
+    The dark missile alone changed no game in 48, so on Easy the Vector Frame also brings one escort fewer in
+    bands 5 to 8 (one Assault Frame of two, no Breacher beside the Siege, one light frame of two), marked in its
+    squad with `easy=` as the squad cut is. Measured over 24 games a player: the watcher won 3 on Easy against 1
+    on Normal, the expert 4 against 3.
   - **Built (2026-12-26), Ai-Generated-Proposal:** an event may name a squad that is not out yet in the band the
     event is met in (a Lykario den's pack in band 1). The fight is then with a squad of the same people that is
     out in that band. Before, the named squad's earliest tier was fielded, so a band 4 pair could be a first fight.

@@ -398,7 +398,7 @@ The version before tonight is kept on the branch `Cloud-C-Godot-Backup-2026-12-2
 
 | | Before tonight | Now |
 |---|---|---|
-| Events | 159 | 729 |
+| Events | 159 | 766 |
 | Squads | 16 | 110 |
 | Weapons | 57 | 64 |
 | Hulls | 22 | 25 |
@@ -590,10 +590,72 @@ co-op 22 of 22, quit mid-jump 3 of 3. LAN run, LAN vote and LAN transfer pass. C
 of 150 s with a display, no failures and no engine errors (they made one jump between them, so this is a light
 check). The Windows build exports; the mod folder beside the exe is untested on Windows.
 
-**Questions**
+**Questions** (2026-12-27: heromedel left both to Infall: Manager; see the next section)
 
 - **Q1.** Easy: the last fight is as hard as on Normal. Should Easy ease the Vector Frame too (fewer escorts, or
   they join later), or is a hard ending right on every difficulty?
 - **Q2.** The three revised starts still do not win with either player. Leave them as hard starts, or ask Ship
   Designs for another round? What kills them is in the paragraph above.
+- Carried over, still open: the Alliance victory's hardness, and the Colony Ship's fitting price.
+
+## 2026-12-27: the Easy ending and the starts' last round
+
+Heromedel left yesterday's two questions to Infall: Manager ("you decide"). What it decided is built here, each
+point an Ai-Generated-Proposal for heromedel's review.
+
+| Decided | Built |
+|---|---|
+| Easy eases the ending: the Vector Frame with one weapon fewer powered (Infall: Eco, F41) | On Easy the full Vector Frame fights with its Hull Missile dark. A Short run's frame keeps its two weapons. |
+| If that is not enough, one escort fewer, should the games show it helps | It was not enough, and the games showed the escort helps the ordinary player (below). On Easy the Vector Frame brings one escort fewer in bands 5 to 8. GV 2L. |
+| One more round on the three starts, aim 1 expert win in 12 each | Ship Designs' round 3: the Prowler gets Doors 1; the Mayfly hull 40 and a Terran guard; the Survey Picket hull 40. |
+| Lori's third round, then she stops | Merged: 37 events for the Azurethea, Senti and GATOS. 766 events. |
+
+**Easy against Normal** (Outrider, 24 games a player on each: seeds 4000 to 4023 expert, 4100 to 4123 watcher):
+
+| | Normal | Easy, squad cut only (12 games) | Easy, missile dark | Easy, missile dark and one escort fewer |
+|---|---|---|---|---|
+| Expert won | 3 of 24 | 2 of 12 | 4 of 24 | 4 of 24 |
+| Watcher won | 1 of 24 | 0 of 12 | 1 of 24 | 3 of 24 |
+| Expert, fights with the Vector Frame's squad lost | 8 of 20 | 2 of 5 | 7 of 17 | 7 of 18 |
+| Watcher, fights with it lost | 3 of 7 | 4 of 8 | 6 of 12 | 4 of 9 |
+| Watcher, games reaching band 8 | 4 | 7 of 12 | 13 | 13 |
+
+- The dark missile changed no game's result: one weapon is little beside two or three escorts.
+- With one escort fewer the watcher wins 3 of 24 on Easy against 1 on Normal. The expert wins 4 against 3, which
+  is one game: for a good player Easy is still about as hard to win as Normal, though easier to cross.
+- These are small samples. The rule the Manager set (Easy wins more often than Normal for both players) is met by
+  one game for the expert.
+
+**The three starts, round 3**, 12 games each on the same seeds (won; then where the runs ended, band 1 to 8):
+
+| Start | Expert, round 2 | Expert, round 3 | Watcher, round 2 | Watcher, round 3 |
+|---|---|---|---|---|
+| Survey Picket | 0 (0 0 4 5 0 1 0 2) | 1 (0 0 3 5 1 0 1 2) | 0 (0 2 4 2 1 2 0 1) | 0 (0 2 3 4 1 0 0 2) |
+| Mayfly | 0 (1 3 2 2 1 0 2 1) | 0 (0 0 0 3 2 3 1 3) | 0 (0 3 6 1 0 1 0 1) | 0 (0 0 3 3 3 1 1 1) |
+| Lykario Prowler | 0 (0 2 6 3 1 0 0 0) | 0 (1 4 4 1 0 1 0 1) | 1 (0 3 6 1 1 0 0 1) | 0 (1 1 6 3 0 0 0 1) |
+
+- The Survey Picket meets the aim. The Mayfly gets much further (3 expert games reached band 8; crews lost in 2
+  games, were 5) and did not win. The Prowler is no better: half its expert games end with the crew dead.
+- Duels, the start as built against the squads that ended its games (8 fights each, captains on both sides): all
+  three beat a lone Scrap-Hound without losing crew. Against the Lykario pair of bands 3 to 4 (a Chaser and a
+  Scrap-Hound, four boarders) the Prowler and the Mayfly lose every fight with the whole crew dead and the hull
+  barely touched; the Survey Picket wins none and loses 3 of 8.
+- As the Manager set it, this was the last round: **the Mayfly and the Prowler stay in as hard starts that the
+  playtesters did not win in 12 games.**
+
+**A correction:** the duel table of 2026-12-26 called a line "squad crew who boarded". It counted the enemy's crew
+aboard the start. The tool now counts both and names them rightly.
+
+**Checks on the final code:** compile clean. Content check: 766 events, 110 squads, 1,918 choices, no problems.
+Galaxy, mercenary, ship value, Vector, crew fight, fight (20 of 20) and save lockstep tests pass. Input 27 of 27,
+co-op 22 of 22, quit mid-jump 3 of 3. LAN run, LAN vote and LAN transfer pass. Chaos: two seeds of 150 s with a
+display, no failures (two jumps and a purchase between them: a light check). The starts' games were played before
+Lori's last 37 events were merged, and the Easy games before the starts and those events were.
+
+**Questions**
+
+- **Q1.** Easy now: a fifth less enemy hull, the second ships of the mid-band squads left out, and at the end
+  the Hull Missile dark and one escort fewer. An ordinary player wins about 1 game in 8 on it, a good one 1 in 6.
+  Is that the Easy you want, or should it go further?
+- **Q2.** The Mayfly and the Prowler: keep them as hard starts, or hide them until they can be won?
 - Carried over, still open: the Alliance victory's hardness, and the Colony Ship's fitting price.

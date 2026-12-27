@@ -69,7 +69,17 @@ func _check_easy_squads() -> int:
 	for roll in 40:
 		normal = maxi(normal, squad.roll_ships(3, rng).size())
 		easy = maxi(easy, squad.roll_ships(3, rng, true).size())
+	var last: SquadDef = Library.squads[VectorHunt.SQUAD]
+	var last_normal := [9, 0]
+	var last_easy := [9, 0]
+	for roll in 60:
+		var fielded := last.roll_ships(8, rng).size()
+		last_normal = [mini(last_normal[0], fielded), maxi(last_normal[1], fielded)]
+		fielded = last.roll_ships(8, rng, true).size()
+		last_easy = [mini(last_easy[0], fielded), maxi(last_easy[1], fielded)]
 	var checks := {
+		"the Vector Frame's squad is 3 or 4 ships on Normal %s" % str(last_normal): last_normal == [3, 4],
+		"and one escort fewer on Easy %s" % str(last_easy): last_easy == [2, 3],
 		"a band 3 Mecha Light Attack is two frames on Normal (%d)" % normal: normal == 2,
 		"and one on Easy (%d)" % easy: easy == 1,
 		"bands with no Easy count are the same on Easy": squad.roll_ships(1, rng, true).size() == squad.roll_ships(1, rng).size(),
